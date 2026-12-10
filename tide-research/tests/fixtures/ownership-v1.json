@@ -1,0 +1,106 @@
+{
+  "fixture_version": 1,
+  "tenant": "synthetic:alpha",
+  "principal_id": "synthetic:reader",
+  "snapshot_id": "synthetic:ledger@6",
+  "committed_epoch": 6,
+  "query": {
+    "template": "service_owners",
+    "template_version": 1,
+    "params": {"service_id": "synthetic:payments"}
+  },
+  "facts": [
+    {
+      "fact_id": "synthetic:assignment-a", "version": "1", "relation": "ownership",
+      "fields": {"service_id": "synthetic:payments", "owner_id": "synthetic:alice"},
+      "time_basis": "effective", "valid_from": "2026-01-01T00:00:00Z", "valid_to": null,
+      "tx_from": 2, "tx_to": 5, "resource_id": "fact:a",
+      "source": {"source_id": "synthetic:registry-a", "version": "1", "resource_id": "source:a-1"}
+    },
+    {
+      "fact_id": "synthetic:assignment-a", "version": "2", "relation": "ownership",
+      "fields": {"service_id": "synthetic:payments", "owner_id": "synthetic:alice"},
+      "time_basis": "effective", "valid_from": "2026-01-01T00:00:00Z", "valid_to": "2026-01-10T00:00:00Z",
+      "tx_from": 5, "tx_to": null, "resource_id": "fact:a",
+      "source": {"source_id": "synthetic:registry-a", "version": "2", "resource_id": "source:a-2"}
+    },
+    {
+      "fact_id": "synthetic:assignment-a", "version": "3", "relation": "ownership",
+      "fields": {"service_id": "synthetic:payments", "owner_id": "synthetic:bob"},
+      "time_basis": "effective", "valid_from": "2026-01-10T00:00:00Z", "valid_to": null,
+      "tx_from": 5, "tx_to": null, "resource_id": "fact:a",
+      "source": {"source_id": "synthetic:registry-a", "version": "2", "resource_id": "source:a-2"}
+    },
+    {
+      "fact_id": "synthetic:assignment-b", "version": "1", "relation": "ownership",
+      "fields": {"service_id": "synthetic:payments", "owner_id": "synthetic:bob"},
+      "time_basis": "effective", "valid_from": "2026-01-10T00:00:00Z", "valid_to": null,
+      "tx_from": 6, "tx_to": null, "resource_id": "fact:b",
+      "source": {"source_id": "synthetic:registry-b", "version": "1", "resource_id": "source:b-1"}
+    }
+  ],
+  "policies": {
+    "10": {"read_grants": ["fact:a", "fact:b", "source:a-1", "source:a-2", "source:b-1"], "read_denies": []},
+    "11": {"read_grants": ["fact:a", "fact:b", "source:a-1", "source:a-2", "source:b-1"], "read_denies": ["source:a-1", "source:a-2"]},
+    "12": {"read_grants": ["fact:a", "fact:b", "source:a-1", "source:a-2", "source:b-1"], "read_denies": ["fact:a", "fact:b"]}
+  },
+  "cases": [
+    {
+      "id": "before-late-arrival", "valid_at": "2026-01-01T00:00:00Z", "known_epoch": 1, "policy_epoch": 10,
+      "expected": {"status": "exact", "rows": []}
+    },
+    {
+      "id": "before-correction", "valid_at": "2026-01-10T00:00:00Z", "known_epoch": 4, "policy_epoch": 10,
+      "expected": {"status": "exact", "rows": [
+        {"owner_id": "synthetic:alice", "witnesses": [["synthetic:alpha", "synthetic:assignment-a", "1", "synthetic:registry-a", "1"]]}
+      ]}
+    },
+    {
+      "id": "effective-instant-before-split", "valid_at": "2026-01-09T23:59:59.999999Z", "known_epoch": 5, "policy_epoch": 10,
+      "expected": {"status": "exact", "rows": [
+        {"owner_id": "synthetic:alice", "witnesses": [["synthetic:alpha", "synthetic:assignment-a", "2", "synthetic:registry-a", "2"]]}
+      ]}
+    },
+    {
+      "id": "at-both-boundaries", "valid_at": "2026-01-10T00:00:00Z", "known_epoch": 5, "policy_epoch": 10,
+      "expected": {"status": "exact", "rows": [
+        {"owner_id": "synthetic:bob", "witnesses": [["synthetic:alpha", "synthetic:assignment-a", "3", "synthetic:registry-a", "2"]]}
+      ]}
+    },
+    {
+      "id": "two-witnesses", "valid_at": "2026-01-10T00:00:00Z", "known_epoch": 6, "policy_epoch": 10,
+      "expected": {"status": "exact", "rows": [
+        {"owner_id": "synthetic:bob", "witnesses": [
+          ["synthetic:alpha", "synthetic:assignment-a", "3", "synthetic:registry-a", "2"],
+          ["synthetic:alpha", "synthetic:assignment-b", "1", "synthetic:registry-b", "1"]
+        ]}
+      ]}
+    },
+    {
+      "id": "provenance-revoked-on-one-witness", "valid_at": "2026-01-10T00:00:00Z", "known_epoch": 6, "policy_epoch": 11,
+      "expected": {"status": "exact", "rows": [
+        {"owner_id": "synthetic:bob", "witnesses": [["synthetic:alpha", "synthetic:assignment-b", "1", "synthetic:registry-b", "1"]]}
+      ]}
+    },
+    {
+      "id": "historical-provenance-revoked", "valid_at": "2026-01-10T00:00:00Z", "known_epoch": 4, "policy_epoch": 11,
+      "expected": {"status": "exact", "rows": []}
+    },
+    {
+      "id": "all-witnesses-revoked", "valid_at": "2026-02-01T00:00:00Z", "known_epoch": 6, "policy_epoch": 12,
+      "expected": {"status": "exact", "rows": []}
+    },
+    {
+      "id": "uncommitted-epoch", "valid_at": "2026-02-01T00:00:00Z", "known_epoch": 7, "policy_epoch": 10,
+      "expected": {"status": "unavailable"}
+    },
+    {
+      "id": "incomplete-coverage", "valid_at": "2026-02-01T00:00:00Z", "known_epoch": 6, "policy_epoch": 10,
+      "complete": false, "expected": {"status": "insufficient_data"}
+    },
+    {
+      "id": "pinned-policy-unavailable", "valid_at": "2026-02-01T00:00:00Z", "known_epoch": 6, "policy_epoch": 13,
+      "expected": {"status": "unavailable"}
+    }
+  ]
+}
