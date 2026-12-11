@@ -2,6 +2,8 @@
 
 Study whether simple routing rules can meet a request’s retrieval requirements at lower cost than a static route. This secondary work concerns path selection. A4 concerns whether to retain an exact evidence bundle under a hard budget. A4’s score cannot authorize a route and a semantic retrieval score cannot certify completeness for a typed TIDE query. [A4 specification](a4-research-design.md)
 
+R2 develops this proposal into an isolated deterministic planner with a fixture replay and explicit integration gates. [Planner architecture](adaptive-planner-architecture.md) · [Mathematics and evaluation](adaptive-planner-evaluation.md)
+
 ## Eligibility before scoring
 
 Characterize each request by required semantics, tenant/principal, available trusted mapping, certified temporal context, requested corpus and evidence modalities. Determine which routes can honor those requirements and verify that their output can be dispatched under current policy. Routes that surface results from indexes, embeddings or graph summaries must know their authorized source lineage and coverage. A multi-source summary can itself reveal restricted information. Require a validated visibility scope and freshness policy for the summary or exclude it. Rank with only request inputs and serving measurements available in the permitted context. Missing authorization or source coverage leads to an eligible fallback or an explicit abstention.
