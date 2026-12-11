@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from tide.evaluator import EvaluationFailure, evaluate
+from tide.evaluator import EvaluationFailure, ExactResult, evaluate
 from tide.issue_evaluator import IssueCountResult, IssueListResult
 from tide.issue_model import (
     Author, CommitWithAuthor, EntityId, Issue, IssueFactVersion, IssuePriority, IssueRelation,
@@ -59,6 +59,8 @@ def load_fact(record):
         datetime.fromisoformat(record["valid_to"]) if record["valid_to"] is not None else None,
         record["tx_from"], record["tx_to"], record["resource_id"], SourceReference(**record["source"]),
         TimeBasis(record["time_basis"]),
+        additional_resources=tuple(record.get("additional_resources", ())),
+        additional_sources=tuple(SourceReference(**source) for source in record.get("additional_sources", ())),
     )
 
 
@@ -100,13 +102,20 @@ def evaluate_example(fixture, case, template):
 
 
 def _ref(witness):
-    return [witness.fact.tenant, witness.fact.fact_id, witness.fact.version, witness.source.source_id,
-            witness.source.version]
+    reference = [witness.fact.tenant, witness.fact.fact_id, witness.fact.version, witness.source.source_id,
+                 witness.source.version]
+    if witness.additional_sources:
+        reference.append([[source.source_id, source.version] for source in witness.additional_sources])
+    return reference
 
 
 def result_shape(result):
     if isinstance(result, EvaluationFailure):
         return {"status": result.status}
+    if isinstance(result, ExactResult):
+        return {"status": result.status, "rows": [
+            {"owner_id": row.owner_id, "witnesses": [_ref(w) for w in row.witnesses]} for row in result.rows
+        ]}
     if isinstance(result, (IssueListResult, IssueCountResult)):
         rows = result.rows if isinstance(result, IssueListResult) else result.evidence
         evidence = [{"issue_id": row.issue_id.token, "witnesses": [[_ref(w)] for w in row.witnesses]} for row in rows]

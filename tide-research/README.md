@@ -70,5 +70,6 @@ The correctness argument is conditional. Every emitted witness passed both tempo
 ## Integration and milestone gate
 
 - [Integration contracts for Arnold, Antony and Alen](docs/m1-integration.md)
+- [M1.5 AT01 harness, branch evidence and team handoff](docs/m1-5-at01-readiness.md)
 - [Baseline, fresh evaluator and future optimized experiment records](docs/reproducibility.md)
 - [M1 acceptance checklist](docs/m1-acceptance.md)
