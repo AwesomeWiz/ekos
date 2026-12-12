@@ -73,5 +73,7 @@ The codec round-trips every fact in every AT01 fixture, across all five relation
 - **Partition rules are provisional.** For example, resolver commit and author partitions are certified
   relation-wide. They will be replaced by template registry v1 (O-1 to O-5). Candidate reads are deliberately
   broad: the whole template relation set, narrowed only by the ownership `service_id`.
-- **Not implemented yet:** policy persistence, guard and record indexes, `install` and its fence, and the outbox.
-- **Single-node SQLite only.** Real multi-worker ordering needs the PostgreSQL ledger (R02).
+- ~~Not implemented yet: policy persistence, guard and record indexes, `install` and its fence, and the outbox.~~
+  Delivered in M2: see [phase2-arnold-m2.md](phase2-arnold-m2.md).
+- **Single-node SQLite only.** Multi-writer deployment would need a server ledger (R02); M2 records the
+  measurements that decide whether that is justified.

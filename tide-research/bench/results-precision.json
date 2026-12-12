@@ -1,0 +1,160 @@
+{
+  "config": {
+    "seeds": 5,
+    "steps": 150,
+    "observed_rate": 0.05,
+    "out": "bench/results-precision.json"
+  },
+  "summary": {
+    "T0": {
+      "invalidated": 2018,
+      "changed_hit": 300,
+      "false_negatives": 0,
+      "precision": 0.149
+    },
+    "B2": {
+      "invalidated": 54,
+      "changed_hit": 54,
+      "false_negatives": 246,
+      "precision": 1.0
+    },
+    "B4": {
+      "invalidated": 3000,
+      "changed_hit": 300,
+      "false_negatives": 0,
+      "precision": 0.1
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "events": 150,
+      "entries": 4,
+      "changed": 30,
+      "algorithms": {
+        "T0": {
+          "invalidated": 422,
+          "changed_hit": 30,
+          "false_negatives": 0,
+          "precision": 0.071
+        },
+        "B2": {
+          "invalidated": 2,
+          "changed_hit": 2,
+          "false_negatives": 28,
+          "precision": 1.0
+        },
+        "B4": {
+          "invalidated": 600,
+          "changed_hit": 30,
+          "false_negatives": 0,
+          "precision": 0.05
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "events": 150,
+      "entries": 4,
+      "changed": 54,
+      "algorithms": {
+        "T0": {
+          "invalidated": 388,
+          "changed_hit": 54,
+          "false_negatives": 0,
+          "precision": 0.139
+        },
+        "B2": {
+          "invalidated": 8,
+          "changed_hit": 8,
+          "false_negatives": 46,
+          "precision": 1.0
+        },
+        "B4": {
+          "invalidated": 600,
+          "changed_hit": 54,
+          "false_negatives": 0,
+          "precision": 0.09
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "events": 150,
+      "entries": 4,
+      "changed": 88,
+      "algorithms": {
+        "T0": {
+          "invalidated": 412,
+          "changed_hit": 88,
+          "false_negatives": 0,
+          "precision": 0.214
+        },
+        "B2": {
+          "invalidated": 16,
+          "changed_hit": 16,
+          "false_negatives": 72,
+          "precision": 1.0
+        },
+        "B4": {
+          "invalidated": 600,
+          "changed_hit": 88,
+          "false_negatives": 0,
+          "precision": 0.147
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "events": 150,
+      "entries": 4,
+      "changed": 36,
+      "algorithms": {
+        "T0": {
+          "invalidated": 428,
+          "changed_hit": 36,
+          "false_negatives": 0,
+          "precision": 0.084
+        },
+        "B2": {
+          "invalidated": 4,
+          "changed_hit": 4,
+          "false_negatives": 32,
+          "precision": 1.0
+        },
+        "B4": {
+          "invalidated": 600,
+          "changed_hit": 36,
+          "false_negatives": 0,
+          "precision": 0.06
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "events": 150,
+      "entries": 4,
+      "changed": 92,
+      "algorithms": {
+        "T0": {
+          "invalidated": 368,
+          "changed_hit": 92,
+          "false_negatives": 0,
+          "precision": 0.25
+        },
+        "B2": {
+          "invalidated": 24,
+          "changed_hit": 24,
+          "false_negatives": 68,
+          "precision": 1.0
+        },
+        "B4": {
+          "invalidated": 600,
+          "changed_hit": 92,
+          "false_negatives": 0,
+          "precision": 0.153
+        }
+      }
+    }
+  ]
+}

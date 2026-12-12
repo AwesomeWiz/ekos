@@ -1,0 +1,61 @@
+{
+  "environment": {
+    "python": "3.13.1",
+    "platform": "win32"
+  },
+  "apply_full": {
+    "events": 1000,
+    "seconds": 3.162,
+    "events_per_second": 316.3
+  },
+  "apply_normal": {
+    "events": 3000,
+    "seconds": 7.612,
+    "events_per_second": 394.1
+  },
+  "reads": [
+    {
+      "facts": 100,
+      "p50_ms": 2.57,
+      "p95_ms": 2.93
+    },
+    {
+      "facts": 1000,
+      "p50_ms": 8.74,
+      "p95_ms": 9.52
+    },
+    {
+      "facts": 5000,
+      "p50_ms": 35.4,
+      "p95_ms": 40.75
+    }
+  ],
+  "invalidation": [
+    {
+      "evidence": 10,
+      "apply_p50_ms": 2.3,
+      "apply_p95_ms": 2.96,
+      "entries_dirtied": 10
+    },
+    {
+      "evidence": 1000,
+      "apply_p50_ms": 3.46,
+      "apply_p95_ms": 4.45,
+      "entries_dirtied": 1000
+    },
+    {
+      "evidence": 10000,
+      "apply_p50_ms": 13.27,
+      "apply_p95_ms": 17.82,
+      "entries_dirtied": 10000
+    }
+  ],
+  "concurrent": {
+    "seconds": 5,
+    "writes": 1379,
+    "reads": 403,
+    "distinct_heads_read": 320,
+    "read_p50_ms": 8.53,
+    "read_p95_ms": 32.28
+  }
+}

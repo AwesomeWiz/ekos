@@ -33,7 +33,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from .issue_model import EntityId, IssuePriority, IssueQuery, IssueRelation, IssueResolversQuery, IssueStatus
+from .issue_model import EntityId, Issue, IssuePriority, IssueQuery, IssueRelation, IssueResolversQuery, IssueStatus
 from .issue_snapshot import IssueSnapshot, WorkflowMapping
 from .model import FactReference, ServiceOwnersQuery, Snapshot, SnapshotPoint, TemporalFact, TimeBasis
 from .store_codec import canonical, decode_version, encode_version, from_us, to_us
@@ -41,6 +41,7 @@ from .store_codec import canonical, decode_version, encode_version, from_us, to_
 MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations" / "ledger"
 SCHEMA_VERSION = 1
 WHOLE_RELATION = "*"
+UNSCOPED_PARTITION = "<unscoped>"  # issue rows without a project (tide.dependencies.UNSCOPED)
 
 
 class LedgerError(Exception):
@@ -73,6 +74,18 @@ class CommitReceipt:
     tenant: str
     epoch: int
     status: str  # 'applied' | 'duplicate'
+
+
+@dataclass(frozen=True, slots=True)
+class Fence:
+    """Tenant heads captured in the same read view as an evaluation; rechecked at install (C-16)."""
+
+    tenant: str
+    lineage_id: str
+    data_epoch: int
+    policy_epoch: int
+    coverage_generation: int
+    mapping_generation: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -139,6 +152,13 @@ class ReadView:
     def snapshot_id(self) -> str:
         return f"{self.lineage_id}:{self.head}"
 
+    def fence(self) -> Fence:
+        row = self.conn.execute("SELECT * FROM tenant_heads WHERE tenant = ?", (self.tenant,)).fetchone()
+        if row is None:
+            return Fence(self.tenant, self.lineage_id, 0, 0, 0, 0)
+        return Fence(self.tenant, self.lineage_id, row["data_epoch"], row["policy_epoch"],
+                     row["coverage_generation"], row["mapping_generation"])
+
     def versions(self, relations: Iterable[str], point: SnapshotPoint, k1: str | None = None) -> tuple[TemporalFact, ...]:
         relations = tuple(relations)
         valid_at = to_us(point.valid_at)
@@ -150,6 +170,20 @@ class ReadView:
             sql += " AND k1 = ?"
             params.append(k1)
         rows = self.conn.execute(sql + " ORDER BY relation, fact_id, version", params).fetchall()
+        return tuple(decode_version(row) for row in rows)
+
+    def membership_candidates(self, scope: str, point: SnapshotPoint) -> tuple[TemporalFact, ...]:
+        """Issue rows that B0 membership can consider for ``scope``: rows in the scope, project-less rows and
+        OBSERVED rows (which B0 admits whatever their project). Every other row is excluded by B0's own
+        candidate filter, and L2 rules out the overlapping versions that could otherwise make it matter."""
+        valid_at = to_us(point.valid_at)
+        rows = self.conn.execute(
+            "SELECT * FROM fact_versions WHERE tenant = ? AND relation = 'issue' "
+            "AND (k2 = ? OR k2 IS NULL OR time_basis = 'observed') "
+            "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
+            "AND (time_basis = 'observed' OR (valid_from <= ? AND (valid_to IS NULL OR ? < valid_to))) "
+            "ORDER BY relation, fact_id, version",
+            (self.tenant, scope, point.known_epoch, point.known_epoch, valid_at, valid_at)).fetchall()
         return tuple(decode_version(row) for row in rows)
 
     def certified(self, relation: str, key: str, known_epoch: int) -> bool:
@@ -187,7 +221,12 @@ class ReadView:
 class Ledger:
     """File-backed SQLite ledger. Each unit of work uses its own connection (WAL)."""
 
-    def __init__(self, path: str | Path, *, migrations: Path = MIGRATIONS):
+    def __init__(self, path: str | Path, *, migrations: Path = MIGRATIONS, synchronous: str = "FULL"):
+        """``synchronous='FULL'`` (default) fsyncs every commit. ``NORMAL`` keeps WAL atomicity and
+        application-crash safety but may lose the newest commits on power loss (tests, benchmarks)."""
+        if synchronous not in ("FULL", "NORMAL"):
+            raise ValueError("synchronous is FULL or NORMAL")
+        self.synchronous = synchronous
         self.path = str(path)
         if self.path == ":memory:":
             raise ValueError("The ledger needs a file path so readers and writers get separate connections.")
@@ -201,11 +240,25 @@ class Ledger:
             conn.execute("COMMIT")
         finally:
             conn.close()
+        # An idle anchor connection keeps the WAL open, so closing a unit's connection does not
+        # checkpoint and delete the WAL each time (a large per-unit cost, notably on Windows).
+        self._anchor = self._connect()
+
+    def close(self) -> None:
+        anchor, self._anchor = getattr(self, "_anchor", None), None
+        if anchor is not None:
+            anchor.close()
+
+    def __enter__(self) -> "Ledger":
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.path, isolation_level=None, timeout=10, check_same_thread=False)
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA synchronous = FULL")
+        conn.execute(f"PRAGMA synchronous = {self.synchronous}")
         return conn
 
     # ---------------------------------------------------------------- units of work
@@ -481,13 +534,18 @@ class SqliteSnapshotReader:
         self.ledger = ledger
 
     def __call__(self, *, tenant: str, query: ServiceOwnersQuery, point: SnapshotPoint) -> Snapshot:
+        return self.snapshot_and_fence(tenant=tenant, query=query, point=point)[0]
+
+    def snapshot_and_fence(self, *, tenant: str, query: ServiceOwnersQuery,
+                           point: SnapshotPoint) -> tuple[Snapshot, Fence]:
+        """The snapshot and the install fence from ONE read view (no commit can fall between them)."""
         with self.ledger.read_view(tenant) as view:
             if point.known_epoch > view.head:
                 raise LedgerUnavailable("The requested epoch is not committed.")
             facts = view.versions(("ownership",), point, k1=query.service_id)
             complete = view.certified("ownership", query.service_id, point.known_epoch)
             return Snapshot(tenant, query, point, complete, facts, snapshot_id=view.snapshot_id,
-                            committed_epoch=view.head)
+                            committed_epoch=view.head), view.fence()
 
 
 class SqliteIssueSnapshotReader:
@@ -497,19 +555,31 @@ class SqliteIssueSnapshotReader:
         self.ledger = ledger
 
     def __call__(self, *, tenant: str, query: IssueQuery, point: SnapshotPoint) -> IssueSnapshot:
+        return self.snapshot_and_fence(tenant=tenant, query=query, point=point)[0]
+
+    def snapshot_and_fence(self, *, tenant: str, query: IssueQuery,
+                           point: SnapshotPoint) -> tuple[IssueSnapshot, Fence]:
         with self.ledger.read_view(tenant) as view:
             if point.known_epoch > view.head:
                 raise LedgerUnavailable("The requested epoch is not committed.")
-            facts = view.versions(_ISSUE_RELATIONS, point)
             mapping = None
             if isinstance(query, IssueResolversQuery):
+                facts = view.versions(_ISSUE_RELATIONS, point)
                 keys = {IssueRelation.ISSUE: query.issue_id, IssueRelation.RESOLVES: query.issue_id,
                         IssueRelation.COMMIT_WITH_AUTHOR: WHOLE_RELATION, IssueRelation.AUTHOR: WHOLE_RELATION}
             else:
                 scope = query.scope_for(tenant)
+                facts = view.membership_candidates(scope.token, point)
                 keys = {IssueRelation.ISSUE: scope.token}
                 mapping = view.mapping(scope, point)
-            covered = frozenset(relation for relation, key in keys.items()
-                                if view.certified(relation.value, key, point.known_epoch))
+            covered = {relation for relation, key in keys.items()
+                       if view.certified(relation.value, key, point.known_epoch)}
+            if isinstance(query, IssueResolversQuery) and IssueRelation.ISSUE not in covered:
+                # The issue is also covered by the partition holding it: its project (or <unscoped>).
+                rows = [f for f in facts if isinstance(f.fields, Issue) and f.fields.issue_id.token == query.issue_id]
+                keys_of = {UNSCOPED_PARTITION if f.fields.project_id is None else f.fields.project_id.token for f in rows}
+                if rows and all(view.certified("issue", key, point.known_epoch) for key in keys_of):
+                    covered.add(IssueRelation.ISSUE)
+            covered = frozenset(covered)
             return IssueSnapshot(tenant, query, point, covered, facts, snapshot_id=view.snapshot_id,
-                                 committed_epoch=view.head, mapping=mapping)
+                                 committed_epoch=view.head, mapping=mapping), view.fence()
