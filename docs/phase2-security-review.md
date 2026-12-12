@@ -74,3 +74,82 @@ I reviewed r2 against TIDE v1.0 and the standalone evaluator. I support tenant-s
 | Architecture decisions and handoffs | Alen r2 at 01c79be, existing review above, R8 at bedaa51 | PARTIALLY COMPLETE. Review individual items and distinguish proposals from shared decisions. |
 
 Paths beginning with tide/ and tests/ in this matrix are relative to tide-research/. The baseline research suite passed 115 tests and skipped the four external AT01 lanes. R8 describes an older inventory of Antony’s work. Commit 69716da supersedes that inventory for the local policy and resolver.
+
+## Decision review against Alen r2
+
+All rows remain draft. T references the research specification v1.0. M references the master specification v2.0. “Gate” identifies the earliest affected integration. The fixed-point adapter can run controlled fixtures while these decisions are pending.
+
+| Item | Proposal or unresolved choice and reference | Responsibility | Antony’s position, implementation implication and acceptance test | Gate |
+| --- | --- | --- | --- | --- |
+| O-1 | Relation names, fields and join keys, T §6.1–2 | Dependency on Abhishikth | Conditional agreement with the R8 typed relations. Arnold must persist source-qualified join keys. Replay colliding native identifiers. | Store |
+| O-2 | Open/high enum sets, T §6.2 | Dependency on Abhishikth | Bind each workflow mapping to scope, revision and digest. Compare list/count under changed mappings. | Store |
+| O-3 | Resource assignment per relation, T §6.1–2 | Shared | Require the fact, intermediate relationship, source versions and extra resources. Arnold must certify completeness. Exercise each denied dependency independently. | Live ACL |
+| O-4 | Template version IDs, T §6.3 | Dependency on Abhishikth | Pin the approved registry revision before durable reuse. Test incompatible bound query versions. | Durable reuse |
+| O-5 | Resolver output as commits, authors or pairs, T §6.2 | Dependency on Abhishikth | Conditional agreement with R8 pairs and full alternative paths. Ask Alen to compare distinct pairs with multiple proofs. | Oracle |
+| O-6 | Set versus conflict for owners, T §6.2, §11.1 | Shared | Retain all authorized alternatives with witnesses. Clarify conflict projection. Compare two visible owners with one hidden owner. | Public schema |
+| O-7 | Bundle completeness and epoch fields, T §6.3, §11, M §5.1 | Shared | Separate policy, data and coverage stamps. Local generation conservatively covers all snapshot replacements. Test policy-only and coverage-only withdrawal. | Durable reuse |
+| O-8 | Bundle state enum, same references as O-7 | Shared | Clarification needed on legal transitions and recovery. Reject unsupported state and replay interrupted installation. | Durable reuse |
+| O-9 | Witness/cache budget, T §6.3, §8.1, §9 | Dependency on Alen and Abhishikth | Charge full witness alternatives and index bytes. Bypass admission if oversized. Test maximum join fanout. | Admission |
+| O-10 | Interim admission before A4, T §8.4 | Outside Antony’s scope | The one-entry fixed-point cache is an existing local implementation. Compare bypass and bounded policies after team selection. | Admission |
+| O-11 | Per-template guard key kinds, T §11 | Dependency on Alen | Require empty and join-frontier guards. Compare an insertion against an initially empty answer. | Guarded A3 |
+| O-12 | Exact/wildcard and old/new/None matching, T §6.3, §8.2 | Dependency on Arnold and Alen | Broaden invalidation on incomplete images. Replay deletes and previously nonmatching records. | Guarded A3 |
+| O-13 | Transaction ownership/nesting, T §8.1, §8.3 | Shared | Recommend one store-owned unit of work. A3 passes its read context to A1. Test a concurrent write between evaluation and publication. | Live A3 |
+| O-14 | Expiry computation including restricted versions, T §8.1, M §4.2 | Shared | Conservative private boundaries must include future-effective matches. Compare outcomes before and at expiry and inspect public metadata. | NOW reuse |
+| O-15 | Exact, insufficient and approximate status names, T §11.1, M §13 | Shared | Preserve B0 failures internally. Specify public translations with R8 before exposing results. Test exact empty versus missing coverage. | Public schema |
+| O-16 | Deriving record dependencies, M §4.1, T §8.1 | Dependency on Alen and Arnold | Include every supporting fact and source version. Guards handle new matches. Test alternate proof invalidation. | Guarded A3 |
+| O-17 | Shared oracle/B0 fixture input, ADR-01 | Dependency on Alen | Conditional agreement with neutral AT01 packets. Oracle must compute independent judgments. Compare all four templates and replay. | AT01 |
+| O-18 | Recording TIDE revision in AEKOS, M §17.2 | Shared | Pin research and adapter commits separately in deployment manifests. Reproduce from a clean checkout. | Deployment |
+| O-19 | Candidate Phase 1 baseline 3273f1d, M §2.2, PD-4 | Shared | Clarification needed. R8 uses 8bf84f9 as a control. Compare trees and record the team’s chosen baseline before performance claims. | Evaluation |
+| O-20 | Specification directory and Markdown copy, M §19.3, PD-3 | Shared | Continue referencing the versioned originals under docs/phase 2. Review cross-links if relocated. | Documentation |
+| O-21 | Atomic store installation, T §8.1, §11, M §17.1 | Dependency on Arnold and Alen | Require conditional publication of complete bundles and indexes. Reject on intervening changes. Test rollback and restore lineage. | Guarded A3 |
+| O-22 | Shared type names, defining modules and version, M §17.1, T §14.1 | Shared | Current adapter imports R8’s actual types. Pin both revisions and run the overlay contract suite when either changes. | Cross-branch integration |
+| O-23 | Principal-to-role membership, T §6.2, §11, M §5.1 | Antony-owned | Recommend tenant-local trusted membership with explicit denies overriding direct and role grants. Replace memberships and rules in one epoch. Explicit inherited effective rights require a certified source mapping. Test role withdrawal during handoff. | Live ACL |
+| O-24 | Observed-time representation, T §6.1 | Dependency on Abhishikth and Arnold | Preserve time basis and abstain on unsupported historical claims. Verify effective and observed variants against oracle judgments. | Historical store |
+
+## Integration contracts and verification
+
+T §8.3 specifies a clean, time-compatible bundle with complete coverage, a current policy epoch and authorized witnesses. Otherwise A3 compiles afresh in the same transaction and seals at the current snapshot. Equivalence is to Eval(q, D_authorized(t,s,p)). I1–I7 also depend on guard coverage, atomic mutation and invalidation, and abstention. The native adapter uses the permitted fresh fixed-transaction path. It evaluates B0 under the resolver lock and returns the native result including every alternative, dependency, count witness, temporal point and mapping. The legacy byte-returning method remains the compact citation projection. Guarded A3, NOW/LATEST and durable recovery require the shared store and compiler.
+
+| Source under tide-research/ | Interface | Guarantee |
+| --- | --- | --- |
+| tide/resolver.py | EvidenceResolver.pin(principal) → PinnedRead | One trusted principal, live resolver instance, policy epoch and snapshot generation. Missing authority or wrong tenant raises ReadUnavailable. |
+| tide/resolver.py | PinnedRead.epoch(context), authorize(context, resources, facts, *, scope=None), fence(task) | Under one process lock, check current policy, fixed generation and fact-version bindings including each provenance resource. Unknown fact denies. Stale context raises ReadUnavailable during authorization. |
+| tide/resolver.py | PinnedRead.exact(query, point, snapshot_id, mapping=None, *, scope=None) | Certified fixed-point B0 result or typed failure. Scope and ACLs constrain inputs before joins and counts. Caller must recheck before later handoffs. |
+| tide/r8.py | workflow_ports(pin, task, *, approvals=None), PinnedExact(pin, allocation) | R8 Ports and fresh planner strategy. Trusted task supplies descriptor rights. The fence binds workflow ID, agent, principal and scope. Runtime checks read effect, arguments, descriptor rights, budgets and output dependencies. |
+
+Generation covers replacement of the complete trusted snapshot set, including missing coverage. Reusing a pin after any replacement fails conservatively. A restart creates a new authority instance. Credential verification, provider ACL freshness, tool-right assignment and immutable media locator certification remain upstream responsibilities. Derived evidence with unknown fact dependencies is withheld. Every permission decision is a scan over tenant rules per resource; building the fact binding index is linear in fact/resource occurrences. The single-process lock orders policy updates with exact evaluation and byte serialization. R8 checks before and after trusted handlers. A check followed by a provider call or network write is not an atomic external release. A policy change may overlap an admitted read; later evidence is withheld on revalidation. Worker isolation and transport handoff need separate tests on the deployment.
+
+### Reproduction
+
+Run the research tests from tide-research with the repository environment. To exercise the R8 contracts without merging either branch, export the pinned research tree to an empty temporary directory, then overlay only the paths below. The five added integration tests use fixture ACLs and snapshots. They exercise the real planner, scheduler, handoff and all four native result types.
+
+```sh
+root=$(pwd)
+stage=$(mktemp -d)
+git archive bedaa51 tide-research | tar -x -C "$stage"
+for module in resolver policy security validation visibility r8; do
+  cp "tide-research/tide/$module.py" "$stage/tide-research/tide/"
+done
+cp tide-research/integration-tests/test_antony_r8.py "$stage/tide-research/integration-tests/"
+(cd "$stage/tide-research" && "$root/.venv/bin/python" -m pytest -q integration-tests/test_antony_r8.py)
+(cd tide-research && ../.venv/bin/python -m pytest -q -rs)
+```
+
+| Verification on macOS arm64, CPython 3.14 | Actual outcome |
+| --- | --- |
+| Research baseline and final | 115 passed / 4 skipped before edits. 120 passed / 4 skipped after edits. The new AT01 conformance test compares the pinned read policy on 94 synthetic checkpoints. |
+| Backend baseline and final | 167 passed then 168 passed. Used isolated exports, temporary SQLite and the suite’s TestClient, Chroma and embedding fixtures. Two dependency deprecation warnings. The removed handler has no routes even when imported. |
+| R8 integration-tests, enterprise-tests plus benchmarks/enterprise/tests, agent-tests plus benchmarks/agents/tests, reasoning-tests plus benchmarks/evidence_support/tests | 47, 66, 60 and 66 passed respectively. The 47 includes 42 upstream cases and five Antony integration cases. Ranked, comparative, multimodal and four workflows used R8’s fixture providers. Only the five new tests used Antony’s ports. |
+| R8 model-tests, benchmarks/adaptive/tests, planner-tests, tests | 230 passed, 6 skipped. Two opt-in live model probes and four external AT01 lanes were unconfigured. These suites overlap the local research coverage. |
+| Environment failures during setup | A combined benchmark collection encountered duplicate module names. Separate suite commands resolved it. Four manifest tests required Git metadata in the export. Re-running at the pinned Git revision resolved all four. |
+| Service-backed AT01 and M1 | Open. Arnold’s certified store/graph, shared transaction fence, live provider ACLs and Alen’s independent oracle/authorized media inputs were unavailable on the reviewed branches. |
+
+Timing sample at implementation tree d1d8421 on Darwin arm64, one synthetic ownership fact and three resource grants, no contention. Median of five timeit.repeat batches of 10,000 calls was 0.74 µs for pin, 1.77 µs for a fact permission check, 5.26 µs for native exact evaluation and 1.35 µs for cached public resolve. Reproduce with PYTHONPATH=.:tests from tide-research, using setup() and QUERY from test_secure_resolver and timeit.repeat(number=10000, repeat=5). These timings describe local functions. Database, provider, model and network costs need live measurements.
+
+### Team handoff
+
+**Abhishikth** — Bind a trusted task to workflow_ports and supply PinnedExact to the existing Planner. Four native fixture outputs including alternative resolver paths matched your result types. Concurrent withdrawal withheld the whole result. Your current TEAM mode is still disabled. Keep the engine internal until shared release certification.
+
+**Arnold** — Please supply the tenant-qualified fact-to-resource bindings, immutable snapshot and coverage identity, authority lineage and atomic version fence. We can replay corrections, coverage loss and revocation at the same handoff checkpoints. Local CAS and lock tests do not establish multiworker ordering.
+
+**Alen** — Please review O-3/O-6/O-13/O-15/O-23, then run the independent oracle on the 94 neutral AT01 checkpoints. We need immutable authorized locator and counterevidence fixtures and a recorded decision on the visible conflict schema. The r2 positions remain proposals.
