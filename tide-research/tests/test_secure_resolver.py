@@ -98,3 +98,53 @@ def test_writer_serializes_with_an_inflight_release():
         assert json.loads(read.result(timeout=3))["rows"]
         write.result(timeout=3)
     assert json.loads(resolver.resolve(subject, QUERY, view.point)) == {"status": "unavailable"}
+
+
+def test_pin_authorizes_complete_fact_provenance_and_preserves_native_evidence():
+    from tide.model import FactReference
+    from tide.visibility import ReadUnavailable
+
+    resolver, subject, view, policy = setup()
+    pin = resolver.pin(subject)
+    key = view.facts[0].key
+    assert pin.authorize(pin.context, frozenset(), frozenset({key}))
+    for unknown in (replace(key, tenant="other"), FactReference(subject.tenant, "unknown", "v1")):
+        assert not pin.authorize(pin.context, frozenset(), frozenset({unknown}))
+    native = pin.exact(QUERY, view.point, view.snapshot_id)
+    assert native.authorization == pin.context
+    assert native.rows[0].witnesses == (view.facts[0].witness(),)
+    assert pin.exact(QUERY, view.point, "wrong").status == "unavailable"
+    deny = ReadRule("edge", subject.principal_id, False, False)
+    resolver.replace_policy(1, replace(policy, rules=policy.rules | {deny}))
+    assert pin.epoch(pin.context) == 2
+    with pytest.raises(ReadUnavailable):
+        pin.authorize(pin.context, frozenset(), frozenset())
+    current = resolver.pin(subject)
+    assert not current.authorize(current.context, frozenset(), frozenset({key}))
+
+
+@pytest.mark.parametrize("withdraw", ["policy", "coverage", "membership"])
+def test_inflight_handoff_fences_a_concurrent_change(withdraw):
+    from types import SimpleNamespace
+
+    resolver, subject, view, policy = setup()
+    pin = resolver.pin(subject)
+    prepared, resume = Event(), Event()
+
+    def handoff():
+        result = pin.exact(QUERY, view.point, view.snapshot_id)
+        assert result.rows
+        prepared.set()
+        assert resume.wait(3)
+        return result if pin.fence(SimpleNamespace(authority=pin.context)) else None
+
+    with ThreadPoolExecutor() as pool:
+        pending = pool.submit(handoff)
+        assert prepared.wait(3)
+        if withdraw == "coverage":
+            resolver.replace_snapshots(1, ())
+        else:
+            resolver.replace_policy(1, None if withdraw == "policy" else replace(policy, memberships=frozenset()))
+        resume.set()
+        assert pending.result(timeout=3) is None
+    assert pin.exact(QUERY, view.point, view.snapshot_id).status == "unavailable"

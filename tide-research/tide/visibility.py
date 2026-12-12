@@ -13,13 +13,16 @@ class ReadUnavailable(RuntimeError):
     """The read cannot support an exact result."""
 
 
-def _can_read_fact(fact: TemporalFact, context: AuthorizationContext, can_read: ReadPolicy) -> bool:
-    resources = dict.fromkeys((
+def required_resources(fact: TemporalFact) -> frozenset[str]:
+    return frozenset((
         fact.resource_id, fact.source.resource_id, *fact.additional_resources,
         *(source.resource_id for source in fact.additional_sources),
     ))
+
+
+def _can_read_fact(fact: TemporalFact, context: AuthorizationContext, can_read: ReadPolicy) -> bool:
     failed = False
-    for resource in resources:
+    for resource in required_resources(fact):
         try:
             decision = can_read(context, resource)
         except Exception:
