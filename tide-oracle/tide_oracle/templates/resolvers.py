@@ -35,7 +35,7 @@ from itertools import product
 
 from ..acl import PinnedPolicy
 from ..canonical import fact_reference
-from ..judgment import Exact, Outcome, insufficient, unavailable
+from ..judgment import Exact, Outcome, RowSupport, insufficient, unavailable
 from ..schema import AuthorFields, CommitAuthorFields, FactRecord, IssueFields, Packet, ResolvesFields
 from ..visibility import VisibilityUnavailable, visible_facts
 
@@ -91,10 +91,11 @@ def evaluate(packet: Packet, facts: tuple[FactRecord, ...], policy: PinnedPolicy
     grouped: dict[tuple[str, str], list[tuple[FactRecord, ...]]] = defaultdict(list)
     for path in derivations:
         grouped[path[2].fields.commit.token, path[3].fields.author.token].append(path)
-    rows = [
-        {"commit_id": commit_token, "author_id": author_token,
-         "witnesses": [[fact_reference(atom) for atom in path]
-                       for path in sorted(paths, key=lambda p: tuple(atom.version_key for atom in p))]}
-        for (commit_token, author_token), paths in sorted(grouped.items())
-    ]
-    return Exact({"rows": rows}), trace
+    support = tuple(
+        RowSupport(pair, tuple(sorted(paths, key=lambda p: tuple(atom.version_key for atom in p))))
+        for pair, paths in sorted(grouped.items())
+    )
+    rows = [{"commit_id": item.row[0], "author_id": item.row[1],
+             "witnesses": [[fact_reference(atom) for atom in path] for path in item.witnesses]}
+            for item in support]
+    return Exact({"rows": rows}, support), trace

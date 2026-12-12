@@ -9,6 +9,10 @@ Options:
   --trace=PATH      also write internal judgement traces (reason codes, hidden
                     candidate counts, authorized counterevidence) to PATH as JSON.
                     Traces never go to stdout.
+  --evidence=PATH   also compile evidence for every checkpoint and write
+                    ``{id: {status, evidence_completeness, reason, bundle}}`` to
+                    PATH as JSON. Bundles contain internal authorization data;
+                    they never go to stdout.
 
 Exit codes used by this oracle:
   0  success
@@ -20,6 +24,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from .compiler import compile_packets
 from .errors import OracleInputError
 from .evaluate import evaluate_packets
 from .judgment import Abstain
@@ -43,10 +48,12 @@ def _write_stdout(document: object) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     validate_only = "--validate-only" in args
-    traces = [arg.partition("=")[2] for arg in args if arg.startswith("--trace=")]
-    unknown = [arg for arg in args if arg != "--validate-only" and not arg.startswith("--trace=")]
-    if len(traces) > 1 or (traces and not traces[0]):
-        unknown.append("--trace")
+    paths = {option: [arg.partition("=")[2] for arg in args if arg.startswith(f"{option}=")]
+             for option in ("--trace", "--evidence")}
+    unknown = [arg for arg in args
+               if arg != "--validate-only" and not any(arg.startswith(f"{option}=") for option in paths)]
+    unknown += [option for option, values in paths.items() if len(values) > 1 or (values and not values[0])]
+    traces, evidence = paths["--trace"], paths["--evidence"]
     if unknown:
         print(f"tide-oracle: unknown argument(s): {' '.join(unknown)}", file=sys.stderr)
         return EXIT_INPUT
@@ -78,5 +85,10 @@ def main(argv: list[str] | None = None) -> int:
                 "trace": [list(item) for item in judgment.trace],
             } for checkpoint_id, judgment in judgments.items()
         }, sort_keys=True, indent=1, default=list), encoding="utf-8")
+    if evidence:
+        compiled = compile_packets(packets)
+        Path(evidence[0]).write_text(json.dumps(
+            {checkpoint_id: item.to_dict() for checkpoint_id, item in compiled.items()},
+            sort_keys=True, indent=1), encoding="utf-8")
     _write_stdout({checkpoint_id: judgment.wire() for checkpoint_id, judgment in judgments.items()})
     return EXIT_OK

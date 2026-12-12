@@ -106,7 +106,8 @@ def test_loaded_modules_are_standard_library_or_oracle_only(tmp_path):
         "import tide_oracle.visibility, tide_oracle.materialize, tide_oracle.canonical, tide_oracle.judgment\n"
         "import tide_oracle.cli, tide_oracle.templates, tide_oracle.evaluate, tide_oracle.compare\n"
         "import tide_oracle.templates.service_owners, tide_oracle.templates.membership\n"
-        "import tide_oracle.templates.resolvers\n"
+        "import tide_oracle.templates.resolvers, tide_oracle.guards, tide_oracle.evidence\n"
+        "import tide_oracle.compiler, tide_oracle.invalidation\n"
         "roots = {name.split('.')[0] for name in sys.modules}\n"
         "allowed = {'tide_oracle', '__main__'} | set(sys.stdlib_module_names)\n"
         "print(json.dumps(sorted(roots - allowed)))\n"
@@ -143,6 +144,26 @@ def test_traces_go_only_to_the_requested_file(tmp_path):
     recorded = json.loads(trace.read_text(encoding="utf-8"))
     assert recorded["unit/case/service_owners"]["status"] == "exact"
     assert ["hidden_candidates", 0] in recorded["unit/case/service_owners"]["trace"]
+
+
+def test_evidence_goes_only_to_the_requested_file_and_stdout_is_unchanged(tmp_path):
+    evidence = tmp_path / "evidence.json"
+    stdin = _sample_stdin()
+    plain = subprocess.run([sys.executable, "-I", str(ENTRY)], input=stdin, capture_output=True, cwd=tmp_path,
+                           timeout=60, check=False)
+    completed = subprocess.run([sys.executable, "-I", str(ENTRY), f"--evidence={evidence}", "--trace=" + str(tmp_path / "t")],
+                               input=stdin, capture_output=True, cwd=tmp_path, timeout=60, check=False)
+    assert completed.returncode == 0, completed.stderr.decode()
+    assert completed.stdout == plain.stdout
+    assert b"resources" not in completed.stdout and b"guards" not in completed.stdout
+    recorded = json.loads(evidence.read_text(encoding="utf-8"))["unit/case/service_owners"]
+    assert (recorded["status"], recorded["evidence_completeness"]) == ("exact", "complete")
+    assert recorded["bundle"]["guards"] == [{"tenant": "t:alpha", "relation": "ownership", "key_kind": "service_id",
+                                             "value": "svc:payments"}]
+    for bad in ("--evidence=", "--evidence"):
+        rejected = subprocess.run([sys.executable, "-I", str(ENTRY), bad], input=stdin, capture_output=True,
+                                  cwd=tmp_path, timeout=60, check=False)
+        assert rejected.returncode == 2 and rejected.stdout == b""
 
 
 def test_evaluation_mode_matches_the_in_process_evaluator(tmp_path):

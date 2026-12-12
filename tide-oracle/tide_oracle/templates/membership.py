@@ -33,7 +33,7 @@ from dataclasses import dataclass
 from ..acl import PinnedPolicy
 from ..canonical import fact_reference
 from ..identity import EntityToken
-from ..judgment import Abstain, Exact, Outcome, insufficient, unavailable
+from ..judgment import Abstain, Exact, Outcome, RowSupport, insufficient, unavailable
 from ..schema import FactRecord, IssueFields, Packet, ValueObservation, WorkflowMappingInput
 from ..visibility import VisibilityUnavailable, visible_facts
 
@@ -48,6 +48,7 @@ MEMBER, EXCLUDED, UNDECIDABLE = "member", "excluded", "undecidable"
 class MembershipResult:
     rows: list  # wire rows: {"issue_id", "witnesses": [[ref], ...]}
     trace: tuple
+    support: tuple[RowSupport, ...] = ()
 
 
 def _resolve(observation: ValueObservation, fact_revision: str | None, mapping: WorkflowMappingInput,
@@ -116,23 +117,24 @@ def evaluate_membership(packet: Packet, facts: tuple[FactRecord, ...], policy: P
         (issue.token, tuple(f.version_key for f in sorted(group[EXCLUDED], key=lambda f: f.version_key)))
         for issue, group in sorted(groups.items(), key=lambda item: item[0].token) if group[EXCLUDED]
     )
-    rows = [
-        {"issue_id": issue.token,
-         "witnesses": [[fact_reference(f)] for f in sorted(group[MEMBER], key=lambda f: f.version_key)]}
+    support = tuple(
+        RowSupport((issue.token,), tuple((f,) for f in sorted(group[MEMBER], key=lambda f: f.version_key)))
         for issue, group in sorted(groups.items(), key=lambda item: item[0].token) if group[MEMBER]
-    ]
-    return MembershipResult(rows, trace + (("authorized_counterevidence", counterevidence),))
+    )
+    rows = [{"issue_id": item.row[0], "witnesses": [[fact_reference(f)] for (f,) in item.witnesses]}
+            for item in support]
+    return MembershipResult(rows, trace + (("authorized_counterevidence", counterevidence),), support)
 
 
 def evaluate_list(packet: Packet, facts: tuple[FactRecord, ...], policy: PinnedPolicy) -> tuple[Outcome, tuple]:
     result = evaluate_membership(packet, facts, policy)
     if isinstance(result, Abstain):
         return result, ()
-    return Exact({"rows": result.rows}), result.trace
+    return Exact({"rows": result.rows}, result.support), result.trace
 
 
 def evaluate_count(packet: Packet, facts: tuple[FactRecord, ...], policy: PinnedPolicy) -> tuple[Outcome, tuple]:
     result = evaluate_membership(packet, facts, policy)
     if isinstance(result, Abstain):
         return result, ()
-    return Exact({"visible_count": len(result.rows), "evidence": result.rows}), result.trace
+    return Exact({"visible_count": len(result.rows), "evidence": result.rows}, result.support), result.trace

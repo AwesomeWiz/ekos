@@ -20,7 +20,7 @@ from collections import defaultdict
 
 from ..acl import PinnedPolicy
 from ..canonical import fact_reference
-from ..judgment import Exact, Outcome, insufficient, unavailable
+from ..judgment import Exact, Outcome, RowSupport, insufficient, unavailable
 from ..schema import FactRecord, OwnershipFields, Packet
 from ..visibility import VisibilityUnavailable, visible_facts
 
@@ -41,8 +41,9 @@ def evaluate(packet: Packet, facts: tuple[FactRecord, ...], policy: PinnedPolicy
     by_owner: dict[str, list[FactRecord]] = defaultdict(list)
     for fact in seen.facts:
         by_owner[fact.fields.owner_id].append(fact)
-    rows = [
-        {"owner_id": owner, "witnesses": [fact_reference(f) for f in sorted(group, key=lambda f: f.version_key)]}
+    support = tuple(
+        RowSupport((owner,), tuple((f,) for f in sorted(group, key=lambda f: f.version_key)))
         for owner, group in sorted(by_owner.items())
-    ]
-    return Exact({"rows": rows}), trace
+    )
+    rows = [{"owner_id": item.row[0], "witnesses": [fact_reference(f) for (f,) in item.witnesses]} for item in support]
+    return Exact({"rows": rows}, support), trace

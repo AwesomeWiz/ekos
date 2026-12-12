@@ -8,6 +8,11 @@ The three are distinct types and can never be confused in the wire output.
 
 Each judgment also carries an internal trace (reason codes, hidden-fact reasons,
 counterevidence). The trace is never written to the AT01 stdout channel.
+
+An exact outcome also carries its *support*: for each output row, in wire order,
+the visible fact versions of every complete witness, in wire order. Support is
+internal input for evidence compilation (D3). It is never serialized by
+``wire()`` and does not take part in equality.
 """
 
 from dataclasses import dataclass, field
@@ -21,10 +26,24 @@ class Status(str, Enum):
 
 
 @dataclass(frozen=True, slots=True)
+class RowSupport:
+    """The witnesses behind one output row.
+
+    ``row`` is the row's projected identity (owner id; issue id; commit id and
+    author id). ``witnesses`` holds every complete witness as a tuple of fact
+    versions (schema ``FactRecord``) in the same order as the wire witnesses.
+    """
+
+    row: tuple[str, ...]
+    witnesses: tuple[tuple[object, ...], ...]
+
+
+@dataclass(frozen=True, slots=True)
 class Exact:
     """`payload` holds the template-specific wire fields, excluding ``status``."""
 
     payload: dict
+    support: tuple[RowSupport, ...] = field(default=(), compare=False)
 
     status = Status.EXACT
 

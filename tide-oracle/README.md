@@ -1,13 +1,23 @@
-# tide-oracle: independent TIDE correctness oracle (D2)
+# tide-oracle: independent TIDE correctness oracle (D3)
 
 An independently implemented reference for the four TIDE version-1 exact-query
 templates (`service_owners`, `open_high_priority`, `count_open_high_priority` and
-`issue_resolvers`). It is the comparator for the AT01 `independent-oracle` lane.
+`issue_resolvers`). It is the comparator for the AT01 `independent-oracle` lane,
+and (D3) an independent reference for A1 evidence compilation and predicate guards.
 
-**Status: all four templates implemented (D2).** Packet parsing, identity,
-bitemporal evaluation, authorization, visibility (D1) and the four template
-evaluators, witness construction and canonical comparison (D2) are implemented
-and tested. Evaluation mode answers every AT01 checkpoint.
+**Status: D3 reference evidence layer implemented.** Packet parsing, identity,
+bitemporal evaluation, authorization, visibility (D1), the four template
+evaluators, witness construction and canonical comparison (D2) and the evidence
+compiler, predicate guards and selective invalidation reasoning (D3) are
+implemented and tested. Evaluation mode answers every AT01 checkpoint.
+
+**Scope of D3.** The evidence, guard and change types are oracle-internal and
+provisional. The shared contracts they relate to (C-09, C-10, C-12, C-13, C-14)
+are proposals that still need approval from all four team members, and they do
+not yet authorize implementation. Nothing here is a shared interface. The oracle
+does not persist, install, fence, match production events or mark storage state.
+Those belong to Arnold (C-11, C-16) and Antony (C-17). See "D3 discrepancies and
+open questions".
 
 Owner: Alen. Approved scope (Abhishikth): a standalone root-level `tide-oracle/`,
 independent evaluation of all four templates, independent temporal and ACL
@@ -30,12 +40,16 @@ tide_oracle/
   judgment.py             Exact (possibly empty) vs Abstain(insufficient_data | unavailable)
   evaluate.py             per-packet pipeline and failure precedence (P-17)
   compare.py              canonical result comparison with path-located differences
-  cli.py                  stdin/stdout process contract, exit codes, --trace
+  cli.py                  stdin/stdout process contract, exit codes, --trace, --evidence
+  guards.py               deterministic logical guards from the bound query; reference matcher
+  evidence.py             witness atoms, row evidence, canonical key, coverage ref, bundle draft
+  compiler.py             exact judgment -> complete evidence draft, expiry, dependencies
+  invalidation.py         change model and selective invalidation verdicts with predictions
   templates/__init__.py   the oracle's own v1 template registry
   templates/service_owners.py   owner set for one service
   templates/membership.py       open_high_priority (List) and count_open_high_priority (Count)
   templates/resolvers.py        Issue -> Resolves -> CommitWithAuthor -> Author join
-tests/                    unit, adversarial (v1), permutation and independence tests
+tests/                    unit, adversarial (v1), evidence property (v1), independence tests
 ```
 
 Data flow: `parse_packets` → `materialize` → per-template candidate selection
@@ -47,6 +61,67 @@ always share status and witnesses. Resolvers keep every authorized alternative
 witness for a (commit, author) pair. Visible conflicts (for example an issue
 asserted both inside and outside the membership) are reported as
 `insufficient_data`, never resolved silently.
+
+Evidence flow (D3): `evaluate_packet` → `Exact.support` (the visible fact
+versions behind every witness, internal, never serialized) →
+`compile_packet` → `CompiledEvidence{status, evidence_completeness, bundle}` →
+`assess(bundle, change)`.
+
+## Evidence and guard schemas (D3, provisional)
+
+`CompiledEvidence` keeps **result status** and **evidence completeness** apart:
+
+| status | evidence_completeness | meaning |
+|---|---|---|
+| `exact` | `complete` | a draft with every authorized complete witness, dependencies and guards |
+| `exact` | `incomplete` | the result is exact, but complete evidence could not be kept (caller limit exceeded). No draft is offered and nothing is truncated |
+| `insufficient_data` / `unavailable` | `none` | no exact result, so there is no evidence |
+
+`EvidenceBundleDraft` (`schema_version` `tide-oracle-evidence-v0`):
+
+```
+key            C-14 {tenant, principal_id, template_id, template_version, canonical_params,
+               valid_mode, fixed_t_or_null, tx_mode, fixed_s_or_null, semantic_mapping_ref,
+               key_schema_version}
+status         "exact"
+payload        the exact wire payload (rows, or visible_count + evidence)
+rows[]         {<row fields>, witnesses: [[atom, ...], ...]}   every alternative, in join order
+  atom         {fact {tenant, fact_id, version}, relation,
+                source {source_id, version, resource_id}, additional_sources [...], resources [...]}
+context        the exact result's read/snapshot context (tenant, principal, t, k, policy epoch,
+               snapshot label, mapping)
+epochs         {committed, compile, last_validated, policy}
+coverage_ref   C-05 shape {tenant, query_scope, required_partitions: null, snapshot_id,
+               point {valid_at, known_epoch}, completion: "certified"}
+expiry         {resolution_valid_at, expires_at | null}
+dependencies   {records: [C-10 RecordDependency], sources: [SourceReference]}  union over alternatives
+guards[]       C-09 {tenant, relation, key_kind, value | "*"}
+size           {accounting_version, encoded_bytes, rows, witnesses, atoms}
+```
+
+A draft contains authorization resource ids. It is internal research data
+(C-10: "dependency details remain private") and is written only to an explicit
+`--evidence` file, never to stdout.
+
+Guards (`tide-oracle-guards-v0`), generated from the bound query and tenant only:
+
+| Template | Guards |
+|---|---|
+| `service_owners(S)` | `ownership.service_id = S` |
+| `open_high_priority(P)`, `count_open_high_priority(P)` | `issue.project_id = P`, `issue.*` |
+| `issue_resolvers(I)` | `issue.issue_id = I`, `resolves.issue_id = I`, `commit_with_author.*`, `author.*` |
+
+Selective invalidation (`assess`) gives one of four verdicts:
+- `unaffected`
+- `still_supported`: some witnesses are removed but every row keeps one. The
+  result stays valid but the evidence must be pruned.
+- `result_changed`: a row lost its last witness. The predicted payload is given.
+- `reevaluate`: no claim can be made.
+
+It reports the fences the change moves (`policy_epoch`, `mapping`, `coverage`)
+separately from the verdict. Change kinds: `FactChange(old, new)`, with images
+that are a record, `ABSENT` or `UNKNOWN`; `PolicyChange(revoked, granted)`;
+`MappingChange`; `CoverageChange`; `ValidTimeAdvance`.
 
 ## Independence guarantees
 
@@ -94,7 +169,9 @@ principal_id, valid_at, known_epoch, policy_epoch, snapshot_label, mapping}`.
 **Exit codes:** 0 success, 2 invalid input (message on stderr).
 `--validate-only` parses the input and prints a summary. `--trace=PATH` also
 writes internal reason codes and traces (for example authorized
-counterevidence) to `PATH`. Traces never go to stdout.
+counterevidence) to `PATH`. `--evidence=PATH` also compiles every checkpoint
+and writes `{id: {status, evidence_completeness, reason, bundle}}` to `PATH`.
+Neither option changes stdout.
 
 The 94 neutral checkpoints are built by the harness from four frozen fixture
 files on `origin/abhishikth-phase-2` (11 `service_owners`, 33
@@ -120,6 +197,21 @@ parity, permutation invariance, tenant isolation, revocation monotonicity and
 well-formedness, and asserts that every outcome status is exercised. A change to
 its generator must create a new suite version, not edit v1.
 
+`tests/test_evidence.py` holds the hand-written D3 cases:
+- single and alternative witnesses
+- shared fact and source dependencies
+- revoking an alternative witness, a shared atom or a shared source
+- unauthorized and incomplete evidence
+- guards
+- data, mapping and coverage changes
+- temporal invalidation
+- determinism
+
+`tests/test_evidence_properties_v1.py` (suite id `tide-oracle-evidence-v1`)
+generates 120 seeded worlds per template with 8 random changes each. It checks
+every `assess` claim against a fresh evaluation of the changed packet (E1–E5 in
+its docstring).
+
 Optional frozen-data checks: point these environment variables at a checkout or
 export of `origin/abhishikth-phase-2`:
 
@@ -131,7 +223,16 @@ $env:TIDE_AT01_PACKETS      = "<path>\at01-packets-v1.json"      # the exact std
 
 With both variables set, `tests/test_at01_labels.py` also compares the oracle's
 statuses and rows with the frozen fixtures' own hand labels for all 94
-checkpoints. No B0 output is used.
+checkpoints. No B0 output is used. With `TIDE_AT01_PACKETS` set,
+`tests/test_at01_evidence.py` also compiles evidence for all 94 checkpoints. For
+every resource each exact bundle depends on, it checks that the predicted effect
+of revoking that resource equals a fresh evaluation.
+
+Write the evidence drafts for the frozen checkpoints to a file:
+
+```powershell
+cmd /c "python -I tide-oracle\oracle_main.py --evidence=evidence.json < <path>\at01-packets-v1.json > results.json"
+```
 
 To run the AT01 `independent-oracle` lane itself, from a `tide-research` checkout:
 
@@ -174,6 +275,36 @@ format. None of them has been confirmed as a team contract.
 | P-17 | Failure precedence: `unavailable` (no policy, read point after head, mismatched mapping scope, integrity failure) dominates `insufficient_data` (incomplete coverage, no mapping, undecidable or contradictory candidate), which dominates `exact`. B0 checks in code order. No frozen checkpoint triggers both classes. |
 | P-18 | The exact context carries `mapping: {revision, digest}` only for the membership templates; it is `null` for `service_owners` and `issue_resolvers`. |
 
+### D3 provisional decisions
+
+| ID | Decision |
+|---|---|
+| G-1 | Guards depend only on `(template, bound parameter, tenant)`, never on rows, witnesses or facts, so an empty result gets the same guards. Key kinds: `ownership.service_id`, `issue.project_id`, `issue.issue_id`, `resolves.issue_id`; anything else is a relation wildcard. |
+| G-2 | Membership adds an `issue` wildcard to C-09's `issue.project_id = P` (see discrepancy D3-2). |
+| G-3 | Reference matching: tenant and relation equality, then a wildcard or typed equality. An absent project never equals a literal. Old and new images are both matched. An unknown image invalidates the relation, or the tenant if the relation is unknown. |
+| E-1 | Evidence types are oracle-internal (`tide-oracle-evidence-v0`, `tide-oracle-key-v0`). They are not the shared types (TIDE-ADR-03, O-22). |
+| E-2 | A witness atom is the fact version, its relation, primary and additional source versions, and every resource that authorized it. Witnesses are in join order, and all alternatives are kept in wire order. |
+| E-3 | `compile_epoch` is the view's committed head. `last_validated_epoch` starts there. The resolved known epoch is kept separately (key `fixed_s`, coverage point). |
+| E-4 | Key modes are both `fixed`: packet v1 carries resolved points only, so NOW and LATEST cannot be expressed. `template_id` is included as in C-14 (TIDE §6.3's key omits it). |
+| E-5 | `coverage_ref.required_partitions` is `null` because packet v1 has no partition identity. A coverage change is therefore tenant-wide. |
+| E-6 | `expires_at` is the earliest valid-time start or end after `t` over every effective version in the tenant that matches a guard and is known at `k`, including hidden and denied versions. Observed-time versions carry no valid-time claim and are skipped. `null` means no time bound. |
+| E-7 | Evidence limits are caller-supplied, with no default (O-9 numbers are unapproved). Exceeding one never truncates. |
+| E-8 | Size is the canonical JSON byte length of the draft only. Index, posting and storage overhead are excluded. |
+| E-9 | Predictions are made only for removals: revoking resources, or deleting a version the bundle depends on. Anything else that touches a guard, a dependency or a fence gives `reevaluate`. A policy change always reports the `policy_epoch` fence. |
+| E-10 | `Exact.support` carries the witness fact versions internally (a D2 module change). The wire output is unchanged, and the AT01 lane still passes 94/94. |
+
+### D3 discrepancies and open questions
+
+| ID | Item | Who |
+|---|---|---|
+| D3-1 | `tide-shared-contracts-proposed-v1.md` says C-09 to C-17 are for "contract review, without authorizing implementation", and asks to "seal the M1 interface approvals and demonstrate AT01 before implementing guarded execution". D3 is therefore an oracle-internal reference and proposal only. Please confirm this is acceptable before anyone adopts it. | All four |
+| D3-2 | C-09 and O-11 propose `issue.project_id = P` for List and Count. Under M1.3-05 (an unknown project makes the assertion undecidable) and P-14, a write with no project, or one moving a member issue to another project, can change the answer without matching that key (`test_c09_narrow_project_guard_alone_misses_a_result_changing_insert`). The oracle adds `issue.*`. Options: keep the wildcard, add an explicit "unresolved project" key kind, or change the semantics. | Abhishikth, Arnold |
+| D3-3 | C-13 makes the exact B0 result A1's input. These drafts come from the oracle's own judgments, which C-08 independence requires. They are an expected-evidence reference for comparison, not a replacement for production A1. | Abhishikth, Alen |
+| D3-4 | The Master §5.1 `EvidenceBundle` has one `epoch` plus `completeness` and `state`. TIDE §6.3 and C-13 separate the epochs. This draft follows C-13 and O-7, holds no `state` (O-8, owned by the store), and reports completeness beside the bundle. | All four |
+| D3-5 | C-12 asks expiry to include denied candidates "as needed". Because any policy change moves the policy epoch fence, the property suite cannot tell this from an expiry over authorized versions only. The oracle keeps the conservative rule. Expiry derived from hidden versions must stay internal (O-14). | Antony, Abhishikth |
+| D3-6 | The oracle's `FactChange` and `PolicyChange` are not Arnold's `ChangeEvent` (C-11) or Antony's policy transitions (O-23). An adapter is needed before parity runs against production matching. | Arnold, Antony |
+| D3-7 | Antony's handoff asks for independent expected outputs for: a role grant overridden by a direct deny (packet v1 cannot express roles); a revoked source on an otherwise visible join (covered: shared-source and AT01 revocation tests); and a correction known after the requested epoch (covered: tests where the version is unknown at `k`). | Antony |
+
 ## Limitations
 
 * AT01 packet v1 cannot express roles, indeterminate policy decisions, mapping
@@ -187,4 +318,11 @@ format. None of them has been confirmed as a team contract.
   B0 may differ outside the frozen set.
 * The adversarial v1 generator rarely produces non-empty exact membership
   results and never produces non-empty exact resolver results. Those paths are
-  covered by the hand-written unit tests instead.
+  covered by the hand-written unit tests and the evidence property suite.
+* Evidence reasoning is checked by property tests against fresh evaluation, not
+  proven. The argument that removals are monotone (E-9) holds for the oracle's
+  current semantics only.
+* Expiry is computed for the packet's fixed point. Real NOW and LATEST selectors,
+  clock handling and transaction-time reuse are outside packet v1.
+* No persistence, atomic install, READY/DIRTY state, event ordering, deduplication
+  or crash recovery is modelled (Arnold's A2 and C-16; Antony's A3 and C-17).
