@@ -104,7 +104,9 @@ def test_loaded_modules_are_standard_library_or_oracle_only(tmp_path):
         f"sys.path.insert(0, {str(ORACLE_ROOT)!r})\n"
         "import tide_oracle, tide_oracle.schema, tide_oracle.identity, tide_oracle.temporal, tide_oracle.acl\n"
         "import tide_oracle.visibility, tide_oracle.materialize, tide_oracle.canonical, tide_oracle.judgment\n"
-        "import tide_oracle.cli, tide_oracle.templates\n"
+        "import tide_oracle.cli, tide_oracle.templates, tide_oracle.evaluate, tide_oracle.compare\n"
+        "import tide_oracle.templates.service_owners, tide_oracle.templates.membership\n"
+        "import tide_oracle.templates.resolvers\n"
         "roots = {name.split('.')[0] for name in sys.modules}\n"
         "allowed = {'tide_oracle', '__main__'} | set(sys.stdlib_module_names)\n"
         "print(json.dumps(sorted(roots - allowed)))\n"
@@ -123,7 +125,32 @@ def test_invalid_input_fails_closed_without_echoing_data(tmp_path):
     assert b"secret-owner" not in completed.stderr
 
 
-def test_evaluation_mode_refuses_until_templates_exist(tmp_path):
+def test_evaluation_mode_emits_the_at01_document(tmp_path):
     completed = subprocess.run([sys.executable, "-I", str(ENTRY)], input=_sample_stdin(),
                                capture_output=True, cwd=tmp_path, timeout=60, check=False)
-    assert completed.returncode == 3 and completed.stdout == b""
+    assert completed.returncode == 0, completed.stderr.decode()
+    document = json.loads(completed.stdout)
+    assert list(document) == ["unit/case/service_owners"]
+    assert document["unit/case/service_owners"]["result"]["rows"][0]["owner_id"] == "user:alice"
+
+
+def test_traces_go_only_to_the_requested_file(tmp_path):
+    trace = tmp_path / "trace.json"
+    completed = subprocess.run([sys.executable, "-I", str(ENTRY), f"--trace={trace}"], input=_sample_stdin(),
+                               capture_output=True, cwd=tmp_path, timeout=60, check=False)
+    assert completed.returncode == 0, completed.stderr.decode()
+    assert b"hidden_candidates" not in completed.stdout
+    recorded = json.loads(trace.read_text(encoding="utf-8"))
+    assert recorded["unit/case/service_owners"]["status"] == "exact"
+    assert ["hidden_candidates", 0] in recorded["unit/case/service_owners"]["trace"]
+
+
+def test_evaluation_mode_matches_the_in_process_evaluator(tmp_path):
+    from tide_oracle.evaluate import evaluate_packets
+    from tide_oracle.schema import parse_packets
+
+    stdin = _sample_stdin()
+    completed = subprocess.run([sys.executable, "-I", str(ENTRY)], input=stdin, capture_output=True, cwd=tmp_path,
+                               timeout=60, check=False)
+    expected = {key: value.wire() for key, value in evaluate_packets(parse_packets(json.loads(stdin))).items()}
+    assert json.loads(completed.stdout) == expected

@@ -69,3 +69,84 @@ def issue_fields(issue="jira:demo:issue:1", project="jira:demo:project:100", sta
     if priority is not None:
         fields["priority"] = {"state": "known", "raw": priority[0], "value": priority[1]}
     return fields
+
+
+# --------------------------------------------------------------------------- template scenarios
+
+SCOPE = "jira:demo:project:100"
+JIRA_MAPPING = {"scope": SCOPE, "revision": "rev@1",
+                "status": {"1": "OPEN", "9": "CLOSED"},
+                "priority": {"100": "HIGH", "150": "CRITICAL", "300": "LOW"}}
+
+
+def owner(fact_id, owner_id, *, service="svc:payments", version="1", **kwargs):
+    return fact(fact_id, version, relation="ownership",
+                fields={"service_id": service, "owner_id": owner_id}, **kwargs)
+
+
+def issue(fact_id, *, version="1", **kwargs):
+    field_args = {key: kwargs.pop(key) for key in ("issue", "project", "status", "priority", "revision") if key in kwargs}
+    return fact(fact_id, version, relation="issue", fields=issue_fields(**field_args), **kwargs)
+
+
+ISSUE = "jira:demo:issue:1"
+COMMIT_A = "github:demo:commit:41:aaaa"
+COMMIT_B = "github:demo:commit:41:bbbb"
+AUTHOR_1 = "github:demo:account:601"
+AUTHOR_2 = "github:demo:account:602"
+
+
+def anchor(fact_id="root", issue_id=ISSUE, **kwargs):
+    return fact(fact_id, relation="issue", fields={"issue_id": issue_id}, **kwargs)
+
+
+def link(fact_id, commit_id, issue_id=ISSUE, **kwargs):
+    return fact(fact_id, relation="resolves", fields={"issue_id": issue_id, "commit_id": commit_id}, **kwargs)
+
+
+def commit(fact_id, commit_id, author_id, **kwargs):
+    return fact(fact_id, relation="commit_with_author", fields={"commit_id": commit_id, "author_id": author_id}, **kwargs)
+
+
+def author(fact_id, author_id, **kwargs):
+    return fact(fact_id, relation="author", fields={"author_id": author_id}, **kwargs)
+
+
+def query(template):
+    params = {"service_owners": {"service_id": "svc:payments"},
+              "open_high_priority": {"project_id": SCOPE},
+              "count_open_high_priority": {"project_id": SCOPE},
+              "issue_resolvers": {"issue_id": ISSUE}}[template]
+    return {"template": template, "template_version": 1, "params": params}
+
+
+def scenario(template, records, *, grants=None, denies=(), extra_facts=(), **overrides):
+    """A packet over `records` with every needed resource granted unless `grants` is given."""
+    everything = list(records) + list(extra_facts)
+    settings = {
+        "id": f"unit/{template}",
+        "query": query(template),
+        "facts": list(records),
+        "extra_facts": list(extra_facts),
+        "policy": {"read_grants": grants_for(*everything) if grants is None else list(grants),
+                   "read_denies": list(denies)},
+        "mapping": JIRA_MAPPING if template in ("open_high_priority", "count_open_high_priority") else None,
+    }
+    settings.update(overrides)
+    return packet(**settings)
+
+
+def run(packet_dict):
+    """Evaluate one packet and return its wire form ``{"result", "context"}``."""
+    from tide_oracle.evaluate import evaluate_packet
+    from tide_oracle.schema import parse_packet
+    return evaluate_packet(parse_packet(packet_dict)).wire()
+
+
+def result(packet_dict):
+    return run(packet_dict)["result"]
+
+
+def ref(record):
+    """Expected witness reference for a builder record, written out by hand."""
+    return [record["tenant"], record["fact_id"], record["version"], record["source"]["source_id"], record["source"]["version"]]
