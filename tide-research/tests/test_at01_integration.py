@@ -118,3 +118,28 @@ def test_adapter_inputs_do_not_share_mutations_with_comparator(corpus):
 
     assert run_checkpoint(case, store=synthetic_store, policy=policy_with_local_changes)["result"] == case.expected
     assert json.dumps(case.packet) == original
+
+
+def test_antony_pinned_policy_conformance_on_synthetic_store(corpus):
+    from tide.model import EvaluationFailure, Principal
+    from tide.policy import ReadRule, TenantPolicy
+    from tide.resolver import EvidenceResolver
+
+    def acquire(packet):
+        rules = packet["policy"]
+        if rules is None:
+            return EvaluationFailure("unavailable")
+        principal = Principal(packet["tenant"], packet["principal_id"])
+        acl = frozenset(ReadRule(resource, principal.principal_id, False, allow)
+                        for allow, field in ((True, "read_grants"), (False, "read_denies"))
+                        for resource in rules[field])
+        resolver = EvidenceResolver(principal.tenant)
+        # Advance a fresh local authority to this neutral fixture's policy checkpoint.
+        for epoch in range(packet["policy_epoch"] - 1):
+            resolver.replace_policy(epoch, None)
+        resolver.replace_policy(packet["policy_epoch"] - 1, TenantPolicy(principal.tenant, frozenset(), acl))
+        pin = resolver.pin(principal)
+        return pin.context, lambda context, resource: pin.authorize(context, frozenset({resource}), frozenset())
+
+    for case in corpus:
+        run_checkpoint(case, store=synthetic_store, policy=acquire)
