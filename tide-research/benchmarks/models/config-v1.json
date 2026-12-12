@@ -1,0 +1,42 @@
+{
+  "version": "r4-model-config-v1",
+  "models": [
+    {
+      "identity": {"provider": "ollama", "name": "qwen3:1.7b"},
+      "operations": ["text", "chat", "stream", "structured"],
+      "context_tokens": 2048,
+      "devices": ["cpu"]
+    },
+    {
+      "identity": {
+        "provider": "bge",
+        "name": "BAAI/bge-base-en-v1.5",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "operations": ["embed"],
+      "context_tokens": 512,
+      "devices": ["cpu"],
+      "embedding_dimensions": 768,
+      "memory": {
+        "weights_bytes": 437955512,
+        "bytes_per_context_token": 0,
+        "runtime_bytes": 805306368,
+        "headroom_percent": 25
+      }
+    }
+  ],
+  "ollama": {"url": "http://127.0.0.1:11434", "offline_attested": false},
+  "embedding": {
+    "cache": "backend/data/models/models--BAAI--bge-base-en-v1.5",
+    "threads": 2,
+    "top_k": 3
+  },
+  "seed": 20261211,
+  "repeats": 3,
+  "generation": {
+    "output_tokens": 64,
+    "temperature": 0,
+    "timeout_ms": 60000,
+    "idle_ms": 15000
+  }
+}

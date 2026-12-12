@@ -1,0 +1,90 @@
+{
+  "checkout_commit": "8a69f140edc27243472b59a1e94fbe08412d90c0",
+  "datasets": {
+    "R3": "aekos-adaptive-v1",
+    "R4": "r4-model-config-v1",
+    "R5": "aekos-evidence-support-v1",
+    "R6": "aekos-agents-v1",
+    "R7": "aekos-enterprise-workflows-v1",
+    "R8": "aekos-integration-v1",
+    "tide": "four existing template version-1 fixtures and AT01 replay v1"
+  },
+  "dependencies": {
+    "httpx": "0.28.1",
+    "jsonschema": "4.26.0",
+    "pytest": "9.1.1",
+    "sentence-transformers": "5.7.0",
+    "torch": "2.14.0",
+    "transformers": "5.17.0"
+  },
+  "phase1": "8bf84f9d887808e2a3824e33fcc71ffb70ecd69b",
+  "published_r7": "8a69f140edc27243472b59a1e94fbe08412d90c0",
+  "python": "3.12.14",
+  "r3_archive_entries_sha256": {
+    "r3-measured/cases.jsonl": "b84c90ed0d6e3e59459fe8ca527f38faabd59cbe82437a903e7cfa4ebf608bfa",
+    "r3-measured/failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r3-measured/manifest.json": "7cbb5307adf3b02efab837057f9b67ae09adaa53112548c36e6f0fb5af4690ba",
+    "r3-measured/summary.json": "8f274f5ab1e2a17898769d452990097dd7f87e8364fe6b0139908e7d7cf82fc2",
+    "r3-measured/summary.md": "05032662ebf7b1130e84404282937a372f452c08165275c12aa535489089b4eb",
+    "r3-simulated/cases.jsonl": "54b3189f70dad28dcc231099349c0e5fdede5209e6005c793bc7d9b248fd7725",
+    "r3-simulated/failures.jsonl": "f59933a01aa4117ca5423e2e54b1d363cf3de1e40e8615327d6c60d1afc2f239",
+    "r3-simulated/labels.jsonl": "051a210c0ec02c20e925888e7b629e22691d1f91fe5168961ab1603145198ddd",
+    "r3-simulated/manifest.json": "1331583dbf180292459612ce71ad4f4ce20a9aa557dd97249c1253466ddc6d2c",
+    "r3-simulated/sensitivity-cases.jsonl": "f323682e34e27bdc4abb5c8e7015231e0a044ca7b99e0404f9d6d5f6b84313f6",
+    "r3-simulated/summary.json": "94a47ab141f01bb15098e7a3153814a21b36f6b1b1880e8b413de9de95ca5108",
+    "r3-simulated/summary.md": "bd18c3901a92e7cc45bfc69602a1600f0e2db4bae00acfd19fe6feb5b17c80d0"
+  },
+  "selected_input_sha256": {
+    "docs/phase 2/AEKOS_Phase2_Master_Technical_Specification_v2.0.docx": "7b0f322f31c3ec87253ced41af6324d735881b6f648976d94d9f96149738fb03",
+    "docs/phase 2/TIDE_Technical_Research_Specification_v1.0.docx": "aef42fa4b57f8b2f78f1aaa83c272ed5717c9a92e9571cd289fd5021d33e627a",
+    "tide-research/benchmarks/agents/labels_v1.py": "7a208bdca1a855e279803f67160fce1e07d990efd786de2669216bff4475b346",
+    "tide-research/benchmarks/enterprise/labels_v1.py": "4c9ebf7cea403ae12147a947c346cf7e595de8400a79c718f2229a4ef08a0223",
+    "tide-research/benchmarks/evidence_support/labels_v1.py": "3f9c3f87bf47b5b0692a183e158eeb8d94c03d1e461daf00f5f54a8022e8866b",
+    "tide-research/benchmarks/integration/results/r3-frozen-artifacts.zip": "8c0e2c63061a4cbc6c214966d784f7d10621afc9db4f8dbe745ce65fc1e0e917",
+    "tide-research/benchmarks/models/config-v1.json": "5e3315ab90bd57d58ccc6f946bb2ea6661f49dc0595f495623d7df2831d98d55",
+    "tide-research/docs/tide-shared-contracts-proposed-v1.md": "471791764e19479b0e1a54091f3fd184df5b5ba88b2b204c5d0b6c34745ef416",
+    "tide-research/tests/fixtures/at01-replay-v1.json": "e97b67086bb1bc19f4b05c70af1bbd6dbf56aba2ac15ebea224db6b3551b37bb",
+    "tide-research/tests/fixtures/issues-list-count-proposed-v1.json": "a3c3bf6afac3499dd0f16c412e14a64b85b6131715908fe56a9d344d04a570f8",
+    "tide-research/tests/fixtures/issues-resolvers-proposed-v1.json": "cef1360da68e7168c8a50bd031dc1fca69da655260750f0aff12a1a8856bd812",
+    "tide-research/tests/fixtures/ownership-v1.json": "60637045c7c34f78ce5c33eed07513fbbfca985d16ef259aed6740fd9df09a51",
+    "tide-research/tide/__init__.py": "b5f397caf54a12b07f27798296a884f162fd3dfc2285bc9cccee0ab1866921a5",
+    "tide-research/tide/evaluator.py": "0f64fef35beb6fae607f78769602e14517a1711d27505acc8cd64aa31f2f537a",
+    "tide-research/tide/issue_evaluator.py": "22513c0fcaff14582a1d986821eac621e7df377a8e55200d756d0026917d0630",
+    "tide-research/tide/issue_model.py": "3244ec3c00eb05d5f3e62ee2debcda13c95d298f28a1e7a73250afce1bca67dc",
+    "tide-research/tide/issue_snapshot.py": "b95952f5bb9a9b1171e453f9164ad0d16394ff9bd437f5ed50090083f6d2e83a",
+    "tide-research/tide/model.py": "9bcba230bec3a096aa9d8da1ca63263effee82fc84176f3b64c73d76fc87b9b1",
+    "tide-research/tide/templates.py": "c4cd8270f37b6396a5d216019d1661ad6f8706bf76d886d4b46a7ad1e3e98bce",
+    "tide-research/tide/visibility.py": "229a28514d19fe41e81e63843167ece5044fceb3744fb97482351a1d0bb8957d"
+  },
+  "source_manifest_checks": {
+    "tide-research/benchmarks/agents/results/r6-fixtures.json": {
+      "manifest_sha256": "de907abf5f0b3d49af0bc32e0f4608038a92323d947fcc8cc41c2eb42c4c0360",
+      "verified_entries": 12
+    },
+    "tide-research/benchmarks/enterprise/results/r7-fixtures.json": {
+      "manifest_sha256": "38117d8c1be2fcbe83b9599a9c925906c4beaf377bb025bc30acd56f68861d3f",
+      "verified_entries": 11
+    },
+    "tide-research/benchmarks/evidence_support/results/r5-fixtures.json": {
+      "manifest_sha256": "fc62fa93275ab7bd689360a0f5a1e6f2e8c61fdf011fe432aae301e462dcee0a",
+      "verified_entries": 13
+    },
+    "tide-research/benchmarks/integration/results/r3-frozen-artifacts.zip::r3-measured/manifest.json": {
+      "manifest_sha256": "7cbb5307adf3b02efab837057f9b67ae09adaa53112548c36e6f0fb5af4690ba",
+      "verified_entries": 15
+    },
+    "tide-research/benchmarks/integration/results/r3-frozen-artifacts.zip::r3-simulated/manifest.json": {
+      "manifest_sha256": "1331583dbf180292459612ce71ad4f4ce20a9aa557dd97249c1253466ddc6d2c",
+      "verified_entries": 15
+    },
+    "tide-research/benchmarks/integration/results/r8-consolidated.json": {
+      "manifest_sha256": "6e3719a63c98bfe1484d1baadaef7a6f8e8fab008a7461007570a1d037cb23da",
+      "verified_entries": 8
+    },
+    "tide-research/benchmarks/models/results/r4-local-pilot.json": {
+      "manifest_sha256": "d5e311f92ea56cd798c6ed84924e843c102fcacc6c88f5c239074e01418193c3",
+      "verified_entries": 11
+    }
+  },
+  "version": "r8-frozen-inputs-v1"
+}

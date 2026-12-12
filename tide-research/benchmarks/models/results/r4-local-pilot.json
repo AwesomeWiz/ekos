@@ -1,0 +1,1261 @@
+{
+  "base_commit": "3694bc1daeb96163f2ec2bf6111d4d9d11127bdb",
+  "config_sha256": "5e3315ab90bd57d58ccc6f946bb2ea6661f49dc0595f495623d7df2831d98d55",
+  "configuration": {
+    "embedding": {
+      "cache": "backend/data/models/models--BAAI--bge-base-en-v1.5",
+      "threads": 2,
+      "top_k": 3
+    },
+    "generation": {
+      "idle_ms": 15000,
+      "output_tokens": 64,
+      "temperature": 0,
+      "timeout_ms": 60000
+    },
+    "models": [
+      {
+        "context_tokens": 2048,
+        "devices": [
+          "cpu"
+        ],
+        "identity": {
+          "name": "qwen3:1.7b",
+          "provider": "ollama"
+        },
+        "operations": [
+          "text",
+          "chat",
+          "stream",
+          "structured"
+        ]
+      },
+      {
+        "context_tokens": 512,
+        "devices": [
+          "cpu"
+        ],
+        "embedding_dimensions": 768,
+        "identity": {
+          "name": "BAAI/bge-base-en-v1.5",
+          "provider": "bge",
+          "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+        },
+        "memory": {
+          "bytes_per_context_token": 0,
+          "headroom_percent": 25,
+          "runtime_bytes": 805306368,
+          "weights_bytes": 437955512
+        },
+        "operations": [
+          "embed"
+        ]
+      }
+    ],
+    "ollama": {
+      "offline_attested": false,
+      "url": "http://127.0.0.1:11434"
+    },
+    "repeats": 3,
+    "seed": 20261211,
+    "version": "r4-model-config-v1"
+  },
+  "embedding_selection": {
+    "choice": {
+      "device": "cpu",
+      "device_label": "host RAM",
+      "estimated_bytes": 1554077350,
+      "latency_ms": null,
+      "model": {
+        "name": "BAAI/bge-base-en-v1.5",
+        "provider": "bge",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "score": 0
+    },
+    "rejected": [
+      [
+        {
+          "name": "qwen3:1.7b",
+          "provider": "ollama",
+          "revision": ""
+        },
+        "timeout"
+      ]
+    ]
+  },
+  "hardware": {
+    "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "logical_processors": 8,
+    "memory_devices": [
+      {
+        "device": "cpu",
+        "driver": null,
+        "free_bytes": 2128175104,
+        "label": "host RAM",
+        "total_bytes": 7987257344
+      },
+      {
+        "device": "cuda",
+        "driver": "555.97",
+        "free_bytes": 4126146560,
+        "label": "NVIDIA GeForce GTX 1650",
+        "total_bytes": 4294967296
+      }
+    ]
+  },
+  "models": {
+    "bge/BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a": {
+      "device": "cpu",
+      "document_batch": {
+        "id": "r3-corpus-v1",
+        "metrics": {
+          "decode_ns": null,
+          "elapsed_ns": 1890000000,
+          "first_text_ns": null,
+          "load_ns": null,
+          "provider_total_ns": null
+        },
+        "phase": "document_batch",
+        "process_cpu_ns": 3718750000,
+        "usage": {
+          "calls": 1,
+          "input_measurement": "caller_token_counter",
+          "input_tokens": 366,
+          "output_tokens": 0
+        },
+        "wall_ns": 1896772500
+      },
+      "documents": 17,
+      "dtype": "torch.float32",
+      "embedding_dimensions": 768,
+      "failures": 0,
+      "first_call": {
+        "id": "replica-check",
+        "metrics": {
+          "decode_ns": null,
+          "elapsed_ns": 219000000,
+          "first_text_ns": null,
+          "load_ns": null,
+          "provider_total_ns": null
+        },
+        "phase": "first_after_load",
+        "process_cpu_ns": 437500000,
+        "usage": {
+          "calls": 1,
+          "input_measurement": "caller_token_counter",
+          "input_tokens": 15,
+          "output_tokens": 0
+        },
+        "wall_ns": 217845600
+      },
+      "load": {
+        "process_cpu_ns": 13890625000,
+        "wall_ns": 16408915000
+      },
+      "over_context_status": "context_overflow",
+      "peak_vram_bytes": null,
+      "pre_cancelled_status": "cancelled",
+      "probe": {
+        "advertised": [],
+        "context_tokens": 512,
+        "devices": [
+          "cpu"
+        ],
+        "failure": null,
+        "identity": {
+          "name": "BAAI/bge-base-en-v1.5",
+          "provider": "bge",
+          "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+        },
+        "quantization": "torch.float32",
+        "runtime_version": "5.7.0",
+        "verified": [
+          "embed"
+        ],
+        "weight_bytes": 437955512
+      },
+      "process_peak_rss_bytes": 893313024,
+      "quality": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "top1": 1
+      },
+      "quality_corpus": "scoped-vector-pilot-v1",
+      "queries": 12,
+      "repeats": 3,
+      "runtime_context_tokens": 512,
+      "runtime_versions": {
+        "sentence-transformers": "5.7.0",
+        "torch": "2.14.0"
+      },
+      "status": "measured",
+      "token_counting": "model tokenizer with special tokens, no truncation",
+      "top_k": 3,
+      "torch_cuda_available_in_run": false,
+      "torch_cuda_build": null,
+      "torch_threads": 2,
+      "warm_process_cpu_ns": {
+        "n": 36,
+        "p50": 375000000.0,
+        "p95": 437500000
+      },
+      "warm_runs": [
+        {
+          "id": "replica-check",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 437500000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "replica",
+            "offsets",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 207045500
+        },
+        {
+          "id": "cert-rotate",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 219000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "identity",
+            "replica",
+            "offsets"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 17,
+            "output_tokens": 0
+          },
+          "wall_ns": 209277300
+        },
+        {
+          "id": "older-records",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 171000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "offsets",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 186770800
+        },
+        {
+          "id": "airflow",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 359375000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "probe",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 187922800
+        },
+        {
+          "id": "handover",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 187000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "shift",
+            "identity",
+            "replica"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 13,
+            "output_tokens": 0
+          },
+          "wall_ns": 190921100
+        },
+        {
+          "id": "practice",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "staging",
+            "locker",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 189332400
+        },
+        {
+          "id": "ribbon",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 218000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 390625000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "printer",
+            "package",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 210039000
+        },
+        {
+          "id": "latch",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 437500000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "locker",
+            "printer",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 212836900
+        },
+        {
+          "id": "spillage",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 172000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 328125000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "container",
+            "staging",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 178638000
+        },
+        {
+          "id": "settle",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 359375000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "lease",
+            "claim",
+            "reserve"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 180788300
+        },
+        {
+          "id": "bike",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "courier",
+            "lease",
+            "claim"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 197286900
+        },
+        {
+          "id": "suspend",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 390625000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "reserve",
+            "claim",
+            "lease"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 200298900
+        },
+        {
+          "id": "replica-check",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 359375000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "replica",
+            "offsets",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 188233200
+        },
+        {
+          "id": "cert-rotate",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 406250000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "identity",
+            "replica",
+            "offsets"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 17,
+            "output_tokens": 0
+          },
+          "wall_ns": 206168300
+        },
+        {
+          "id": "older-records",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 187000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "offsets",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 192075200
+        },
+        {
+          "id": "airflow",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 406250000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "probe",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 198745200
+        },
+        {
+          "id": "handover",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 343750000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "shift",
+            "identity",
+            "replica"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 13,
+            "output_tokens": 0
+          },
+          "wall_ns": 179457900
+        },
+        {
+          "id": "practice",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 172000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 343750000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "staging",
+            "locker",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 173704100
+        },
+        {
+          "id": "ribbon",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 187000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "printer",
+            "package",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 188160000
+        },
+        {
+          "id": "latch",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 390625000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "locker",
+            "printer",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 207618600
+        },
+        {
+          "id": "spillage",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 406250000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "container",
+            "staging",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 203539200
+        },
+        {
+          "id": "settle",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "lease",
+            "claim",
+            "reserve"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 189809500
+        },
+        {
+          "id": "bike",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 390625000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "courier",
+            "lease",
+            "claim"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 202407700
+        },
+        {
+          "id": "suspend",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 343750000,
+          "recall": 1.0,
+          "repeat": 1,
+          "retrieved": [
+            "reserve",
+            "claim",
+            "lease"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 179889700
+        },
+        {
+          "id": "replica-check",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 171000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "replica",
+            "offsets",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 174255700
+        },
+        {
+          "id": "cert-rotate",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 219000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 406250000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "identity",
+            "replica",
+            "offsets"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 17,
+            "output_tokens": 0
+          },
+          "wall_ns": 214319800
+        },
+        {
+          "id": "older-records",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "offsets",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 181655500
+        },
+        {
+          "id": "airflow",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 172000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 312500000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "probe",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 175126500
+        },
+        {
+          "id": "handover",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 187000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 359375000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "shift",
+            "identity",
+            "replica"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 13,
+            "output_tokens": 0
+          },
+          "wall_ns": 193510600
+        },
+        {
+          "id": "practice",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "staging",
+            "locker",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 186305400
+        },
+        {
+          "id": "ribbon",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 187000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "printer",
+            "package",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 186370600
+        },
+        {
+          "id": "latch",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 343750000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "locker",
+            "printer",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 184319200
+        },
+        {
+          "id": "spillage",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 187000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "container",
+            "staging",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 180504300
+        },
+        {
+          "id": "settle",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 172000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "lease",
+            "claim",
+            "reserve"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 182510200
+        },
+        {
+          "id": "bike",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 187000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 343750000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "courier",
+            "lease",
+            "claim"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 184462500
+        },
+        {
+          "id": "suspend",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 2,
+          "retrieved": [
+            "reserve",
+            "claim",
+            "lease"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 189802600
+        }
+      ],
+      "warm_wall_ns": {
+        "n": 36,
+        "p50": 188782800.0,
+        "p95": 212836900
+      },
+      "weights_bytes": 437955512
+    },
+    "ollama/qwen3:1.7b@configured-tag": {
+      "probe": {
+        "advertised": [],
+        "context_tokens": null,
+        "devices": [],
+        "failure": "timeout",
+        "identity": {
+          "name": "qwen3:1.7b",
+          "provider": "ollama",
+          "revision": ""
+        },
+        "quantization": null,
+        "runtime_version": null,
+        "verified": [],
+        "weight_bytes": null
+      },
+      "reason": "timeout",
+      "status": "unavailable"
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "source_sha256": {
+    "backend/embeddings/bge_embeddings.py": "7932f2b495b9bbed92ef6483ef28dc34739c511e03186b467336c23c58091ba2",
+    "tide-research/benchmarks/adaptive/measured.py": "b5c3e578fb0667228005e0e2c1786b7f56f531da8006e2675f58b2057293d8b9",
+    "tide-research/benchmarks/models/__main__.py": "56aabf3f06de4fcfc45f0719469490fcf46abc9a8d51e2aa5a49b9e0dec516ce",
+    "tide-research/model_runtime/__init__.py": "84535f74dc5f76d870cca13140a855468e2e8a1cf9eabecbeb14e68e52bd7785",
+    "tide-research/model_runtime/context.py": "9548defa102a141e114f0b25c475ccacb2becc767b6f86ccfa7643e125013ec5",
+    "tide-research/model_runtime/contracts.py": "a22b6f383a504ed8cd440c0a5989141aa38f5931def4b7a38ad1e525617dd7e7",
+    "tide-research/model_runtime/providers/__init__.py": "a59259ad9d47764d936023b835af00428fa8044b610da72dd13eb0dbc078a6ae",
+    "tide-research/model_runtime/providers/embedding.py": "a48a4dfcdaca9021d60ab1afc4cc24ee1a2415ea06132cf41fcbd226ba331aca",
+    "tide-research/model_runtime/providers/ollama.py": "7b390e17098c7b479c92686f5b961a5cf521e70248f38caab393cfcc30e69f7c",
+    "tide-research/model_runtime/registry.py": "e2d80d0cc4a761d3b0a520e3f76a95d0ab552538f77997736751abbebac029e5",
+    "tide-research/model_runtime/validation.py": "19e43906c178591a507a0595f5348eb8bafe955350ab534b2b0f9f745ae4072f"
+  },
+  "unavailable_operations": {
+    "quantization_comparison": "No two locally verified variants of one generative model.",
+    "reranking": "No locally verified ranking model. The scoring port is contract-tested.",
+    "vision": "No locally verified VLM or authorized image retrieval adapter."
+  },
+  "version": "r4-model-pilot-v1"
+}

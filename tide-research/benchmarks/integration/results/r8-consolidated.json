@@ -1,0 +1,848 @@
+{
+  "call_budgets": "R6 cumulative, fixture/provider counters; mock model calls are not live inference",
+  "checkout_commit": "8a69f140edc27243472b59a1e94fbe08412d90c0",
+  "counts": {
+    "integrated": 28,
+    "matched": 28,
+    "revocation": 12,
+    "revocation_matched": 12
+  },
+  "fixture_outcomes": [
+    {
+      "calls": 1,
+      "case": "owners",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 8,
+        "evidence_bytes": 388,
+        "evidence_items": 2,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 1,
+      "failure": null,
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 1565500
+    },
+    {
+      "calls": 1,
+      "case": "list",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 8,
+        "evidence_bytes": 388,
+        "evidence_items": 2,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 1,
+      "failure": null,
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 1310000
+    },
+    {
+      "calls": 1,
+      "case": "count",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 8,
+        "evidence_bytes": 388,
+        "evidence_items": 2,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 1,
+      "failure": null,
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 1591600
+    },
+    {
+      "calls": 1,
+      "case": "resolvers",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 8,
+        "evidence_bytes": 1714,
+        "evidence_items": 8,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 1,
+      "failure": null,
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 2232000
+    },
+    {
+      "calls": 2,
+      "case": "runbook-text",
+      "charged": {
+        "context_bytes": 30,
+        "cpu_ms": 4,
+        "evidence_bytes": 219,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 32950600
+    },
+    {
+      "calls": 2,
+      "case": "two-lanes",
+      "charged": {
+        "context_bytes": 106,
+        "cpu_ms": 4,
+        "evidence_bytes": 668,
+        "evidence_items": 3,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 2,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 32221500
+    },
+    {
+      "calls": 3,
+      "case": "historic-delta",
+      "charged": {
+        "context_bytes": 76,
+        "cpu_ms": 8,
+        "evidence_bytes": 453,
+        "evidence_items": 2,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 2
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 28608500
+    },
+    {
+      "calls": 2,
+      "case": "table-sum",
+      "charged": {
+        "context_bytes": 178,
+        "cpu_ms": 4,
+        "evidence_bytes": 365,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 32324500
+    },
+    {
+      "calls": 2,
+      "case": "dependency-path",
+      "charged": {
+        "context_bytes": 576,
+        "cpu_ms": 4,
+        "evidence_bytes": 954,
+        "evidence_items": 2,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 55268000
+    },
+    {
+      "calls": 2,
+      "case": "chart-value",
+      "charged": {
+        "context_bytes": 178,
+        "cpu_ms": 4,
+        "evidence_bytes": 365,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 33723800
+    },
+    {
+      "calls": 2,
+      "case": "audio-interval",
+      "charged": {
+        "context_bytes": 32,
+        "cpu_ms": 4,
+        "evidence_bytes": 229,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 32161900
+    },
+    {
+      "calls": 2,
+      "case": "raster-missing",
+      "charged": {
+        "context_bytes": 69,
+        "cpu_ms": 4,
+        "evidence_bytes": 256,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "provider_unavailable",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "abstained",
+      "wall_ns": 31850300
+    },
+    {
+      "calls": 2,
+      "case": "rollback-order",
+      "charged": {
+        "context_bytes": 28,
+        "cpu_ms": 4,
+        "evidence_bytes": 404,
+        "evidence_items": 2,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 2,
+      "exact_inputs": 0,
+      "failure": "conflicting_evidence",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "abstained",
+      "wall_ns": 34466200
+    },
+    {
+      "calls": 2,
+      "case": "keyframe-time",
+      "charged": {
+        "context_bytes": 69,
+        "cpu_ms": 4,
+        "evidence_bytes": 268,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "insufficient_evidence",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "abstained",
+      "wall_ns": 37432000
+    },
+    {
+      "calls": 1,
+      "case": "revocation-scope",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 4,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "authorization_denied",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "withheld",
+      "state": "failed",
+      "wall_ns": 34821200
+    },
+    {
+      "calls": 2,
+      "case": "lexical-neighbor",
+      "charged": {
+        "context_bytes": 64,
+        "cpu_ms": 4,
+        "evidence_bytes": 257,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "insufficient_evidence",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "abstained",
+      "wall_ns": 33676500
+    },
+    {
+      "calls": 2,
+      "case": "watermark/producer",
+      "charged": {
+        "context_bytes": 24,
+        "cpu_ms": 4,
+        "evidence_bytes": 260,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "insufficient_evidence",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "abstained",
+      "wall_ns": 35541800
+    },
+    {
+      "calls": 2,
+      "case": "floor-safety/threshold",
+      "charged": {
+        "context_bytes": 24,
+        "cpu_ms": 4,
+        "evidence_bytes": 271,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "insufficient_evidence",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "abstained",
+      "wall_ns": 31992200
+    },
+    {
+      "calls": 2,
+      "case": "identity-broker/claim",
+      "charged": {
+        "context_bytes": 24,
+        "cpu_ms": 4,
+        "evidence_bytes": 272,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "insufficient_evidence",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "abstained",
+      "wall_ns": 40901300
+    },
+    {
+      "calls": 2,
+      "case": "diamond",
+      "charged": {
+        "context_bytes": 905,
+        "cpu_ms": 8,
+        "evidence_bytes": 1742,
+        "evidence_items": 4,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 5,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 3364900
+    },
+    {
+      "calls": 4,
+      "case": "research-needed",
+      "charged": {
+        "context_bytes": 117,
+        "cpu_ms": 8,
+        "evidence_bytes": 516,
+        "evidence_items": 2,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 2
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 4082200
+    },
+    {
+      "calls": 7,
+      "case": "project-report",
+      "charged": {
+        "context_bytes": 544,
+        "cpu_ms": 36,
+        "evidence_bytes": 4086,
+        "evidence_items": 17,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 5
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 4,
+      "failure": null,
+      "findings": 5,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 5530900
+    },
+    {
+      "calls": 4,
+      "case": "incident-conflict",
+      "charged": {
+        "context_bytes": 440,
+        "cpu_ms": 16,
+        "evidence_bytes": 3371,
+        "evidence_items": 14,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 3
+      },
+      "contradiction_citations": 2,
+      "exact_inputs": 1,
+      "failure": null,
+      "findings": 4,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "partial",
+      "wall_ns": 4931500
+    },
+    {
+      "calls": 1,
+      "case": "provider-unavailable",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 4,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "dependency_failed",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "withheld",
+      "state": "failed",
+      "wall_ns": 866600
+    },
+    {
+      "calls": 0,
+      "case": "preflight-budget",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "budget_exhausted",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "withheld",
+      "state": "budget_exhausted",
+      "wall_ns": 303000
+    },
+    {
+      "calls": 0,
+      "case": "pre-cancelled",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "cancelled",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "withheld",
+      "state": "cancelled",
+      "wall_ns": 194100
+    },
+    {
+      "calls": 1,
+      "case": "counterevidence-omitted",
+      "charged": {
+        "context_bytes": 0,
+        "cpu_ms": 4,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": "dependency_failed",
+      "findings": 0,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "withheld",
+      "state": "failed",
+      "wall_ns": 695200
+    },
+    {
+      "calls": 2,
+      "case": "structured-repair",
+      "charged": {
+        "context_bytes": 316,
+        "cpu_ms": 4,
+        "evidence_bytes": 219,
+        "evidence_items": 1,
+        "inferences": 2,
+        "input_tokens": 60,
+        "output_tokens": 8,
+        "retrievals": 1
+      },
+      "contradiction_citations": 0,
+      "exact_inputs": 0,
+      "failure": null,
+      "findings": 1,
+      "matched": true,
+      "mode": "controlled_fixtures",
+      "release": "internal_only",
+      "state": "completed",
+      "wall_ns": 37919000
+    }
+  ],
+  "local": {
+    "context_tokens": 512,
+    "corpus": "aekos-evidence-support-v1 two authorized text fixtures",
+    "dimensions": 768,
+    "embedding_ns": {
+      "documents_ns": 187946900,
+      "query_ns": 134990000
+    },
+    "failure": null,
+    "hardware": {
+      "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+      "logical_processors": 8,
+      "memory_devices": [
+        {
+          "device": "cpu",
+          "driver": null,
+          "free_bytes": 2064367616,
+          "label": "host RAM",
+          "total_bytes": 7987257344
+        },
+        {
+          "device": "cuda",
+          "driver": "555.97",
+          "free_bytes": 4126146560,
+          "label": "NVIDIA GeForce GTX 1650",
+          "total_bytes": 4294967296
+        }
+      ]
+    },
+    "inference": "CPU embedding",
+    "load_ns": 12495939500,
+    "mode": "authorized_local",
+    "model": {
+      "name": "BAAI/bge-base-en-v1.5",
+      "provider": "bge",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+    },
+    "process_peak_rss_bytes": 869060608,
+    "sentence_transformers": "5.7.0",
+    "state": "completed",
+    "status": "measured",
+    "supported": true,
+    "synthetic_boundaries": [
+      "corpus",
+      "policy and data fence",
+      "source reader"
+    ],
+    "token_and_call_ledger": {
+      "context_bytes": 175,
+      "cpu_ms": 4,
+      "evidence_bytes": 219,
+      "evidence_items": 1,
+      "inferences": 2,
+      "input_tokens": 34,
+      "output_tokens": 0,
+      "retrievals": 1
+    },
+    "torch": "2.14.0",
+    "torch_cuda_in_use": false,
+    "transformers": "5.17.0",
+    "weights_bytes": 437955512,
+    "workflow_wall_ns": 324716700
+  },
+  "platform": "Windows",
+  "python": "3.12.14",
+  "revocation_outcomes": [
+    {
+      "case": "both-authorized",
+      "failure": null,
+      "matched": true,
+      "release": "internal_only",
+      "state": "completed",
+      "visible_witnesses": 2
+    },
+    {
+      "case": "one-revoked",
+      "failure": null,
+      "matched": true,
+      "release": "internal_only",
+      "state": "completed",
+      "visible_witnesses": 1
+    },
+    {
+      "case": "both-revoked",
+      "failure": null,
+      "matched": true,
+      "release": "internal_only",
+      "state": "completed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "no-witness-control",
+      "failure": null,
+      "matched": true,
+      "release": "internal_only",
+      "state": "completed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "unknown-coverage",
+      "failure": "insufficient_evidence",
+      "matched": true,
+      "release": "withheld",
+      "state": "abstained",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "policy-outage",
+      "failure": "policy_unavailable",
+      "matched": true,
+      "release": "withheld",
+      "state": "failed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "before-invocation",
+      "failure": "policy_epoch_mismatch",
+      "matched": true,
+      "release": "withheld",
+      "state": "failed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "during-inference",
+      "failure": "policy_epoch_mismatch",
+      "matched": true,
+      "release": "withheld",
+      "state": "failed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "before-release",
+      "failure": "policy_epoch_mismatch",
+      "matched": true,
+      "release": "withheld",
+      "state": "failed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "repeated-policy-change",
+      "failure": "policy_epoch_mismatch",
+      "matched": true,
+      "release": "withheld",
+      "state": "failed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "before-release-data",
+      "failure": "dispatch_denied",
+      "matched": true,
+      "release": "withheld",
+      "state": "failed",
+      "visible_witnesses": 0
+    },
+    {
+      "case": "data-rebound",
+      "failure": null,
+      "matched": true,
+      "release": "internal_only",
+      "state": "completed",
+      "visible_witnesses": 1
+    }
+  ],
+  "semantics": "Prior provisional fixture labels plus declared cross-component outcomes",
+  "source_sha256": {
+    "tide-research/benchmarks/integration/__init__.py": "844d78f652bb668dc789fe386d2d0c55aa788c9298cc01cf839defe4cfd2c14b",
+    "tide-research/benchmarks/integration/__main__.py": "0e427a673c221d91a28508a3211f92e961c42076d5cf53a873dc87fc2f96237c",
+    "tide-research/benchmarks/integration/fixtures_v1.py": "fff163375e0af12e78b163cacdbf692f9809ce1b7cf0e250efcdf709d3c928f3",
+    "tide-research/benchmarks/integration/local.py": "79ff95e163bbceaa4aaa4031699106b1284800f24f892034d642f3572006d561",
+    "tide-research/benchmarks/integration/model_fixture.py": "93b0ad4c932eb6d0968d3c385ceb6d2da1adeb66f63e1066247f0e19bb4549bb",
+    "tide-research/intelligence/__init__.py": "2c4aded22c702bcc47a43066dbe54e52eab2f4e92d5e487c856b7d5b4e883717",
+    "tide-research/intelligence/entry.py": "30046dec649cf294a266bbc36318edb907b8c0b7880153fe984db65a292bbe02",
+    "tide-research/intelligence/inference.py": "376458a0742c7d9bb7bc2c6846b60a9d84951983d91c7a6fea2df29cc639ec23"
+  },
+  "team_mode": {
+    "missing": [
+      "certified_store",
+      "pinned_policy_and_dispatch",
+      "independent_oracle",
+      "authorized_multimodal_reader"
+    ],
+    "state": "blocked"
+  },
+  "terminals": {
+    "abstained": 7,
+    "budget_exhausted": 1,
+    "cancelled": 1,
+    "completed": 15,
+    "failed": 3,
+    "partial": 1
+  },
+  "version": "aekos-integration-v1"
+}
