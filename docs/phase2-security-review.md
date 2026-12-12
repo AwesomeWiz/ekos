@@ -59,3 +59,18 @@ Keycloak can provide OIDC discovery, code exchange and realm signing keys. A pro
 ## Message draft for Alen
 
 I reviewed r2 against TIDE v1.0 and the standalone evaluator. I support tenant-scoped principals, deny precedence and current-policy checks for historical reads. For O-3 and O-23, I propose explicit resource bindings for each fact and source version, with source ACL coverage tracked per connector. For O-13 and O-21, Arnold should own the transaction and A3 should seal against the same policy and data view. Could we agree on the coverage-loss and restore semantics with Arnold, and compare your independent oracle on revoke, hidden-intermediate and exact-empty cases before wiring private source data into the application?
+
+## Existing-work audit at 69716da
+
+| Responsibility and requirement | Implementation and baseline evidence | Initial assessment and action |
+| --- | --- | --- |
+| Current tenant resource ACL, deny precedence, direct and role grants | tide/policy.py TenantPolicy.allows and tests/test_secure_resolver.py under tide-research | COMPLETE AND VERIFIED for the explicit read-rule model. PARTIALLY COMPLETE for enterprise authorization. No certified connector membership or inherited provider ACL ingestion. Require effective resource bindings from each source. |
+| Snapshot and policy replacement, historical current-policy check | tide/resolver.py EvidenceResolver.replace_policy, replace_snapshots and resolve. Existing CAS, cache and writer tests | COMPLETE AND VERIFIED for one live authority and fixed selectors. PARTIALLY COMPLETE for R8. Supply per-request pinned ports and fence all replacements. |
+| A3 and complete witness handoff | tide/evaluator.py evaluate and tide/issue_evaluator.py preserve native witnesses; tide/security.py seal flattens citations; resolver caches public bytes | PARTIALLY COMPLETE. Supply internal native result at a defined fence. Durable guarded installation, NOW expiry and independent correctness depend on A1/A2 and store acceptance. |
+| Tool and result authorization | bedaa51 agent_runtime/runtime.py Runtime._attempt, _evidence_policy and _finish; intelligence/entry.py execute uses Ports | PARTIALLY COMPLETE. R6 checks descriptors, arguments, scope, retries and evidence. Connect Antony’s epoch and fact/provenance decisions. The final callback is internal only. |
+| Knowledge API | backend/main.py removed router at 69716da; backend/tests/test_knowledge_boundary.py expects 404; backend/api/knowledge.py still defines the unsafe handler | PARTIALLY COMPLETE. Remove dormant exposure without publishing a new endpoint. |
+| Other retrieval APIs | backend/api/search.py knowledge_scope, chat.py and graph.py read_graph. API tests exercise Phase 1 behavior | PARTIALLY COMPLETE. Connector RBAC and repository identity alone cannot certify per-object rights. Need provider ACL sync, tenant-qualified graph identities and certified vector candidates for private data. |
+| Certified store, independent oracle, multimodal provenance and AT01 | tests/at01_harness.py, four external lanes. Cached 400274f and 01c79be have no Phase 2 store/oracle | BLOCKED for live integration. Exercise available fixtures separately. |
+| Architecture decisions and handoffs | Alen r2 at 01c79be, existing review above, R8 at bedaa51 | PARTIALLY COMPLETE. Review individual items and distinguish proposals from shared decisions. |
+
+Paths beginning with tide/ and tests/ in this matrix are relative to tide-research/. The baseline research suite passed 115 tests and skipped the four external AT01 lanes. R8 describes an older inventory of Antony’s work. Commit 69716da supersedes that inventory for the local policy and resolver.
