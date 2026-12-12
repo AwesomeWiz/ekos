@@ -1,0 +1,835 @@
+{
+  "fixture_version": 1,
+  "corpora": {
+    "membership-replay": {
+      "fixture_version": 1,
+      "tenant": "synthetic:at01",
+      "principal_id": "synthetic:reader",
+      "snapshot_id": "at01:membership",
+      "committed_epoch": 6,
+      "queries": {
+        "open_high_priority": {"template":"open_high_priority","template_version":1,"params":{"project_id":"jira:at01:project:p"}},
+        "count_open_high_priority": {
+          "template": "count_open_high_priority",
+          "template_version": 1,
+          "params": {"project_id":"jira:at01:project:p"}
+        }
+      },
+      "mapping_revisions": {"synthetic:jira-at01@1":{"status":{"open":"OPEN"},"priority":{"p1":"HIGH","p3":"LOW"}}},
+      "policies": {
+        "10": {
+          "read_grants": [
+            "acl:i1",
+            "acl:i2",
+            "acl:i3",
+            "acl:i4",
+            "source-acl:i1:1",
+            "source-acl:i1:2",
+            "source-acl:i1:3",
+            "source-acl:i2:1",
+            "source-acl:i3:1",
+            "source-acl:i3:2",
+            "source-acl:i4:1"
+          ],
+          "read_denies": []
+        },
+        "11": {
+          "read_grants": [
+            "acl:i1",
+            "acl:i2",
+            "acl:i3",
+            "acl:i4",
+            "source-acl:i1:1",
+            "source-acl:i1:2",
+            "source-acl:i1:3",
+            "source-acl:i2:1",
+            "source-acl:i3:1",
+            "source-acl:i3:2",
+            "source-acl:i4:1"
+          ],
+          "read_denies": ["acl:i1"]
+        },
+        "12": {
+          "read_grants": [
+            "acl:i1",
+            "acl:i2",
+            "acl:i3",
+            "acl:i4",
+            "source-acl:i1:1",
+            "source-acl:i1:2",
+            "source-acl:i1:3",
+            "source-acl:i2:1",
+            "source-acl:i3:1",
+            "source-acl:i3:2",
+            "source-acl:i4:1"
+          ],
+          "read_denies": []
+        }
+      },
+      "facts": [
+        {
+          "tenant": "synthetic:at01",
+          "relation": "issue",
+          "fact_id": "i1",
+          "version": "1",
+          "fields": {
+            "issue_id": "jira:at01:issue:i1",
+            "project_id": "jira:at01:project:p",
+            "record_kind": "ISSUE",
+            "status": {"state":"known","raw":"open","value":"OPEN"},
+            "priority": {"state":"known","raw":"p1","value":"HIGH"},
+            "mapping_revision": "synthetic:jira-at01@1"
+          },
+          "time_basis": "effective",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_to": null,
+          "tx_from": 1,
+          "tx_to": null,
+          "resource_id": "acl:i1",
+          "source": {"source_id":"source:i1","version":"1","resource_id":"source-acl:i1:1"}
+        },
+        {
+          "tenant": "synthetic:at01",
+          "relation": "issue",
+          "fact_id": "i2",
+          "version": "1",
+          "fields": {
+            "issue_id": "jira:at01:issue:i2",
+            "project_id": "jira:at01:project:p",
+            "record_kind": "ISSUE",
+            "status": {"state":"known","raw":"open","value":"OPEN"},
+            "priority": {"state":"known","raw":"p1","value":"HIGH"},
+            "mapping_revision": "synthetic:jira-at01@1"
+          },
+          "time_basis": "effective",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_to": null,
+          "tx_from": 1,
+          "tx_to": null,
+          "resource_id": "acl:i2",
+          "source": {"source_id":"source:i2","version":"1","resource_id":"source-acl:i2:1"}
+        }
+      ],
+      "events": [
+        {
+          "epoch": 2,
+          "kind": "insert",
+          "version_images": [
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i3",
+              "version": "1",
+              "fields": {
+                "issue_id": "jira:at01:issue:i3",
+                "project_id": "jira:at01:project:p",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p1","value":"HIGH"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 2,
+              "tx_to": null,
+              "resource_id": "acl:i3",
+              "source": {"source_id":"source:i3","version":"1","resource_id":"source-acl:i3:1"}
+            }
+          ]
+        },
+        {
+          "epoch": 3,
+          "kind": "move",
+          "version_images": [
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i3",
+              "version": "1",
+              "fields": {
+                "issue_id": "jira:at01:issue:i3",
+                "project_id": "jira:at01:project:p",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p1","value":"HIGH"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 2,
+              "tx_to": 3,
+              "resource_id": "acl:i3",
+              "source": {"source_id":"source:i3","version":"1","resource_id":"source-acl:i3:1"}
+            },
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i3",
+              "version": "2",
+              "fields": {
+                "issue_id": "jira:at01:issue:i3",
+                "project_id": "jira:at01:project:q",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p1","value":"HIGH"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 3,
+              "tx_to": null,
+              "resource_id": "acl:i3",
+              "source": {"source_id":"source:i3","version":"2","resource_id":"source-acl:i3:2"}
+            }
+          ]
+        },
+        {
+          "epoch": 4,
+          "kind": "delete",
+          "version_images": [
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i2",
+              "version": "1",
+              "fields": {
+                "issue_id": "jira:at01:issue:i2",
+                "project_id": "jira:at01:project:p",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p1","value":"HIGH"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 1,
+              "tx_to": 4,
+              "resource_id": "acl:i2",
+              "source": {"source_id":"source:i2","version":"1","resource_id":"source-acl:i2:1"}
+            }
+          ]
+        },
+        {
+          "epoch": 5,
+          "kind": "retroactive_correction",
+          "version_images": [
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i1",
+              "version": "1",
+              "fields": {
+                "issue_id": "jira:at01:issue:i1",
+                "project_id": "jira:at01:project:p",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p1","value":"HIGH"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 1,
+              "tx_to": 5,
+              "resource_id": "acl:i1",
+              "source": {"source_id":"source:i1","version":"1","resource_id":"source-acl:i1:1"}
+            },
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i1",
+              "version": "2",
+              "fields": {
+                "issue_id": "jira:at01:issue:i1",
+                "project_id": "jira:at01:project:p",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p1","value":"HIGH"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_to": "2026-01-12T00:00:00Z",
+              "tx_from": 5,
+              "tx_to": null,
+              "resource_id": "acl:i1",
+              "source": {"source_id":"source:i1","version":"2","resource_id":"source-acl:i1:2"}
+            },
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i1",
+              "version": "3",
+              "fields": {
+                "issue_id": "jira:at01:issue:i1",
+                "project_id": "jira:at01:project:p",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p3","value":"LOW"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-12T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 5,
+              "tx_to": null,
+              "resource_id": "acl:i1",
+              "source": {"source_id":"source:i1","version":"3","resource_id":"source-acl:i1:3"}
+            }
+          ]
+        },
+        {
+          "epoch": 6,
+          "kind": "future_effective_insert",
+          "version_images": [
+            {
+              "tenant": "synthetic:at01",
+              "relation": "issue",
+              "fact_id": "i4",
+              "version": "1",
+              "fields": {
+                "issue_id": "jira:at01:issue:i4",
+                "project_id": "jira:at01:project:p",
+                "record_kind": "ISSUE",
+                "status": {"state":"known","raw":"open","value":"OPEN"},
+                "priority": {"state":"known","raw":"p1","value":"HIGH"},
+                "mapping_revision": "synthetic:jira-at01@1"
+              },
+              "time_basis": "effective",
+              "valid_from": "2026-01-16T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 6,
+              "tx_to": null,
+              "resource_id": "acl:i4",
+              "source": {"source_id":"source:i4","version":"1","resource_id":"source-acl:i4:1"}
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "initial-two",
+          "committed_epoch": 1,
+          "known_epoch": 1,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i2",
+                  "witnesses": [[["synthetic:at01","i2","1","source:i2","1"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 2,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i2",
+                  "witnesses": [[["synthetic:at01","i2","1","source:i2","1"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "certified-empty-destination",
+          "committed_epoch": 2,
+          "known_epoch": 2,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:q"},
+          "expected": {
+            "open_high_priority": {"status":"exact","rows":[]},
+            "count_open_high_priority": {"status":"exact","visible_count":0,"evidence":[]}
+          }
+        },
+        {
+          "id": "new-match",
+          "committed_epoch": 2,
+          "known_epoch": 2,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i2",
+                  "witnesses": [[["synthetic:at01","i2","1","source:i2","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i3",
+                  "witnesses": [[["synthetic:at01","i3","1","source:i3","1"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 3,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i2",
+                  "witnesses": [[["synthetic:at01","i2","1","source:i2","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i3",
+                  "witnesses": [[["synthetic:at01","i3","1","source:i3","1"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "move-removes-from-source",
+          "committed_epoch": 3,
+          "known_epoch": 3,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i2",
+                  "witnesses": [[["synthetic:at01","i2","1","source:i2","1"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 2,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                },
+                {
+                  "issue_id": "jira:at01:issue:i2",
+                  "witnesses": [[["synthetic:at01","i2","1","source:i2","1"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "move-fills-empty-destination",
+          "committed_epoch": 3,
+          "known_epoch": 3,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:q"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i3",
+                  "witnesses": [[["synthetic:at01","i3","2","source:i3","2"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 1,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i3",
+                  "witnesses": [[["synthetic:at01","i3","2","source:i3","2"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "delete-removes-issue",
+          "committed_epoch": 4,
+          "known_epoch": 4,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 1,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "revoke-after-delete",
+          "committed_epoch": 4,
+          "known_epoch": 4,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 11,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {"status":"exact","rows":[]},
+            "count_open_high_priority": {"status":"exact","visible_count":0,"evidence":[]}
+          }
+        },
+        {
+          "id": "grant-restores-visible-membership",
+          "committed_epoch": 4,
+          "known_epoch": 4,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 12,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 1,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "correction-retains-earlier-interval",
+          "committed_epoch": 5,
+          "known_epoch": 5,
+          "valid_at": "2026-01-11T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","2","source:i1","2"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 1,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","2","source:i1","2"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "correction-visible-at-current-epoch",
+          "committed_epoch": 5,
+          "known_epoch": 5,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {"status":"exact","rows":[]},
+            "count_open_high_priority": {"status":"exact","visible_count":0,"evidence":[]}
+          }
+        },
+        {
+          "id": "old-known-epoch-ignores-correction",
+          "committed_epoch": 5,
+          "known_epoch": 4,
+          "valid_at": "2026-01-13T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 1,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i1",
+                  "witnesses": [[["synthetic:at01","i1","1","source:i1","1"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "before-future-boundary",
+          "committed_epoch": 6,
+          "known_epoch": 6,
+          "valid_at": "2026-01-15T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {"status":"exact","rows":[]},
+            "count_open_high_priority": {"status":"exact","visible_count":0,"evidence":[]}
+          }
+        },
+        {
+          "id": "at-future-boundary",
+          "committed_epoch": 6,
+          "known_epoch": 6,
+          "valid_at": "2026-01-16T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:p"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i4",
+                  "witnesses": [[["synthetic:at01","i4","1","source:i4","1"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 1,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i4",
+                  "witnesses": [[["synthetic:at01","i4","1","source:i4","1"]]]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "unrelated-destination-membership-preserved",
+          "committed_epoch": 6,
+          "known_epoch": 6,
+          "valid_at": "2026-01-16T00:00:00Z",
+          "policy_epoch": 10,
+          "params": {"project_id":"jira:at01:project:q"},
+          "expected": {
+            "open_high_priority": {
+              "status": "exact",
+              "rows": [
+                {
+                  "issue_id": "jira:at01:issue:i3",
+                  "witnesses": [[["synthetic:at01","i3","2","source:i3","2"]]]
+                }
+              ]
+            },
+            "count_open_high_priority": {
+              "status": "exact",
+              "visible_count": 1,
+              "evidence": [
+                {
+                  "issue_id": "jira:at01:issue:i3",
+                  "witnesses": [[["synthetic:at01","i3","2","source:i3","2"]]]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "join-replay": {
+      "fixture_version": 1,
+      "tenant": "synthetic:at01",
+      "principal_id": "synthetic:reader",
+      "snapshot_id": "at01:join",
+      "committed_epoch": 2,
+      "queries": {
+        "issue_resolvers": {"template":"issue_resolvers","template_version":1,"params":{"issue_id":"jira:at01:issue:r1"}}
+      },
+      "policies": {
+        "10": {
+          "read_grants": [
+            "acl:author-r1",
+            "acl:commit-r1",
+            "acl:link-r1",
+            "acl:r1",
+            "source-acl:author-r1:1",
+            "source-acl:commit-r1:1",
+            "source-acl:link-r1:1",
+            "source-acl:r1:1"
+          ],
+          "read_denies": []
+        },
+        "11": {
+          "read_grants": [
+            "acl:author-r1",
+            "acl:commit-r1",
+            "acl:link-r1",
+            "acl:r1",
+            "source-acl:author-r1:1",
+            "source-acl:commit-r1:1",
+            "source-acl:link-r1:1",
+            "source-acl:r1:1"
+          ],
+          "read_denies": ["source-acl:author-r1:1"]
+        }
+      },
+      "facts": [
+        {
+          "tenant": "synthetic:at01",
+          "relation": "issue",
+          "fact_id": "r1",
+          "version": "1",
+          "fields": {"issue_id":"jira:at01:issue:r1","record_kind":"ISSUE"},
+          "time_basis": "effective",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_to": null,
+          "tx_from": 1,
+          "tx_to": null,
+          "resource_id": "acl:r1",
+          "source": {"source_id":"source:r1","version":"1","resource_id":"source-acl:r1:1"}
+        },
+        {
+          "tenant": "synthetic:at01",
+          "relation": "resolves",
+          "fact_id": "link-r1",
+          "version": "1",
+          "fields": {"issue_id":"jira:at01:issue:r1","commit_id":"github:at01:commit:32:aaaa"},
+          "time_basis": "effective",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_to": null,
+          "tx_from": 1,
+          "tx_to": null,
+          "resource_id": "acl:link-r1",
+          "source": {"source_id":"source:link-r1","version":"1","resource_id":"source-acl:link-r1:1"}
+        },
+        {
+          "tenant": "synthetic:at01",
+          "relation": "commit_with_author",
+          "fact_id": "commit-r1",
+          "version": "1",
+          "fields": {"commit_id":"github:at01:commit:32:aaaa","author_id":"github:at01:account:12"},
+          "time_basis": "effective",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_to": null,
+          "tx_from": 1,
+          "tx_to": null,
+          "resource_id": "acl:commit-r1",
+          "source": {"source_id":"source:commit-r1","version":"1","resource_id":"source-acl:commit-r1:1"}
+        }
+      ],
+      "events": [
+        {
+          "epoch": 2,
+          "kind": "join_intermediate_insert",
+          "version_images": [
+            {
+              "tenant": "synthetic:at01",
+              "relation": "author",
+              "fact_id": "author-r1",
+              "version": "1",
+              "fields": {"author_id":"github:at01:account:12"},
+              "time_basis": "effective",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_to": null,
+              "tx_from": 2,
+              "tx_to": null,
+              "resource_id": "acl:author-r1",
+              "source": {"source_id":"source:author-r1","version":"1","resource_id":"source-acl:author-r1:1"}
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "certified-missing-author",
+          "committed_epoch": 1,
+          "known_epoch": 1,
+          "valid_at": "2026-01-10T00:00:00Z",
+          "policy_epoch": 10,
+          "expected": {"issue_resolvers":{"status":"exact","rows":[]}}
+        },
+        {
+          "id": "inserted-author-completes-join",
+          "committed_epoch": 2,
+          "known_epoch": 2,
+          "valid_at": "2026-01-10T00:00:00Z",
+          "policy_epoch": 10,
+          "expected": {
+            "issue_resolvers": {
+              "status": "exact",
+              "rows": [
+                {
+                  "commit_id": "github:at01:commit:32:aaaa",
+                  "author_id": "github:at01:account:12",
+                  "witnesses": [
+                    [
+                      ["synthetic:at01","r1","1","source:r1","1"],
+                      ["synthetic:at01","link-r1","1","source:link-r1","1"],
+                      ["synthetic:at01","commit-r1","1","source:commit-r1","1"],
+                      ["synthetic:at01","author-r1","1","source:author-r1","1"]
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "revoked-author-provenance-breaks-join",
+          "committed_epoch": 2,
+          "known_epoch": 2,
+          "valid_at": "2026-01-10T00:00:00Z",
+          "policy_epoch": 11,
+          "expected": {"issue_resolvers":{"status":"exact","rows":[]}}
+        }
+      ]
+    }
+  }
+}

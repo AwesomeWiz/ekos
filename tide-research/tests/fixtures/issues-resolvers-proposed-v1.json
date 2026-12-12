@@ -1,0 +1,937 @@
+{
+  "fixture_version": 1,
+  "approval_status": "proposed",
+  "tenant": "synthetic:alpha",
+  "principal_id": "synthetic:reader",
+  "snapshot_id": "synthetic:issues-resolvers@6",
+  "committed_epoch": 6,
+  "decision_ids": ["M1.3-01","M1.3-04","M1.3-05","M1.3-06","M1.3-07","M1.3-08"],
+  "event_admission_examples": [
+    {
+      "id": "mention",
+      "event": {
+        "source_system": "github",
+        "kind": "referenced",
+        "issue_id": "jira:demo:issue:manual",
+        "commit_id": "github:demo:commit:41:aaaa"
+      },
+      "expected": "association_only"
+    },
+    {
+      "id": "associated_commit",
+      "event": {
+        "source_system": "jira",
+        "kind": "development_link",
+        "issue_id": "jira:demo:issue:manual",
+        "commit_id": "github:demo:commit:41:aaaa"
+      },
+      "expected": "association_only"
+    },
+    {
+      "id": "provider_attributed_commit_close",
+      "event": {
+        "source_system": "github",
+        "kind": "closed",
+        "issue_id": "github:demo:issue:99",
+        "commit_id": "github:demo:commit:41:cccc",
+        "provenance_verified": true
+      },
+      "expected": "resolves"
+    },
+    {
+      "id": "approved_workflow_commit_attribution",
+      "event": {
+        "source_system": "jira",
+        "kind": "attested_resolution",
+        "issue_id": "jira:demo:issue:30042",
+        "commit_id": "github:demo:commit:41:aaaa",
+        "provenance_verified": true
+      },
+      "expected": "resolves"
+    },
+    {
+      "id": "pr_closes_issue_without_commit_attribution",
+      "event": {
+        "source_system": "github",
+        "kind": "closed_by_pr",
+        "issue_id": "jira:demo:issue:manual",
+        "pull_request_id": "github:demo:pull_request:123"
+      },
+      "expected": "pr_closure_only"
+    },
+    {
+      "id": "manual_close",
+      "event": {"source_system":"jira","kind":"closed","issue_id":"jira:demo:issue:manual"},
+      "expected": "state_only"
+    },
+    {
+      "id": "reopen",
+      "event": {"source_system":"jira","kind":"reopened","issue_id":"jira:demo:issue:30042"},
+      "expected": "end_active_resolution_episode"
+    }
+  ],
+  "queries": {
+    "issue_resolvers": {"template":"issue_resolvers","template_version":1,"params":{"issue_id":"jira:demo:issue:30042"}}
+  },
+  "facts": [
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "root-a",
+      "version": "1",
+      "relation": "issue",
+      "fields": {"issue_id":"jira:demo:issue:30042","record_kind":"ISSUE"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:root-a",
+      "source": {
+        "source_id": "synthetic:source:root-a",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:root-a:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "root-b",
+      "version": "1",
+      "relation": "issue",
+      "fields": {"issue_id":"github:demo:issue:99","record_kind":"ISSUE"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:root-b",
+      "source": {
+        "source_id": "synthetic:source:root-b",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:root-b:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "root-c",
+      "version": "1",
+      "relation": "issue",
+      "fields": {"issue_id":"jira:demo:issue:manual","record_kind":"ISSUE"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:root-c",
+      "source": {
+        "source_id": "synthetic:source:root-c",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:root-c:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "link-a",
+      "version": "1",
+      "relation": "resolves",
+      "fields": {"issue_id":"jira:demo:issue:30042","commit_id":"github:demo:commit:41:aaaa"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-10T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 4,
+      "tx_to": 6,
+      "resource_id": "synthetic:alpha:fact:link-a",
+      "source": {
+        "source_id": "synthetic:source:link-a",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:link-a:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "link-a",
+      "version": "2",
+      "relation": "resolves",
+      "fields": {"issue_id":"jira:demo:issue:30042","commit_id":"github:demo:commit:41:aaaa"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-10T00:00:00Z",
+      "valid_to": "2026-01-20T00:00:00Z",
+      "tx_from": 6,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:link-a",
+      "source": {
+        "source_id": "synthetic:source:link-a",
+        "version": "2",
+        "resource_id": "synthetic:alpha:source:link-a:2"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "link-b",
+      "version": "1",
+      "relation": "resolves",
+      "fields": {"issue_id":"jira:demo:issue:30042","commit_id":"github:demo:commit:41:aaaa"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-10T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 4,
+      "tx_to": 6,
+      "resource_id": "synthetic:alpha:fact:link-b",
+      "source": {
+        "source_id": "synthetic:source:link-b",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:link-b:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "link-b",
+      "version": "2",
+      "relation": "resolves",
+      "fields": {"issue_id":"jira:demo:issue:30042","commit_id":"github:demo:commit:41:aaaa"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-10T00:00:00Z",
+      "valid_to": "2026-01-20T00:00:00Z",
+      "tx_from": 6,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:link-b",
+      "source": {
+        "source_id": "synthetic:source:link-b",
+        "version": "2",
+        "resource_id": "synthetic:alpha:source:link-b:2"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "link-c",
+      "version": "1",
+      "relation": "resolves",
+      "fields": {"issue_id":"jira:demo:issue:30042","commit_id":"github:demo:commit:41:bbbb"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-12T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 5,
+      "tx_to": 6,
+      "resource_id": "synthetic:alpha:fact:link-c",
+      "source": {
+        "source_id": "synthetic:source:link-c",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:link-c:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "link-c",
+      "version": "2",
+      "relation": "resolves",
+      "fields": {"issue_id":"jira:demo:issue:30042","commit_id":"github:demo:commit:41:bbbb"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-12T00:00:00Z",
+      "valid_to": "2026-01-20T00:00:00Z",
+      "tx_from": 6,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:link-c",
+      "source": {
+        "source_id": "synthetic:source:link-c",
+        "version": "2",
+        "resource_id": "synthetic:alpha:source:link-c:2"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "link-other",
+      "version": "1",
+      "relation": "resolves",
+      "fields": {"issue_id":"github:demo:issue:99","commit_id":"github:demo:commit:41:cccc"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-10T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 2,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:link-other",
+      "source": {
+        "source_id": "synthetic:source:link-other",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:link-other:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "commit-a",
+      "version": "1",
+      "relation": "commit_with_author",
+      "fields": {"commit_id":"github:demo:commit:41:aaaa","author_id":"github:demo:account:601"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:commit-a",
+      "source": {
+        "source_id": "synthetic:source:commit-a",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:commit-a:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "commit-b",
+      "version": "1",
+      "relation": "commit_with_author",
+      "fields": {"commit_id":"github:demo:commit:41:bbbb","author_id":"github:demo:account:602"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:commit-b",
+      "source": {
+        "source_id": "synthetic:source:commit-b",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:commit-b:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "commit-c",
+      "version": "1",
+      "relation": "commit_with_author",
+      "fields": {"commit_id":"github:demo:commit:41:cccc","author_id":"github:demo:account:603"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:commit-c",
+      "source": {
+        "source_id": "synthetic:source:commit-c",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:commit-c:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "author-a",
+      "version": "1",
+      "relation": "author",
+      "fields": {"author_id":"github:demo:account:601"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:author-a",
+      "source": {
+        "source_id": "synthetic:source:author-a",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:author-a:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "author-b",
+      "version": "1",
+      "relation": "author",
+      "fields": {"author_id":"github:demo:account:602"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:author-b",
+      "source": {
+        "source_id": "synthetic:source:author-b",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:author-b:1"
+      }
+    },
+    {
+      "tenant": "synthetic:alpha",
+      "fact_id": "author-c",
+      "version": "1",
+      "relation": "author",
+      "fields": {"author_id":"github:demo:account:603"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-15T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:alpha:fact:author-c",
+      "source": {
+        "source_id": "synthetic:source:author-c",
+        "version": "1",
+        "resource_id": "synthetic:alpha:source:author-c:1"
+      }
+    },
+    {
+      "tenant": "synthetic:beta",
+      "fact_id": "author-c",
+      "version": "1",
+      "relation": "author",
+      "fields": {"author_id":"github:demo:account:603"},
+      "time_basis": "effective",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "tx_from": 1,
+      "tx_to": null,
+      "resource_id": "synthetic:beta:fact:author-c",
+      "source": {
+        "source_id": "synthetic:source:author-c",
+        "version": "1",
+        "resource_id": "synthetic:beta:source:author-c:1"
+      }
+    }
+  ],
+  "policies": {
+    "10": {
+      "read_grants": [
+        "synthetic:alpha:fact:author-a",
+        "synthetic:alpha:fact:author-b",
+        "synthetic:alpha:fact:author-c",
+        "synthetic:alpha:fact:commit-a",
+        "synthetic:alpha:fact:commit-b",
+        "synthetic:alpha:fact:commit-c",
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:fact:link-b",
+        "synthetic:alpha:fact:link-c",
+        "synthetic:alpha:fact:link-other",
+        "synthetic:alpha:fact:root-a",
+        "synthetic:alpha:fact:root-b",
+        "synthetic:alpha:fact:root-c",
+        "synthetic:alpha:source:author-a:1",
+        "synthetic:alpha:source:author-b:1",
+        "synthetic:alpha:source:author-c:1",
+        "synthetic:alpha:source:commit-a:1",
+        "synthetic:alpha:source:commit-b:1",
+        "synthetic:alpha:source:commit-c:1",
+        "synthetic:alpha:source:link-a:1",
+        "synthetic:alpha:source:link-a:2",
+        "synthetic:alpha:source:link-b:1",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:link-c:1",
+        "synthetic:alpha:source:link-c:2",
+        "synthetic:alpha:source:link-other:1",
+        "synthetic:alpha:source:root-a:1",
+        "synthetic:alpha:source:root-b:1",
+        "synthetic:alpha:source:root-c:1"
+      ],
+      "read_denies": []
+    },
+    "11": {
+      "read_grants": [
+        "synthetic:alpha:fact:author-a",
+        "synthetic:alpha:fact:author-b",
+        "synthetic:alpha:fact:author-c",
+        "synthetic:alpha:fact:commit-a",
+        "synthetic:alpha:fact:commit-b",
+        "synthetic:alpha:fact:commit-c",
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:fact:link-b",
+        "synthetic:alpha:fact:link-c",
+        "synthetic:alpha:fact:link-other",
+        "synthetic:alpha:fact:root-a",
+        "synthetic:alpha:fact:root-b",
+        "synthetic:alpha:fact:root-c",
+        "synthetic:alpha:source:author-a:1",
+        "synthetic:alpha:source:author-b:1",
+        "synthetic:alpha:source:author-c:1",
+        "synthetic:alpha:source:commit-a:1",
+        "synthetic:alpha:source:commit-b:1",
+        "synthetic:alpha:source:commit-c:1",
+        "synthetic:alpha:source:link-a:1",
+        "synthetic:alpha:source:link-a:2",
+        "synthetic:alpha:source:link-b:1",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:link-c:1",
+        "synthetic:alpha:source:link-c:2",
+        "synthetic:alpha:source:link-other:1",
+        "synthetic:alpha:source:root-a:1",
+        "synthetic:alpha:source:root-b:1",
+        "synthetic:alpha:source:root-c:1"
+      ],
+      "read_denies": ["synthetic:alpha:source:link-a:2"]
+    },
+    "12": {
+      "read_grants": [
+        "synthetic:alpha:fact:author-a",
+        "synthetic:alpha:fact:author-b",
+        "synthetic:alpha:fact:author-c",
+        "synthetic:alpha:fact:commit-a",
+        "synthetic:alpha:fact:commit-b",
+        "synthetic:alpha:fact:commit-c",
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:fact:link-b",
+        "synthetic:alpha:fact:link-c",
+        "synthetic:alpha:fact:link-other",
+        "synthetic:alpha:fact:root-a",
+        "synthetic:alpha:fact:root-b",
+        "synthetic:alpha:fact:root-c",
+        "synthetic:alpha:source:author-a:1",
+        "synthetic:alpha:source:author-b:1",
+        "synthetic:alpha:source:author-c:1",
+        "synthetic:alpha:source:commit-a:1",
+        "synthetic:alpha:source:commit-b:1",
+        "synthetic:alpha:source:commit-c:1",
+        "synthetic:alpha:source:link-a:1",
+        "synthetic:alpha:source:link-a:2",
+        "synthetic:alpha:source:link-b:1",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:link-c:1",
+        "synthetic:alpha:source:link-c:2",
+        "synthetic:alpha:source:link-other:1",
+        "synthetic:alpha:source:root-a:1",
+        "synthetic:alpha:source:root-b:1",
+        "synthetic:alpha:source:root-c:1"
+      ],
+      "read_denies": ["synthetic:alpha:fact:root-a"]
+    },
+    "13": {
+      "read_grants": [
+        "synthetic:alpha:fact:author-a",
+        "synthetic:alpha:fact:author-b",
+        "synthetic:alpha:fact:author-c",
+        "synthetic:alpha:fact:commit-a",
+        "synthetic:alpha:fact:commit-b",
+        "synthetic:alpha:fact:commit-c",
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:fact:link-b",
+        "synthetic:alpha:fact:link-c",
+        "synthetic:alpha:fact:link-other",
+        "synthetic:alpha:fact:root-a",
+        "synthetic:alpha:fact:root-b",
+        "synthetic:alpha:fact:root-c",
+        "synthetic:alpha:source:author-a:1",
+        "synthetic:alpha:source:author-b:1",
+        "synthetic:alpha:source:author-c:1",
+        "synthetic:alpha:source:commit-a:1",
+        "synthetic:alpha:source:commit-b:1",
+        "synthetic:alpha:source:commit-c:1",
+        "synthetic:alpha:source:link-a:1",
+        "synthetic:alpha:source:link-a:2",
+        "synthetic:alpha:source:link-b:1",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:link-c:1",
+        "synthetic:alpha:source:link-c:2",
+        "synthetic:alpha:source:link-other:1",
+        "synthetic:alpha:source:root-a:1",
+        "synthetic:alpha:source:root-b:1",
+        "synthetic:alpha:source:root-c:1"
+      ],
+      "read_denies": ["synthetic:alpha:fact:commit-a"]
+    },
+    "14": {
+      "read_grants": [
+        "synthetic:alpha:fact:author-a",
+        "synthetic:alpha:fact:author-b",
+        "synthetic:alpha:fact:author-c",
+        "synthetic:alpha:fact:commit-a",
+        "synthetic:alpha:fact:commit-b",
+        "synthetic:alpha:fact:commit-c",
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:fact:link-b",
+        "synthetic:alpha:fact:link-c",
+        "synthetic:alpha:fact:link-other",
+        "synthetic:alpha:fact:root-a",
+        "synthetic:alpha:fact:root-b",
+        "synthetic:alpha:fact:root-c",
+        "synthetic:alpha:source:author-a:1",
+        "synthetic:alpha:source:author-b:1",
+        "synthetic:alpha:source:author-c:1",
+        "synthetic:alpha:source:commit-a:1",
+        "synthetic:alpha:source:commit-b:1",
+        "synthetic:alpha:source:commit-c:1",
+        "synthetic:alpha:source:link-a:1",
+        "synthetic:alpha:source:link-a:2",
+        "synthetic:alpha:source:link-b:1",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:link-c:1",
+        "synthetic:alpha:source:link-c:2",
+        "synthetic:alpha:source:link-other:1",
+        "synthetic:alpha:source:root-a:1",
+        "synthetic:alpha:source:root-b:1",
+        "synthetic:alpha:source:root-c:1"
+      ],
+      "read_denies": ["synthetic:alpha:fact:author-b"]
+    },
+    "15": {
+      "read_grants": [
+        "synthetic:alpha:fact:author-a",
+        "synthetic:alpha:fact:author-b",
+        "synthetic:alpha:fact:author-c",
+        "synthetic:alpha:fact:commit-a",
+        "synthetic:alpha:fact:commit-b",
+        "synthetic:alpha:fact:commit-c",
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:fact:link-b",
+        "synthetic:alpha:fact:link-c",
+        "synthetic:alpha:fact:link-other",
+        "synthetic:alpha:fact:root-a",
+        "synthetic:alpha:fact:root-b",
+        "synthetic:alpha:fact:root-c",
+        "synthetic:alpha:source:author-a:1",
+        "synthetic:alpha:source:author-b:1",
+        "synthetic:alpha:source:author-c:1",
+        "synthetic:alpha:source:commit-a:1",
+        "synthetic:alpha:source:commit-b:1",
+        "synthetic:alpha:source:commit-c:1",
+        "synthetic:alpha:source:link-a:1",
+        "synthetic:alpha:source:link-a:2",
+        "synthetic:alpha:source:link-b:1",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:link-c:1",
+        "synthetic:alpha:source:link-c:2",
+        "synthetic:alpha:source:link-other:1",
+        "synthetic:alpha:source:root-a:1",
+        "synthetic:alpha:source:root-b:1",
+        "synthetic:alpha:source:root-c:1"
+      ],
+      "read_denies": [
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:author-b:1"
+      ]
+    },
+    "16": {
+      "read_grants": [
+        "synthetic:alpha:fact:author-a",
+        "synthetic:alpha:fact:author-b",
+        "synthetic:alpha:fact:author-c",
+        "synthetic:alpha:fact:commit-a",
+        "synthetic:alpha:fact:commit-b",
+        "synthetic:alpha:fact:commit-c",
+        "synthetic:alpha:fact:link-a",
+        "synthetic:alpha:fact:link-b",
+        "synthetic:alpha:fact:link-c",
+        "synthetic:alpha:fact:link-other",
+        "synthetic:alpha:fact:root-a",
+        "synthetic:alpha:fact:root-b",
+        "synthetic:alpha:fact:root-c",
+        "synthetic:alpha:source:author-a:1",
+        "synthetic:alpha:source:author-b:1",
+        "synthetic:alpha:source:author-c:1",
+        "synthetic:alpha:source:commit-a:1",
+        "synthetic:alpha:source:commit-b:1",
+        "synthetic:alpha:source:commit-c:1",
+        "synthetic:alpha:source:link-a:1",
+        "synthetic:alpha:source:link-a:2",
+        "synthetic:alpha:source:link-b:1",
+        "synthetic:alpha:source:link-b:2",
+        "synthetic:alpha:source:link-c:1",
+        "synthetic:alpha:source:link-c:2",
+        "synthetic:alpha:source:link-other:1",
+        "synthetic:alpha:source:root-a:1",
+        "synthetic:alpha:source:root-b:1",
+        "synthetic:alpha:source:root-c:1"
+      ],
+      "read_denies": ["synthetic:alpha:fact:link-a","synthetic:alpha:source:link-b:2"]
+    }
+  },
+  "cases": [
+    {
+      "id": "explicit-links-before-late-second-commit",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 4,
+      "policy_epoch": 10,
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:aaaa",
+              "author_id": "github:demo:account:601",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-a","1","synthetic:source:link-a","1"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ],
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-b","1","synthetic:source:link-b","1"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-resolving-commits-and-alternative-proofs",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 10,
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:aaaa",
+              "author_id": "github:demo:account:601",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-a","2","synthetic:source:link-a","2"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ],
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-b","2","synthetic:source:link-b","2"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ]
+              ]
+            },
+            {
+              "commit_id": "github:demo:commit:41:bbbb",
+              "author_id": "github:demo:account:602",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-c","2","synthetic:source:link-c","2"],
+                  ["synthetic:alpha","commit-b","1","synthetic:source:commit-b","1"],
+                  ["synthetic:alpha","author-b","1","synthetic:source:author-b","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "partial-source-revocation",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 11,
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:aaaa",
+              "author_id": "github:demo:account:601",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-b","2","synthetic:source:link-b","2"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ]
+              ]
+            },
+            {
+              "commit_id": "github:demo:commit:41:bbbb",
+              "author_id": "github:demo:account:602",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-c","2","synthetic:source:link-c","2"],
+                  ["synthetic:alpha","commit-b","1","synthetic:source:commit-b","1"],
+                  ["synthetic:alpha","author-b","1","synthetic:source:author-b","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "issue-anchor-denied",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 12,
+      "expected": {"issue_resolvers":{"status":"exact","rows":[]}}
+    },
+    {
+      "id": "commit-denied",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 13,
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:bbbb",
+              "author_id": "github:demo:account:602",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-c","2","synthetic:source:link-c","2"],
+                  ["synthetic:alpha","commit-b","1","synthetic:source:commit-b","1"],
+                  ["synthetic:alpha","author-b","1","synthetic:source:author-b","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "author-denied",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 14,
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:aaaa",
+              "author_id": "github:demo:account:601",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-a","2","synthetic:source:link-a","2"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ],
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-b","2","synthetic:source:link-b","2"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "all-required-paths-denied",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 15,
+      "expected": {"issue_resolvers":{"status":"exact","rows":[]}}
+    },
+    {
+      "id": "second-pair-survives-after-both-primary-links-denied",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 16,
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:bbbb",
+              "author_id": "github:demo:account:602",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-c","2","synthetic:source:link-c","2"],
+                  ["synthetic:alpha","commit-b","1","synthetic:source:commit-b","1"],
+                  ["synthetic:alpha","author-b","1","synthetic:source:author-b","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "historical-knowledge-before-reopen-commit",
+      "valid_at": "2026-01-20T00:00:00Z",
+      "known_epoch": 5,
+      "policy_epoch": 10,
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:aaaa",
+              "author_id": "github:demo:account:601",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-a","1","synthetic:source:link-a","1"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ],
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-b","1","synthetic:source:link-b","1"],
+                  ["synthetic:alpha","commit-a","1","synthetic:source:commit-a","1"],
+                  ["synthetic:alpha","author-a","1","synthetic:source:author-a","1"]
+                ]
+              ]
+            },
+            {
+              "commit_id": "github:demo:commit:41:bbbb",
+              "author_id": "github:demo:account:602",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-a","1","synthetic:source:root-a","1"],
+                  ["synthetic:alpha","link-c","1","synthetic:source:link-c","1"],
+                  ["synthetic:alpha","commit-b","1","synthetic:source:commit-b","1"],
+                  ["synthetic:alpha","author-b","1","synthetic:source:author-b","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reopen-invalidates-at-effective-boundary",
+      "valid_at": "2026-01-20T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 10,
+      "expected": {"issue_resolvers":{"status":"exact","rows":[]}}
+    },
+    {
+      "id": "same-author-id-in-other-tenant-cannot-fill-join",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 10,
+      "params": {"issue_id":"github:demo:issue:99"},
+      "expected": {"issue_resolvers":{"status":"exact","rows":[]}}
+    },
+    {
+      "id": "author-joins-at-its-effective-boundary",
+      "valid_at": "2026-01-15T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 10,
+      "params": {"issue_id":"github:demo:issue:99"},
+      "expected": {
+        "issue_resolvers": {
+          "status": "exact",
+          "rows": [
+            {
+              "commit_id": "github:demo:commit:41:cccc",
+              "author_id": "github:demo:account:603",
+              "witnesses": [
+                [
+                  ["synthetic:alpha","root-b","1","synthetic:source:root-b","1"],
+                  ["synthetic:alpha","link-other","1","synthetic:source:link-other","1"],
+                  ["synthetic:alpha","commit-c","1","synthetic:source:commit-c","1"],
+                  ["synthetic:alpha","author-c","1","synthetic:source:author-c","1"]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "required-join-coverage-unverified",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 10,
+      "params": {"issue_id":"github:demo:issue:99"},
+      "complete": false,
+      "expected": {"issue_resolvers":{"status":"insufficient_data"}}
+    },
+    {
+      "id": "manual-close-and-references-have-no-certified-commit-attribution",
+      "valid_at": "2026-01-12T00:00:00Z",
+      "known_epoch": 6,
+      "policy_epoch": 10,
+      "params": {"issue_id":"jira:demo:issue:manual"},
+      "expected": {"issue_resolvers":{"status":"exact","rows":[]}}
+    }
+  ]
+}
