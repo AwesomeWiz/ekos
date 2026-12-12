@@ -1,0 +1,515 @@
+"""SQLite research ledger and certified snapshot readers (proposal r1; contracts C-02 to C-05).
+
+Ledger invariants (each has a test in ``tests/test_ledger_store.py``):
+
+L1  Append-only history. A stored version never changes except that ``tx_to`` is closed once,
+    by a later commit. Re-delivering an identical version is a no-op; a different payload under
+    an existing key is rejected.
+L2  One effective version per logical fact at any bitemporal point (C-02). A write that would
+    create overlapping effective versions of one ``fact_id`` is rejected as a whole.
+L3  Atomic units. Versions, closures, coverage, mappings, heads and the commit record of one unit
+    commit together or not at all.
+L4  Strictly increasing global commit epochs; a unit can only commit above the current head.
+    Units are idempotent by ``unit_id`` (same payload: original epoch; different payload: rejected).
+L5  Snapshot reads. Every reader call uses one read transaction: facts, coverage, mapping, head and
+    snapshot identity come from the same committed view, even while writers commit.
+L6  Coverage is never inferred from returned facts. It is read from explicit, transaction-time
+    versioned certificates; an incomplete certificate on the key or the whole relation wins.
+L7  Restores create a new lineage, so a snapshot identity from an earlier lineage never matches.
+
+The readers return all candidate versions known at the requested epoch (and, for effective facts,
+valid at the requested instant). Candidate selection is deliberately broad: the whole relation set
+of the template, filtered only by the template's own fixed parameter where that is provably safe
+(ownership ``service_id``). Narrower partition reads wait for the approved template registry v1.
+"""
+
+import hashlib
+import json
+import sqlite3
+import uuid
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+from .issue_model import EntityId, IssuePriority, IssueQuery, IssueRelation, IssueResolversQuery, IssueStatus
+from .issue_snapshot import IssueSnapshot, WorkflowMapping
+from .model import FactReference, ServiceOwnersQuery, Snapshot, SnapshotPoint, TemporalFact, TimeBasis
+from .store_codec import canonical, decode_version, encode_version, from_us, to_us
+
+MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations" / "ledger"
+SCHEMA_VERSION = 1
+WHOLE_RELATION = "*"
+
+
+class LedgerError(Exception):
+    """Base class for ledger failures."""
+
+
+class LedgerIntegrityError(LedgerError):
+    """A write would violate a ledger invariant. Nothing was written."""
+
+
+class IdempotencyConflict(LedgerError):
+    """A unit ID was reused for a different payload. Nothing was written."""
+
+
+class LedgerUnavailable(LedgerError):
+    """The requested read cannot be certified (future epoch, ambiguous pin, corrupt metadata)."""
+
+
+@dataclass(frozen=True, slots=True)
+class CoverageClaim:
+    relation: str
+    partition_key: str  # canonical key value or WHOLE_RELATION
+    complete: bool
+    reason: str = "certified"
+    since_epoch: int | None = None  # restore only: when the certificate became known (default 0)
+
+
+@dataclass(frozen=True, slots=True)
+class CommitReceipt:
+    tenant: str
+    epoch: int
+    status: str  # 'applied' | 'duplicate'
+
+
+@dataclass(frozen=True, slots=True)
+class TenantHeads:
+    data_epoch: int
+    policy_epoch: int
+    coverage_generation: int
+    mapping_generation: int
+
+
+# --------------------------------------------------------------------------- migrations
+
+def _statements(sql: str) -> Iterator[str]:
+    buffer = ""
+    for line in sql.splitlines(keepends=True):
+        buffer += line
+        if sqlite3.complete_statement(buffer):
+            body = "\n".join(l for l in buffer.splitlines() if not l.strip().startswith("--")).strip()
+            buffer = ""
+            if body:
+                yield body
+    if any(l.strip() and not l.strip().startswith("--") for l in buffer.splitlines()):
+        raise LedgerError("Migration ends with an incomplete statement.")
+
+
+def apply_migrations(conn: sqlite3.Connection, directory: Path = MIGRATIONS) -> list[str]:
+    """Apply pending migrations in order; refuse a modified, already-applied file."""
+    conn.execute("CREATE TABLE IF NOT EXISTS schema_migrations "
+                 "(version TEXT PRIMARY KEY, checksum TEXT NOT NULL)")
+    applied = dict(conn.execute("SELECT version, checksum FROM schema_migrations").fetchall())
+    done = []
+    for path in sorted(directory.glob("*.sql")):
+        sql = path.read_text(encoding="utf-8")
+        checksum = hashlib.sha256(sql.encode("utf-8")).hexdigest()
+        if path.stem in applied:
+            if applied[path.stem] != checksum:
+                raise LedgerError(f"Migration {path.name} changed after it was applied; add a new migration.")
+            continue
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            for statement in _statements(sql):
+                conn.execute(statement)
+            conn.execute("INSERT INTO schema_migrations VALUES (?, ?)", (path.stem, checksum))
+            conn.execute("COMMIT")
+        except BaseException:
+            conn.execute("ROLLBACK")
+            raise
+        done.append(path.stem)
+    return done
+
+
+# --------------------------------------------------------------------------- read view
+
+@dataclass(frozen=True, slots=True)
+class ReadView:
+    """One committed view. Valid only inside ``Ledger.read_view``."""
+
+    conn: sqlite3.Connection
+    tenant: str
+    lineage_id: str
+    head: int
+
+    @property
+    def snapshot_id(self) -> str:
+        return f"{self.lineage_id}:{self.head}"
+
+    def versions(self, relations: Iterable[str], point: SnapshotPoint, k1: str | None = None) -> tuple[TemporalFact, ...]:
+        relations = tuple(relations)
+        valid_at = to_us(point.valid_at)
+        sql = (f"SELECT * FROM fact_versions WHERE tenant = ? AND relation IN ({','.join('?' * len(relations))}) "
+               "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
+               "AND (time_basis = 'observed' OR (valid_from <= ? AND (valid_to IS NULL OR ? < valid_to)))")
+        params = [self.tenant, *relations, point.known_epoch, point.known_epoch, valid_at, valid_at]
+        if k1 is not None:
+            sql += " AND k1 = ?"
+            params.append(k1)
+        rows = self.conn.execute(sql + " ORDER BY relation, fact_id, version", params).fetchall()
+        return tuple(decode_version(row) for row in rows)
+
+    def certified(self, relation: str, key: str, known_epoch: int) -> bool:
+        """L6: complete only if some visible certificate is complete and none is incomplete."""
+        rows = self.conn.execute(
+            "SELECT complete FROM coverage WHERE tenant = ? AND relation = ? AND partition_key IN (?, ?) "
+            "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to)",
+            (self.tenant, relation, key, WHOLE_RELATION, known_epoch, known_epoch)).fetchall()
+        return bool(rows) and all(row["complete"] == 1 for row in rows)
+
+    def mapping(self, scope: EntityId, point: SnapshotPoint) -> WorkflowMapping | None:
+        valid_at = to_us(point.valid_at)
+        rows = self.conn.execute(
+            "SELECT * FROM workflow_mappings WHERE tenant = ? AND scope = ? "
+            "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
+            "AND (valid_from IS NULL OR valid_from <= ?) AND (valid_to IS NULL OR ? < valid_to)",
+            (self.tenant, scope.token, point.known_epoch, point.known_epoch, valid_at, valid_at)).fetchall()
+        if len(rows) > 1:
+            raise LedgerUnavailable("More than one workflow mapping is active for the scope.")
+        if not rows:
+            return None
+        row = rows[0]
+        payload = json.loads(row["payload"])
+        mapping = WorkflowMapping(
+            scope, row["revision"], {k: IssueStatus(v) for k, v in payload["status"].items()},
+            {k: IssuePriority(v) for k, v in payload["priority"].items()},
+            from_us(row["valid_from"]), from_us(row["valid_to"]), row["tx_from"], row["tx_to"])
+        if mapping.identity.digest != row["digest"]:
+            raise LedgerUnavailable("Stored mapping digest does not match its manifest.")
+        return mapping
+
+
+# --------------------------------------------------------------------------- ledger
+
+class Ledger:
+    """File-backed SQLite ledger. Each unit of work uses its own connection (WAL)."""
+
+    def __init__(self, path: str | Path, *, migrations: Path = MIGRATIONS):
+        self.path = str(path)
+        if self.path == ":memory:":
+            raise ValueError("The ledger needs a file path so readers and writers get separate connections.")
+        conn = self._connect()
+        try:
+            conn.execute("PRAGMA journal_mode = WAL")
+            apply_migrations(conn, migrations)
+            conn.execute("BEGIN IMMEDIATE")
+            if conn.execute("SELECT 1 FROM ledger_meta").fetchone() is None:
+                conn.execute("INSERT INTO ledger_meta VALUES (1, ?, ?)", (uuid.uuid4().hex, SCHEMA_VERSION))
+            conn.execute("COMMIT")
+        finally:
+            conn.close()
+
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.path, isolation_level=None, timeout=10, check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA synchronous = FULL")
+        return conn
+
+    # ---------------------------------------------------------------- units of work
+
+    @contextmanager
+    def read_view(self, tenant: str) -> Iterator[ReadView]:
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN")  # deferred: the first SELECT pins the WAL snapshot for every later read
+            lineage = conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
+            head = conn.execute("SELECT COALESCE(MAX(epoch), 0) FROM commits").fetchone()[0]
+            yield ReadView(conn, tenant, lineage, head)
+            conn.execute("COMMIT")
+        finally:
+            conn.close()
+
+    @contextmanager
+    def _write(self) -> Iterator[sqlite3.Connection]:
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                yield conn
+                conn.execute("COMMIT")
+            except BaseException:
+                conn.execute("ROLLBACK")
+                raise
+        finally:
+            conn.close()
+
+    @property
+    def lineage_id(self) -> str:
+        conn = self._connect()
+        try:
+            return conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
+        finally:
+            conn.close()
+
+    def head(self) -> int:
+        conn = self._connect()
+        try:
+            return conn.execute("SELECT COALESCE(MAX(epoch), 0) FROM commits").fetchone()[0]
+        finally:
+            conn.close()
+
+    def heads(self, tenant: str) -> TenantHeads:
+        conn = self._connect()
+        try:
+            row = conn.execute("SELECT * FROM tenant_heads WHERE tenant = ?", (tenant,)).fetchone()
+        finally:
+            conn.close()
+        if row is None:
+            return TenantHeads(0, 0, 0, 0)
+        return TenantHeads(row["data_epoch"], row["policy_epoch"], row["coverage_generation"], row["mapping_generation"])
+
+    # ---------------------------------------------------------------- writes
+
+    def restore(self, tenant: str, versions: Iterable[TemporalFact], *, head_epoch: int,
+                coverage: Iterable[CoverageClaim] = (), mappings: Iterable[WorkflowMapping] = (),
+                unit_id: str) -> CommitReceipt:
+        """Bootstrap an empty ledger from trusted version images (restore or fixture load).
+
+        Ledger-wide: versions may belong to any tenant; ``coverage`` and ``mappings`` belong to
+        ``tenant``. Starts a new lineage (L7). Every version, certificate and mapping must be known at or
+        before ``head_epoch``. All invariants are validated before anything is committed.
+        """
+        if type(head_epoch) is not int or head_epoch < 1:
+            raise ValueError("A restore needs a positive head epoch.")
+        versions, coverage, mappings = tuple(versions), tuple(coverage), tuple(mappings)
+        with self._write() as conn:
+            if conn.execute("SELECT 1 FROM commits LIMIT 1").fetchone():
+                raise LedgerIntegrityError("Restore is only allowed into an empty ledger.")
+            for fact in versions:  # a restore is ledger-wide, so other tenants' versions are kept
+                if fact.tx_from > head_epoch or (fact.tx_to is not None and fact.tx_to > head_epoch):
+                    raise LedgerIntegrityError("A restored version is newer than the restore head.")
+                self._insert_version(conn, fact)
+            for claim in coverage:
+                since = 0 if claim.since_epoch is None else claim.since_epoch
+                if not 0 <= since <= head_epoch:
+                    raise LedgerIntegrityError("A coverage certificate is newer than the restore head.")
+                self._write_coverage(conn, tenant, claim, since)
+            for mapping in mappings:
+                if mapping.scope.tenant != tenant or mapping.tx_from > head_epoch:
+                    raise LedgerIntegrityError("A restored mapping belongs to another tenant or is too new.")
+                self._insert_mapping(conn, tenant, mapping)
+            by_tenant: dict[str, set[str]] = {}
+            for fact in versions:
+                by_tenant.setdefault(fact.key.tenant, set()).add(fact.key.fact_id)
+            for owner, fact_ids in by_tenant.items():
+                self._check_overlaps(conn, owner, fact_ids)
+            conn.execute("UPDATE ledger_meta SET lineage_id = ?", (uuid.uuid4().hex,))
+            self._record_commit(conn, tenant, head_epoch, "restore", unit_id,
+                                self._unit_hash(versions, (), coverage, mappings))
+            for owner in by_tenant.keys() - {tenant}:
+                self._bump(conn, owner, data=True, coverage=False, mapping=False, epoch=head_epoch)
+            self._bump(conn, tenant, data=tenant in by_tenant, coverage=bool(coverage), mapping=bool(mappings),
+                       epoch=head_epoch)
+            return CommitReceipt(tenant, head_epoch, "applied")
+
+    def commit(self, tenant: str, epoch: int, *, insert: Iterable[TemporalFact] = (),
+               close: Iterable[FactReference] = (), coverage: Iterable[CoverageClaim] = (),
+               unit_id: str) -> CommitReceipt:
+        """One atomic unit at ``epoch`` (> head): new versions, closures and coverage changes."""
+        insert, close, coverage = tuple(insert), tuple(close), tuple(coverage)
+        unit_hash = self._unit_hash(insert, close, coverage, ())
+        with self._write() as conn:
+            duplicate = self._duplicate(conn, unit_id, unit_hash, tenant)
+            if duplicate is not None:
+                return duplicate
+            head = conn.execute("SELECT COALESCE(MAX(epoch), 0) FROM commits").fetchone()[0]
+            if type(epoch) is not int or epoch <= head:
+                raise LedgerIntegrityError(f"Commit epoch {epoch} is not above the head {head}.")
+            touched = set()
+            for reference in close:
+                if reference.tenant != tenant:
+                    raise LedgerIntegrityError("A closure targets another tenant.")
+                row = conn.execute("SELECT tx_to FROM fact_versions WHERE tenant = ? AND fact_id = ? AND version = ?",
+                                   (tenant, reference.fact_id, reference.version)).fetchone()
+                if row is None or row["tx_to"] is not None:
+                    raise LedgerIntegrityError("Only an existing, open version can be closed.")
+                conn.execute("UPDATE fact_versions SET tx_to = ? WHERE tenant = ? AND fact_id = ? AND version = ?",
+                             (epoch, tenant, reference.fact_id, reference.version))
+                touched.add(reference.fact_id)
+            for fact in insert:
+                self._require_tenant(fact, tenant)
+                if fact.tx_from != epoch or fact.tx_to is not None:
+                    raise LedgerIntegrityError("A new version must start at the commit epoch and be open.")
+                self._insert_version(conn, fact)
+                touched.add(fact.key.fact_id)
+            for claim in coverage:
+                self._write_coverage(conn, tenant, claim, epoch)
+            self._check_overlaps(conn, tenant, touched)
+            self._record_commit(conn, tenant, epoch, "versions" if (insert or close or coverage) else "checkpoint",
+                                unit_id, unit_hash)
+            self._bump(conn, tenant, data=bool(insert or close), coverage=bool(coverage), mapping=False, epoch=epoch)
+            return CommitReceipt(tenant, epoch, "applied")
+
+    def apply_version_images(self, tenant: str, epoch: int, images: Iterable[TemporalFact], *,
+                             unit_id: str) -> CommitReceipt:
+        """Commit externally supplied version images: classify each as insert, closure or duplicate."""
+        images = tuple(images)
+        conn = self._connect()
+        try:
+            stored = {}
+            for fact in images:
+                row = conn.execute("SELECT * FROM fact_versions WHERE tenant = ? AND fact_id = ? AND version = ?",
+                                   (tenant, fact.key.fact_id, fact.key.version)).fetchone()
+                stored[fact.key] = row
+        finally:
+            conn.close()
+        insert, close = [], []
+        for fact in images:
+            row = stored[fact.key]
+            if row is None:
+                insert.append(fact)
+                continue
+            encoded = encode_version(fact)
+            if encoded["content_hash"] != row["content_hash"]:
+                raise LedgerIntegrityError("A version image changes an existing version's content.")
+            if row["tx_to"] == fact.tx_to:
+                continue  # identical re-delivery
+            if row["tx_to"] is None and fact.tx_to == epoch:
+                close.append(fact.key)
+            else:
+                raise LedgerIntegrityError("A version image changes an existing closure.")
+        return self.commit(tenant, epoch, insert=insert, close=close, unit_id=unit_id)
+
+    # ---------------------------------------------------------------- helpers
+
+    @staticmethod
+    def _require_tenant(fact: TemporalFact, tenant: str) -> None:
+        if fact.key.tenant != tenant:
+            raise LedgerIntegrityError("A version belongs to another tenant.")
+
+    @staticmethod
+    def _insert_version(conn: sqlite3.Connection, fact: TemporalFact) -> None:
+        row = encode_version(fact)
+        existing = conn.execute("SELECT content_hash, tx_to FROM fact_versions WHERE tenant = ? AND fact_id = ? "
+                                "AND version = ?", (row["tenant"], row["fact_id"], row["version"])).fetchone()
+        if existing is not None:
+            if existing["content_hash"] == row["content_hash"] and existing["tx_to"] == row["tx_to"]:
+                return  # L1: identical re-delivery
+            raise LedgerIntegrityError(f"Version {row['fact_id']}@{row['version']} already exists with other content.")
+        columns = list(row)
+        conn.execute(f"INSERT INTO fact_versions ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})",
+                     [row[c] for c in columns])
+
+    @staticmethod
+    def _check_overlaps(conn: sqlite3.Connection, tenant: str, fact_ids: Iterable[str]) -> None:
+        """L2: effective versions of one fact may not overlap in both valid and transaction time."""
+        for fact_id in fact_ids:
+            rows = conn.execute("SELECT version, valid_from, valid_to, tx_from, tx_to FROM fact_versions "
+                                "WHERE tenant = ? AND fact_id = ? AND time_basis = 'effective'",
+                                (tenant, fact_id)).fetchall()
+            for i, a in enumerate(rows):
+                for b in rows[i + 1:]:
+                    valid = (a["valid_to"] is None or b["valid_from"] < a["valid_to"]) and \
+                            (b["valid_to"] is None or a["valid_from"] < b["valid_to"])
+                    known = (a["tx_to"] is None or b["tx_from"] < a["tx_to"]) and \
+                            (b["tx_to"] is None or a["tx_from"] < b["tx_to"])
+                    if valid and known:
+                        raise LedgerIntegrityError(
+                            f"Overlapping effective versions {a['version']} and {b['version']} of fact {fact_id}.")
+
+    @staticmethod
+    def _write_coverage(conn: sqlite3.Connection, tenant: str, claim: CoverageClaim, epoch: int) -> None:
+        conn.execute("UPDATE coverage SET tx_to = ? WHERE tenant = ? AND relation = ? AND partition_key = ? "
+                     "AND tx_to IS NULL AND tx_from < ?", (epoch, tenant, claim.relation, claim.partition_key, epoch))
+        if conn.execute("SELECT 1 FROM coverage WHERE tenant = ? AND relation = ? AND partition_key = ? "
+                        "AND tx_to IS NULL", (tenant, claim.relation, claim.partition_key)).fetchone():
+            raise LedgerIntegrityError("Two coverage certificates for one partition in the same unit.")
+        conn.execute("INSERT INTO coverage VALUES (?, ?, ?, ?, ?, ?, NULL)",
+                     (tenant, claim.relation, claim.partition_key, int(claim.complete), claim.reason, epoch))
+
+    @staticmethod
+    def _insert_mapping(conn: sqlite3.Connection, tenant: str, mapping: WorkflowMapping) -> None:
+        payload = canonical({"status": {k: v.value for k, v in mapping.status.items()},
+                             "priority": {k: v.value for k, v in mapping.priority.items()}})
+        try:
+            conn.execute("INSERT INTO workflow_mappings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                         (tenant, mapping.scope.token, mapping.revision, mapping.identity.digest, payload,
+                          to_us(mapping.valid_from), to_us(mapping.valid_to), mapping.tx_from, mapping.tx_to))
+        except sqlite3.IntegrityError as error:
+            raise LedgerIntegrityError("A mapping revision already exists for the scope.") from error
+
+    @staticmethod
+    def _unit_hash(insert, close, coverage, mappings) -> str:
+        return hashlib.sha256(canonical({
+            "insert": sorted(encode_version(f)["content_hash"] + f":{f.tx_to}" for f in insert),
+            "close": sorted(f"{r.tenant}|{r.fact_id}|{r.version}" for r in close),
+            "coverage": sorted(f"{c.relation}|{c.partition_key}|{c.complete}|{c.reason}|{c.since_epoch}" for c in coverage),
+            "mappings": sorted(f"{m.scope.token}|{m.identity.digest}" for m in mappings),
+        }).encode("utf-8")).hexdigest()
+
+    @staticmethod
+    def _duplicate(conn, unit_id: str, unit_hash: str, tenant: str) -> CommitReceipt | None:
+        row = conn.execute("SELECT epoch, tenant, payload_hash FROM commits WHERE unit_id = ?", (unit_id,)).fetchone()
+        if row is None:
+            return None
+        if row["payload_hash"] != unit_hash or row["tenant"] != tenant:
+            raise IdempotencyConflict(f"Unit {unit_id!r} was already committed with a different payload.")
+        return CommitReceipt(tenant, row["epoch"], "duplicate")
+
+    @staticmethod
+    def _record_commit(conn, tenant: str, epoch: int, kind: str, unit_id: str, unit_hash: str) -> None:
+        try:
+            conn.execute("INSERT INTO commits VALUES (?, ?, ?, ?, ?)", (epoch, tenant, kind, unit_id, unit_hash))
+        except sqlite3.IntegrityError as error:
+            raise IdempotencyConflict(f"Unit {unit_id!r} or epoch {epoch} is already used.") from error
+
+    @staticmethod
+    def _bump(conn, tenant: str, *, data: bool, coverage: bool, mapping: bool, epoch: int) -> None:
+        conn.execute("INSERT INTO tenant_heads (tenant) VALUES (?) ON CONFLICT (tenant) DO NOTHING", (tenant,))
+        if data:
+            conn.execute("UPDATE tenant_heads SET data_epoch = ? WHERE tenant = ?", (epoch, tenant))
+        if coverage:
+            conn.execute("UPDATE tenant_heads SET coverage_generation = coverage_generation + 1 WHERE tenant = ?",
+                         (tenant,))
+        if mapping:
+            conn.execute("UPDATE tenant_heads SET mapping_generation = mapping_generation + 1 WHERE tenant = ?",
+                         (tenant,))
+
+
+# --------------------------------------------------------------------------- certified readers
+
+_ISSUE_RELATIONS = tuple(relation.value for relation in IssueRelation)
+
+
+class SqliteSnapshotReader:
+    """``SnapshotReader`` for ``service_owners`` over one ledger read view (C-04, C-05)."""
+
+    def __init__(self, ledger: Ledger):
+        self.ledger = ledger
+
+    def __call__(self, *, tenant: str, query: ServiceOwnersQuery, point: SnapshotPoint) -> Snapshot:
+        with self.ledger.read_view(tenant) as view:
+            if point.known_epoch > view.head:
+                raise LedgerUnavailable("The requested epoch is not committed.")
+            facts = view.versions(("ownership",), point, k1=query.service_id)
+            complete = view.certified("ownership", query.service_id, point.known_epoch)
+            return Snapshot(tenant, query, point, complete, facts, snapshot_id=view.snapshot_id,
+                            committed_epoch=view.head)
+
+
+class SqliteIssueSnapshotReader:
+    """``IssueSnapshotReader`` for the three issue templates over one ledger read view."""
+
+    def __init__(self, ledger: Ledger):
+        self.ledger = ledger
+
+    def __call__(self, *, tenant: str, query: IssueQuery, point: SnapshotPoint) -> IssueSnapshot:
+        with self.ledger.read_view(tenant) as view:
+            if point.known_epoch > view.head:
+                raise LedgerUnavailable("The requested epoch is not committed.")
+            facts = view.versions(_ISSUE_RELATIONS, point)
+            mapping = None
+            if isinstance(query, IssueResolversQuery):
+                keys = {IssueRelation.ISSUE: query.issue_id, IssueRelation.RESOLVES: query.issue_id,
+                        IssueRelation.COMMIT_WITH_AUTHOR: WHOLE_RELATION, IssueRelation.AUTHOR: WHOLE_RELATION}
+            else:
+                scope = query.scope_for(tenant)
+                keys = {IssueRelation.ISSUE: scope.token}
+                mapping = view.mapping(scope, point)
+            covered = frozenset(relation for relation, key in keys.items()
+                                if view.certified(relation.value, key, point.known_epoch))
+            return IssueSnapshot(tenant, query, point, covered, facts, snapshot_id=view.snapshot_id,
+                                 committed_epoch=view.head, mapping=mapping)
