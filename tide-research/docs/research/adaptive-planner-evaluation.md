@@ -2,6 +2,8 @@
 
 This protocol extends the R1 routing note. It defines the fixture score, what the replay can establish, and experiments to run once scoped adapters are available. [R1 routing objective](adaptive-retrieval-research-notes.md) · [R2 architecture and strategy contracts](adaptive-planner-architecture.md)
 
+R3 adds the 114-case versioned benchmark, held-out sensitivity runs and a measured vector pilot. [R3 benchmark and results](adaptive-retrieval-benchmark.md)
+
 ## Objective and units
 
 Let $x$ denote the trusted request and $c$ its certified context. Construct the hard admissible set $S(x,c)$ using authorized source scope, available capabilities, answer contract, time, intent, reasoning, required modalities and the resource budget. Any exact route must meet the full request contract. A ranked route may help with a subset of declared needs if another eligible route can add missing evidence or the result abstains. Cost and relevance cannot compensate for violating an admissibility condition.
