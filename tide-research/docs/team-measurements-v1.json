@@ -1,0 +1,215 @@
+{
+  "a2": {
+    "config": {
+      "observed_rate": 0.05,
+      "seeds": 2,
+      "steps": 50
+    },
+    "runs": [
+      {
+        "algorithms": {
+          "B2": {
+            "changed_hit": 2,
+            "false_negatives": 24,
+            "invalidated": 2,
+            "precision": 1.0
+          },
+          "B4": {
+            "changed_hit": 26,
+            "false_negatives": 0,
+            "invalidated": 200,
+            "precision": 0.13
+          },
+          "T0": {
+            "changed_hit": 26,
+            "false_negatives": 0,
+            "invalidated": 132,
+            "precision": 0.197
+          }
+        },
+        "changed": 26,
+        "entries": 4,
+        "events": 50,
+        "seed": 0
+      },
+      {
+        "algorithms": {
+          "B2": {
+            "changed_hit": 2,
+            "false_negatives": 14,
+            "invalidated": 2,
+            "precision": 1.0
+          },
+          "B4": {
+            "changed_hit": 16,
+            "false_negatives": 0,
+            "invalidated": 200,
+            "precision": 0.08
+          },
+          "T0": {
+            "changed_hit": 16,
+            "false_negatives": 0,
+            "invalidated": 120,
+            "precision": 0.133
+          }
+        },
+        "changed": 16,
+        "entries": 4,
+        "events": 50,
+        "seed": 1
+      }
+    ],
+    "summary": {
+      "B2": {
+        "changed_hit": 4,
+        "false_negatives": 38,
+        "invalidated": 4,
+        "precision": 1.0
+      },
+      "B4": {
+        "changed_hit": 42,
+        "false_negatives": 0,
+        "invalidated": 400,
+        "precision": 0.105
+      },
+      "T0": {
+        "changed_hit": 42,
+        "false_negatives": 0,
+        "invalidated": 252,
+        "precision": 0.167
+      }
+    }
+  },
+  "date": "2026-12-13",
+  "focused_team": {
+    "overlap": 17,
+    "passed": 18
+  },
+  "frontend": {
+    "build": "passed",
+    "passed": 57,
+    "skipped": 2
+  },
+  "inputs": {
+    "0fb7b36": "0fb7b3639266b5b2404ed688f25456f6df7521b7",
+    "8bf84f9": "8bf84f9d887808e2a3824e33fcc71ffb70ecd69b",
+    "9d3e921": "9d3e921956c4cf7e312c023a16b69b6b0367eb8e",
+    "b6cd7b6": "b6cd7b6d61143f84449db4b8113ee5948ffcc766",
+    "bedaa51": "bedaa516ccafba82da81fdf4261acfa72d186566"
+  },
+  "packages": {
+    "fastapi": "0.141.1",
+    "httpx": "0.28.1",
+    "jsonschema": "4.26.0",
+    "pytest": "9.1.1",
+    "sentence-transformers": "5.7.0",
+    "sqlalchemy": "2.1.0",
+    "torch": "2.14.0",
+    "transformers": "5.17.0"
+  },
+  "provisional_p14_disagreements": [
+    "open_high_priority",
+    "count_open_high_priority"
+  ],
+  "r8": {
+    "checkout_commit": "d2f8fe210af65b2c8f4aa79fbe27a5a65a08e063",
+    "counts": {
+      "integrated": 28,
+      "matched": 28,
+      "revocation": 12,
+      "revocation_matched": 12
+    },
+    "local": {
+      "context_tokens": 512,
+      "corpus": "aekos-evidence-support-v1 two authorized text fixtures",
+      "dimensions": 768,
+      "embedding_ns": {
+        "documents_ns": 458688500,
+        "query_ns": 203041300
+      },
+      "failure": null,
+      "hardware": {
+        "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+        "logical_processors": 8,
+        "memory_devices": [
+          {
+            "device": "cpu",
+            "driver": null,
+            "free_bytes": 2044071936,
+            "label": "host RAM",
+            "total_bytes": 7987257344
+          },
+          {
+            "device": "cuda",
+            "driver": "555.97",
+            "free_bytes": 4126146560,
+            "label": "NVIDIA GeForce GTX 1650",
+            "total_bytes": 4294967296
+          }
+        ]
+      },
+      "inference": "CPU embedding",
+      "load_ns": 49301445700,
+      "mode": "authorized_local",
+      "model": {
+        "name": "BAAI/bge-base-en-v1.5",
+        "provider": "bge",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "process_peak_rss_bytes": 869568512,
+      "sentence_transformers": "5.7.0",
+      "state": "completed",
+      "status": "measured",
+      "supported": true,
+      "synthetic_boundaries": [
+        "corpus",
+        "policy and data fence",
+        "source reader"
+      ],
+      "token_and_call_ledger": {
+        "context_bytes": 175,
+        "cpu_ms": 4,
+        "evidence_bytes": 219,
+        "evidence_items": 1,
+        "inferences": 2,
+        "input_tokens": 34,
+        "output_tokens": 0,
+        "retrievals": 1
+      },
+      "torch": "2.14.0",
+      "torch_cuda_in_use": false,
+      "transformers": "5.17.0",
+      "weights_bytes": 437955512,
+      "workflow_wall_ns": 663696500
+    },
+    "source_sha256": {
+      "tide-research/benchmarks/integration/__init__.py": "844d78f652bb668dc789fe386d2d0c55aa788c9298cc01cf839defe4cfd2c14b",
+      "tide-research/benchmarks/integration/__main__.py": "0e427a673c221d91a28508a3211f92e961c42076d5cf53a873dc87fc2f96237c",
+      "tide-research/benchmarks/integration/fixtures_v1.py": "fff163375e0af12e78b163cacdbf692f9809ce1b7cf0e250efcdf709d3c928f3",
+      "tide-research/benchmarks/integration/local.py": "79ff95e163bbceaa4aaa4031699106b1284800f24f892034d642f3572006d561",
+      "tide-research/benchmarks/integration/model_fixture.py": "93b0ad4c932eb6d0968d3c385ceb6d2da1adeb66f63e1066247f0e19bb4549bb",
+      "tide-research/intelligence/__init__.py": "2c4aded22c702bcc47a43066dbe54e52eab2f4e92d5e487c856b7d5b4e883717",
+      "tide-research/intelligence/entry.py": "30046dec649cf294a266bbc36318edb907b8c0b7880153fe984db65a292bbe02",
+      "tide-research/intelligence/inference.py": "376458a0742c7d9bb7bc2c6846b60a9d84951983d91c7a6fea2df29cc639ec23"
+    },
+    "terminals": {
+      "abstained": 7,
+      "budget_exhausted": 1,
+      "cancelled": 1,
+      "completed": 15,
+      "failed": 3,
+      "partial": 1
+    }
+  },
+  "schema": "team-integration-v1",
+  "strict_fresh": {
+    "lanes": 5,
+    "per_lane": 94,
+    "unique": 94
+  },
+  "suites": [
+    "598 passed, 1 skipped in 189.67s (0:03:09)",
+    "2849 passed in 19.05s",
+    "169 passed, 1 warning in 70.91s (0:01:10)"
+  ]
+}
