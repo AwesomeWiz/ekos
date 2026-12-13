@@ -487,3 +487,12 @@ def test_cursor_failure_rolls_back_policy_and_outbox(tmp_path):
         assert view.fence().policy_epoch == 0
         assert view.conn.execute("SELECT count(*) FROM policy_changes").fetchone()[0] == 0
         assert view.conn.execute("SELECT count(*) FROM outbox").fetchone()[0] == 0
+
+
+def test_legacy_digest_cursor_requires_authoritative_republication(tmp_path):
+    ledger, maintenance = ledger_and_maintenance(tmp_path)
+    with ledger._write() as conn:
+        conn.execute("INSERT INTO connector_cursors VALUES (?, ?, ?, ?, ?, ?)",
+                     (T, "source", "scope", "acl", hashlib.sha256(b"[]").hexdigest(), 1))
+    assert maintenance.publish_permission_snapshot(T, "source", "scope", [])["policy_epoch"] == 1
+    assert maintenance.publish_permission_snapshot(T, "source", "scope", []) is None

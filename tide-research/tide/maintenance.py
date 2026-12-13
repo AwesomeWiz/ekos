@@ -379,6 +379,8 @@ class Maintenance:
         resources = sorted(set(resources))
         body = {"source": source, "scope": scope, "deny": resources}
         digest = hashlib.sha256(canonical(resources).encode()).hexdigest()
+        # Legacy digest-only cursors could describe a state never committed to policy.
+        cursor_value = "v2:" + digest
         key = (tenant, source, scope, "acl")
         with self.ledger._write() as conn:
             lineage = conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
@@ -399,12 +401,12 @@ class Maintenance:
                 return self._publish_policy(conn, tenant, change_id, body)
             if expected is not None and current.policy_epoch != expected.policy_epoch:
                 raise LedgerIntegrityError("Stale policy observation; refetch from source")
-            if event_id is None and cursor and cursor["value"] == digest:
+            if event_id is None and cursor and cursor["value"] == cursor_value:
                 return None
             result = self._publish_policy(conn, tenant, change_id, body)
             conn.execute("INSERT INTO connector_cursors VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT "
                          "(tenant, source_instance, scope_id, name) DO UPDATE SET value=excluded.value, "
-                         "updated_epoch=excluded.updated_epoch", (*key, digest, result["epoch"]))
+                         "updated_epoch=excluded.updated_epoch", (*key, cursor_value, result["epoch"]))
             return result
 
     # ---------------------------------------------------------------- fence and install (C-16)
