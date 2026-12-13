@@ -20,7 +20,7 @@ from .dependencies import (
 )
 from .events import ChangeEvent, EventReceipt, VersionDraft
 from .issue_model import IssueFactVersion
-from .model import FactReference, FactVersion, Ownership
+from .model import FactReference, FactVersion, Ownership, validate_identifier
 from .store import CoverageClaim, Fence, IdempotencyConflict, Ledger, LedgerIntegrityError, ReadView
 from .store_codec import canonical, encode_version
 
@@ -336,24 +336,76 @@ class Maintenance:
 
     def apply_policy_change(self, tenant: str, change_id: str, payload: dict) -> dict:
         """Persist a policy transition and advance the tenant policy epoch atomically (C-06 storage side)."""
+        with self.ledger._write() as conn:
+            return self._publish_policy(conn, tenant, change_id, payload)
+
+    def _publish_policy(self, conn, tenant, change_id, payload):
         body = canonical(payload)
         digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        seen = conn.execute("SELECT * FROM policy_changes WHERE tenant = ? AND change_id = ?",
+                            (tenant, change_id)).fetchone()
+        if seen is not None:
+            if seen["payload_hash"] != digest:
+                raise IdempotencyConflict("Policy change id reused with another payload.")
+            return {"policy_epoch": seen["policy_epoch"], "status": "duplicate"}
+        epoch = self._next_epoch(conn)
+        conn.execute("INSERT INTO tenant_heads (tenant) VALUES (?) ON CONFLICT (tenant) DO NOTHING", (tenant,))
+        conn.execute("UPDATE tenant_heads SET policy_epoch = policy_epoch + 1 WHERE tenant = ?", (tenant,))
+        policy_epoch = conn.execute("SELECT policy_epoch FROM tenant_heads WHERE tenant = ?", (tenant,)).fetchone()[0]
+        conn.execute("INSERT INTO policy_changes VALUES (?, ?, ?, ?, ?, ?)",
+                     (tenant, change_id, policy_epoch, epoch, digest, body))
+        Ledger._record_commit(conn, tenant, epoch, "versions", f"policy:{tenant}:{change_id}", digest)
+        self._outbox(conn, tenant, epoch, "ledger.policy", {"change_id": change_id, "policy_epoch": policy_epoch})
+        return {"policy_epoch": policy_epoch, "status": "applied", "epoch": epoch}
+
+    def publish_permission_snapshot(self, tenant: str, source: str, scope: str, denied: Iterable[str],
+                                    *, expected: Fence | None = None, event_id: str | None = None):
+        """Install one full source observation and its cursor atomically.
+
+        For asynchronous deliveries pass the pre-fetch Fence and a stable source event ID.
+        Legacy callers submit authoritative snapshots in writer-admission order.
+        """
+        if event_id is not None and (not isinstance(event_id, str) or not event_id or expected is None):
+            raise ValueError("Source events require an identity and pre-fetch fence")
+        for identifier in (tenant, source, scope):
+            validate_identifier(identifier)
+        if event_id is not None:
+            validate_identifier(event_id)
+        if isinstance(denied, (str, bytes, Mapping)):
+            raise ValueError("A permission snapshot requires a collection of resource identifiers")
+        resources = list(denied)
+        for resource in resources:
+            validate_identifier(resource)
+        resources = sorted(set(resources))
+        body = {"source": source, "scope": scope, "deny": resources}
+        digest = hashlib.sha256(canonical(resources).encode()).hexdigest()
+        key = (tenant, source, scope, "acl")
         with self.ledger._write() as conn:
-            seen = conn.execute("SELECT * FROM policy_changes WHERE tenant = ? AND change_id = ?",
-                                (tenant, change_id)).fetchone()
-            if seen is not None:
-                if seen["payload_hash"] != digest:
-                    raise IdempotencyConflict("Policy change id reused with another payload.")
-                return {"policy_epoch": seen["policy_epoch"], "status": "duplicate"}
-            epoch = self._next_epoch(conn)
-            conn.execute("INSERT INTO tenant_heads (tenant) VALUES (?) ON CONFLICT (tenant) DO NOTHING", (tenant,))
-            conn.execute("UPDATE tenant_heads SET policy_epoch = policy_epoch + 1 WHERE tenant = ?", (tenant,))
-            policy_epoch = conn.execute("SELECT policy_epoch FROM tenant_heads WHERE tenant = ?", (tenant,)).fetchone()[0]
-            conn.execute("INSERT INTO policy_changes VALUES (?, ?, ?, ?, ?, ?)",
-                         (tenant, change_id, policy_epoch, epoch, digest, body))
-            Ledger._record_commit(conn, tenant, epoch, "versions", f"policy:{tenant}:{change_id}", digest)
-            self._outbox(conn, tenant, epoch, "ledger.policy", {"change_id": change_id, "policy_epoch": policy_epoch})
-            return {"policy_epoch": policy_epoch, "status": "applied", "epoch": epoch}
+            lineage = conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
+            current = ReadView(conn, tenant, lineage, 0).fence()
+            if expected is not None and (expected.tenant != tenant or expected.lineage_id != lineage):
+                raise LedgerIntegrityError("Wrong policy authority")
+            cursor = conn.execute(
+                "SELECT value, updated_epoch FROM connector_cursors WHERE tenant=? AND source_instance=? "
+                "AND scope_id=? AND name=?", key).fetchone()
+            if event_id is None:
+                predecessor = cursor["updated_epoch"] if cursor else None
+                identity = ["observation", lineage, source, scope, predecessor, digest]
+            else:
+                identity = ["event", lineage, source, scope, event_id]
+            change_id = "acl:" + hashlib.sha256(canonical(identity).encode()).hexdigest()
+            if event_id is not None and conn.execute(
+                    "SELECT 1 FROM policy_changes WHERE tenant=? AND change_id=?", (tenant, change_id)).fetchone():
+                return self._publish_policy(conn, tenant, change_id, body)
+            if expected is not None and current.policy_epoch != expected.policy_epoch:
+                raise LedgerIntegrityError("Stale policy observation; refetch from source")
+            if event_id is None and cursor and cursor["value"] == digest:
+                return None
+            result = self._publish_policy(conn, tenant, change_id, body)
+            conn.execute("INSERT INTO connector_cursors VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT "
+                         "(tenant, source_instance, scope_id, name) DO UPDATE SET value=excluded.value, "
+                         "updated_epoch=excluded.updated_epoch", (*key, digest, result["epoch"]))
+            return result
 
     # ---------------------------------------------------------------- fence and install (C-16)
 
