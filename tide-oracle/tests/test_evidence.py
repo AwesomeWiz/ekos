@@ -11,12 +11,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from builders import (AUTHOR_1, AUTHOR_2, COMMIT_A, COMMIT_B, SCOPE, TENANT, anchor, author, commit, fact, issue,
-                      link, owner, ref, result, scenario)
+from builders import (AUTHOR_1, AUTHOR_2, COMMIT_A, COMMIT_B, SCOPE, TENANT, anchor, author, commit, fact,
+                      grants_for, issue, link, owner, p14_interpretation_a, ref, result, scenario)
 from tide_oracle.canonical import canonical_json
 from tide_oracle.compiler import EvidenceLimits, compile_packet
 from tide_oracle.evidence import Completeness, CompiledEvidence, FactRef, SourceRef
-from tide_oracle.guards import WILDCARD, LogicalGuard, conservative_guards, matches
+from tide_oracle.errors import OracleInputError
+from tide_oracle.guards import TIME_BASIS, UNSCOPED, WILDCARD, LogicalGuard, conservative_guards, matches, targeted
 from tide_oracle.invalidation import (CoverageChange, FactChange, Image, MappingChange, PolicyChange,
                                       ValidTimeAdvance, Verdict, assess)
 from tide_oracle.judgment import Status
@@ -251,7 +252,8 @@ def test_guards_per_template():
     def guards(template):
         return [(g.relation, g.key_kind, g.value) for g in bundle_of(scenario(template, [])).guards]
     assert guards("service_owners") == [("ownership", "service_id", "svc:payments")]
-    assert guards("open_high_priority") == [("issue", "*", "*"), ("issue", "project_id", SCOPE)]
+    assert guards("open_high_priority") == [("issue", "*", "*"), ("issue", "@time_basis", "observed"),
+                                            ("issue", "project_id", "<unscoped>"), ("issue", "project_id", SCOPE)]
     assert guards("count_open_high_priority") == guards("open_high_priority")
     assert guards("issue_resolvers") == [("author", "*", "*"), ("commit_with_author", "*", "*"),
                                          ("issue", "issue_id", "jira:demo:issue:1"),
@@ -292,6 +294,189 @@ def test_c09_narrow_project_guard_alone_misses_a_result_changing_insert():
     assert any(matches(guard, image) for guard in bundle.guards)
     impact = assess(bundle, FactChange(TENANT, "issue", Image.ABSENT, image))
     assert impact.verdict is Verdict.REEVALUATE
+
+
+# --------------------------------------------------------------------------- membership: observed and unscoped guards
+#
+# Reconciliation with Arnold's A2 finding (phase-2-arnold 9d3e921, docs/phase2-arnold-m2.md): an observed-time
+# issue row of the scope's source in another project must invalidate a membership result. Every expectation below
+# comes from a fresh evaluation by this oracle; nothing is taken from B0 or from Arnold's code.
+
+OTHER_PROJECT = "jira:demo:project:200"
+MEMBERSHIP = ("open_high_priority", "count_open_high_priority")
+
+
+def _key_of(record):
+    return record["fact_id"], record["version"]
+
+
+def membership_change(base, old=None, new=None, denies=()):
+    """Assess one issue change against both membership templates and evaluate the changed packet afresh.
+
+    Returns ``(changed, targeted_hits, impact)``, identical for List and Count. ``targeted_hits`` names the
+    bound guards (no wildcard) matched by the old or new image.
+    """
+    outcomes = set()
+    for template in MEMBERSHIP:
+        before = scenario(template, base, grants=grants_for(*base, *[r for r in (old, new) if r]), denies=denies)
+        bundle = bundle_of(before)
+        after = copy.deepcopy(before)
+        after["facts"] = [r for r in after["facts"] if old is None or _key_of(r) != _key_of(old)]
+        after["facts"] += [new] if new is not None else []
+        images = [parse_fact(r, side) for r, side in ((old, "old"), (new, "new")) if r is not None]
+        change = FactChange(TENANT, "issue", images[0] if old else Image.ABSENT,
+                            images[-1] if new else Image.ABSENT)
+        impact = assess(bundle, change)
+        changed = result(after) != {"status": "exact", **bundle.payload}
+        hits = tuple(sorted((g.key_kind, g.value) for g in targeted(bundle.guards)
+                            if any(matches(g, image) for image in images)))
+        assert any(matches(g, image) for g in bundle.guards for image in images), "full set must match"
+        if changed:  # I4: a result-changing write never gets a claim
+            assert impact.verdict is Verdict.REEVALUATE, impact
+        outcomes.add((changed, hits, impact.verdict))
+    assert len(outcomes) == 1, outcomes  # List and Count share one membership computation
+    return outcomes.pop()
+
+
+SCOPE_HIT = ("project_id", SCOPE)
+UNSCOPED_HIT = ("project_id", UNSCOPED)
+OBSERVED_HIT = (TIME_BASIS, "observed")
+
+
+def test_observed_issue_in_the_queried_project():
+    observed = issue("o9", issue="jira:demo:issue:9", time_basis="observed")
+    assert membership_change([issue("i1")], new=observed) == (True, (OBSERVED_HIT, SCOPE_HIT), Verdict.REEVALUATE)
+
+
+def test_observed_issue_in_another_project_of_the_same_source():
+    """Arnold's case. The observed row makes no effective-time claim, so its project cannot exclude it at the
+    requested instant: the result becomes insufficient_data. Only the time-basis guard sees it."""
+    observed = issue("o9", issue="jira:demo:issue:9", project=OTHER_PROJECT, time_basis="observed")
+    base = [issue("i1")]
+    before = scenario("count_open_high_priority", base)
+    assert result(before)["visible_count"] == 1
+    assert result(scenario("count_open_high_priority", base + [observed])) == {"status": "insufficient_data"}
+    assert membership_change(base, new=observed) == (True, (OBSERVED_HIT,), Verdict.REEVALUATE)
+    c09_pair = (LogicalGuard(TENANT, "issue", "project_id", SCOPE),
+                LogicalGuard(TENANT, "issue", "project_id", UNSCOPED))
+    assert not any(matches(guard, parse_fact(observed, "new")) for guard in c09_pair)
+    # a hidden observation moving between two other projects changes nothing, but is still matched
+    moved = issue("o9", version="2", issue="jira:demo:issue:9", project="jira:demo:project:300",
+                  time_basis="observed")
+    assert membership_change(base + [observed], old=observed, new=moved, denies=[observed["resource_id"]]) == \
+        (False, (OBSERVED_HIT,), Verdict.REEVALUATE)
+
+
+def test_observed_issue_from_an_unrelated_source_is_matched_but_changes_nothing():
+    """Precision cost, not an error: the time-basis guard has no source qualifier, so it over-matches."""
+    foreign = issue("o9", issue="jira:other:issue:9", project="jira:other:project:1", time_basis="observed")
+    assert membership_change([issue("i1")], new=foreign) == (False, (OBSERVED_HIT,), Verdict.REEVALUATE)
+
+
+def test_effective_issue_in_another_project_for_a_non_member():
+    """Both P-14 interpretations agree: a new issue elsewhere changes nothing and matches no bound guard."""
+    elsewhere = issue("e9", issue="jira:demo:issue:9", project=OTHER_PROJECT)
+    assert membership_change([issue("i1")], new=elsewhere) == (False, (), Verdict.REEVALUATE)
+    for template in MEMBERSHIP:
+        after = scenario(template, [issue("i1"), elsewhere])
+        assert result(p14_interpretation_a(after)) == result(after) == result(scenario(template, [issue("i1")]))
+
+
+# P-14 is UNRESOLVED (README P-14). Both interpretations are kept as separate regression cases. Neither
+# expectation may be edited to match B0 or the other interpretation without a recorded team decision.
+
+COUNTERCLAIM = issue("e1", issue="jira:demo:issue:1", project=OTHER_PROJECT)
+
+
+@pytest.mark.parametrize("template", MEMBERSHIP)
+def test_p14_interpretation_a_counterclaim_is_ineligible_and_changes_nothing(template):
+    """A: an effective assertion in another project is not a candidate, so membership is unchanged and the three
+    bound guards need not see it. B0 and Arnold's ``test_effective_counterclaim_for_another_project_does_not_
+    change_membership`` (9d3e921) behave this way."""
+    before = scenario(template, [issue("i1")])
+    after = scenario(template, [issue("i1"), COUNTERCLAIM])
+    assert result(p14_interpretation_a(after)) == result(before)
+    assert result(before)["status"] == "exact"
+    image = parse_fact(COUNTERCLAIM, "new")
+    assert not any(matches(guard, image) for guard in targeted(bundle_of(before).guards))
+
+
+@pytest.mark.parametrize("template", MEMBERSHIP)
+def test_p14_interpretation_b_counterclaim_gives_insufficient_data(template):
+    """B: assertions are grouped by issue id before the project filter, so a visible effective assertion placing
+    a member issue in another project is a disagreement. Only the issue wildcard sees it."""
+    after = scenario(template, [issue("i1"), COUNTERCLAIM])
+    assert result(after) == {"status": "insufficient_data"}
+    assert membership_change([issue("i1")], new=COUNTERCLAIM) == (True, (), Verdict.REEVALUATE)
+    # a hidden counterclaim cannot disagree under either interpretation
+    hidden = scenario(template, [issue("i1"), COUNTERCLAIM], denies=[COUNTERCLAIM["resource_id"]])
+    assert result(hidden) == result(p14_interpretation_a(hidden)) == result(scenario(template, [issue("i1")]))
+
+
+def test_p14_the_oracle_evaluates_interpretation_b_provisionally_and_the_guards_cover_both():
+    """Records, without choosing, which interpretation the evaluator currently computes. If this fails, the
+    evaluator's P-14 behaviour changed and README P-14 must be updated with the team's decision."""
+    after = scenario("open_high_priority", [issue("i1"), COUNTERCLAIM])
+    assert result(after) == {"status": "insufficient_data"} != result(p14_interpretation_a(after))
+    guards = {(g.key_kind, g.value) for g in bundle_of(scenario("open_high_priority", [issue("i1")])).guards}
+    assert guards == {("project_id", SCOPE), ("project_id", UNSCOPED), (TIME_BASIS, "observed"), ("*", "*")}
+
+
+@pytest.mark.parametrize("damage", ["absent", "null"])
+def test_explicitly_absent_time_basis_is_refused_and_only_an_unknown_image_remains(damage):
+    record = issue("o9", issue="jira:demo:issue:9", project=OTHER_PROJECT)
+    if damage == "absent":
+        del record["time_basis"]
+    else:
+        record["time_basis"] = None
+    with pytest.raises(OracleInputError, match="time_basis"):
+        parse_fact(record, "image")
+    bundle = bundle_of(scenario("open_high_priority", [issue("i1")]))
+    impact = assess(bundle, FactChange(TENANT, "issue", Image.ABSENT, Image.UNKNOWN))
+    assert impact.verdict is Verdict.REEVALUATE and impact.reasons == ("unknown_image_relation_scope",)
+
+
+def test_unknown_time_basis_values_fields_and_key_kinds_are_refused():
+    record = issue("o9", issue="jira:demo:issue:9", time_basis="estimated")
+    with pytest.raises(OracleInputError, match="time_basis"):
+        parse_fact(record, "image")
+    renamed = issue("o9", issue="jira:demo:issue:9")
+    renamed["observed_basis"] = renamed.pop("time_basis")
+    with pytest.raises(OracleInputError):
+        parse_fact(renamed, "image")
+    for bad in [(TENANT, "issue", TIME_BASIS, "estimated"), (TENANT, "issue", "time_basis", "observed"),
+                (TENANT, "ownership", TIME_BASIS, "observed"), (TENANT, "ownership", "service_id", UNSCOPED),
+                (TENANT, "issue", "issue_id", UNSCOPED)]:
+        with pytest.raises(ValueError):
+            LogicalGuard(*bad)
+
+
+def test_project_moves_and_unscoped_records():
+    member = issue("i1")
+    other = issue("i9", issue="jira:demo:issue:9", project=OTHER_PROJECT)
+    unscoped_closed = issue("u9", issue="jira:demo:issue:9", project=None, status=("9", "CLOSED"))
+    # out of the scope: the old image carries the scope key
+    assert membership_change([member], old=member, new=issue("i1", version="2", project=OTHER_PROJECT)) == \
+        (True, (SCOPE_HIT,), Verdict.REEVALUATE)
+    # into the scope: the new image carries it
+    assert membership_change([member, other], old=other,
+                             new=issue("i9", version="2", issue="jira:demo:issue:9")) == \
+        (True, (SCOPE_HIT,), Verdict.REEVALUATE)
+    # losing the project makes a member undecidable
+    assert membership_change([member], old=member, new=issue("i1", version="2", project=None)) == \
+        (True, (UNSCOPED_HIT, SCOPE_HIT), Verdict.REEVALUATE)
+    # an unscoped open issue is undecidable; an unscoped closed one is excluded by status but still matched
+    assert membership_change([member], new=issue("u9", issue="jira:demo:issue:9", project=None)) == \
+        (True, (UNSCOPED_HIT,), Verdict.REEVALUATE)
+    assert membership_change([member], new=unscoped_closed) == (False, (UNSCOPED_HIT,), Verdict.REEVALUATE)
+    # an unscoped record gaining a project elsewhere is seen through its old image
+    assert membership_change([member, unscoped_closed], old=unscoped_closed,
+                             new=issue("u9", version="2", issue="jira:demo:issue:9", project=OTHER_PROJECT)) == \
+        (False, (UNSCOPED_HIT,), Verdict.REEVALUATE)
+    # an effective row elsewhere becoming an observation is seen only through the time-basis guard
+    assert membership_change([member, other], old=other,
+                             new=issue("i9", version="2", issue="jira:demo:issue:9", project=OTHER_PROJECT,
+                                       time_basis="observed")) == (True, (OBSERVED_HIT,), Verdict.REEVALUATE)
 
 
 # --------------------------------------------------------------------------- data changes

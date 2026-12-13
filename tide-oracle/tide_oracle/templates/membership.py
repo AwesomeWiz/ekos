@@ -18,11 +18,14 @@ Semantics (M1.3-01..05, M1.3-08; m1-semantic-decisions "Issue list and count"):
 * Per assertion: a definitely false predicate excludes it; all predicates true
   makes it a member; otherwise it is undecidable. Observed-time assertions carry
   no effective-time claim and are undecidable.
-* Grouping (P-14): assertions are grouped by canonical issue id *before*
+* Grouping (P-14, UNRESOLVED; README P-14): this evaluator provisionally
+  follows interpretation B and groups assertions by canonical issue id *before*
   deciding, including visible assertions that place an already-visible issue in
-  a different project. Any undecidable visible assertion makes the result
-  `insufficient_data`. An issue with both a member and an excluding assertion is
-  a visible disagreement and also gives `insufficient_data`.
+  a different project. Interpretation A (such assertions are not candidates)
+  is kept as a separate regression expectation in the tests.
+* Any undecidable visible assertion makes the result `insufficient_data`. An
+  issue with both a member and an excluding assertion is a visible
+  disagreement and also gives `insufficient_data`.
 * Mapping: no pinned mapping gives `insufficient_data` (C-03). A mapping whose
   scope differs from the query scope is a mismatched pin and gives `unavailable`.
 """

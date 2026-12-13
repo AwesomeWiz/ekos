@@ -136,6 +136,23 @@ def scenario(template, records, *, grants=None, denies=(), extra_facts=(), **ove
     return packet(**settings)
 
 
+def p14_interpretation_a(packet_dict):
+    """The packet as P-14 interpretation A reads it (unresolved; README P-14).
+
+    Under A, an effective issue assertion whose project is present and is not the
+    bound scope is not a membership candidate at all, so it cannot create a
+    disagreement. This drops exactly those assertions and leaves every other
+    rule to the oracle. Interpretation B is the oracle's own evaluation of the
+    unmodified packet. Written from the interpretation, not from B0.
+    """
+    scope = packet_dict["query"]["params"]["project_id"]
+    changed = copy.deepcopy(packet_dict)
+    changed["facts"] = [record for record in changed["facts"]
+                        if not (record["relation"] == "issue" and record["time_basis"] == "effective"
+                                and record["fields"].get("project_id") not in (None, scope))]
+    return changed
+
+
 def run(packet_dict):
     """Evaluate one packet and return its wire form ``{"result", "context"}``."""
     from tide_oracle.evaluate import evaluate_packet
