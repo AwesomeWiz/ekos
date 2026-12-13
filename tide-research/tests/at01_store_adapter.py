@@ -52,21 +52,26 @@ def load_ledger(packet: dict, directory: Path) -> Ledger:
     events = packet["events"]
     base_head = events[0]["epoch"] - 1 if events else head
     ledger = Ledger(directory / "ledger.db")
-    mapping = _mapping(packet)
-    ledger.restore(tenant, [_parse(record) for record in packet["facts"] + packet["extra_facts"]],
-                   head_epoch=max(base_head, 1) if not events else base_head,
-                   coverage=_coverage(query, tenant, packet["complete"]),
-                   mappings=[mapping] if mapping is not None else [], unit_id=f"{packet['id']}:restore")
-    for event in events:
-        ledger.apply_version_images(tenant, event["epoch"], [_parse(r) for r in event["version_images"]],
-                                    unit_id=f"{packet['id']}:event:{event['epoch']}")
-    if ledger.head() < head:
-        ledger.commit(tenant, head, unit_id=f"{packet['id']}:checkpoint:{head}")
+    try:
+        mapping = _mapping(packet)
+        ledger.restore(tenant, [_parse(record) for record in packet["facts"] + packet["extra_facts"]],
+                       head_epoch=max(base_head, 1) if not events else base_head,
+                       coverage=_coverage(query, tenant, packet["complete"]),
+                       mappings=[mapping] if mapping is not None else [], unit_id=f"{packet['id']}:restore")
+        for event in events:
+            ledger.apply_version_images(tenant, event["epoch"], [_parse(r) for r in event["version_images"]],
+                                        unit_id=f"{packet['id']}:event:{event['epoch']}")
+        if ledger.head() < head:
+            ledger.commit(tenant, head, unit_id=f"{packet['id']}:checkpoint:{head}")
+    except BaseException:
+        ledger.close()
+        raise
     return ledger
 
 
 def real_store(packet: dict):
     directory = Path(tempfile.mkdtemp(prefix="tide-at01-"))
+    ledger = None
     try:
         try:
             ledger = load_ledger(packet, directory)
@@ -79,4 +84,6 @@ def real_store(packet: dict):
         except LedgerUnavailable:
             return EvaluationFailure("unavailable")
     finally:
-        shutil.rmtree(directory, ignore_errors=True)
+        if ledger is not None:
+            ledger.close()
+        shutil.rmtree(directory)
