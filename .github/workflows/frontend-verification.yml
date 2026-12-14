@@ -17,5 +17,25 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
-      - run: npm test
       - run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install demo API dependencies
+        run: |
+          # Login, profile and connector metadata do not load embedding models.
+          grep -Ev '^sentence-transformers' ../backend/requirements.txt > "$RUNNER_TEMP/api-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/api-requirements.txt"
+      - name: Test against the disposable demo API
+        env:
+          AEKOS_DEMO_MODE: 'true'
+          EKOS_TEST_EMAIL: arnold@aekos.com
+          EKOS_TEST_PASSWORD: password123
+        run: |
+          export POSTGRES_URL="sqlite:///$RUNNER_TEMP/frontend-demo.sqlite"
+          python ../backend/scripts/seed_demo.py
+          python -m uvicorn main:app --app-dir ../backend --host 127.0.0.1 --port 8000 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/ >/dev/null
+          npm test
