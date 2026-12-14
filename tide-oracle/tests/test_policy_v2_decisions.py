@@ -376,7 +376,7 @@ def test_12_policy_v2_imports_only_the_standard_library_and_oracle_modules():
         elif isinstance(node, ast.ImportFrom):
             (relative if node.level else absolute).add(node.module.split(".")[0])
     assert absolute <= set(sys.stdlib_module_names)
-    assert relative == {"acl", "errors", "identity"}
+    assert relative == {"acl", "errors", "identity", "temporal"}  # temporal: P-04 instant text (D4.2b)
     assert not (absolute | relative) & PRODUCTION_ROOTS
 
 

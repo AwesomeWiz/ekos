@@ -44,8 +44,10 @@ available and each open to change at ratification:
   no default.
 
 Not implemented, because the proposal does not define it: role hierarchies or
-inherited permissions, policy transitions, lineage or epoch acceptance, and
-resource bindings.
+inherited permissions, policy transitions, and any built-in reference lineage
+or epoch. D4.2b adds only an optional caller-supplied authority pin
+(``check_authority``) and an internal authority record (``authority_ref``);
+resource bindings live in ``bindings_v2``.
 """
 
 import json
@@ -57,6 +59,7 @@ from enum import Enum
 from .acl import Decision
 from .errors import OracleInputError
 from .identity import Principal
+from .temporal import format_instant
 
 DRAFT_REVISION = "c08-policy-v2"  # the proposal's literal; adopted here as a draft, not a ratified version
 DRAFT_SOURCE = "antony-phase-2@43fe798:docs/phase2-authorization-handoff.md"
@@ -342,3 +345,70 @@ class PinnedPolicyV2:
 
     def decide(self, principal: Principal, resource: str) -> Decision:
         return decide(self.view, principal, resource, expired=self.expired)
+
+
+# --------------------------------------------------------------------------- authority (D4.2b, internal)
+
+class AuthorityMismatch(ValueError):
+    """The view's authority differs from the caller's pin.
+
+    The proposal says to reject "foreign lineage and unexpected epoch" but names no reference values and no
+    outcome. How a mismatch maps to a status is UNRESOLVED (P-17 is open), so the oracle produces no judgment
+    and raises; the caller decides. ``kind`` is ``"lineage"`` or ``"epoch"``. Messages never echo identifiers.
+    """
+
+    def __init__(self, kind: str) -> None:
+        super().__init__(f"policy view {kind} does not match the authority pin")
+        self.kind = kind
+
+
+@dataclass(frozen=True, slots=True)
+class AuthorityPin:
+    """An in-process expectation supplied by the caller (not a wire field). PROVISIONAL reading: the view must
+    carry exactly this lineage and exactly this epoch."""
+
+    lineage_id: str
+    policy_epoch: int
+
+    def __post_init__(self) -> None:
+        _opaque(self.lineage_id, "pin.lineage_id")
+        _epoch(self.policy_epoch, "pin.policy_epoch")
+
+
+def check_authority(view: PolicyViewV2, pin: AuthorityPin | None) -> None:
+    """No pin: nothing is judged (lineage and epoch are only carried). With a pin: exact equality, else raise."""
+    if pin is None:
+        return
+    if view.lineage_id != pin.lineage_id:
+        raise AuthorityMismatch("lineage")
+    if view.policy_epoch != pin.policy_epoch:
+        raise AuthorityMismatch("epoch")
+
+
+@dataclass(frozen=True, slots=True)
+class PolicyAuthorityRef:
+    """Internal record of the authority a v2 result was computed under (oracle-internal, not a shared type).
+
+    ``earliest_scope_expiry`` is the earliest ``expires_at`` over *every* scope of the view: which scopes are
+    "relevant" is unresolved, and the earliest over all of them is never later than the earliest over any
+    subset. It is a policy-coverage instant, kept apart from the valid-time ``expires_at`` of C-12.
+    """
+
+    lineage_id: str
+    policy_epoch: int
+    authorization_at: datetime
+    scopes: tuple[tuple[str, str], ...]  # (source_instance, scope_id), sorted
+    earliest_scope_expiry: datetime | None
+
+    def to_dict(self) -> dict:
+        return {"lineage_id": self.lineage_id, "policy_epoch": self.policy_epoch,
+                "authorization_at": format_instant(self.authorization_at),
+                "scopes": [list(item) for item in self.scopes],
+                "earliest_scope_expiry": (None if self.earliest_scope_expiry is None
+                                          else format_instant(self.earliest_scope_expiry))}
+
+
+def authority_ref(view: PolicyViewV2) -> PolicyAuthorityRef:
+    return PolicyAuthorityRef(view.lineage_id, view.policy_epoch, view.authorization_at,
+                              tuple(sorted((scope.source_instance, scope.scope_id) for scope in view.scopes)),
+                              min((scope.expires_at for scope in view.scopes), default=None))
