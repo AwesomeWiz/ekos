@@ -163,3 +163,24 @@ def test_neo4j_sink_close_of_unknown_version_raises():
     with pytest.raises(ProjectionError):
         Neo4jGraphSink(RecordingDriver(matched=0)).close_version("t", "f", "1", 3)
     Neo4jGraphSink(RecordingDriver(matched=1)).close_version("t", "f", "1", 3)
+
+
+def test_restore_forces_a_rebuild_before_projecting_again(tmp_path):
+    from tide.ops import backup, restore
+    from tide.store import Ledger
+    from tide.maintenance import Maintenance
+
+    world = World(tmp_path / "l.db")
+    sink = InMemoryGraphSink()
+    worker = ProjectionWorker(world.m, sink)
+    worker.rebuild(world.ledger)
+    world.upsert(draft(1, 1, P))
+    backup(world.ledger, tmp_path / "b.db")
+    world.upsert(draft(2, 2, Q))                       # lost by the restore below
+    worker.drain()
+    restore(tmp_path / "b.db", tmp_path / "r.db")
+    restored = Ledger(tmp_path / "r.db")
+    after = ProjectionWorker(Maintenance(restored), sink)
+    assert after.degraded and after.run_once().applied == 0      # refuses to mix timelines
+    after.rebuild(restored)
+    assert not after.degraded and sink.versions == ledger_versions(restored)

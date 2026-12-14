@@ -87,6 +87,28 @@ TIDE §6.3 forbids deriving the *sole* guard from returned records; supplemental
 the query-derived ones are permitted. If P-14 resolves to interpretation B, the membership reader must also
 return EFFECTIVE rows in other projects for issues that have a direct row in the scope.
 
+## C-17 release store (proposed, needs Antony's ratification)
+
+`tide/release.py`, migration `0005`, `tests/test_release.py` (13 tests).
+
+- **`seal`** is one `BEGIN IMMEDIATE` transaction. While writers are excluded it:
+  - rechecks the full fence, including lineage;
+  - requires the pinned authority's policy epoch to equal the ledger's, so there is one policy publisher;
+  - runs the caller's authority decision, which must not do network I/O;
+  - stores the exact response bytes under a deterministic `release_id` (fence, authority, request and
+    response digests).
+
+  Nothing is sent inside the transaction.
+- **`begin_dispatch` → send → `complete_dispatch`.** Before sending, it rechecks lineage, the deadline, the
+  ledger policy epoch and the authority, and verifies the bytes against the sealed digest. Any failure durably
+  voids the release (`expired | lineage | policy_changed | authority_withdrawn | integrity`).
+- **Crash recovery.** `recover` re-sends a release left in `dispatching` with the same bytes under the same id;
+  receivers deduplicate by id. Expired releases are voided.
+- **Data hygiene.** Bytes are purged once a release is dispatched or voided; the digest remains.
+- **Restore.** A restore rotates the lineage, so open releases void and old fences can never seal.
+- **Projections.** A projection records the lineage it was built from and refuses to run until it is rebuilt
+  after a restore.
+
 ## Measurements (Windows laptop, Python 3.13, single process; `bench/results-*.json`)
 
 | Measure | Result |
