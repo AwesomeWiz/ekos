@@ -315,7 +315,7 @@ def test_guards_are_unchanged_by_v2():
 # --------------------------------------------------------------------------- independence
 
 ORACLE_ROOT = Path(__file__).resolve().parents[1]
-V2_MODULES = ("policy_v2", "bindings_v2", "evaluate_v2", "compiler_v2", "invalidation_v2")
+V2_MODULES = ("policy_v2", "bindings_v2", "evaluate_v2", "compiler_v2", "invalidation_v2", "transitions_v2")
 
 
 def test_no_v1_module_imports_a_v2_module():
