@@ -69,6 +69,24 @@ python -m tide.cli {init|verify|backup|restore|project} ...
 - **For Abhishikth.** The membership reader now selects only B0 candidates: rows in scope, project-less rows and
   OBSERVED rows. AT01 (94 checkpoints) and the differential still pass. Resolver reads are unchanged.
 
+## Cross-check against Alen's independent oracle (`0fb7b36`)
+
+`bench/cross_check_oracle.py` (opt-in, `TIDE_ORACLE_PATH`) exports each committed ledger state as an AT01
+packet and evaluates it with the oracle. The oracle is only imported by this script, so its independence
+is unaffected. 20 seeds × 80 random steps × 4 membership queries (`bench/results-oracle-crosscheck.json`):
+
+| Check | Result |
+|---|---|
+| E1: B0 vs oracle on the same ledger state | 6,400 comparisons: 6,260 agree. All 140 disagreements are the P-14 counterclaim (B0 `exact`, oracle `insufficient_data`); no other discrepancy |
+| E2: A2 + B0, oracle guards (full / targeted, without the `issue` wildcard) | 0 / 0 missed invalidations (644 / 1,502 reuse checks) |
+| E3: A2 + oracle (P-14 interpretation B), targeted guards | **4 missed invalidations**: the counterclaim is invisible to query-only guards |
+| E3: A2 + oracle, full guards (with the `issue` wildcard) | 0 missed (644 reuse checks) |
+| E3: A2 + oracle, targeted + supplemental `issue_id` guards for the scope's direct rows | 0 missed, with 1,246 reuse checks (about 2× the reuse the wildcard allows) |
+
+TIDE §6.3 forbids deriving the *sole* guard from returned records; supplemental `issue_id` guards next to
+the query-derived ones are permitted. If P-14 resolves to interpretation B, the membership reader must also
+return EFFECTIVE rows in other projects for issues that have a direct row in the scope.
+
 ## Measurements (Windows laptop, Python 3.13, single process; `bench/results-*.json`)
 
 | Measure | Result |

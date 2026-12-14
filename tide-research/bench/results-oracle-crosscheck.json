@@ -1,0 +1,142 @@
+{
+  "config": {
+    "seeds": 20,
+    "steps": 80,
+    "oracle": "C:/Users/Asus/AppData/Local/Temp/claude/s/544447449316/scratchpad/alen-wt/tide-oracle"
+  },
+  "E1_b0_vs_oracle": {
+    "counts": {
+      "P-14 counterclaim | B0=exact oracle=insufficient_data": 140,
+      "agree | exact": 2214,
+      "agree | insufficient_data": 4046
+    },
+    "samples": [
+      {
+        "seed": 2,
+        "step": 65,
+        "key": "list:jira:demo:project:200",
+        "b0": {
+          "status": "exact",
+          "rows": [
+            {
+              "issue_id": "jira:demo:issue:1",
+              "witnesses": [
+                [
+                  [
+                    "synthetic:tenant",
+                    "issue-1",
+                    "10063",
+                    "synthetic:source:issue-1",
+                    "10063"
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "oracle": {
+          "status": "insufficient_data"
+        }
+      },
+      {
+        "seed": 2,
+        "step": 65,
+        "key": "count:jira:demo:project:200",
+        "b0": {
+          "status": "exact",
+          "visible_count": 1,
+          "evidence": [
+            {
+              "issue_id": "jira:demo:issue:1",
+              "witnesses": [
+                [
+                  [
+                    "synthetic:tenant",
+                    "issue-1",
+                    "10063",
+                    "synthetic:source:issue-1",
+                    "10063"
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "oracle": {
+          "status": "insufficient_data"
+        }
+      },
+      {
+        "seed": 2,
+        "step": 66,
+        "key": "list:jira:demo:project:200",
+        "b0": {
+          "status": "exact",
+          "rows": [
+            {
+              "issue_id": "jira:demo:issue:1",
+              "witnesses": [
+                [
+                  [
+                    "synthetic:tenant",
+                    "issue-1",
+                    "10063",
+                    "synthetic:source:issue-1",
+                    "10063"
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "oracle": {
+          "status": "insufficient_data"
+        }
+      }
+    ]
+  },
+  "E2_a2_with_b0": {
+    "full_guards": {
+      "reuse_checks": 644,
+      "missed_invalidations": 0,
+      "first": []
+    },
+    "targeted_guards": {
+      "reuse_checks": 1502,
+      "missed_invalidations": 0,
+      "first": []
+    }
+  },
+  "E3_a2_with_oracle": {
+    "targeted_guards": {
+      "reuse_checks": 1502,
+      "missed_invalidations": 4,
+      "first": [
+        {
+          "seed": 2,
+          "step": 65,
+          "key": "list:jira:demo:project:200",
+          "cached": "exact",
+          "fresh": "insufficient_data"
+        },
+        {
+          "seed": 2,
+          "step": 65,
+          "key": "count:jira:demo:project:200",
+          "cached": "exact",
+          "fresh": "insufficient_data"
+        }
+      ]
+    },
+    "full_guards": {
+      "reuse_checks": 644,
+      "missed_invalidations": 0,
+      "first": []
+    },
+    "witness_scoped": {
+      "reuse_checks": 1246,
+      "missed_invalidations": 0,
+      "first": []
+    }
+  }
+}
