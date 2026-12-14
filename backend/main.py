@@ -1,5 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -26,6 +28,8 @@ def init_db(target_engine=None):
     """Create database tables and seed initial default data."""
     bind_engine = target_engine or engine
     Base.metadata.create_all(bind=bind_engine)
+    if not settings.AEKOS_DEMO_MODE:
+        return
     
     db: Session = sessionmaker(autocommit=False, autoflush=False, bind=bind_engine)() if target_engine else SessionLocal()
     try:
@@ -78,9 +82,9 @@ def init_db(target_engine=None):
 
         db.commit()
         seed_demo(db, include_connector=False)
-    except Exception as e:
+    except Exception:
         db.rollback()
-        print(f"Error seeding database: {e}")
+        raise
     finally:
         db.close()
 
@@ -108,6 +112,20 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request, error):
+    # Validation errors can carry plaintext credentials or whole connector configurations.
+    details = [{"loc": item["loc"], "type": item["type"]} for item in error.errors()]
+    return JSONResponse(status_code=422, content={"detail": details})
+
+
+@app.middleware("http")
+async def private_responses(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith(settings.API_PREFIX + "/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 # Register API Routers
 app.include_router(auth_router, prefix=settings.API_PREFIX)

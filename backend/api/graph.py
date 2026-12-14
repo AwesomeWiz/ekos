@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from auth.dependencies import require_permission
+from auth.dependencies import require_knowledge_read
 from config.settings import settings
 from graph.neo4j_service import Neo4jService
 from models.base import get_db
@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 @router.get("", response_model=GraphResponse)
-def read_graph(db: Session = Depends(get_db), user: User = Depends(require_permission("connectors", "read"))):
+def read_graph(db: Session = Depends(get_db), user: User = Depends(require_knowledge_read)):
     if not user.organization_id:
         return GraphResponse()
     configs = db.query(ConnectorConfiguration.api_url).join(Connector).filter(

@@ -1,6 +1,7 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
+from config.settings import settings
 from models.base import get_db
 from models.user import User
 from models.permission import Permission
@@ -25,7 +26,7 @@ def get_current_user(
         )
     
     user_id: str = payload.get("user_id") or payload.get("sub")
-    if not user_id:
+    if not isinstance(user_id, str) or not user_id or ("sub" in payload and payload["sub"] != user_id):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token payload missing user identity",
@@ -46,6 +47,8 @@ def get_current_user(
             detail="User account is inactive",
         )
         
+    if not user.organization_id:
+        raise HTTPException(status_code=403, detail="Organization membership required")
     return user
 
 
@@ -75,3 +78,9 @@ def require_permission(resource: str, action: str):
         return current_user
 
     return check_permission
+
+
+def require_knowledge_read(user: User = Depends(require_permission("connectors", "read"))) -> User:
+    if not settings.AEKOS_DEMO_MODE:
+        raise HTTPException(status_code=503, detail="Resource authorization unavailable")
+    return user

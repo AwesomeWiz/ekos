@@ -25,6 +25,7 @@ from unittest.mock import Mock
 @pytest.fixture(autouse=True)
 def isolated_knowledge_runtime(tmp_path, monkeypatch):
     """Use real temporary Chroma storage, but never download a model in unit tests."""
+    monkeypatch.setattr(settings, "AEKOS_DEMO_MODE", True)
     monkeypatch.setattr(settings, "CHROMA_PATH", str(tmp_path / "chroma"))
     embeddings = Mock()
     embeddings.embed.side_effect = lambda text: [1.0, float(len(text) % 7), 0.5]
