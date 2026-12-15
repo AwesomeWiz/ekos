@@ -102,8 +102,9 @@ return EFFECTIVE rows in other projects for issues that have a direct row in the
 - **`begin_dispatch` → send → `complete_dispatch`.** Before sending, it rechecks lineage, the deadline, the
   ledger policy epoch and the authority, and verifies the bytes against the sealed digest. Any failure durably
   voids the release (`expired | lineage | policy_changed | authority_withdrawn | integrity`).
-- **Crash recovery.** `recover` re-sends a release left in `dispatching` with the same bytes under the same id;
-  receivers deduplicate by id. Expired releases are voided.
+- **Crash recovery.** Superseded by the closure work ([phase2-closure-arnold.md](phase2-closure-arnold.md) §10): by
+  default `recover` voids a release left in `dispatching` (`ambiguous_after_crash`) and a new seal is required;
+  `redeliver=True` keeps the same-id resend described here. Expired releases are voided.
 - **Data hygiene.** Bytes are purged once a release is dispatched or voided; the digest remains.
 - **Restore.** A restore rotates the lineage, so open releases void and old fences can never seal.
 - **Projections.** A projection records the lineage it was built from and refuses to run until it is rebuilt
@@ -128,9 +129,14 @@ which is not built.
 
 ## Not done, blocked or unverified
 
+Updated by the closure work: the current list is [phase2-closure-arnold.md](phase2-closure-arnold.md) §13. The
+items below are kept as written at M2, with notes where they have changed.
+
 - **Neo4j and PostgreSQL were not run.** Docker Desktop's daemon was not running and no server was available.
   The Neo4j sink is tested only against a recording driver (statement shape, one transaction per version,
   parameters only). Its Cypher has not run against a live server. No PostgreSQL adapter exists.
+  *Closure:* the opt-in `tests/test_projection_neo4j_live.py` has since passed against a throwaway Neo4j 5.26 server.
+  PostgreSQL is still not applicable.
 - **Live GitHub and Jira APIs were not called.** The adapters are tested against fake transports that follow
   the documented REST shapes. Rate-limit headers, real pagination limits and real webhook header names need a
   sandbox check.
@@ -141,4 +147,6 @@ which is not built.
 - **Coverage certificates are not valid-time qualified.** If a project move was missed, reconciliation of the
   old project can delete the fact's history until the new project's scope re-asserts it. Past-time answers for
   the old project can be wrong in that window. This needs registry v1 or time-qualified certificates.
+  *Closure:* certificates are now VT-qualified with a move frontier, and reconciliation classifies vanished facts
+  for adapters with `locate` (Jira). Adapters without it keep this limitation.
 - **One sync runner per scope** is assumed. Concurrent runners on the same scope are not coordinated.
