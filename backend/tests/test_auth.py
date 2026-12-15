@@ -45,6 +45,11 @@ def test_policy_gated_retrieval_and_private_responses(client, monkeypatch):
     assert response.headers["cache-control"] == "no-store"
     headers = {"Authorization": "Bearer " + response.json()["access_token"]}
     monkeypatch.setattr(settings, "AEKOS_DEMO_MODE", False)
+    monkeypatch.setattr(settings, "AEKOS_ENVIRONMENT", "production")
+    for route, field in (("/api/search", "query"), ("/api/chat", "message")):
+        result = client.post(route, headers=headers, json={field: "synthetic"})
+        assert result.status_code == 503
+        assert result.headers["cache-control"] == "no-store"
     for route in ("/api/graph", "/api/search/status"):
         result = client.get(route, headers=headers)
         assert result.status_code == 503

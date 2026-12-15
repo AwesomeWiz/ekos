@@ -1,0 +1,8 @@
+# Retain measured bytes authenticated by the frozen research manifests.
+/backend/embeddings/bge_embeddings.py -text whitespace=cr-at-eol
+/backend/vector_db/chroma_service.py -text whitespace=cr-at-eol
+/tide-research/benchmarks/agents/results/r6-fixtures.json -text whitespace=cr-at-eol
+/tide-research/benchmarks/enterprise/results/r7-fixtures.json -text whitespace=cr-at-eol
+/tide-research/benchmarks/evidence_support/results/r5-fixtures.json -text whitespace=cr-at-eol
+/tide-research/benchmarks/integration/results/r8-consolidated.json -text whitespace=cr-at-eol
+/tide-research/benchmarks/models/results/r4-local-pilot.json -text whitespace=cr-at-eol
