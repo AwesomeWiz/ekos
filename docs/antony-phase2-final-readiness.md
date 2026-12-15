@@ -8,7 +8,7 @@ Antony's previously published branch was b6cd7b6d61143f84449db4b8113ee5948ffcc76
 |---|---|---|
 | Standalone security | PASS WITH LIMITATIONS | Trusted tenant, local policy, fixed clocks and synchronized SQLite fixture authorities only. |
 | Recurring permission generation | PASS | A→B→A and its inverse advance 1→2→3. Stale work, conflicting retries, rollback and legacy cursors covered. |
-| Research integrity | FAIL | Five byte mismatches explained by line endings, two source hashes unexplained. Independent oracle startup verified separately. |
+| Research integrity | PASS | All seven historical byte streams recovered against their original hashes. The unchanged integrity test passes. |
 | A3 integration | PASS WITH LIMITATIONS | Fresh fixed-point evaluation, scoped native witnesses and internal release fence. Durable guarded reuse blocked. |
 | Application security | PASS WITH LIMITATIONS | Backend suite passes. Demo-only knowledge access and stronger authentication defaults. Infrastructure and live authority unverified. |
 | Guarded AT01 | BLOCKED | Five fresh lanes over 94 checkpoints. Production A1/A2, expiry, certified authority and guarded replay outstanding. |
@@ -16,7 +16,23 @@ Antony's previously published branch was b6cd7b6d61143f84449db4b8113ee5948ffcc76
 | Production exposure | BLOCKED | Common durable authority, source ACLs, transport, identity provisioning and deployment controls. |
 | A4 | BLOCKED | Complete accepted guarded evidence, budgets and M1 dependencies. |
 
-## Verification record
+## CI resolution and verification
+
+The original Ubuntu CI failure reproduced locally with 226 passes and one failure. Five JSON artifacts used uniform CRLF and both historical Python files used mixed line endings. Commit fe0aac3 restores all seven exact SHA-256 inputs. The [integrity investigation](phase2-integrity.md) gives the Git blobs, line ranges, checks and reproduction instructions.
+
+| Verification after restoration | Actual outcome |
+|---|---|
+| Workflow command on clean python.org Python 3.13.2 | 227 research tests and 2,849 independent oracle tests passed using verify_team.py. |
+| Complete research and integration selection on Python 3.14.3 | 603 passed, two opt-in live-model probes skipped. Its following oracle subprocess hit the known Homebrew sitecustomize test (2,848 passed, one failed). |
+| Clean 3.13 expanded research environment | 603 passed, two live-model skips, followed by 2,849 oracle passes in the same verify_team.py --all run. An initial attempt pointed at a 3.14-only rpds extension. Giving the parent its matching python.org 3.13 site-packages first resolved collection. The isolated oracle child ignores PYTHONPATH. |
+| Strict fresh AT01 and connector regressions | 29 passed with 94 checkpoints in each of five lanes. Includes recurring-state, legacy cursor, stale publisher and rollback cases. |
+| Full backend | 175 passed, two dependency deprecation warnings. Includes three provider-specific credential-destination regressions. |
+| Hosted frontend on 455da1a | All eight test files passed, 58 tests passed and one opt-in live indexed-search/model test skipped. Login, profile, connector lookup and logout used a real disposable FastAPI/SQLite demo. npm ci and the TypeScript/Vite production build passed. [Frontend run](https://github.com/AwesomeWiz/ekos/actions/runs/49225669745) |
+| Hosted Ubuntu research on 455da1a | GitHub reported success for the unchanged TIDE workflow. [Research run](https://github.com/AwesomeWiz/ekos/actions/runs/49225669741) |
+
+During review of S25, backend Jira, Confluence and Slack fallback tokens could be paired with an independently configured connector URL. The dispatcher now binds backend-provided credentials to the backend-configured provider URL and rejects a mismatch before constructing the client. Connector-specific tokens retain their existing destination handling. Tenant credential provisioning, secret storage and infrastructure egress controls remain separate production gates.
+
+## Earlier verification record
 
 | Lane | Historical baseline | Final evidence |
 |---|---|---|
@@ -27,7 +43,7 @@ Antony's previously published branch was b6cd7b6d61143f84449db4b8113ee5948ffcc76
 | Writer ordering | Original serial fixture reproduced 1,2,1 duplicate and ledger head 2 | Two spawned OS processes against one SQLite file with identical predecessor yielded one apply and one stale rejection. Independently restored database rejected the prior lineage. No multi-host claim. |
 | Frontend and infrastructure | Dependency installation blocked by registry access and missing cached whatwg-url tarball | Frontend suite unverified. No ingress, production DB, provider, distributed delivery or live-model certification. |
 
-An initial partial-suite run from the export had an additional Git provenance failure because GIT_DIR was relative and a subprocess changed directory. Re-running with absolute GIT_DIR and GIT_WORK_TREE removed that failure. The frozen hash failure persisted. The aggregate runner stops at research failure, so the independent oracle ran separately. Do not add focused-test totals to aggregate counts.
+An initial partial-suite run from the export had an additional Git provenance failure because GIT_DIR was relative and a subprocess changed directory. Re-running with absolute GIT_DIR and GIT_WORK_TREE removed that failure. The frozen hash failure persisted at that revision. The aggregate runner stops at research failure, so the independent oracle ran separately. Do not add focused-test totals to aggregate counts.
 
 From a disposable checkout export, with ROOT set to the source checkout and STAGE to the export, the final commands were:
 
@@ -53,10 +69,12 @@ The export used a temporary Git metadata directory pointing at the integration r
 
 | Owner | Next deliverable and acceptance condition |
 |---|---|
-| Antony | Bind product identity and A3 dispatch to an approved common authority. Add all-template guarded replay, grant-induced rows, witness changes and NOW expiry once inputs are certified. Verify frontend compatibility after dependencies become available. |
+| Antony | Bind product identity and A3 dispatch to an approved common authority. Add all-template guarded replay, grant-induced rows, witness changes and NOW expiry once inputs are certified. Maintain the hosted frontend verification and test the opt-in live indexed-search scenario when a suitable dataset and model are available. |
 | Arnold | Supply effective ACL coverage, source-to-local identity, lineage rotation on physical restore, fenced A2 installation/invalidation and durable immutable release/recovery. Exercise old workers and concurrent writers across actual serving processes. |
 | Alen | Supply production A1 and complete proof/guard interchange, independent v2 policy judgments, D4 original/derivative lineage and locator contract. Preserve independent oracle and v1 labels. |
-| Abhishikth | Confirm C-08, P-14/P-17 and registry with owners. Exercise R8 buffered and delayed dispatch against durable seal. Recover canonical measurement bytes and record joint gate decisions. |
+| Abhishikth | Confirm C-08, P-14/P-17 and registry with owners. Exercise R8 buffered and delayed dispatch against durable seal. Review recovered measurement provenance and record joint gate decisions. |
 | Infrastructure | Provision keys, identity bootstrap/MFA, rate limits, ingress framing, private egress, storage isolation, backup rehearsal, advisory scan and deployment-level acceptance. |
+
+The local npm cache lacked whatwg-url 16.0.1, and an approved registry retry returned ENOTFOUND. A GitHub-hosted Ubuntu job installed the unchanged lockfile and exposed a separate clean-checkout defect: chat imported an untracked demoData module. Commit 1a6f545 removed the unused sample entity component and kept suggested prompts with their consumer. The hosted production TypeScript/Vite build passed. [First passing frontend run](https://github.com/AwesomeWiz/ekos/actions/runs/49225528211) · [Passing TIDE research workflow](https://github.com/AwesomeWiz/ekos/actions/runs/49225528265)
 
 The next integration milestone is a joint C-08/C-17 fixture with a complete A1 bundle, an A2-fenced change and an independently judged A3 release on the same tenant and lineage. Guarded AT01, formal M1 and A4 require separate evidence and owner decisions. Branch history and final publication are available on [antony-phase-2](https://github.com/AwesomeWiz/ekos/tree/antony-phase-2).
