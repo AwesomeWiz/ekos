@@ -30,8 +30,14 @@ def _instantiate_registered_connector(connector: Connector):
     connector_type = connector.type.strip().lower()
     if connector_type in {"jira", "confluence", "slack"}:
         prefix = connector_type.upper()
-        token = token or getattr(settings, f"{prefix}_BOT_TOKEN" if connector_type == "slack" else f"{prefix}_API_TOKEN")
-        base_url = api_url or getattr(settings, f"{prefix}_API_URL" if connector_type == "slack" else f"{prefix}_URL")
+        configured_url = getattr(settings, f"{prefix}_API_URL" if connector_type == "slack" else f"{prefix}_URL")
+        if not token:
+            if api_url and api_url.rstrip("/") != configured_url.rstrip("/"):
+                raise HTTPException(status_code=409, detail="Backend credentials require the configured provider URL.")
+            token = getattr(settings, f"{prefix}_BOT_TOKEN" if connector_type == "slack" else f"{prefix}_API_TOKEN")
+            base_url = configured_url
+        else:
+            base_url = api_url or configured_url
         if not token or not base_url:
             raise HTTPException(status_code=409, detail=f"Configure {connector_type} credentials and API URL on the backend first.")
         kwargs = {"token": token, "base_url": base_url}

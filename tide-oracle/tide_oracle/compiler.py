@@ -35,7 +35,7 @@ from .evaluate import evaluate_packet
 from .evidence import (WITNESS_RELATIONS, CanonicalKey, CompiledEvidence, Completeness, CoverageRef,
                        EvidenceBundleDraft, RowEvidence, WitnessAtom, render_payload)
 from .guards import conservative_guards, matches
-from .judgment import Abstain, Exact, Status
+from .judgment import Abstain, Exact, Judgment, Status
 from .materialize import materialize
 from .schema import Packet
 
@@ -82,7 +82,16 @@ def next_valid_boundary(packet: Packet, guards) -> object:
 
 
 def compile_packet(packet: Packet, limits: EvidenceLimits = EvidenceLimits()) -> CompiledEvidence:
-    judgment = evaluate_packet(packet)
+    return compile_judgment(packet, evaluate_packet(packet), limits, policy_epoch=packet.policy_epoch)
+
+
+def compile_judgment(packet: Packet, judgment: Judgment, limits: EvidenceLimits = EvidenceLimits(), *,
+                     policy_epoch: int) -> CompiledEvidence:
+    """Steps 1-6 over an already evaluated judgment of ``packet``.
+
+    ``policy_epoch`` is the epoch of the policy view the judgment was evaluated under. The v1 wrapper above
+    passes the packet's own epoch; another policy model passes the epoch of its view.
+    """
     outcome = judgment.outcome
     if isinstance(outcome, Abstain):
         return CompiledEvidence(packet.id, outcome.status, Completeness.NONE, outcome.reason, None)
@@ -113,7 +122,7 @@ def compile_packet(packet: Packet, limits: EvidenceLimits = EvidenceLimits()) ->
         committed_epoch=packet.committed_epoch,
         compile_epoch=packet.committed_epoch,
         last_validated_epoch=packet.committed_epoch,
-        policy_epoch=packet.policy_epoch,
+        policy_epoch=policy_epoch,
         coverage=CoverageRef(packet.tenant, packet.query.value, packet.snapshot_label,
                              packet.point.valid_at, packet.point.known_epoch, "certified"),
         resolution_valid_at=packet.point.valid_at,

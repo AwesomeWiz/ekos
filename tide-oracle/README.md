@@ -49,7 +49,7 @@ tide_oracle/
   templates/service_owners.py   owner set for one service
   templates/membership.py       open_high_priority (List) and count_open_high_priority (Count)
   templates/resolvers.py        Issue -> Resolves -> CommitWithAuthor -> Author join
-tests/                    unit, adversarial (v1), evidence and membership guard property (v1), independence tests
+tests/                    unit, adversarial (v1), evidence, membership guard and authorization property (v1), independence tests
 ```
 
 Data flow: `parse_packets` → `materialize` → per-template candidate selection
@@ -224,6 +224,21 @@ guard set is sound, and that the bound guards miss only P-14 counterclaims. It
 also checks that each bound guard is the only one to see some result-changing
 change. Under P-14 interpretation A, the bound guards alone see every relevant
 change (M1–M5 in its docstring).
+
+D4.1 adds two authorization test files. Both use packet v1 policy only (no C-08 v2
+field):
+- `tests/test_authz_properties_v1.py` (suite id `tide-oracle-authz-v1`): 100
+  seeded worlds per template, each with 6 random grants.
+  - H1 and H2: removing unreadable facts, or adding hidden conflicting or
+    undecidable assertions, never changes the public output.
+  - E1–E4: a grant always needs reevaluation, and the answer after it equals a
+    fresh evaluation of the readable facts. Grants are not monotone: they can
+    reveal rows and witnesses, but also conflicts (`insufficient_data`) and
+    integrity failures (`unavailable`). Within one pinned v1 view a grant never
+    turns a failure into an exact answer.
+- `tests/test_authz_scenarios.py`: hand-labelled cases for C (shared
+  dependency), D (one alternative revoked), H (hidden conflicts, by explicit
+  deny and by default deny) and J (superseded source versions).
 
 Optional frozen-data checks: point these environment variables at a checkout or
 export of `origin/abhishikth-phase-2`:

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from api.search import retrieve_knowledge
-from auth.dependencies import require_permission
+from auth.dependencies import require_knowledge_read
 from llm.ollama_service import OllamaError, OllamaService
 from models.base import get_db
 from models.user import User
@@ -50,7 +50,7 @@ def matching_names(question: str, results: list[dict], graph_context: list[dict]
 
 @router.post("", response_model=ChatResponse, response_model_exclude_none=True)
 def chat(request: ChatRequest, db: Session = Depends(get_db),
-         current_user: User = Depends(require_permission("connectors", "read"))):
+         current_user: User = Depends(require_knowledge_read)):
     """Answer using the same permitted connector knowledge as the search endpoint."""
     results = retrieve_knowledge(request.message, 3, db, current_user)["results"]
     if is_contributor_question(request.message):

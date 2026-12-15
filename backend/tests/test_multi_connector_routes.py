@@ -90,3 +90,21 @@ def test_environment_configuration_maps_to_constructor(monkeypatch, kind):
     instance = _instantiate_registered_connector(Connector(name=kind, type=kind))
     assert instance.token == "env-token"
     assert instance.base_url == "https://example.invalid"
+
+
+@pytest.mark.parametrize("kind", ["jira", "confluence", "slack"])
+def test_server_token_is_bound_to_its_configured_destination(monkeypatch, kind):
+    from fastapi import HTTPException
+    from services.connector_orchestration_service import _instantiate_registered_connector
+
+    prefix = kind.upper()
+    monkeypatch.setattr(settings, f"{prefix}_BOT_TOKEN" if kind == "slack" else f"{prefix}_API_TOKEN", "fixture")
+    configured_url = "https://tenant.example.invalid/provider"
+    monkeypatch.setattr(settings, f"{prefix}_API_URL" if kind == "slack" else f"{prefix}_URL", configured_url)
+    connector = Connector(name=kind, type=kind)
+    connector.configuration = ConnectorConfiguration(api_url=configured_url + "/")
+    assert _instantiate_registered_connector(connector).base_url == configured_url
+    connector.configuration.api_url = "https://other.example.invalid/provider"
+    with pytest.raises(HTTPException) as rejected:
+        _instantiate_registered_connector(connector)
+    assert rejected.value.status_code == 409
