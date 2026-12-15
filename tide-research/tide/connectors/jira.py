@@ -180,13 +180,18 @@ class JiraIssueAdapter:
             if not issues or start_at >= page.get("total", 0):
                 return
 
-    def fetch(self, record_key: str) -> list[NormalizedFact]:
+    def locate(self, record_key: str) -> NormalizedFact:
+        """The issue's complete changelog-reconstructed history wherever it lives now (raises NotFound)."""
         issue_id = record_key.rsplit(":", 1)[-1]
         issue = self._get(f"/rest/api/3/issue/{issue_id}",
                           {"expand": "changelog", "fields": "created,updated,status,priority,project"})
         fact = self.normalize(issue)
         if isinstance(fact, Undecodable):
             raise PermanentError(fact.error)
+        return fact
+
+    def fetch(self, record_key: str) -> list[NormalizedFact]:
+        fact = self.locate(record_key)
         current = fact.drafts[-1].fields.project_id if fact.drafts else None
         if current is None or current.token != self.project_token:
             # The issue now lives in another project: that scope asserts it. Here it is gone.
