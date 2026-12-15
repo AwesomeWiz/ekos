@@ -1,6 +1,7 @@
 """Cross-check A2 and B0 against Alen's independent oracle (opt-in; the oracle is never imported by tide).
 
-    TIDE_ORACLE_PATH=<checkout>/tide-oracle python bench/cross_check_oracle.py [--seeds 20] [--steps 80]
+    python bench/cross_check_oracle.py [--seeds 20] [--steps 80] [--out results.json]
+    TIDE_ORACLE_PATH=<checkout>/tide-oracle python bench/cross_check_oracle.py ...   # another oracle
 
 Random synthetic workloads run on the real ledger (upserts, project moves, counterclaims from a second
 fact of the same issue, observed rows, deletes, gaps, late and unknown events, reconciliations, policy
@@ -24,24 +25,20 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ORACLE = os.environ.get("TIDE_ORACLE_PATH")
-if not ORACLE:
-    raise SystemExit("Set TIDE_ORACLE_PATH to the tide-oracle directory of Alen's branch.")
+# Defaults to the oracle subtree integrated on phase-2-integration (tide-oracle/ at the repository root).
+ORACLE = os.environ.get("TIDE_ORACLE_PATH") or str(ROOT.parent / "tide-oracle")
+if not (Path(ORACLE) / "tide_oracle").is_dir():
+    raise SystemExit("Set TIDE_ORACLE_PATH to a tide-oracle directory (Alen's independent oracle).")
 sys.path[:0] = [str(ROOT), str(ROOT / "tests"), ORACLE]
 
-from test_maintenance_a2 import AT, KEYS, P, PRINCIPAL, SCOPES, T, World, draft  # noqa: E402
+from oracle_packets import export_rows, packet  # noqa: E402
+from test_maintenance_a2 import KEYS, P, SCOPES, T, World, draft  # noqa: E402
 from tide.dependencies import LogicalGuard  # noqa: E402
-from tide.issue_model import IssueRelation  # noqa: E402
-from tide.model import SnapshotPoint, TimeBasis  # noqa: E402
+from tide.model import TimeBasis  # noqa: E402
 from tide.store import LedgerIntegrityError  # noqa: E402
-from tide.store_codec import from_us  # noqa: E402
 from tide_oracle.evaluate import evaluate_packet  # noqa: E402
 from tide_oracle.guards import conservative_guards, targeted  # noqa: E402
 from tide_oracle.schema import bind_query as oracle_bind, parse_packet  # noqa: E402
-
-
-def iso(us):
-    return None if us is None else from_us(us).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 def oracle_query(query):
@@ -58,41 +55,6 @@ def full_guards(query, snapshot):
 
 def targeted_guards(query, snapshot):
     return convert(targeted(conservative_guards(oracle_query(query), T)))
-
-
-def export_rows(world):
-    conn = world.ledger._connect()
-    try:
-        return [dict(r) for r in conn.execute("SELECT * FROM fact_versions WHERE tenant = ? AND relation = 'issue' "
-                                              "ORDER BY fact_id, version", (T,))]
-    finally:
-        conn.close()
-
-
-def packet(world, query):
-    head = world.ledger.head()
-    snapshot, fence = world.reader.snapshot_and_fence(tenant=T, query=query, point=SnapshotPoint(AT, head))
-    rows = export_rows(world)
-    facts = [{"tenant": r["tenant"], "fact_id": r["fact_id"], "version": r["version"], "relation": "issue",
-              "fields": json.loads(r["fields"]), "time_basis": r["time_basis"], "valid_from": iso(r["valid_from"]),
-              "valid_to": iso(r["valid_to"]), "tx_from": r["tx_from"], "tx_to": r["tx_to"],
-              "resource_id": r["resource_id"],
-              "source": {"source_id": r["source_id"], "version": r["source_version"],
-                         "resource_id": r["source_resource_id"]}} for r in rows]
-    resources = sorted({r["resource_id"] for r in rows} | {r["source_resource_id"] for r in rows} | {"synthetic:none"})
-    mapping = snapshot.mapping
-    document = {
-        "schema_version": 1, "id": "cross-check", "tenant": T, "principal_id": PRINCIPAL.principal_id,
-        "snapshot_label": snapshot.snapshot_id, "query": query.to_payload(), "valid_at": AT.isoformat(),
-        "known_epoch": head, "committed_epoch": head, "policy_epoch": fence.policy_epoch,
-        "policy": {"read_grants": resources, "read_denies": sorted(world.denied[fence.policy_epoch])},
-        "complete": IssueRelation.ISSUE in snapshot.covered_relations, "facts": facts, "extra_facts": [], "events": [],
-        "mapping": None if mapping is None else {
-            "scope": mapping.scope.token, "revision": mapping.revision,
-            "status": {k: v.value for k, v in mapping.status.items()},
-            "priority": {k: v.value for k, v in mapping.priority.items()}},
-    }
-    return document, snapshot, fence, rows
 
 
 def oracle_result(world, query):
