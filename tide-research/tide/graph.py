@@ -25,8 +25,8 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 from .model import AuthorizationContext, FactReference, SnapshotPoint, TemporalFact
-from .store import WHOLE_RELATION, Ledger, LedgerUnavailable
-from .store_codec import decode_version
+from .store import WHOLE_RELATION, Ledger, LedgerUnavailable, ReadView
+from .store_codec import decode_version, to_us
 from .visibility import ReadPolicy, ReadUnavailable, visible_versions
 
 RELATIONS = {"ownership": "OWNED_BY", "issue": "IN_PROJECT", "resolves": "RESOLVED_BY",
@@ -99,14 +99,15 @@ class TemporalGraph:
                 raise LedgerUnavailable("The requested epoch is not committed.")
             facts = view.versions(relations, point)
             rows = view.conn.execute(
-                f"SELECT relation, partition_key, complete FROM coverage WHERE tenant = ? AND relation IN "
-                f"({','.join('?' * len(relations))}) AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to)",
+                f"SELECT relation, partition_key, complete, valid_from, valid_to FROM coverage WHERE tenant = ? "
+                f"AND relation IN ({','.join('?' * len(relations))}) AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to)",
                 (tenant, *relations, point.known_epoch, point.known_epoch)).fetchall()
             snapshot_id, head = view.snapshot_id, view.head
         coverage: dict[tuple[str, str], bool] = {}
-        for row in rows:  # incomplete wins, as in ReadView.certified (L6)
+        at = to_us(point.valid_at)
+        for row in rows:  # incomplete wins, and a certificate is silent outside its valid interval (L6)
             key = (row["relation"], row["partition_key"])
-            coverage[key] = coverage.get(key, True) and row["complete"] == 1
+            coverage[key] = coverage.get(key, True) and row["complete"] == 1 and ReadView._covers(row, at)
         try:
             visible = visible_versions(facts, point, head, authorization, can_read)
         except ReadUnavailable as error:

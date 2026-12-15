@@ -28,10 +28,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Protocol
 
+from ..dependencies import partition_matches
 from ..events import ChangeEvent, VersionDraft
 from ..maintenance import Maintenance
 from ..store import LedgerIntegrityError
-from ..store_codec import canonical
+from ..store_codec import canonical, encode_fields
 
 
 # ---------------------------------------------------------------- errors and transport
@@ -146,6 +147,12 @@ class SourceAdapter(Protocol):
     def listing(self) -> Iterator[NormalizedFact | Undecodable]: ...  # complete listing of the scope
     def fetch(self, record_key: str) -> list[NormalizedFact]: ...  # authoritative re-fetch (raises NotFound)
     def relation_of(self, record_key: str) -> str: ...
+    # Optional:
+    #   locate(fact_id) -> NormalizedFact   the fact's complete current history WHEREVER it lives now
+    #                                       (raises NotFound when deleted). Lets reconciliation tell a
+    #                                       deletion from a move whose arrival no feed reported.
+    #   history_since: datetime | None      valid time from which listing() carries complete history
+    #                                       (the certificate's lower bound; None means all history).
 
 
 # ---------------------------------------------------------------- runner
@@ -234,10 +241,14 @@ class SyncRunner:
         eid = event_id(self.adapter.source_instance, fact)
         if self.m.event_applied(self.tenant, eid):
             return False
-        self.m.apply(ChangeEvent(self.tenant, eid, self.adapter.source_instance, self.adapter.scope_id,
-                                 self._next_sequence(), "upsert" if fact.drafts else "delete", fact.fact_id,
-                                 fact.relation, self.clock(), fact.drafts))
-        return True
+        event = ChangeEvent(self.tenant, eid, self.adapter.source_instance, self.adapter.scope_id,
+                            self._next_sequence(), "upsert" if fact.drafts else "delete", fact.fact_id,
+                            fact.relation, self.clock(), fact.drafts)
+        if not fact.drafts:
+            self.m.apply(event)   # callers decide about deleting a fact this scope does not hold
+            return True
+        # An upsert the ledger cannot accept is recorded and decertifies the scope (never lost).
+        return self.m.submit(event).status != "rejected"
 
     def _unknown(self, fact_id: str, relation: str, why: str) -> None:
         stamp = self.clock().strftime("%Y%m%dT%H%M%S%f")
@@ -289,12 +300,58 @@ class SyncRunner:
                 if item.fact_id in snapshot:
                     raise PermanentError(f"Listing returned fact {item.fact_id} twice.")
                 snapshot[item.fact_id] = item.drafts
+        moved_out: dict[str, tuple[VersionDraft, ...]] = {}
+        locate = getattr(self.adapter, "locate", None)
+        if locate is not None:
+            # Missed-move detection: a fact the ledger holds here but the listing lacks was either
+            # deleted or moved to a scope whose feed has not reported it. Ask the source which.
+            for fact_id in sorted(self._held() - set(snapshot)):
+                try:
+                    found = self.retry.call(lambda f=fact_id: locate(f))
+                except NotFound:
+                    continue                      # deleted at the source: reconciliation deletes it
+                except ConnectorError as error:
+                    self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                                    f"vanished fact unclassified: {type(error).__name__}")
+                    return SyncReport(status="not_certified")
+                if found.drafts and not self._inside(found.drafts):
+                    moved_out[fact_id] = found.drafts
+                else:                             # the listing and the record disagree: do not certify
+                    self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                                    "listing omitted a fact the source still places here")
+                    return SyncReport(status="not_certified")
         rid = reconciliation_id or hashlib.sha256(canonical({
             "through": through, "facts": {k: [d.digest() for d in v] for k, v in sorted(snapshot.items())},
             "at": self.clock().isoformat()}).encode("utf-8")).hexdigest()[:24]
         result = self.m.reconcile(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
-                                  through_sequence=through, snapshot=snapshot, reconciliation_id=rid)
+                                  through_sequence=through, snapshot=snapshot, reconciliation_id=rid,
+                                  valid_from=getattr(self.adapter, "history_since", None), moved_out=moved_out)
         return SyncReport(applied=result.get("changed_facts", 0), status=result["status"])
+
+    def _held(self) -> set[str]:
+        """Fact ids whose current version the ledger stores in this scope's partitions."""
+        partitions = tuple(self.adapter.partitions)
+        conn = self.m.ledger._connect()
+        try:
+            by_fact: dict[str, list] = {}
+            for row in conn.execute("SELECT fact_id, version, relation, k1, k2, valid_from, valid_to FROM fact_versions "
+                                    "WHERE tenant = ? AND tx_to IS NULL", (self.tenant,)):
+                by_fact.setdefault(row["fact_id"], []).append(row)
+        finally:
+            conn.close()
+        held = set()
+        for fact_id, rows in by_fact.items():
+            row = Maintenance._current(rows)
+            if any(relation == row["relation"] and partition_matches(relation, row["k1"], row["k2"], key)
+                   for relation, key in partitions):
+                held.add(fact_id)
+        return held
+
+    def _inside(self, drafts: tuple[VersionDraft, ...]) -> bool:
+        current = max(drafts, key=lambda d: (d.valid_to is None, d.valid_from, d.version))
+        encoded = encode_fields(current.fields)
+        return any(relation == encoded.relation and partition_matches(relation, encoded.k1, encoded.k2, key)
+                   for relation, key in self.adapter.partitions)
 
     # -- authoritative refresh (webhooks)
     def refresh(self, record_key: str) -> SyncReport:
@@ -324,6 +381,27 @@ class SyncRunner:
         return self.m.publish_permission_snapshot(
             self.tenant, self.adapter.source_instance, self.adapter.scope_id, denied_resources,
             expected=expected, event_id=event_id)
+
+    def refresh_permissions(self, fetch_denied: Callable[[], Iterable[str]], *, event_id: str | None = None,
+                            attempts: int = 2) -> dict | None:
+        """Fence first, then fetch, then publish bound to that fence.
+
+        The ledger fence is captured BEFORE the source ACL is read, so an observation fetched while
+        another publisher advanced the policy epoch is refused (``LedgerIntegrityError``) instead of
+        overwriting newer authority with older data. A refused observation is fetched again under a
+        new fence, at most ``attempts`` times in total.
+        """
+        for attempt in range(1, attempts + 1):
+            pin = self.m.fence(self.tenant)
+            denied = self.retry.call(fetch_denied)
+            try:
+                return self.m.publish_permission_snapshot(
+                    self.tenant, self.adapter.source_instance, self.adapter.scope_id, denied,
+                    expected=pin, event_id=event_id)
+            except LedgerIntegrityError:
+                if attempt == attempts:
+                    raise
+        raise AssertionError("unreachable")
 
 
 # ---------------------------------------------------------------- webhooks

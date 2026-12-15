@@ -120,10 +120,30 @@ def restore(backup_path: str | Path, destination: str | Path) -> tuple[str, Veri
         raise RuntimeError(f"Refusing to restore an invalid backup: {checked.problems}")
     shutil.copyfile(backup_path, destination)
     lineage = uuid.uuid4().hex
-    conn = sqlite3.connect(str(destination))
+    conn = sqlite3.connect(str(destination), isolation_level=None)
     try:
+        # One transaction, before any reader can open the copy: new lineage, every cached answer dirtied
+        # and every undispatched release voided. Nothing computed or authorized under the previous
+        # lineage is reused or sent; readers must re-evaluate and re-authorize.
+        conn.execute("BEGIN IMMEDIATE")
         conn.execute("UPDATE ledger_meta SET lineage_id = ?", (lineage,))
-        conn.commit()
+        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if "evidence" in tables:
+            head = conn.execute("SELECT COALESCE(MAX(epoch), 0) FROM commits").fetchone()[0]
+            conn.execute("INSERT INTO invalidations (epoch, tenant, evidence_id, reason, detail) "
+                         "SELECT ?, tenant, evidence_id, 'restore', ? FROM evidence WHERE state = 'READY'",
+                         (head, f"restored into lineage {lineage}"))
+            conn.execute("UPDATE evidence SET state = 'DIRTY' WHERE state = 'READY'")
+        if "releases" in tables:
+            if any(r[1] == "authorization_binding" for r in conn.execute("PRAGMA table_info(releases)")):
+                conn.execute("UPDATE releases SET authorization_binding = NULL")
+            conn.execute("UPDATE releases SET state = 'voided', void_reason = 'lineage', response = NULL "
+                         "WHERE state IN ('sealed', 'dispatching')")
+        conn.execute("COMMIT")
+    except BaseException:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
     finally:
         conn.close()
     return lineage, verify(destination)

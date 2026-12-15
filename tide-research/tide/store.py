@@ -15,6 +15,10 @@ L5  Snapshot reads. Every reader call uses one read transaction: facts, coverage
     snapshot identity come from the same committed view, even while writers commit.
 L6  Coverage is never inferred from returned facts. It is read from explicit, transaction-time
     versioned certificates; an incomplete certificate on the key or the whole relation wins.
+    A certificate also carries a half-open valid-time interval: it proves nothing about a valid
+    instant outside that interval (registry v1). Partitions owned by connector scopes are certified
+    only together with their move frontier: every partition of the same relation and source instance
+    (a departure from one partition is reported by the destination's feed).
 L7  Restores create a new lineage, so a snapshot identity from an earlier lineage never matches.
 
 The readers return all candidate versions known at the requested epoch (and, for effective facts,
@@ -67,6 +71,50 @@ class CoverageClaim:
     complete: bool
     reason: str = "certified"
     since_epoch: int | None = None  # restore only: when the certificate became known (default 0)
+    valid_from: datetime | None = None  # valid-time interval the claim speaks for; None = unbounded
+    valid_to: datetime | None = None
+    source_instance: str | None = None  # set when a connector scope issues the certificate
+    scope_id: str | None = None
+    generation: int | None = None       # reconciliation generation of that scope
+    watermark: int | None = None        # source sequence the scope had applied through
+
+    def __post_init__(self) -> None:
+        if self.valid_from is not None and self.valid_to is not None and not self.valid_from < self.valid_to:
+            raise ValueError("A certificate's valid-time interval must be non-empty.")
+
+
+@dataclass(frozen=True, slots=True)
+class PartitionCertificate:
+    """One visible certificate of a partition, as read for a query point (audit and A1 metadata)."""
+
+    relation: str
+    partition_key: str
+    complete: bool
+    covers_valid_at: bool
+    reason: str
+    valid_from: datetime | None
+    valid_to: datetime | None
+    tx_from: int
+    source_instance: str | None
+    scope_id: str | None
+    generation: int | None
+    watermark: int | None
+
+    @property
+    def proves(self) -> bool:
+        return self.complete and self.covers_valid_at
+
+
+@dataclass(frozen=True, slots=True)
+class Certification:
+    """Certification of one required partition at a point, including its move frontier."""
+
+    relation: str
+    partition_key: str
+    certified: bool
+    frontier: tuple[tuple[str, str], ...]
+    certificates: tuple[PartitionCertificate, ...]
+    missing: tuple[tuple[str, str], ...]  # frontier partitions without a proving certificate
 
 
 @dataclass(frozen=True, slots=True)
@@ -186,13 +234,65 @@ class ReadView:
             (self.tenant, scope, point.known_epoch, point.known_epoch, valid_at, valid_at)).fetchall()
         return tuple(decode_version(row) for row in rows)
 
-    def certified(self, relation: str, key: str, known_epoch: int) -> bool:
-        """L6: complete only if some visible certificate is complete and none is incomplete."""
-        rows = self.conn.execute(
-            "SELECT complete FROM coverage WHERE tenant = ? AND relation = ? AND partition_key IN (?, ?) "
-            "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to)",
+    def _certificate_rows(self, relation: str, key: str, known_epoch: int) -> list:
+        return self.conn.execute(
+            "SELECT * FROM coverage WHERE tenant = ? AND relation = ? AND partition_key IN (?, ?) "
+            "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) ORDER BY partition_key",
             (self.tenant, relation, key, WHOLE_RELATION, known_epoch, known_epoch)).fetchall()
-        return bool(rows) and all(row["complete"] == 1 for row in rows)
+
+    @staticmethod
+    def _covers(row, valid_at_us: int | None) -> bool:
+        if valid_at_us is None:
+            return True
+        return ((row["valid_from"] is None or row["valid_from"] <= valid_at_us)
+                and (row["valid_to"] is None or valid_at_us < row["valid_to"]))
+
+    def certified(self, relation: str, key: str, known_epoch: int, valid_at: datetime | None = None) -> bool:
+        """L6: complete only if some visible certificate is complete and none is incomplete. With
+        ``valid_at``, every visible certificate must also cover that valid instant: a certificate is
+        silent outside its interval, and silence never proves absence."""
+        rows = self._certificate_rows(relation, key, known_epoch)
+        at = to_us(valid_at)
+        return bool(rows) and all(row["complete"] == 1 and self._covers(row, at) for row in rows)
+
+    def frontier(self, relation: str, key: str, known_epoch: int) -> tuple[tuple[str, str], ...]:
+        """Partitions that must be certified together with ``(relation, key)``.
+
+        A partition owned by a connector scope depends on every partition of the same relation and
+        source instance registered by ``known_epoch``: a fact that leaves one partition is reported
+        by the feed of the partition it moves to, so a gap anywhere in that set can hide a departure.
+        A direct claim (no owning scope) is its own frontier.
+        """
+        owner = self.conn.execute("SELECT source_instance FROM scope_partitions WHERE tenant = ? AND relation = ? "
+                                  "AND partition_key = ?", (self.tenant, relation, key)).fetchone()
+        if owner is None:
+            return ((relation, key),)
+        rows = self.conn.execute(
+            "SELECT partition_key FROM scope_partitions WHERE tenant = ? AND relation = ? AND source_instance = ? "
+            "AND COALESCE(registered_epoch, 0) <= ? ORDER BY partition_key",
+            (self.tenant, relation, owner["source_instance"], known_epoch)).fetchall()
+        keys = {row["partition_key"] for row in rows} | {key}
+        return tuple((relation, k) for k in sorted(keys))
+
+    def certify(self, relation: str, key: str, point: SnapshotPoint) -> bool:
+        """``(relation, key)`` and its whole move frontier are certified at ``point``."""
+        return all(self.certified(r, k, point.known_epoch, point.valid_at)
+                   for r, k in self.frontier(relation, key, point.known_epoch))
+
+    def certification(self, relation: str, key: str, point: SnapshotPoint) -> Certification:
+        """Explain ``certify``: every frontier partition and the certificates visible for it."""
+        at = to_us(point.valid_at)
+        frontier = self.frontier(relation, key, point.known_epoch)
+        certificates, missing = [], []
+        for r, k in frontier:
+            rows = self._certificate_rows(r, k, point.known_epoch)
+            certificates += [PartitionCertificate(
+                row["relation"], row["partition_key"], row["complete"] == 1, self._covers(row, at), row["reason"],
+                from_us(row["valid_from"]), from_us(row["valid_to"]), row["tx_from"], row["source_instance"],
+                row["scope_id"], row["generation"], row["watermark"]) for row in rows]
+            if not self.certified(r, k, point.known_epoch, point.valid_at):
+                missing.append((r, k))
+        return Certification(relation, key, not missing, frontier, tuple(certificates), tuple(missing))
 
     def mapping(self, scope: EntityId, point: SnapshotPoint) -> WorkflowMapping | None:
         valid_at = to_us(point.valid_at)
@@ -470,8 +570,12 @@ class Ledger:
         if conn.execute("SELECT 1 FROM coverage WHERE tenant = ? AND relation = ? AND partition_key = ? "
                         "AND tx_to IS NULL", (tenant, claim.relation, claim.partition_key)).fetchone():
             raise LedgerIntegrityError("Two coverage certificates for one partition in the same unit.")
-        conn.execute("INSERT INTO coverage VALUES (?, ?, ?, ?, ?, ?, NULL)",
-                     (tenant, claim.relation, claim.partition_key, int(claim.complete), claim.reason, epoch))
+        conn.execute("INSERT INTO coverage (tenant, relation, partition_key, complete, reason, tx_from, tx_to, "
+                     "valid_from, valid_to, source_instance, scope_id, generation, watermark) "
+                     "VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?)",
+                     (tenant, claim.relation, claim.partition_key, int(claim.complete), claim.reason, epoch,
+                      to_us(claim.valid_from), to_us(claim.valid_to), claim.source_instance, claim.scope_id,
+                      claim.generation, claim.watermark))
 
     @staticmethod
     def _insert_mapping(conn: sqlite3.Connection, tenant: str, mapping: WorkflowMapping) -> None:
@@ -489,7 +593,9 @@ class Ledger:
         return hashlib.sha256(canonical({
             "insert": sorted(encode_version(f)["content_hash"] + f":{f.tx_to}" for f in insert),
             "close": sorted(f"{r.tenant}|{r.fact_id}|{r.version}" for r in close),
-            "coverage": sorted(f"{c.relation}|{c.partition_key}|{c.complete}|{c.reason}|{c.since_epoch}" for c in coverage),
+            "coverage": sorted(f"{c.relation}|{c.partition_key}|{c.complete}|{c.reason}|{c.since_epoch}"
+                               + ("" if c.valid_from is None and c.valid_to is None  # pre-0006 hashes unchanged
+                                  else f"|{to_us(c.valid_from)}|{to_us(c.valid_to)}") for c in coverage),
             "mappings": sorted(f"{m.scope.token}|{m.identity.digest}" for m in mappings),
         }).encode("utf-8")).hexdigest()
 
@@ -543,9 +649,13 @@ class SqliteSnapshotReader:
             if point.known_epoch > view.head:
                 raise LedgerUnavailable("The requested epoch is not committed.")
             facts = view.versions(("ownership",), point, k1=query.service_id)
-            complete = view.certified("ownership", query.service_id, point.known_epoch)
+            complete = view.certify("ownership", query.service_id, point)
             return Snapshot(tenant, query, point, complete, facts, snapshot_id=view.snapshot_id,
                             committed_epoch=view.head), view.fence()
+
+    def certification(self, *, tenant: str, query: ServiceOwnersQuery, point: SnapshotPoint) -> Certification:
+        with self.ledger.read_view(tenant) as view:
+            return view.certification("ownership", query.service_id, point)
 
 
 class SqliteIssueSnapshotReader:
@@ -572,14 +682,23 @@ class SqliteIssueSnapshotReader:
                 facts = view.membership_candidates(scope.token, point)
                 keys = {IssueRelation.ISSUE: scope.token}
                 mapping = view.mapping(scope, point)
-            covered = {relation for relation, key in keys.items()
-                       if view.certified(relation.value, key, point.known_epoch)}
+            covered = {relation for relation, key in keys.items() if view.certify(relation.value, key, point)}
             if isinstance(query, IssueResolversQuery) and IssueRelation.ISSUE not in covered:
                 # The issue is also covered by the partition holding it: its project (or <unscoped>).
                 rows = [f for f in facts if isinstance(f.fields, Issue) and f.fields.issue_id.token == query.issue_id]
                 keys_of = {UNSCOPED_PARTITION if f.fields.project_id is None else f.fields.project_id.token for f in rows}
-                if rows and all(view.certified("issue", key, point.known_epoch) for key in keys_of):
+                if rows and all(view.certify("issue", key, point) for key in keys_of):
                     covered.add(IssueRelation.ISSUE)
             covered = frozenset(covered)
             return IssueSnapshot(tenant, query, point, covered, facts, snapshot_id=view.snapshot_id,
                                  committed_epoch=view.head, mapping=mapping), view.fence()
+
+    def certification(self, *, tenant: str, query: IssueQuery, point: SnapshotPoint) -> tuple[Certification, ...]:
+        """Per-relation certification report for the template's required partitions (audit, A1 metadata)."""
+        with self.ledger.read_view(tenant) as view:
+            if isinstance(query, IssueResolversQuery):
+                keys = ((IssueRelation.ISSUE, query.issue_id), (IssueRelation.RESOLVES, query.issue_id),
+                        (IssueRelation.COMMIT_WITH_AUTHOR, WHOLE_RELATION), (IssueRelation.AUTHOR, WHOLE_RELATION))
+            else:
+                keys = ((IssueRelation.ISSUE, query.scope_for(tenant).token),)
+            return tuple(view.certification(relation.value, key, point) for relation, key in keys)

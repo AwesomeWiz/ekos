@@ -108,9 +108,9 @@ def test_sealed_replay(tmp_path, template):
                 proof["native"]["rows"][0]["witnesses"].pop()
                 # A damaged legacy row, never passed off as a production A1 installation.
                 with ledger._write() as conn:
-                    conn.execute("INSERT INTO evidence VALUES (?, ?, ?, 'READY', ?, ?, ?, ?, ?, ?)",
+                    conn.execute("INSERT INTO evidence VALUES (?, ?, ?, 'READY', ?, ?, ?, ?, ?, ?, ?, NULL)",
                                  (user.tenant, evidence_id(user.tenant, key), key, canonical(proof), read.head,
-                                  fence.policy_epoch, fence.coverage_generation, fence.mapping_generation, 1))
+                                  fence.policy_epoch, fence.coverage_generation, fence.mapping_generation, 1, fence.lineage_id))
                 assert assess_candidate(m, key, native) == "semantic_mismatch"
                 with ledger._write() as conn:
                     conn.execute("UPDATE evidence SET result='{}'")
@@ -293,7 +293,11 @@ def test_process_recovery(pilot, withdraw):
         if withdraw:
             apply(store, replace(acl, certificates=()), "disconnect")
         go.set()
-        assert [out.get(timeout=15) for _ in workers] == ["policy_changed" if withdraw else b"preview"] * 2
+        results = [out.get(timeout=15) for _ in workers]
+        if withdraw:
+            assert results == ["policy_changed"] * 2
+        else:
+            assert results.count(b"preview") == results.count("already_in_flight") == 1
     finally:
         go.set()
         for worker in workers:
@@ -350,8 +354,12 @@ def test_recovery_requires_recipient(pilot):
     assert store.recover(lambda *_: pytest.fail(), authority_check_for=lambda _: True) == {
         rid: "pending:recipient_required"}
     assert authorized_bytes(store, rid, USER) == b"preview"
-    assert authorized_bytes(store, rid, USER) == b"preview"
-    store.complete_dispatch(rid)
+    assert store.recover(lambda *_: pytest.fail(), authority_check_for=lambda _: True) == {
+        rid: "voided:ambiguous_after_crash"}
+    again = preview(store, loc).release_id
+    assert again != rid and authorized_bytes(store, again, USER) == b"preview"
+    store.complete_dispatch(again)
+    rid = again
     assert authorized_bytes(store, rid, USER) is None
     with store.ledger.read_view("tenant") as view:
         assert tuple(view.conn.execute("SELECT response, authorization_binding FROM releases").fetchone()) == (
