@@ -318,6 +318,11 @@ class ReadView:
 
 # --------------------------------------------------------------------------- ledger
 
+def policy_lineage(conn: sqlite3.Connection) -> str:
+    """The current policy authority lineage, read on the caller's connection (and transaction)."""
+    return conn.execute("SELECT policy_lineage_id FROM policy_authority").fetchone()[0]
+
+
 class Ledger:
     """File-backed SQLite ledger. Each unit of work uses its own connection (WAL)."""
 
@@ -337,6 +342,9 @@ class Ledger:
             conn.execute("BEGIN IMMEDIATE")
             if conn.execute("SELECT 1 FROM ledger_meta").fetchone() is None:
                 conn.execute("INSERT INTO ledger_meta VALUES (1, ?, ?)", (uuid.uuid4().hex, SCHEMA_VERSION))
+            if conn.execute("SELECT 1 FROM policy_authority").fetchone() is None:
+                conn.execute("INSERT INTO policy_authority (singleton, policy_lineage_id) VALUES (1, ?)",
+                             ("policy:" + uuid.uuid4().hex,))
             conn.execute("COMMIT")
         finally:
             conn.close()
@@ -394,6 +402,15 @@ class Ledger:
         conn = self._connect()
         try:
             return conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
+        finally:
+            conn.close()
+
+    @property
+    def policy_lineage_id(self) -> str:
+        """The policy authority lineage, independent of the data lineage (C-17, migration 0007)."""
+        conn = self._connect()
+        try:
+            return policy_lineage(conn)
         finally:
             conn.close()
 
