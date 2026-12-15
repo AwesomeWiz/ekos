@@ -431,3 +431,68 @@ def test_rest_ownership_paginates_and_permissions_become_policy_epochs(tmp_path)
     assert runner.sync_permissions({"rest:owners:service:svc:a"})["policy_epoch"] == 1
     assert runner.sync_permissions({"rest:owners:service:svc:a"}) is None       # unchanged: no new epoch
     assert runner.sync_permissions(set())["policy_epoch"] == 2
+
+
+@pytest.mark.parametrize("first,second", [([], ["doc"]), (["doc"], [])])
+def test_recurring_permissions_and_stale_observations(tmp_path, first, second):
+    from tide.store import LedgerIntegrityError, IdempotencyConflict
+
+    ledger, maintenance = ledger_and_maintenance(tmp_path)
+    def publish(resources, **kwargs):
+        return maintenance.publish_permission_snapshot(T, "source", "scope", resources, **kwargs)
+
+    assert publish(first)["policy_epoch"] == 1
+    with ledger.read_view(T) as view:
+        pin = view.fence()
+    assert publish(second, expected=pin, event_id="mutation")["policy_epoch"] == 2
+    assert publish(first)["policy_epoch"] == 3
+    assert publish(first) is None
+    assert publish(second, expected=pin, event_id="mutation") == {"status": "duplicate", "policy_epoch": 2}
+    with pytest.raises(IdempotencyConflict):
+        publish(first, expected=pin, event_id="mutation")
+    with pytest.raises(LedgerIntegrityError):
+        publish(second, expected=pin, event_id="late")
+    with ledger.read_view(T) as view:
+        assert view.fence().policy_epoch == 3
+
+
+def test_parallel_permission_publishers_compare_predecessor(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from tide.store import LedgerIntegrityError
+
+    ledger, maintenance = ledger_and_maintenance(tmp_path)
+    with ledger.read_view(T) as view:
+        pin = view.fence()
+    ready = Barrier(2)
+    def publish(identity):
+        ready.wait(timeout=5)
+        try:
+            return maintenance.publish_permission_snapshot(T, "source", "scope", [identity],
+                                                          expected=pin, event_id=identity)["status"]
+        except LedgerIntegrityError:
+            return "stale"
+    with ThreadPoolExecutor(2) as pool:
+        assert sorted(pool.map(publish, ("a", "b"))) == ["applied", "stale"]
+
+
+def test_cursor_failure_rolls_back_policy_and_outbox(tmp_path):
+    ledger, maintenance = ledger_and_maintenance(tmp_path)
+    with ledger._write() as conn:
+        conn.execute("CREATE TRIGGER reject_cursor BEFORE INSERT ON connector_cursors "
+                     "BEGIN SELECT RAISE(ABORT, 'unavailable'); END")
+    with pytest.raises(sqlite3.IntegrityError):
+        maintenance.publish_permission_snapshot(T, "source", "scope", [])
+    with ledger.read_view(T) as view:
+        assert view.fence().policy_epoch == 0
+        assert view.conn.execute("SELECT count(*) FROM policy_changes").fetchone()[0] == 0
+        assert view.conn.execute("SELECT count(*) FROM outbox").fetchone()[0] == 0
+
+
+def test_legacy_digest_cursor_requires_authoritative_republication(tmp_path):
+    ledger, maintenance = ledger_and_maintenance(tmp_path)
+    with ledger._write() as conn:
+        conn.execute("INSERT INTO connector_cursors VALUES (?, ?, ?, ?, ?, ?)",
+                     (T, "source", "scope", "acl", hashlib.sha256(b"[]").hexdigest(), 1))
+    assert maintenance.publish_permission_snapshot(T, "source", "scope", [])["policy_epoch"] == 1
+    assert maintenance.publish_permission_snapshot(T, "source", "scope", []) is None

@@ -1,14 +1,16 @@
+from secrets import token_urlsafe
 from typing import Optional
 from sqlalchemy.orm import Session
 from models.user import User
-from auth.security import verify_password, create_access_token
+from auth.security import hash_password, verify_password, create_access_token
+
+_DUMMY_PASSWORD_HASH = hash_password(token_urlsafe(32))
 
 def authenticate_user(db: Session, email: str, password: str) -> Optional[User]:
     """Verify user credentials against PostgreSQL data."""
     user = db.query(User).filter(User.email == email).first()
-    if not user or not user.status:
-        return None
-    if not verify_password(password, user.password_hash):
+    password_matches = verify_password(password, user.password_hash if user else _DUMMY_PASSWORD_HASH)
+    if not user or not user.status or not password_matches:
         return None
     return user
 

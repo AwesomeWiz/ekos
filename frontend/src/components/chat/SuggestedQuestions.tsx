@@ -1,7 +1,12 @@
 import { Sparkle } from 'lucide-react';
-import { suggestedQuestions } from '../../data/demoData';
 import { PanelCard } from '../layout/RightPanel';
 import { useChat } from '../../hooks/useChat';
+
+const suggestedQuestions = [
+  'Who owns the payment service?',
+  'Which issues are open?',
+  'Where can I find the architecture docs?',
+];
 
 export function SuggestedQuestions({ onSelect }: { onSelect?: (question: string) => void }) {
   const { startChat } = useChat();

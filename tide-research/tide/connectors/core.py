@@ -319,16 +319,11 @@ class SyncRunner:
         return SyncReport(applied=applied)
 
     # -- permissions (deletion and permission tracking)
-    def sync_permissions(self, denied_resources: Iterable[str]) -> dict | None:
-        """Persist the source's current deny set as a policy transition when it changed."""
-        body = sorted(set(denied_resources))
-        digest = hashlib.sha256(canonical(body).encode("utf-8")).hexdigest()
-        if self.cursor("acl") == digest:
-            return None
-        result = self.m.apply_policy_change(self.tenant, f"{self.adapter.source_instance}:acl:{digest[:24]}",
-                                            {"source": self.adapter.source_instance, "deny": body})
-        self._save_cursor(digest, "acl")
-        return result
+    def sync_permissions(self, denied_resources: Iterable[str], *, expected=None, event_id=None) -> dict | None:
+        """Publish a complete observation; asynchronous sources must bind a pre-fetch fence."""
+        return self.m.publish_permission_snapshot(
+            self.tenant, self.adapter.source_instance, self.adapter.scope_id, denied_resources,
+            expected=expected, event_id=event_id)
 
 
 # ---------------------------------------------------------------- webhooks

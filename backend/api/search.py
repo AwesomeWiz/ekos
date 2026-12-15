@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from auth.dependencies import require_permission
+from auth.dependencies import require_knowledge_read
 from config.settings import settings
 from models.base import get_db
 from models.connector import Connector
@@ -62,7 +62,7 @@ def retrieve_knowledge(query: str, top_k: int, db: Session, user: User) -> dict:
 
 @router.post("", response_model=SearchResponse)
 def semantic_search(request: SearchRequest, db: Session = Depends(get_db),
-                    user: User = Depends(require_permission("connectors", "read"))):
+                    user: User = Depends(require_knowledge_read)):
     query = request.query.strip()
     if not query:
         raise HTTPException(status_code=422, detail="Enter a non-empty search query.")
@@ -70,7 +70,7 @@ def semantic_search(request: SearchRequest, db: Session = Depends(get_db),
 
 
 @router.get("/status", response_model=SearchStatus)
-def search_status(db: Session = Depends(get_db), user: User = Depends(require_permission("connectors", "read"))):
+def search_status(db: Session = Depends(get_db), user: User = Depends(require_knowledge_read)):
     scope = knowledge_scope(db, user)
     try:
         count = get_chroma_service().count(scope) if scope is not None else 0

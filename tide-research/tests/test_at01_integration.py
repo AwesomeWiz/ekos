@@ -118,3 +118,10 @@ def test_adapter_inputs_do_not_share_mutations_with_comparator(corpus):
 
     assert run_checkpoint(case, store=synthetic_store, policy=policy_with_local_changes)["result"] == case.expected
     assert json.dumps(case.packet) == original
+
+
+def test_antony_pinned_policy_conformance_on_synthetic_store(corpus):
+    from at01_policy_adapter import acquire
+
+    for case in corpus:
+        run_checkpoint(case, store=synthetic_store, policy=acquire)
