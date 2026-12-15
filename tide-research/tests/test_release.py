@@ -171,7 +171,9 @@ def test_crash_during_send_is_recovered_with_the_same_bytes_and_id(tmp_path):
     assert store.get(release.release_id).state == "dispatching"
 
     restarted = ReleaseStore(Ledger(w.ledger.path), clock=clock)        # a new process
-    outcome = restarted.recover(flaky, authority_check_for=lambda r: True)
+    # Explicit since the closure handoff: the default now discards ambiguous deliveries (see
+    # test_recovery_discards_an_ambiguous_delivery_and_requires_a_new_seal); this is the opt-in mode.
+    outcome = restarted.recover(flaky, authority_check_for=lambda r: True, redeliver=True)
     assert outcome == {release.release_id: "dispatched"}
     assert flaky.received == [(release.release_id, BYTES)]
     assert restarted.get(release.release_id).attempts == 2
@@ -225,3 +227,38 @@ def test_a_failed_seal_writes_nothing(tmp_path):
     with pytest.raises(sqlite3.IntegrityError):
         store.seal(fence, authority(fence), REQUEST, BYTES, ttl_seconds=30, authority_check=allow)
     assert store.pending() == []
+
+
+def test_recovery_discards_an_ambiguous_delivery_and_requires_a_new_seal(tmp_path):
+    """Closure handoff (C-17): after a crash a 'dispatching' release may or may not have reached the
+    client. It is voided, never re-sent; the caller evaluates and seals again, which creates a new
+    attempt with a new release_id for the same decision."""
+    w, store, clock = setup(tmp_path)
+    fence = answer(w)
+    release = store.seal(fence, authority(fence), REQUEST, BYTES, ttl_seconds=30, authority_check=allow)
+    with pytest.raises(ConnectionError):
+        store.dispatch(release.release_id, Receiver(fail_times=1), authority_check=allow)
+    restarted = ReleaseStore(Ledger(w.ledger.path), clock=clock)
+    receiver = Receiver()
+    assert restarted.recover(receiver, authority_check_for=lambda r: True) == {
+        release.release_id: "voided:ambiguous_after_crash"}
+    assert receiver.received == [] and restarted.get(release.release_id).void_reason == "ambiguous_after_crash"
+    with pytest.raises(ReleaseRefused, match="ambiguous_after_crash"):
+        restarted.dispatch(release.release_id, receiver, authority_check=allow)
+    fence = answer(w)                                                    # a new check before retry
+    again = restarted.seal(fence, authority(fence), REQUEST, BYTES, ttl_seconds=30, authority_check=allow)
+    assert again.release_id != release.release_id and again.state == "sealed"
+    assert restarted.seal(fence, authority(fence), REQUEST, BYTES, ttl_seconds=30,
+                          authority_check=allow).release_id == again.release_id   # idempotent per attempt
+    assert restarted.dispatch(again.release_id, receiver, authority_check=allow) == "dispatched"
+    assert receiver.received == [(again.release_id, BYTES)]
+
+
+def test_sealed_but_never_dispatched_releases_survive_recovery_after_rechecks(tmp_path):
+    w, store, clock = setup(tmp_path)
+    fence = answer(w)
+    release = store.seal(fence, authority(fence), REQUEST, BYTES, ttl_seconds=30, authority_check=allow)
+    receiver = Receiver()
+    assert ReleaseStore(Ledger(w.ledger.path), clock=clock).recover(
+        receiver, authority_check_for=lambda r: True) == {release.release_id: "dispatched"}
+    assert receiver.received == [(release.release_id, BYTES)]

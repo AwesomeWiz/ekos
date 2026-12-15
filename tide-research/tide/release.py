@@ -18,10 +18,16 @@ Dispatch is a separate step that may happen later (delayed dispatch, crash recov
         +--------> voided <--------+   (expired | lineage | policy_changed | authority_withdrawn | integrity)
 
 ``begin_dispatch`` rechecks lineage, deadline, the ledger policy epoch and the authority, and verifies
-the stored bytes against the sealed digest. A release found in ``dispatching`` after a crash is
-re-sent with the same bytes and the same ``release_id`` (the receiver deduplicates by id), after the
-same rechecks: at-least-once delivery, never different bytes, never after a revocation. Response bytes
-are deleted once a release is dispatched or voided; only the digest remains.
+the stored bytes against the sealed digest. Response bytes are deleted once a release is dispatched or
+voided; only the digest remains.
+
+Crash recovery (closure handoff, C-17): a release found in ``dispatching`` after a crash is ambiguous
+(the client may or may not have received it). By default ``recover`` discards it (voided,
+``ambiguous_after_crash``) and the caller must evaluate and seal again; the new seal of the same
+decision gets a new attempt and a new ``release_id``. ``recover(..., redeliver=True)`` keeps the earlier
+proposal (re-send the same bytes under the same id after the rechecks, for receivers that deduplicate
+by id) until Arnold and Antony agree which one C-17 adopts. Releases still ``sealed`` were never handed
+to a client and are dispatched after the normal rechecks.
 
 Policy at dispatch is deliberately strict: ANY tenant policy-epoch change after the seal voids the
 release, and the caller must re-evaluate under a new pin. This may void releases that an
@@ -36,7 +42,8 @@ from datetime import datetime, timezone
 from .store import Fence, Ledger, LedgerError, ReadView
 from .store_codec import canonical, to_us
 
-VOID_REASONS = ("expired", "lineage", "policy_changed", "authority_withdrawn", "integrity")
+VOID_REASONS = ("expired", "lineage", "policy_changed", "authority_withdrawn", "integrity",
+                "ambiguous_after_crash")
 
 
 class ReleaseRefused(LedgerError):
@@ -73,9 +80,17 @@ class Release:
 
 
 def release_id_for(fence: Fence, authority: Authority, request_digest: str, response_sha256: str) -> str:
+    """The decision key: identical for the same fence, authority, request and bytes. It is the
+    ``release_id`` of the first attempt; later attempts (after a void) derive their own id from it."""
     return "rel:" + hashlib.sha256(canonical([
         fence.tenant, fence.lineage_id, fence.data_epoch, fence.policy_epoch, fence.coverage_generation,
         fence.mapping_generation, authority.digest(), request_digest, response_sha256]).encode("utf-8")).hexdigest()
+
+
+def attempt_id(decision_key: str, attempt: int) -> str:
+    if attempt == 1:
+        return decision_key
+    return "rel:" + hashlib.sha256(f"{decision_key}#{attempt}".encode("utf-8")).hexdigest()
 
 
 def _release(row) -> Release:
@@ -100,12 +115,15 @@ class ReleaseStore:
         if authority.tenant != fence.tenant:
             raise ReleaseRefused("authority_tenant")
         digest = hashlib.sha256(bytes(response)).hexdigest()
-        rid = release_id_for(fence, authority, request_digest, digest)
+        key = release_id_for(fence, authority, request_digest, digest)
         now = self._now()
         with self.ledger._write() as conn:
-            existing = conn.execute("SELECT * FROM releases WHERE release_id = ?", (rid,)).fetchone()
-            if existing is not None:  # same fence, authority, request and bytes: the same release
-                return _release(existing)
+            attempts = conn.execute("SELECT * FROM releases WHERE COALESCE(decision_key, release_id) = ? "
+                                    "ORDER BY attempt DESC", (key,)).fetchall()
+            if attempts and attempts[0]["state"] != "voided":
+                return _release(attempts[0])  # same fence, authority, request and bytes: the same release
+            attempt = (attempts[0]["attempt"] + 1) if attempts else 1
+            rid = attempt_id(key, attempt)
             lineage = conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
             current = ReadView(conn, fence.tenant, lineage, 0).fence()
             if current != fence:
@@ -118,11 +136,11 @@ class ReleaseStore:
             conn.execute(
                 "INSERT INTO releases (release_id, tenant, principal_id, lineage_id, data_epoch, policy_epoch, "
                 "coverage_generation, mapping_generation, authority_digest, request_digest, response_sha256, "
-                "response, sealed_epoch, sealed_at_us, dispatch_deadline_us, state) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'sealed')",
+                "response, sealed_epoch, sealed_at_us, dispatch_deadline_us, state, decision_key, attempt) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'sealed', ?, ?)",
                 (rid, fence.tenant, authority.principal_id, lineage, fence.data_epoch, fence.policy_epoch,
                  fence.coverage_generation, fence.mapping_generation, authority.digest(), request_digest, digest,
-                 bytes(response), head, now, now + int(ttl_seconds * 1_000_000)))
+                 bytes(response), head, now, now + int(ttl_seconds * 1_000_000), key, attempt))
             return _release(conn.execute("SELECT * FROM releases WHERE release_id = ?", (rid,)).fetchone())
 
     # ------------------------------------------------------------ dispatch
@@ -196,10 +214,19 @@ class ReleaseStore:
             conn.close()
 
     def recover(self, send: Callable[[str, bytes], None], *,
-                authority_check_for: Callable[[Release], bool]) -> dict[str, str]:
-        """After a restart: re-dispatch every open release that still passes the rechecks, void the rest."""
+                authority_check_for: Callable[[Release], bool], redeliver: bool = False) -> dict[str, str]:
+        """After a restart. ``sealed`` releases were never handed out: dispatch them after the rechecks.
+        ``dispatching`` releases are ambiguous: void them (``ambiguous_after_crash``) so the caller must
+        evaluate and seal again, unless ``redeliver`` re-sends the same bytes under the same id."""
         outcome = {}
         for release in self.pending():
+            if release.state == "dispatching" and not redeliver:
+                with self.ledger._write() as conn:
+                    conn.execute("UPDATE releases SET state = 'voided', void_reason = 'ambiguous_after_crash', "
+                                 "response = NULL, finished_at_us = ? WHERE release_id = ? AND state = 'dispatching'",
+                                 (self._now(), release.release_id))
+                outcome[release.release_id] = "voided:ambiguous_after_crash"
+                continue
             try:
                 outcome[release.release_id] = self.dispatch(
                     release.release_id, send, authority_check=lambda r=release: authority_check_for(r))
@@ -217,4 +244,4 @@ class ReleaseStore:
 
 
 __all__ = ["Authority", "Release", "ReleaseRefused", "ReleaseStore", "VOID_REASONS",
-           "release_id_for"]
+           "attempt_id", "release_id_for"]
