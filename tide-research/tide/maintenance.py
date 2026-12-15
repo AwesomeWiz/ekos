@@ -10,6 +10,7 @@ this module only persists, matches and fences it.
 
 import hashlib
 import json
+import uuid
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
@@ -707,6 +708,33 @@ class Maintenance:
                          "(tenant, source_instance, scope_id, name) DO UPDATE SET value=excluded.value, "
                          "updated_epoch=excluded.updated_epoch", (*key, cursor_value, result["epoch"]))
             return result
+
+    def rotate_policy_lineage(self, reason: str) -> dict:
+        """Start a new policy authority lineage, independent of the data lineage (C-17, Antony row 2).
+
+        For a policy authority that was restored or re-bootstrapped without a ledger restore. In one unit:
+        every tenant's policy epoch advances (a recorded policy change, so pins, fences and evidence of
+        the old authority stop matching numerically too), READY evidence is dirtied and every release
+        not yet dispatched is voided (``policy_lineage``).
+        """
+        if not isinstance(reason, str) or not reason:
+            raise ValueError("A policy lineage rotation needs a reason")
+        new = "policy:" + uuid.uuid4().hex
+        with self.ledger._write() as conn:
+            tenants = [r[0] for r in conn.execute("SELECT tenant FROM tenant_heads ORDER BY tenant")]
+            epochs = {tenant: self._publish_policy(conn, tenant, f"policy-lineage:{new}",
+                                                   {"policy_lineage": new, "reason": reason})["policy_epoch"]
+                      for tenant in tenants}
+            head = conn.execute("SELECT COALESCE(MAX(epoch), 0) FROM commits").fetchone()[0]
+            conn.execute("UPDATE policy_authority SET policy_lineage_id = ?, rotated_epoch = ?, reason = ?",
+                         (new, head, reason))
+            conn.execute("INSERT INTO invalidations (epoch, tenant, evidence_id, reason, detail) "
+                         "SELECT ?, tenant, evidence_id, 'policy_lineage', ? FROM evidence WHERE state = 'READY'",
+                         (head, f"policy authority lineage {new}: {reason}"))
+            conn.execute("UPDATE evidence SET state = 'DIRTY' WHERE state = 'READY'")
+            voided = conn.execute("UPDATE releases SET state = 'voided', void_reason = 'policy_lineage', response = NULL, authorization_binding = NULL "
+                                  "WHERE state IN ('sealed', 'dispatching')").rowcount
+        return {"policy_lineage": new, "policy_epochs": epochs, "voided_releases": voided}
 
     # ---------------------------------------------------------------- fence and install (C-16)
 

@@ -128,6 +128,13 @@ def restore(backup_path: str | Path, destination: str | Path) -> tuple[str, Veri
         conn.execute("BEGIN IMMEDIATE")
         conn.execute("UPDATE ledger_meta SET lineage_id = ?", (lineage,))
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if "policy_authority" in tables:
+            # The policy state was restored too: pins of the old policy authority must never match,
+            # even where the restored policy epochs equal theirs. (A pre-0007 backup gets a fresh
+            # policy lineage when the ledger first opens it.)
+            head = conn.execute("SELECT COALESCE(MAX(epoch), 0) FROM commits").fetchone()[0]
+            conn.execute("UPDATE policy_authority SET policy_lineage_id = ?, rotated_epoch = ?, reason = 'restore'",
+                         ("policy:" + uuid.uuid4().hex, head))
         if "evidence" in tables:
             head = conn.execute("SELECT COALESCE(MAX(epoch), 0) FROM commits").fetchone()[0]
             conn.execute("INSERT INTO invalidations (epoch, tenant, evidence_id, reason, detail) "

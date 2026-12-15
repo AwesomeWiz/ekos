@@ -40,7 +40,7 @@ class Eligibility:
 def identity(pin, query, point, mapping, lease):
     """Compare the complete canonical string, never a truncated index hash."""
     return canonical(dict(schema="a3-fixed-1", principal=asdict(pin.context.principal),
-                          publisher=pin.acl.publisher, lineage=pin.acl.lineage,
+                          publisher=pin.acl.publisher, lineage=pin.acl.lineage, authority=pin.lineage,
                           data=pin.fence.lineage_id, scopes=pin.scopes, query=query.to_payload(),
                           valid="NOW" if lease.now_selector else to_us(point.valid_at),
                           tx="LATEST" if lease.latest else point.known_epoch,
@@ -59,7 +59,7 @@ def _seal(store, pin, request_id, resources, payload, proof, deadline, latest_he
     pin.require(resources, now)
     user = pin.context.principal
     authority = Authority(user.tenant, user.principal_id, pin.fence.policy_epoch,
-                          pin.fence.policy_epoch, tuple(sorted(resources)))
+                          pin.fence.policy_epoch, tuple(sorted(resources)), pin.lineage)
     deadline = min(deadline, now + 30_000_000)
     record = dict(request=request_id, resources=authority.scope, scopes=pin.scopes,
                   policy_digest=pin.policy_digest, generation=authority.generation,
@@ -128,11 +128,11 @@ def fresh(store: ReleaseStore, principal, scopes, query, point, mapping, lease: 
     return native, receipt
 
 
-def authorized_bytes(store, release_id, recipient):
+def authorized_claim(store, release_id, recipient):
     """For authenticated, non-streaming handoff. Complete only after receiver acknowledgement."""
     if recipient is None:
         raise ReadUnavailable
-    return store.begin_dispatch(release_id, recipient=recipient, authority_check=lambda: True)
+    return store.claim(release_id, recipient=recipient, authority_check=lambda: True)
 
 
 def assess_candidate(maintenance, key, expected_native):

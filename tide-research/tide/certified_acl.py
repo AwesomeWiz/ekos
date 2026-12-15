@@ -11,7 +11,7 @@ import json
 from .maintenance import Maintenance
 from .model import AuthorizationContext, Principal, validate_identifier
 from .policy import ReadRule, TenantPolicy
-from .store import Fence, LedgerIntegrityError, ReadView
+from .store import Fence, LedgerIntegrityError, ReadView, policy_lineage
 from .store_codec import canonical
 from .visibility import ReadUnavailable
 
@@ -111,11 +111,12 @@ def publish(maintenance: Maintenance, expected: Fence, event_id: str, acl: Effec
     validate_identifier(event_id)
     tenant = acl.policy.tenant
     payload = acl.payload(expected.lineage_id)
-    change = "certified:" + digest([expected.lineage_id, acl.publisher, acl.lineage, event_id])
     with maintenance.ledger._write() as conn:
         lineage = conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
         if tenant != expected.tenant or lineage != expected.lineage_id:
             raise LedgerIntegrityError("Foreign predecessor")
+        payload["authority"] = policy_lineage(conn)
+        change = "certified:" + digest([lineage, payload["authority"], acl.publisher, acl.lineage, event_id])
         duplicate = conn.execute("SELECT 1 FROM policy_changes WHERE tenant=? AND change_id=?",
                                  (tenant, change)).fetchone()
         if not duplicate and ReadView(conn, tenant, lineage, 0).fence() != expected:
@@ -130,6 +131,7 @@ class CertifiedPin:
     acl: EffectiveACL
     scopes: tuple[tuple[str, str], ...]
     policy_digest: str
+    lineage: str
 
     def certify(self, now: int):
         selected = [c for c in self.acl.certificates if c.key in self.scopes]
@@ -166,7 +168,8 @@ def acquire(view: ReadView, principal: Principal, scopes, now: int) -> Certified
     try:
         stamp, raw = rows[0]
         body = json.loads(raw)
-        if digest(body) != stamp or body["data_lineage"] != fence.lineage_id or body["schema"] != "effective-acl-1":
+        if (digest(body) != stamp or body["data_lineage"] != fence.lineage_id
+                or body["authority"] != policy_lineage(view.conn) or body["schema"] != "effective-acl-1"):
             raise ReadUnavailable
         policy = TenantPolicy(view.tenant, frozenset(tuple(pair) for pair in body["memberships"]),
                               frozenset(ReadRule(**r) for r in body["rules"]))
@@ -179,7 +182,7 @@ def acquire(view: ReadView, principal: Principal, scopes, now: int) -> Certified
             certificates.append(Certificate(**c))
         acl = EffectiveACL(body["publisher"], body["lineage"], policy, tuple(certificates))
         keys = tuple(sorted(tuple(key) for key in scopes))
-        pin = CertifiedPin(AuthorizationContext(principal, fence.policy_epoch), fence, acl, keys, stamp)
+        pin = CertifiedPin(AuthorizationContext(principal, fence.policy_epoch), fence, acl, keys, stamp, body["authority"])
         pin.certify(now)
         return pin
     except (KeyError, TypeError, ValueError) as error:

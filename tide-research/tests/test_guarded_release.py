@@ -14,7 +14,7 @@ from test_policy_replay_v2 import corpus, oracle, SEEDS, SCENARIOS
 from test_release import Clock
 from tide.certified_acl import Certificate, Decision, EffectiveACL, acquire, publish
 from tide.document_access import Locator, document
-from tide.guarded import Eligibility, assess_candidate, authorized_bytes, fresh, identity
+from tide.guarded import Eligibility, assess_candidate, authorized_claim, fresh, identity
 from tide.issue_snapshot import MappingIdentity
 from tide.maintenance import Maintenance
 from tide.model import (FactReference, FactVersion, Ownership, Principal, ServiceOwnersQuery,
@@ -119,8 +119,9 @@ def test_sealed_replay(tmp_path, template):
                     conn.execute("UPDATE evidence SET policy_epoch=0")
                 assert assess_candidate(m, key, native) == "invalidated_bundle"
                 m.evict(user.tenant, key)
-            assert authorized_bytes(store, receipt.release_id, user) == seal(native)
-            store.complete_dispatch(receipt.release_id)
+            claim = authorized_claim(store, receipt.release_id, user)
+            assert claim.payload == seal(native)
+            store.complete(claim)
         assert len(store.pending()) == 0
 
 
@@ -227,13 +228,13 @@ def test_withdrawal(pilot, resource):
     store, acl, loc = pilot
     rid = preview(store, loc).release_id
     with pytest.raises(ReleaseRefused):
-        authorized_bytes(store, rid, Principal("tenant", "other"))
+        authorized_claim(store, rid, Principal("tenant", "other"))
     with pytest.raises(ReadUnavailable):
         preview(store, loc, content=b"previEX", byte_range=(0, 3))
     part = preview(store, loc, byte_range=(0, 3))
-    assert authorized_bytes(store, part.release_id, USER) == b"pre"
+    assert authorized_claim(store, part.release_id, USER).payload == b"pre"
     file = preview(store, loc, content=b"file", original=True)
-    assert authorized_bytes(store, file.release_id, USER) == b"file"
+    assert authorized_claim(store, file.release_id, USER).payload == b"file"
     deny = ReadRule(resource, "user", False, False)
     apply(store, replace(acl, policy=replace(acl.policy, rules=acl.policy.rules | {deny})), "withdraw")
     with pytest.raises(ReadUnavailable):
@@ -241,9 +242,12 @@ def test_withdrawal(pilot, resource):
     with pytest.raises(ReadUnavailable):
         preview(store, loc, content=b"file", original=True)
     apply(store, acl, "resync")
-    for pending in (rid, part.release_id, file.release_id):
+    for active in (part.release_id, file.release_id):
+        with pytest.raises(ReleaseRefused, match="claimed"):
+            authorized_claim(store, active, USER)
+    for pending in (rid,):
         with pytest.raises(ReleaseRefused, match="policy_changed"):
-            authorized_bytes(store, pending, USER)
+            authorized_claim(store, pending, USER)
 
 
 @pytest.mark.parametrize("change", ["coverage_generation", "mapping_generation", "data_epoch",
@@ -251,7 +255,6 @@ def test_withdrawal(pilot, resource):
 def test_recovery_refused(pilot, change):
     store, _, loc = pilot
     rid = preview(store, loc).release_id
-    assert authorized_bytes(store, rid, USER) == b"preview"
     with store.ledger._write() as conn:
         if change == "expired":
             store.clock.now += timedelta(seconds=30)
@@ -264,7 +267,7 @@ def test_recovery_refused(pilot, change):
         else:
             conn.execute(f"UPDATE tenant_heads SET {change}={change}+1")
     with pytest.raises(ReleaseRefused):
-        authorized_bytes(store, rid, USER)
+        authorized_claim(store, rid, USER)
     assert store.get(rid).state == "voided"
     assert not store.pending()
 
@@ -274,7 +277,7 @@ def _worker(path, rid, ready, go, out):
     ready.put(pin(store).fence.policy_epoch)
     assert go.wait(15)
     try:
-        out.put(authorized_bytes(store, rid, USER))
+        out.put(authorized_claim(store, rid, USER))
     except ReleaseRefused as error:
         out.put(error.reason)
 
@@ -297,15 +300,17 @@ def test_process_recovery(pilot, withdraw):
         if withdraw:
             assert results == ["policy_changed"] * 2
         else:
-            assert results.count(b"preview") == results.count("already_in_flight") == 1
+            assert results.count("claimed") == 1
+            claim = next(r for r in results if r != "claimed")
+            assert claim.payload == b"preview"
     finally:
         go.set()
         for worker in workers:
             worker.join(15)
             assert worker.exitcode == 0
     if not withdraw:
-        store.complete_dispatch(rid)
-        assert authorized_bytes(store, rid, USER) is None
+        store.complete(claim)
+        assert authorized_claim(store, rid, USER) is None
 
 
 def test_clock_only_future_inclusion_and_exclusion(tmp_path, monkeypatch):
@@ -332,7 +337,7 @@ def test_clock_only_future_inclusion_and_exclusion(tmp_path, monkeypatch):
         assert len(native.rows) == int(i == 1)
         store.clock.now += timedelta(seconds=1)
         with pytest.raises(ReleaseRefused, match="expired"):
-            authorized_bytes(store, receipt.release_id, USER)
+            authorized_claim(store, receipt.release_id, USER)
     store.clock.now = start+timedelta(seconds=1)
     apply(store, replace(acl, certificates=(replace(cert, versions=()),)), "missing")
     with pytest.raises(ReadUnavailable):
@@ -353,14 +358,15 @@ def test_recovery_requires_recipient(pilot):
     rid = preview(store, loc).release_id
     assert store.recover(lambda *_: pytest.fail(), authority_check_for=lambda _: True) == {
         rid: "pending:recipient_required"}
-    assert authorized_bytes(store, rid, USER) == b"preview"
+    assert authorized_claim(store, rid, USER).payload == b"preview"
     assert store.recover(lambda *_: pytest.fail(), authority_check_for=lambda _: True) == {
         rid: "voided:ambiguous_after_crash"}
     again = preview(store, loc).release_id
-    assert again != rid and authorized_bytes(store, again, USER) == b"preview"
-    store.complete_dispatch(again)
+    claim = authorized_claim(store, again, USER)
+    assert again != rid and claim.payload == b"preview"
+    store.complete(claim)
     rid = again
-    assert authorized_bytes(store, rid, USER) is None
+    assert authorized_claim(store, rid, USER) is None
     with store.ledger.read_view("tenant") as view:
         assert tuple(view.conn.execute("SELECT response, authorization_binding FROM releases").fetchone()) == (
             None, None)
@@ -380,3 +386,23 @@ def test_concurrent_publication(world):
             return "stale"
     with ThreadPoolExecutor(2) as pool:
         assert sorted(pool.map(write, ["one", "two"])) == ["applied", "stale"]
+
+
+def test_rotate_and_republish(pilot):
+    store, acl, loc = pilot
+    old = pin(store)
+    release = preview(store, loc)
+    assert release.authority.policy_lineage == old.lineage
+    Maintenance(store.ledger).rotate_policy_lineage("restored provider")
+    assert store.get(release.release_id).void_reason == "policy_lineage"
+    with pytest.raises(ReadUnavailable):
+        pin(store)
+    apply(store, acl, "catalog")
+    current = pin(store)
+    assert old.lineage != current.lineage and old.fence.lineage_id == current.fence.lineage_id
+    with pytest.raises(ReleaseRefused):
+        authorized_claim(store, release.release_id, USER)
+    claim = authorized_claim(store, preview(store, loc).release_id, USER)
+    with pytest.raises(ReleaseRefused, match="not_claimed"):
+        store.complete(replace(claim, token="wrong"))
+    store.complete(claim)
