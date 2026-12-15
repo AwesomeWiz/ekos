@@ -4,7 +4,7 @@
 |---|---|
 | Handoff | [shared-contract-closure.md](shared-contract-closure.md) (candidate 1), "Remaining work: Arnold must certify VT partitions and missed moves, guarantee old/new event completeness and provide durable data fencing. Test restore and delayed reconciliation against historical answers." |
 | Branch | `phase-2-arnold`, built on `phase-2-integration` `6fbac88` (merged without conflicts in `dd92c02`) |
-| Code commits | `da6230d` (A–E, G) · `65e55c6` (C-17 recovery) · `15707f8` (F) · `c428701` (live Neo4j test) · `e2220d4`, `64a7fcf` (experiment provenance) |
+| Code commits | `da6230d` (A–E, G) · `65e55c6` (C-17 recovery) · `15707f8` (F) · `c428701` (live Neo4j test) · `e2220d4`, `64a7fcf` (experiment provenance) · `b603c86` (C-17 amendments after Antony's review) |
 | Experiment | [experiment-6400-differential.md](experiment-6400-differential.md), results in `bench/results-oracle-crosscheck-closure.json` |
 | Earlier milestone | [phase2-arnold-m2.md](phase2-arnold-m2.md) |
 
@@ -23,8 +23,8 @@ kept.
 | D | Historical correction and reconciliation; VT and TT independent; no silent overwrite | Implemented | `test_closure_a2.py` D tests (4), windowed reconciliation tests (4) | — |
 | E | Coverage loss: explicit unknown, cache invalidation, recertify only on new evidence | Implemented | `test_closure_a2.py` E tests (5) | — |
 | F | Production A1 evidence compatibility | Partial: no production A1 exists | `test_a1_reference_compat.py` (2) against Alen's D3 reference compiler | Production A1 (Alen). Three documented incompatibilities (§4) |
-| G | Fenced installation and complete invalidation | Implemented for one SQLite writer | `test_closure_a2.py` G tests (3), `test_release.py` (15) | Cross-process and cross-host workers not verified (§9, §13) |
-| — | C-17 release coordination with Antony | Eight decisions documented as proposals. Only the parts that are safe without agreement are implemented | §10, `test_release.py` | Antony's agreement on every row |
+| G | Fenced installation and complete invalidation | Implemented for one SQLite writer; dispatch claims verified across processes | `test_closure_a2.py` G tests (3), `test_release.py` (31) | Cross-host workers not verified (§9, §13) |
+| — | C-17 release coordination with Antony | Antony reviewed all eight rows: 5 and 6 approved, the rest amended. Amendments implemented on the storage side | §10, `test_release.py` (31) | A3 adapter and joint regression with Antony; cross-host workers |
 | — | 6,400-state differential experiment | Published and reproduced | §11 | — |
 
 ## 2. Files
@@ -32,15 +32,17 @@ kept.
 | File | Change |
 |---|---|
 | `migrations/ledger/0006_vt_certificates_and_event_completeness.sql` | New, additive only. Certificate interval, source instance, scope, generation and watermark on `coverage`; scope generation and window; partition registration epoch; new tables `event_rejections`, `move_audit` and `coverage_dependencies`; evidence lineage and expiry; release decision key and attempt |
-| `tide/store.py` | `CoverageClaim` VT bounds; `PartitionCertificate`, `Certification`; `ReadView.certified/frontier/certify/certification`; readers certify through the frontier and expose `certification(...)` reports |
+| `tide/store.py` | Policy authority lineage; `CoverageClaim` VT bounds; `PartitionCertificate`, `Certification`; `ReadView.certified/frontier/certify/certification`; readers certify through the frontier and expose `certification(...)` reports |
 | `tide/maintenance.py` | Old/new image comparison across partitions; `submit` (durable rejections); windowed reconciliation with `moved_out`; coverage-loss dirtying; lineage and expiry on evidence; declared coverage dependencies |
 | `tide/connectors/core.py`, `tide/connectors/jira.py` | Vanished-fact classification during reconciliation (`locate`); `history_since`; `refresh_permissions` (fence before fetch) |
 | `tide/graph.py` | Graph coverage honours certificate intervals |
-| `tide/ops.py` | `restore` invalidates evidence and voids releases in the same transaction as the lineage rotation |
-| `tide/release.py` | Crash recovery discards ambiguous deliveries by default; attempts per decision key |
+| `tide/ops.py` | `restore` invalidates evidence, voids releases and rotates the policy lineage in the same transaction as the data lineage rotation |
+| `tide/release.py` | Crash recovery discards ambiguous deliveries by default; attempts per decision key; Antony's amendments: exclusive claims, durable authority record, policy lineage binding, retry rechecks, public view, optional evidence binding |
+| `migrations/ledger/0007_release_authority_and_claims.sql` | New, additive only. Policy authority lineage; authority record, claim and evidence columns on `releases` |
+| `tests/release_claim_probe.py` | Worker process for the multiprocess claim test |
 | `tests/test_certification_vt.py`, `tests/test_closure_a2.py`, `tests/test_a1_reference_compat.py` | New (14, 24 and 2 tests) |
 | `tests/test_projection_neo4j_live.py` | New, opt-in (2 tests, 4 cases with parametrization) |
-| `tests/test_graph.py`, `tests/test_release.py` | One and two tests added; one existing release test now passes `redeliver=True` with its assertions unchanged (§10, row 6) |
+| `tests/test_graph.py`, `tests/test_release.py` | One and 18 tests added. One existing release test now passes `redeliver=True` and builds its store with `allow_redelivery=True`; its assertions are unchanged (§10, row 6) |
 | `tests/oracle_packets.py`, `tests/oracle_evidence_probe.py` | Packet exporter moved out of the bench so tests can share it; `python -I` probe for the D3 reference compiler |
 | `bench/cross_check_oracle.py` | Uses the shared exporter; defaults to the integrated `tide-oracle/`; records tide and oracle commits in the report |
 
@@ -216,37 +218,47 @@ history") is fixed for adapters with `locate`. It still applies to adapters with
 - **Restore.** Evidence goes DIRTY with reason `restore`, a pre-restore fence never installs, and open
   releases void with reason `lineage`. A projection built from the old lineage refuses to run until rebuilt.
   This is unit-tested, and was checked on a real Neo4j server (§12).
-- **Not claimed.** Cross-process and cross-host workers. SQLite allows one writer at a time
-  (`BEGIN IMMEDIATE`), and that is the only ordering mechanism verified here.
+- **Exclusive dispatch.** Eight OS processes racing for one sealed release on one SQLite file: exactly one
+  claims and sends, the other seven are refused (`claimed`), and the record ends `dispatched` after one
+  attempt (§10, row 7).
+- **Not claimed.** Workers on more than one host. SQLite allows one writer at a time (`BEGIN IMMEDIATE`)
+  on one host, and that is the only ordering mechanism verified here.
 
 ## 10. Release decisions with Antony (C-17)
 
 Antony asked for "an agreed transaction that binds the current authority and exact response bytes to a
-durable release ID, plus recovery and delayed-dispatch tests". His current implementation, `Session.seal`
-in `tide/team.py`:
+durable release ID, plus recovery and delayed-dispatch tests". His `Session.seal` in `tide/team.py`:
 
 - checks that the fence equals the stamp and that `pin.fence(task)` holds, inside `ledger._write()`;
 - returns a bool;
 - keeps no durable record.
 
-`tide/release.py` (migration 0005) is my proposal. It does not replace his code. **None of the rows below is
-agreed.**
+`tide/release.py` is the storage side of C-17. It does not replace his code. On 15 December 2026 Antony
+reviewed the eight rows against `241cc71`:
 
-| # | Decision | Proposal implemented | Needs Antony |
-|---|---|---|---|
-| 1 | Ordering mechanism | SQLite `BEGIN IMMEDIATE`: the seal excludes every ledger writer | Whether policy publication and his resolver lock join the same order |
-| 2 | Lineage and restore | The fence includes the lineage. Restore voids sealed and dispatching releases (`lineage`); old fences cannot seal | Policy authority lineage, kept separate from data lineage (handoff C-08 v2) |
-| 3 | Linearization point | Inside the seal transaction, after the fence recheck and `authority_check()`, before the insert | Whether `PinnedRead.fence` is the authority decision of record |
-| 4 | Durable authority record | `releases` row: fence, authority digest (principal, policy epoch, resolver generation, scope), request digest, response SHA-256 and bytes until dispatch | Which resolver fields are normative; per-principal policy generation |
-| 5 | Policy change during delayed dispatch | Any tenant policy-epoch change voids the release (`policy_changed`). This is strict and may void releases a per-principal check would allow | A per-principal generation, if this is to be relaxed |
-| 6 | Crash recovery and redelivery | Default: `dispatching` after a crash is ambiguous, so it is voided (`ambiguous_after_crash`) and a new evaluation and seal are required, as the handoff says. `redeliver=True` keeps the earlier same-id resend for receivers that deduplicate | Which mode C-17 adopts |
-| 7 | Cross-worker concurrency | Single SQLite writer only. No cross-worker guarantee is claimed | The durable ordering mechanism for multiple workers (handoff: "Multi-worker immutable dispatch remains blocked") |
-| 8 | Release ID and API response | `release_id = H(fence, authority, request, response)`. Retries of one decision are attempts on a `decision_key` with new IDs. The API returns the id, state and void reason, never bytes after dispatch | Response envelope and client-visible states |
+- **Approved:** rows 5 and 6.
+- **Amended:** rows 1–4, 7 and 8.
 
-**Interface note.** To bind his authority decision, call
-`ReleaseStore.seal(..., authority_check=lambda: session.pin.fence(task))`. Do not call `session.seal`
-inside it: that opens a nested `ledger._write()` and deadlocks. `authority_check` must not do network I/O,
-because it runs while writers are excluded.
+The amendments are implemented in `b603c86` (migration 0007, `tests/test_release.py`, 16 new tests). The
+joint A3 parts in the last column are still open.
+
+| # | Decision | Antony (15 Dec) | Implemented in `b603c86` | Still open (A3 or joint) |
+|---|---|---|---|---|
+| 1 | Ordering mechanism | Amend: `BEGIN IMMEDIATE` to start with. Every policy publisher joins the same order, with consistent lock acquisition; no resolver-only policy transition | Every ledger policy publisher writes under the seal's lock: `apply_policy_change`, `publish_permission_snapshot`, `rotate_policy_lineage`. A test per publisher shows it commits strictly before or after the seal. Lock order: ledger writer lock first, then the resolver lock inside `authority_check`. A resolver that moves policy without the ledger is refused at seal (`authority_epoch`) | His resolver must publish every policy transition through the ledger, and must never take the ledger lock while holding its own |
+| 2 | Lineage and restore | Amend: an independent durable policy authority lineage. Restore invalidates pins, evidence and pending releases even when epochs match | `policy_authority` table, separate from the data lineage. Restore rotates both. `Maintenance.rotate_policy_lineage` rotates it alone, in one unit: advances every policy epoch, dirties evidence, voids releases (`policy_lineage`). A pin naming another policy lineage is refused, tested with equal epochs after a restore | `PinnedRead` should carry the policy lineage (`Authority.policy_lineage`). `Fence` is unchanged because `team.py` compares it; stale fences are still caught because a policy-only rotation advances the policy epoch |
+| 3 | Linearization point | Amend: `PinnedRead.fence` inside the seal, if the authority stays valid through the commit. Seal and dispatch authorization are separate decisions | `authority_check` is the last step before the insert, under the writer lock that every policy publisher waits for (row 1), so it holds through the commit. `claim` makes a separate dispatch decision and records its time and policy epoch | Holds only if his resolver keeps row 1 |
+| 4 | Durable authority record | Amend: persist tenant, principal, effective scope, policy authority lineage, committed policy epoch and applicable ACL certification. Resolver generation is metadata. Recovery must reconstruct the binding | All are persisted. Identity excludes the resolver generation (stored as `resolver_generation`). ACL certification is the identity of the tenant's committed ACL observations. `recover` hands `release.authority`, rebuilt from the record, to the caller. A tampered record voids as `integrity`; a pre-0007 row voids as `authority_unbound` | Which ACL observations make coverage complete ("applicable") is his judgment. His adapter resolves `release.authority` on recovery |
+| 5 | Policy change during delayed dispatch | **Approve**: keep tenant-wide policy-epoch invalidation | Unchanged | Per-principal generation, separately |
+| 6 | Crash recovery and redelivery | **Approve**: discard by default; redelivery off in production unless a receiver-deduplication protocol is approved | Unchanged default. `recover(redeliver=True)` now raises unless the store is built with `allow_redelivery=True` | — |
+| 7 | Cross-worker concurrency | Amend: durable exclusive dispatch claims and multiprocess verification. `begin_dispatch` could return the payload again for a release already dispatching | Bug reproduced on `241cc71` and fixed. `claim` moves sealed to dispatching for exactly one worker and returns a token that `complete` requires; a dispatching release can never be claimed again. Eight OS processes on one ledger: one dispatch, seven refused (`claimed`), one send. `recover(min_claim_age_seconds=...)` leaves live claims alone | Verified for processes on one host sharing one SQLite file, not across hosts. Joint regression with his adapter |
+| 8 | Release ID and API response | Amend: deterministic decision keys and attempt IDs. Retries must not bypass eligibility or count as renewed authorization. Public responses hide void reasons and authority | Keys and attempts kept. Every seal re-runs all checks; an existing release comes back unchanged, deadline not extended. `Release.public()` returns only the id and `pending`, `delivered` or `withdrawn`. `ReleaseRefused.reason` is internal | His API route must return `public()` only |
+| + | Delayed-dispatch validation (his extra point) | Cover relevant data, coverage, mapping and temporal changes, or require certified equivalence | Opt-in `seal(..., evidence_key=k)` binds the release to its A2 evidence. Dispatch voids (`evidence_changed`) unless that entry is still reusable: READY, same lineage and generations, not expired. An unrelated change does not void it. The default stays "exact at its sealed point" | Which templates and routes must bind evidence. Production A1 evidence keys |
+
+**Interface.** Antony will use `ReleaseStore.seal(..., authority_check=lambda: session.pin.fence(task))`.
+The callback stays local and non-blocking: no nested ledger write (do not call `session.seal`, which
+deadlocks) and no network I/O. To bind his pin fully, pass
+`Authority(tenant, principal, policy_epoch, generation, scope, policy_lineage=...)`. Dispatch through
+`dispatch()` or `claim()` and `complete()`.
 
 ## 11. Differential experiment (6,400 states)
 
@@ -285,13 +297,14 @@ python bench/cross_check_oracle.py --seeds 20 --steps 80 --out bench/results-ora
 | Live Neo4j (opt-in, throwaway `neo4j:5` container, Neo4j 5.26.35, driver 6.4.1) | 4 passed. Run before the file was committed in `c428701`, with the same file content and the same `tide/` code as `64a7fcf` |
 | Differential experiment | §11, 0 non-P-14 disagreements, 0 A2+B0 missed invalidations |
 | CI equivalent (`.github/workflows/tide.yml` runs `python verify_team.py` on Ubuntu, Python 3.12, on every push) | Same steps in a throwaway `python:3.12-slim` container (CPython 3.12.16) on an LF `git archive` of `64a7fcf`: strict AT01 293 passed, 1 skipped; independent oracle **3,241 passed**; exit 0 |
+| After Antony's C-17 amendments (code `b603c86`) | Default suite 305 passed, 5 skipped (same skips). Strict AT01 309 passed, 1 skipped. Same CI steps in a throwaway `python:3.12-slim` container on an LF archive of `b603c86`: strict AT01 309 passed, 1 skipped; independent oracle **3,241 passed**; `verify_team.py` exit 0 |
 
 Classification. Each test is counted once, by its strongest external dependency.
 
 | Class | Files (tests) | Notes |
 |---|---|---|
 | Unit, in memory | `test_issue_fixtures` (36), `test_issue_properties` (20), `test_service_owners` (32), `test_adapter_contracts` (18), `test_secure_resolver` (8), `test_team_integrity` (1) | `test_secure_resolver` uses `unittest.mock.patch` (Antony's) |
-| Integration, real SQLite ledger | `test_ledger_store` (17), `test_maintenance_a2` (25), `test_certification_vt` (14), `test_closure_a2` (24), `test_release` (15), `test_graph` (13), `test_ops` (4) | Real files, real transactions, synthetic data. `test_closure_a2`'s three Jira tests use a fake HTTP transport |
+| Integration, real SQLite ledger | `test_ledger_store` (17), `test_maintenance_a2` (25), `test_certification_vt` (14), `test_closure_a2` (24), `test_release` (31), `test_graph` (13), `test_ops` (4) | Real files, real transactions, synthetic data. `test_closure_a2`'s three Jira tests use a fake HTTP transport. One `test_release` test runs eight worker processes (`release_claim_probe.py`) |
 | Fake external system | `test_connectors` (19): fake HTTP; `test_projection` (12): recording Neo4j driver | **Not** real integration with Jira, GitHub or Neo4j |
 | Real Neo4j | `test_projection_neo4j_live` (2 tests, 4 cases) | Opt-in; skipped in the default run |
 | Oracle subprocess (`python -I`) | `test_a1_reference_compat` (2), `test_policy_replay_v2` (4), `test_team_differential` (14), `test_closure_controls` (5) | Real independent code, not imported |
@@ -324,8 +337,8 @@ were left as they are.
    independent C-09 check justifies narrowing. The three-key optimization in `test_closure_controls.py`
    remains experimental.
 3. **Production A1 (Alen).** Absent. Three incompatibilities are listed in §4.
-4. **C-17 (Antony).** All eight rows in §10 need agreement, especially the crash-recovery mode and the
-   multi-worker ordering mechanism.
+4. **C-17 (Antony).** Rows 5 and 6 approved; the amendments to rows 1–4, 7 and 8 are implemented on the
+   storage side (§10). Open: his A3 adapter, the joint regression suite, and workers on more than one host.
 5. **Registry v1.** VT certificates and the frontier follow the handoff's certification conditions.
    Mapping authority is not yet part of the certificate, and the template/version binding is implicit in the
    relation.
@@ -333,5 +346,6 @@ were left as they are.
    can be certified where B0 would say insufficient.
 7. **Adapters without `locate`** (GitHub, ownership) keep absence = deletion. GitHub does not set
    `history_since`, so its certificates are unbounded below.
-8. **Multiple workers and processes.** Not built and not verified (single SQLite writer).
+8. **Multiple hosts.** Dispatch claims are verified across processes on one host sharing one SQLite file.
+   Workers on several hosts need a networked ledger, which is not built.
 9. **Live source APIs.** Jira and GitHub have only been exercised against fake transports.
