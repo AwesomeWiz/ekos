@@ -183,7 +183,9 @@ def main():
     parser.add_argument("--steps", type=int, default=80)
     parser.add_argument("--out")
     args = parser.parse_args()
-    report = {"config": {"seeds": args.seeds, "steps": args.steps, "oracle": ORACLE, **provenance()}}
+    oracle = Path(ORACLE).resolve()
+    shown = oracle.relative_to(ROOT.parent).as_posix() if oracle.is_relative_to(ROOT.parent) else "external"
+    report = {"config": {"seeds": args.seeds, "steps": args.steps, "oracle": shown, **provenance()}}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
         directory = Path(directory)
         pairs, samples = Counter(), []
