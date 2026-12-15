@@ -160,13 +160,30 @@ def agreement(directory, seed, steps):
     return pairs, samples
 
 
+def _git(directory, *args):
+    import subprocess
+    try:
+        return subprocess.check_output(["git", "-C", str(directory), *args], text=True,
+                                       stderr=subprocess.DEVNULL).strip() or None
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def provenance():
+    """Commits the run used: the tide code (and whether its tree had local changes) and the oracle."""
+    return {"tide_commit": _git(ROOT, "rev-parse", "HEAD"),
+            "tide_dirty": bool(_git(ROOT, "status", "--porcelain", "--", ".")),
+            "oracle_commit": _git(ORACLE, "log", "-1", "--format=%H", "--", "."),
+            "python": sys.version.split()[0]}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seeds", type=int, default=20)
     parser.add_argument("--steps", type=int, default=80)
     parser.add_argument("--out")
     args = parser.parse_args()
-    report = {"config": {"seeds": args.seeds, "steps": args.steps, "oracle": ORACLE}}
+    report = {"config": {"seeds": args.seeds, "steps": args.steps, "oracle": ORACLE, **provenance()}}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
         directory = Path(directory)
         pairs, samples = Counter(), []
