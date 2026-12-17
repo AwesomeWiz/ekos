@@ -279,6 +279,10 @@ class of disagreement appeared. E3 (A2 with the oracle as evaluator) has 4 misse
 0 with full or witness-scoped guards. All 4 are P-14 states in which fresh B0 still equals the cached
 answer (`bench/classify_e3_misses.py`). P-14 is preserved, not resolved.
 
+Alen reproduced all three runs independently: outputs are identical after removing `config`, and E2 and E3
+match. He traced each of the four E3 misses to a new project-100 row of an issue whose project-200 row stays
+open; only `issue.*` matches it.
+
 ## 12. Test summary
 
 Commands, from `tide-research` with the repository venv (Windows 11, CPython 3.13.1):
@@ -327,16 +331,22 @@ Environment note: `verify_team.py`'s independent stage hashes the frozen AT01 fi
 `core.autocrlf=true` the checkout has CRLF line endings, so `test_frozen_at01_fixture_files_are_unmodified`
 reports a different SHA-256 for `at01-replay-v1.json`, a file this branch does not touch. On an LF export
 (`git -c core.autocrlf=false archive`), and in the Linux container, the suite passes; see the results above. Repository settings and files
-were left as they are.
+were left as they are. Alen recommends keeping the frozen bytes and the strict hash. A `-text` attribute
+for the affected fixture paths, followed by a one-time re-checkout of existing Windows clones, needs team
+agreement first because `.gitattributes` is shared.
 
 ## 13. Blockers and open decisions
 
 1. **P-14 (Abhishikth, Alen, Antony, Arnold).** Interpretation A (B0, exact) versus B (oracle,
    `insufficient_data`). Not unanimous. Both regressions are kept, and the differential still shows 88 splits.
-2. **C-09 independent verification (Alen).** The conservative guards stay until P-14 is approved and an
-   independent C-09 check justifies narrowing. The three-key optimization in `test_closure_controls.py`
-   remains experimental.
-3. **Production A1 (Alen).** Absent. Three incompatibilities are listed in §4.
+2. **C-09 (Alen).** Alen recommends keeping all four provisional guards, `issue.*` included, until P-14 is
+   formally resolved and targeted-guard completeness is shown against the approved semantics. That matches
+   what this branch does. The three-key optimization in `test_closure_controls.py` remains experimental.
+3. **Production A1 (Alen).** Absent. The three incompatibilities in §4 need joint decisions by Alen,
+   Abhishikth, Antony and Arnold before the production interface is built:
+   - partition identity and certificate shape for `required_partitions`;
+   - the source-dependency structure and its invalidation triggers;
+   - evidence identity and the C-14 canonical key.
 4. **C-17 (Antony).** Rows 5 and 6 approved; the amendments to rows 1–4, 7 and 8 are implemented on the
    storage side (§10). Open: his A3 adapter, the joint regression suite, and workers on more than one host.
 5. **Registry v1.** VT certificates and the frontier follow the handoff's certification conditions.

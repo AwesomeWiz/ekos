@@ -5,7 +5,7 @@
 | Owner | Arnold. The oracle is Alen's; B0 is Abhishikth's evaluator |
 | Harness | [`bench/cross_check_oracle.py`](../bench/cross_check_oracle.py), [`bench/classify_e3_misses.py`](../bench/classify_e3_misses.py) |
 | Results | [`bench/results-oracle-crosscheck.json`](../bench/results-oracle-crosscheck.json) (original, `fc3e2c4`) · [`bench/results-oracle-crosscheck-closure.json`](../bench/results-oracle-crosscheck-closure.json) (closure, `64a7fcf`) |
-| Status | Reproduced. Every disagreement is P-14. P-14 is unresolved and this experiment does not resolve it |
+| Status | Reproduced, and independently reproduced by Alen (17 December 2026). Every disagreement is P-14. P-14 is unresolved and this experiment does not resolve it |
 
 ## Purpose
 
@@ -137,8 +137,10 @@ Actual:
   `jira:demo:issue:1` with one witness; the oracle returns `insufficient_data`.
 - **E3 targeted, 4 misses** (`classify_e3_misses.py`, closure code): seed 2 step 65 and seed 8 step 16, List
   and Count of project 200 each. In all four, fresh B0 still equals the cached answer and the state holds a
-  P-14 counterclaim. Under interpretation B, a change to the issue's row in another project makes the answer
-  insufficient, and targeted guards without `issue.*` do not see it. Full and witness-scoped guards catch
+  P-14 counterclaim. Alen's independent inspection: in both states a new EFFECTIVE row of the issue appears
+  in project 100 while the original project-200 row stays open. None of the targeted guards (`project_id=P`,
+  `project_id=<unscoped>`, `@time_basis=observed`) matches the new row; only `issue.*` does. Under
+  interpretation B the counterclaim makes the answer insufficient, and the targeted set does not see it. Full and witness-scoped guards catch
   every case. That is why the conservative `issue.*` guard stays until P-14 and C-09 are settled.
 - **Why run 3 differs from run 1.** The move frontier makes a scope-owned partition uncertified whenever a
   sibling scope of the same source is not certified, and the exported packet carries the same coverage. Both
@@ -161,6 +163,37 @@ Actual:
   it. The A1 compatibility test and policy replay use `python -I` subprocesses instead.
 - **Not covered.** Two templates (List and Count) out of four, two projects, one source instance, synthetic
   data only, one process. No production A1, no real source system, and no multi-worker writes.
+- **Shared inputs (Alen).** The packet's coverage-completeness flag comes from the tide reader, so E1
+  cannot detect a coverage error in that reader. The harness imports the oracle in-process, and the
+  E3 probes, Alen's included, reuse `OracleWorld` and A2's guard matching. The experiment therefore
+  establishes reproducibility of these results, not production correctness.
+
+## Independent reproduction (Alen, reported 17 December 2026)
+
+Alen reran all three configurations from pinned commits on CPython 3.13.11, running the jobs concurrently,
+so wall times differ. After removing `config`, all three outputs match the committed results byte for byte.
+
+| Run | Oracle | Agree (exact / insufficient) | P-14 splits | Other |
+|---|---|---|---|---|
+| D3 | `0fb7b36` | 6,260 (2,214 / 4,046) | 140 | 0 |
+| D4.3, original code | `74378ff` | 6,260 (2,214 / 4,046) | 140 | 0 |
+| D4.3, closure code | `b45f853` (same `tide/` code as `64a7fcf`) | 6,312 (1,186 / 5,126) | 88 | 0 |
+
+E2 and E3 match as well:
+
+| Lane | Checks | Misses |
+|---|---|---|
+| E2 full | 644 | 0 |
+| E2 targeted | 1,502 | 0 |
+| E3 targeted | 1,502 | 4 |
+| E3 full | 644 | 0 |
+| E3 witness-scoped | 1,246 | 0 |
+
+His inspection of the four E3 misses agrees with `classify_e3_misses.py` (see above).
+
+His recommendation on C-09: keep all four provisional guards, `issue.*` included, until P-14 is formally
+resolved and targeted-guard completeness is shown against the approved semantics. Zero witness-scoped
+misses on this synthetic workload do not establish completeness.
 
 ## P-14
 
