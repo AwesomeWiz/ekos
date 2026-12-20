@@ -106,7 +106,14 @@ class EffectiveACL:
                     certificates=[asdict(c) for c in sorted(self.certificates, key=lambda c: c.key)])
 
 
-def publish(maintenance: Maintenance, expected: Fence, event_id: str, acl: EffectiveACL):
+def publication_predecessor(maintenance: Maintenance, tenant: str):
+    """Capture both durable lineages, including for a tenant without a policy head."""
+    with maintenance.ledger.read_view(tenant) as view:
+        return view.fence(), policy_lineage(view.conn)
+
+
+def publish(maintenance: Maintenance, expected: Fence, event_id: str, acl: EffectiveACL, *,
+            expected_authority: str | None = None):
     """CAS a full trusted tenant replacement. An empty certificate set withdraws authority."""
     validate_identifier(event_id)
     tenant = acl.policy.tenant
@@ -116,6 +123,8 @@ def publish(maintenance: Maintenance, expected: Fence, event_id: str, acl: Effec
         if tenant != expected.tenant or lineage != expected.lineage_id:
             raise LedgerIntegrityError("Foreign predecessor")
         payload["authority"] = policy_lineage(conn)
+        if expected_authority is not None and payload["authority"] != expected_authority:
+            raise LedgerIntegrityError("Stale policy authority")
         change = "certified:" + digest([lineage, payload["authority"], acl.publisher, acl.lineage, event_id])
         duplicate = conn.execute("SELECT 1 FROM policy_changes WHERE tenant=? AND change_id=?",
                                  (tenant, change)).fetchone()

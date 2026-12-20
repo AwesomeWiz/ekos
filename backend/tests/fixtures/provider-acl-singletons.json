@@ -1,0 +1,10 @@
+{
+  "github": {
+    "/user": {"id": 95},
+    "/repos/alpha/core": {"id": 72, "full_name": "alpha/core", "private": true, "permissions": {"pull": true}}
+  },
+  "jira": {
+    "/rest/api/3/myself": {"accountId": "employee-95", "active": true},
+    "/rest/api/3/issue/72": {"id": "72", "fields": {"project": {"id": "12", "key": "CORE"}}}
+  }
+}

@@ -1,17 +1,21 @@
 """Internal A3 fresh path. No candidate can earn a guarded hit without approved A1."""
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 import json
+from collections.abc import Mapping
+from types import MappingProxyType
 
-from .certified_acl import Decision, acquire, digest
+from .certified_acl import CertifiedPin, Decision, acquire, digest
 from .evaluator import evaluate
 from .issue_evaluator import IssueCountResult, IssueResolverResult
-from .model import ServiceOwnersQuery, validate_identifier
+from .issue_snapshot import IssueSnapshot, MappingIdentity
+from .model import FactReference, ServiceOwnersQuery, Snapshot, SnapshotPoint, TemporalFact, validate_identifier
 from .release import Authority, ReleaseStore
 from .resolver import required_resources
 from .security import seal
 from .store import SqliteIssueSnapshotReader, SqliteSnapshotReader
 from .store_codec import canonical, to_us
+from .templates import BoundQuery
 from .visibility import ReadUnavailable
 
 
@@ -86,11 +90,19 @@ def _dependencies(result, facts):
     return resources
 
 
-def fresh(store: ReleaseStore, principal, scopes, query, point, mapping, lease: Eligibility, request_id):
-    """Trusted caller supplies authenticated identity, bound selectors and certified coverage lease.
+@dataclass(frozen=True, repr=False)
+class _FreshRead:
+    snapshot: Snapshot | IssueSnapshot
+    pin: CertifiedPin
+    query: BoundQuery
+    point: SnapshotPoint
+    mapping: MappingIdentity | None
+    lease: Eligibility
+    deadline: int
+    facts: Mapping[FactReference, TemporalFact] = field(repr=False)
 
-    Returns private native verification material and a release receipt. Never send the native object.
-    """
+
+def _prepare_fresh(store, principal, scopes, query, point, mapping, lease):
     reader = SqliteSnapshotReader if isinstance(query, ServiceOwnersQuery) else SqliteIssueSnapshotReader
     snapshot, fence = reader(store.ledger).snapshot_and_fence(tenant=principal.tenant, query=query, point=point)
     now = store._now()
@@ -115,17 +127,39 @@ def fresh(store: ReleaseStore, principal, scopes, query, point, mapping, lease: 
                 raise ReadUnavailable
         if any(pin.decide(r, now) is Decision.INDETERMINATE for r in required_resources(fact)):
             raise ReadUnavailable
-    native = evaluate(query, snapshot, pin.context, pin.acl.policy.allows, requested_point=point,
-                      requested_snapshot_id=snapshot.snapshot_id, requested_mapping=mapping)
+    return _FreshRead(snapshot, pin, query, point, mapping, lease, deadline, MappingProxyType(facts))
+
+
+def _evaluate_fresh(read):
+    return evaluate(read.query, read.snapshot, read.pin.context, read.pin.acl.policy.allows,
+                    requested_point=read.point, requested_snapshot_id=read.snapshot.snapshot_id,
+                    requested_mapping=read.mapping)
+
+
+def _seal_fresh(store, read, native, request_id):
     if native.status != "exact":
         raise ReadUnavailable
-    resources = _dependencies(native, facts)
+    pin = read.pin
+    if (native.query != read.query or native.point != read.point
+            or native.authorization != pin.context or native.snapshot_id != read.snapshot.snapshot_id
+            or getattr(native, "mapping", None) != read.mapping):
+        raise ReadUnavailable
+    resources = _dependencies(native, read.facts)
     pin.require(resources, store._now())
-    proof = dict(key=identity(pin, query, point, mapping, lease), schema="native-b0-1",
+    proof = dict(key=identity(pin, read.query, read.point, read.mapping, read.lease), schema="native-b0-1",
                  native=json.loads(json.dumps(asdict(native), default=_encode)))
-    receipt = _seal(store, pin, request_id, resources, seal(native), proof, deadline,
-                    snapshot.committed_epoch if lease.latest else None)
-    return native, receipt
+    return _seal(store, pin, request_id, resources, seal(native), proof, read.deadline,
+                 read.snapshot.committed_epoch if read.lease.latest else None)
+
+
+def fresh(store: ReleaseStore, principal, scopes, query, point, mapping, lease: Eligibility, request_id):
+    """Trusted caller supplies authenticated identity, bound selectors and certified coverage lease.
+
+    Returns private native verification material and a release receipt. Never send the native object.
+    """
+    read = _prepare_fresh(store, principal, scopes, query, point, mapping, lease)
+    native = _evaluate_fresh(read)
+    return native, _seal_fresh(store, read, native, request_id)
 
 
 def authorized_claim(store, release_id, recipient):
