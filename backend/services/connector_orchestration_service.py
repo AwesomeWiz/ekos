@@ -109,7 +109,7 @@ def sync_connector_execution(db: Session, connector: Connector) -> ConnectorSync
             connector=connector.name,
             records_processed=ingestion_stats.records_processed,
             documents_indexed=ingestion_stats.documents_indexed,
-            graph_nodes_updated=ingestion_stats.graph_nodes_updated,
+            graph_nodes_updated=res_dict.get("graph_nodes_updated", 0),
             repository=res_dict.get("repository"),
             default_branch=res_dict.get("default_branch"),
             branches=res_dict.get("branches"),

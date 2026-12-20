@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ListFilter, Network, RotateCcw, Search } from 'lucide-react';
 
-export const graphTypes = ['Person', 'Commit', 'GitHub Repository'];
+export const graphTypes = ['Person', 'Commit', 'GitHub Repository', 'GitHub Issue', 'GitHub Pull Request'];
 interface GraphToolbarProps {
   query: string; onQuery: (value: string) => void;
   types: string[]; onTypes: (value: string[]) => void;

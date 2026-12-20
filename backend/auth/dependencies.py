@@ -81,6 +81,6 @@ def require_permission(resource: str, action: str):
 
 
 def require_knowledge_read(user: User = Depends(require_permission("connectors", "read"))) -> User:
-    if not settings.AEKOS_DEMO_MODE:
+    if not settings.AEKOS_DEMO_MODE or settings.AEKOS_ENVIRONMENT != "development":
         raise HTTPException(status_code=503, detail="Resource authorization unavailable")
     return user

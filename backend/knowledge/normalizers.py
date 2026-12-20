@@ -1,164 +1,44 @@
-from .schemas import (
-    EntityRecord,
-    RelationshipRecord,
-    DocumentRecord,
-)
+"""Canonical GitHub graph projection. Identity comes from a verified binding."""
+
+from .schemas import EntityRecord, RelationshipRecord
+from .source_identity import SourceIdentity, canonical_digest, native_id, storage_id, issue_identity
 
 
-def normalize_github_data(data: dict):
-    entities = []
-    relationships = []
-    documents = []
+def normalize_github_data(data: dict, identity: SourceIdentity, projection: str):
+    if SourceIdentity.from_repository(identity.tenant, identity.connector_id, data["repository"]) != identity:
+        raise ValueError("Source data does not match repository binding")
+    entities = {}
+    relationships = {}
+    common = {**identity.properties(), "projection_id": projection}
 
-    repository = data["repository"]
-    repository_id = f"github:repository:{repository['full_name']}"
+    def entity(kind, native, label, description=""):
+        key = identity.resource(kind, native)
+        item = EntityRecord(storage_id(projection, key), kind, {
+            **common, "resource_key": key, "kind": kind, "label": label, "description": description,
+        })
+        if item.id in entities and entities[item.id] != item:
+            raise ValueError("Conflicting records for the same source identity")
+        entities[item.id] = item
+        return item
 
-    # Repository entity
-    entities.append(
-        EntityRecord(
-            id=repository_id,
-            type="Repository",
-            properties={
-                "name": repository["name"],
-                "full_name": repository["full_name"],
-                "owner": repository["owner"],
-                "default_branch": repository["default_branch"],
-                "source": "github",
-            },
-        )
-    )
+    def relationship(source, kind, target):
+        key = "github-source-v1:edge:" + canonical_digest(
+            [source.properties["resource_key"], kind, target.properties["resource_key"]])
+        relationships[key] = RelationshipRecord(source.id, source.type, kind, target.id, target.type,
+                                                 {**common, "resource_key": key, "kind": kind})
 
-    # Commit entities and relationships
+    repo = entity("repository", None, identity.alias, data["repository"].get("description") or "")
     for commit in data.get("commits", []):
-        commit_id = f"github:commit:{commit['sha']}"
+        node = entity("commit", commit["sha"], commit["sha"], commit.get("message") or "")
+        relationship(node, "BELONGS_TO", repo)
+        if commit.get("author_id") is not None:
+            author = entity("account", native_id(commit["author_id"]), commit.get("author") or "Contributor")
+            relationship(author, "COMMITTED", node)
+        # An unattributed commit remains a commit. A mutable login cannot identify its author.
 
-        entities.append(
-            EntityRecord(
-                id=commit_id,
-                type="Commit",
-                properties={
-                    "sha": commit["sha"],
-                    "message": commit["message"],
-                    "url": commit.get("url"),
-                    "source": "github",
-                },
-            )
-        )
-
-        author = commit.get("author")
-
-        if author:
-            author_id = f"github:user:{author}"
-
-            entities.append(
-                EntityRecord(
-                    id=author_id,
-                    type="User",
-                    properties={
-                        "login": author,
-                        "source": "github",
-                    },
-                )
-            )
-
-            relationships.append(
-                RelationshipRecord(
-                    source_id=author_id,
-                    source_type="User",
-                    relationship="COMMITTED",
-                    target_id=commit_id,
-                    target_type="Commit",
-                )
-            )
-
-        relationships.append(
-            RelationshipRecord(
-                source_id=commit_id,
-                source_type="Commit",
-                relationship="BELONGS_TO",
-                target_id=repository_id,
-                target_type="Repository",
-            )
-        )
-
-    # Issue entities and relationships
     for issue in data.get("issues", []):
-        issue_id = (
-            f"github:issue:"
-            f"{repository['full_name']}#{issue['number']}"
-        )
+        kind = "pull_request" if issue.get("is_pull_request") else "issue"
+        node = entity(kind, issue_identity(issue), issue["title"], issue.get("body") or "")
+        relationship(node, "BELONGS_TO", repo)
 
-        entities.append(
-            EntityRecord(
-                id=issue_id,
-                type="Issue",
-                properties={
-                    "number": issue["number"],
-                    "title": issue["title"],
-                    "state": issue["state"],
-                    "url": issue.get("url"),
-                    "source": "github",
-                },
-            )
-        )
-
-        relationships.append(
-            RelationshipRecord(
-                source_id=issue_id,
-                source_type="Issue",
-                relationship="BELONGS_TO",
-                target_id=repository_id,
-                target_type="Repository",
-            )
-        )
-
-    # README document
-    readme = data.get("readme")
-
-    if readme and readme.get("content"):
-        documents.append(
-            DocumentRecord(
-                id=f"github:readme:{repository['full_name']}",
-                text=readme["content"],
-                metadata={
-                    "source": "github",
-                    "connector": "github",
-                    "repository": repository["full_name"],
-                    "document_type": "README",
-                },
-            )
-        )
-
-    for document in data.get("docs", []):
-        if not document.get("content"):
-            continue
-
-        documents.append(
-            DocumentRecord(
-                id=f"github:document:{repository['full_name']}:{document['path']}",
-                text=document["content"],
-                metadata={
-                    "source": "github",
-                    "connector": "github",
-                    "repository": repository["full_name"],
-                    "document_type": "markdown",
-                    "document_name": document["name"],
-                    "path": document["path"],
-                },
-            )
-        )
-
-    return {
-        "entities": entities,
-        "relationships": relationships,
-        "documents": documents,
-    }
-
-
-def normalize_connector_data(data: dict, connector: str):
-    if connector == "github":
-        return normalize_github_data(data)
-
-    raise ValueError(
-        f"Unsupported connector: {connector}"
-    )
+    return {"entities": tuple(entities.values()), "relationships": tuple(relationships.values())}

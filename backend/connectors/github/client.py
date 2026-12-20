@@ -1,4 +1,5 @@
 import httpx
+from urllib.parse import quote
 
 
 class GitHubClient:
@@ -95,9 +96,14 @@ class GitHubClient:
 
             if not item.get("name", "").lower().endswith(".md"):
                 continue
+            if len(documents) >= 100:
+                raise ValueError("GitHub documentation limit exceeded")
+            path = item["path"]
+            if path != "docs/" + item["name"] or "/" in item["name"] or "\\" in item["name"]:
+                raise ValueError("Invalid GitHub documentation path")
 
             file_response = httpx.get(
-                item["url"],
+                f"{self.BASE_URL}/repos/{owner}/{repo}/contents/{quote(path, safe='/')}",
                 headers=self._get_headers(),
                 timeout=10.0,
             )

@@ -1,5 +1,6 @@
 from neo4j import GraphDatabase, Query
 from config.settings import settings
+from knowledge.source_identity import storage_id
 
 
 class Neo4jService:
@@ -168,104 +169,117 @@ class Neo4jService:
                 content=content,
             )
 
-    def get_knowledge_relationships(self, entity_ids: list[str], limit: int = 6) -> list[dict]:
-        """Read only neighbors of tenant-scoped entities from permitted search results."""
-        query = """
-        MATCH (source)-[r]->(target)
-        WHERE (source.id IN $ids OR target.id IN $ids)
-          AND source.organization_id = target.organization_id
-          AND source.connector_id = target.connector_id
-        RETURN DISTINCT coalesce(source.title, source.name, source.id) AS source,
-               type(r) AS relationship, coalesce(target.title, target.name, target.id) AS target
-        LIMIT $limit
-        """
-        with self.driver.session(default_access_mode="READ") as session:
-            return [dict(record) for record in session.run(Query(query, timeout=5),
-                    ids=entity_ids[:3], limit=max(1, min(limit, 6)))]
+    def write_github_projection(self, records):
+        """Write a versioned graph atomically, leaving legacy nodes untouched."""
+        nodes = [dict(id=n.id, **n.properties) for n in records["entities"]]
+        edges = [dict(source=e.source_id, target=e.target_id,
+                      properties={**e.properties, "id": storage_id(e.properties["projection_id"], e.properties["resource_key"])})
+                 for e in records["relationships"]]
 
-    def get_github_contributors(self, repository_ids: list[str], limit: int = 6) -> list[dict]:
-        """One representative commit per contributor in the permitted repositories."""
-        if not repository_ids:
+        def write(tx):
+            node_result = tx.run("""
+                UNWIND $nodes AS row
+                MERGE (n:CanonicalSourceEntity {id: row.id})
+                SET n = row
+                RETURN count(n) AS written
+                """, nodes=nodes).single()
+            if node_result["written"] != len(nodes):
+                raise ValueError("Incomplete graph entity projection")
+            result = tx.run("""
+                UNWIND $edges AS row
+                MATCH (s:CanonicalSourceEntity {id: row.source})
+                MATCH (t:CanonicalSourceEntity {id: row.target})
+                WHERE s.projection_id = row.properties.projection_id
+                  AND t.projection_id = row.properties.projection_id
+                  AND s.organization_id = row.properties.organization_id
+                  AND t.organization_id = row.properties.organization_id
+                  AND s.source_instance = row.properties.source_instance
+                  AND t.source_instance = row.properties.source_instance
+                MERGE (s)-[e:CANONICAL_RELATION {id: row.properties.id}]->(t)
+                SET e = row.properties
+                RETURN count(e) AS written
+                """, edges=edges).single()
+            if result["written"] != len(edges):
+                raise ValueError("Incomplete graph projection")
+
+        with self.driver.session() as session:
+            session.run("CREATE CONSTRAINT canonical_source_entity_id IF NOT EXISTS "
+                        "FOR (n:CanonicalSourceEntity) REQUIRE n.id IS UNIQUE").consume()
+            session.run("CREATE CONSTRAINT canonical_source_relationship_id IF NOT EXISTS "
+                        "FOR ()-[e:CANONICAL_RELATION]-() REQUIRE e.id IS UNIQUE").consume()
+            session.execute_write(write)
+
+    def _github_edges(self, scopes, limit, *, contributors=False, terms=()):
+        from services.source_access import ReadScope, now_us
+
+        if not scopes:
             return []
-        query = """
-        MATCH (u:User)-[:COMMITTED]->(c:Commit)-[:BELONGS_TO]->(r:Repository)
-        WHERE r.id IN $repository_ids OR r.url IN $repository_urls
-        WITH coalesce(u.name, u.id) AS contributor, min(c.id) AS commit
-        RETURN contributor AS source, 'COMMITTED' AS relationship, commit AS target
-        ORDER BY source
-        LIMIT $limit
-        """
-        with self.driver.session(default_access_mode="READ") as session:
-            return [record.data() for record in session.run(Query(query, timeout=5),
-                repository_ids=repository_ids[:3],
-                repository_urls=[f"https://github.com/{repo}" for repo in repository_ids[:3]],
-                limit=max(1, min(limit, 6)))]
-
-    def get_github_relationships(self, repository_ids: list[str], terms: list[str], limit: int = 6) -> list[dict]:
-        """Read the existing GitHub commit paths, restricted to permitted repositories."""
-        if not repository_ids:
+        if any(not isinstance(scope, ReadScope) for scope in scopes):
+            raise ValueError("Certified source scopes required")
+        parameters = [scope.parameters() for scope in scopes if scope.expires_us > now_us()]
+        if not parameters:
             return []
-        limit = max(1, min(limit, 10))
+        # Authorize the relationship itself AND both endpoint resources against the same
+        # tenant, connector, repository, and immutable projection before projecting labels.
         query = """
-        MATCH (c:Commit)-[:BELONGS_TO]->(r:Repository)
-        WHERE r.id IN $repository_ids OR r.url IN $repository_urls
-        OPTIONAL MATCH (u:User)-[:COMMITTED]->(c)
-        WITH r, c, u,
-             CASE WHEN any(term IN $terms WHERE
-                 toLower(coalesce(u.name, u.id, '')) CONTAINS term OR
-                 toLower(coalesce(c.message, '')) CONTAINS term OR
-                 toLower(coalesce(c.id, '')) CONTAINS term)
-             THEN 1 ELSE 0 END AS relevance
-        ORDER BY relevance DESC, c.id, u.id
-        LIMIT $commit_limit
-        UNWIND CASE WHEN u IS NULL THEN
-            [{source: c.id, relationship: 'BELONGS_TO', target: coalesce(r.name, r.id)}]
-        ELSE
-            [{source: coalesce(u.name, u.id), relationship: 'COMMITTED', target: c.id},
-             {source: c.id, relationship: 'BELONGS_TO', target: coalesce(r.name, r.id)}]
-        END AS edge
-        RETURN DISTINCT edge.source AS source, edge.relationship AS relationship, edge.target AS target
-        LIMIT $limit
+        UNWIND $scopes AS scope
+        MATCH (s:CanonicalSourceEntity)-[e:CANONICAL_RELATION]->(t:CanonicalSourceEntity)
+        WHERE all(item IN [s, e, t] WHERE
+              item.identity_schema = scope.identity_schema
+              AND item.organization_id = scope.organization_id
+              AND item.connector_id = scope.connector_id
+              AND item.source_instance = scope.source_instance
+              AND item.repository_key = scope.repository_key
+              AND item.projection_id = scope.projection_id
+              AND item.resource_key IN scope.resources)
+          AND (NOT $contributors OR e.kind = 'COMMITTED')
         """
+        if contributors:
+            query += """
+            WITH s.resource_key AS source_id, s.label AS source_label, min(t.label) AS target_label
+            RETURN source_id, source_label, target_label
+            ORDER BY source_id LIMIT $limit
+            """
+        else:
+            query += """
+        WITH DISTINCT s, e, t,
+             CASE WHEN any(term IN $terms WHERE toLower(s.label) CONTAINS term
+                    OR toLower(t.label) CONTAINS term OR toLower(s.description) CONTAINS term
+                    OR toLower(t.description) CONTAINS term) THEN 1 ELSE 0 END AS relevance
+        RETURN DISTINCT s.resource_key AS source_id, s.label AS source_label, s.kind AS source_kind,
+               s.description AS source_description, t.resource_key AS target_id, t.label AS target_label,
+               t.kind AS target_kind, t.description AS target_description, e.kind AS relationship, relevance
+        ORDER BY relevance DESC, relationship, source_id, target_id
+        LIMIT $limit
+            """
         with self.driver.session(default_access_mode="READ") as session:
-            records = session.run(
-                Query(query, timeout=5.0), repository_ids=repository_ids,
-                repository_urls=[f"https://github.com/{repo}" for repo in repository_ids],
-                terms=terms, commit_limit=(limit + 1) // 2, limit=limit,
-            )
-            return [record.data() for record in records]
+            return [record.data() for record in session.run(Query(query, timeout=5.0),
+                    scopes=parameters, terms=[term.lower() for term in terms[:8]],
+                    contributors=contributors, limit=max(1, min(limit, 6)))]
 
-    def get_github_graph(self, repository_ids: list[str], limit: int = 6) -> dict:
-        """Read a small subgraph from existing GitHub commit paths."""
-        if not repository_ids:
-            return {"nodes": [], "edges": []}
-        query = """
-        MATCH (c:Commit)-[:BELONGS_TO]->(r:Repository)
-        WHERE r.id IN $repository_ids OR r.url IN $repository_urls
-        OPTIONAL MATCH (u:User)-[:COMMITTED]->(c)
-        RETURN r.id AS repository_id, r.name AS repository_name,
-               c.id AS commit_id, c.message AS message,
-               u.id AS user_id, coalesce(u.name, u.id) AS user_name
-        ORDER BY r.id, c.id, u.id
-        LIMIT $limit
-        """
+    def get_github_relationships(self, scopes, terms, limit=6):
+        # Terms are a presentation ranking hint. Authorization is always evaluated first.
+        rows = self._github_edges(scopes, limit, terms=terms)
+        return [{"source": row["source_label"], "relationship": row["relationship"],
+                 "target": row["target_label"]} for row in rows]
+
+    def get_github_contributors(self, scopes, limit=6):
+        rows = self._github_edges(scopes, limit, contributors=True)
+        return [{"source": row["source_label"], "relationship": "COMMITTED", "target": row["target_label"]}
+                for row in rows]
+
+    def get_github_graph(self, scopes, limit=6):
+        kinds = {"repository": "Repository", "commit": "Commit", "account": "User",
+                 "issue": "Issue", "pull_request": "PullRequest"}
         nodes, edges = {}, {}
-        with self.driver.session(default_access_mode="READ") as session:
-            records = session.run(Query(query, timeout=5.0), repository_ids=repository_ids,
-                                  repository_urls=[f"https://github.com/{repo}" for repo in repository_ids],
-                                  limit=max(1, min(limit, 6)))
-            for record in records:
-                repo_id = f"Repository:{record['repository_id']}"
-                commit_id = f"Commit:{record['commit_id']}"
-                nodes[repo_id] = {"id": repo_id, "label": record["repository_name"] or record["repository_id"],
-                                  "type": "Repository", "description": record["repository_id"]}
-                nodes[commit_id] = {"id": commit_id, "label": str(record["commit_id"])[:12],
-                                    "type": "Commit", "description": record["message"] or ""}
-                edges[(commit_id, repo_id)] = {"source": commit_id, "target": repo_id, "relationship": "BELONGS_TO"}
-                if record["user_id"] is not None:
-                    user_id = f"User:{record['user_id']}"
-                    nodes[user_id] = {"id": user_id, "label": record["user_name"], "type": "User", "description": ""}
-                    edges[(user_id, commit_id)] = {"source": user_id, "target": commit_id, "relationship": "COMMITTED"}
+        for row in self._github_edges(scopes, limit):
+            for endpoint in ("source", "target"):
+                key = row[f"{endpoint}_id"]
+                kind = row[f"{endpoint}_kind"]
+                nodes[key] = {"id": key, "label": row[f"{endpoint}_label"], "type": kinds[kind],
+                              "description": row[f"{endpoint}_description"] or ""}
+            key = (row["source_id"], row["target_id"], row["relationship"])
+            edges[key] = {"source": row["source_id"], "target": row["target_id"], "relationship": row["relationship"]}
         return {"nodes": list(nodes.values()), "edges": list(edges.values())}
 
     def close(self) -> None:

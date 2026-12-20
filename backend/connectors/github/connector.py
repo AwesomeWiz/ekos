@@ -47,6 +47,7 @@ class GitHubConnector(BaseConnector):
         return {
         "source": "github",
         "repository": {
+                "id": data["repository"].get("id"),
             "full_name": data["repository"]["full_name"],
             "name": data["repository"]["name"],
             "owner": data["repository"]["owner"]["login"],
@@ -70,12 +71,14 @@ class GitHubConnector(BaseConnector):
                     if commit.get("author")
                     else None
                 ),
+                "author_id": commit["author"].get("id") if commit.get("author") else None,
                 "url": commit.get("html_url"),
             }
             for commit in data.get("commits", [])
         ],
         "issues": [
             {
+                "id": issue.get("id"),
                 "number": issue["number"],
                 "title": issue["title"],
                 "body": issue.get("body"),

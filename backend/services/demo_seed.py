@@ -31,18 +31,20 @@ def seed_demo(db: Session, include_connector: bool = True) -> None:
 
     if include_connector:
         org = db.query(Organization).filter(Organization.name == "ABC Solutions").one()
-        configured = bool(settings.GITHUB_TOKEN and settings.GITHUB_OWNER and settings.GITHUB_REPO)
+        backend_target = bool(settings.GITHUB_TOKEN and settings.GITHUB_OWNER and settings.GITHUB_REPO)
         connector = db.query(Connector).filter(
             Connector.organization_id == org.id, func.lower(Connector.type) == "github"
         ).first()
         if connector is None:
             connector = Connector(
                 name="GitHub", type="GitHub", organization_id=org.id,
-                status="configured" if configured else "not_configured",
+                status="not_configured",
             )
             db.add(connector)
             db.flush()
-        elif not configured:
+        configured = bool(connector.configuration and connector.configuration.encrypted_token
+                          or backend_target and settings.GITHUB_CONNECTOR_ID == connector.id)
+        if not configured:
             connector.status = "not_configured"
         elif connector.status == "not_configured":
             connector.status = "configured"
@@ -50,9 +52,9 @@ def seed_demo(db: Session, include_connector: bool = True) -> None:
         if connector.configuration is None:
             db.add(ConnectorConfiguration(
                 connector_id=connector.id,
-                api_url=f"https://github.com/{settings.GITHUB_OWNER}/{settings.GITHUB_REPO}" if configured else None,
+                api_url=f"https://github.com/{settings.GITHUB_OWNER}/{settings.GITHUB_REPO}" if backend_target else None,
             ))
-        elif configured and not connector.configuration.api_url:
+        elif backend_target and not connector.configuration.api_url:
             connector.configuration.api_url = f"https://github.com/{settings.GITHUB_OWNER}/{settings.GITHUB_REPO}"
 
     db.commit()

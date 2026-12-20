@@ -2,6 +2,7 @@ from typing import List, Optional
 from sqlalchemy.orm import Session
 from models.connector import Connector, ConnectorConfiguration
 from schemas.connector import ConnectorCreate, ConnectorUpdate
+from services.source_access import invalidate_binding, withdraw_binding
 
 def get_connectors(db: Session, organization_id: Optional[str] = None) -> List[Connector]:
     """Retrieve connectors from database."""
@@ -43,9 +44,14 @@ def update_connector(db: Session, connector: Connector, connector_in: ConnectorU
     if connector_in.name is not None:
         connector.name = connector_in.name
     if connector_in.status is not None:
+        if connector.type.lower() == "github" and connector_in.status != connector.status:
+            invalidate_binding(db, connector.id)
         connector.status = connector_in.status
 
     if connector_in.configuration:
+        if connector.type.lower() == "github" and (connector_in.configuration.api_url is not None
+                                                   or connector_in.configuration.token is not None):
+            invalidate_binding(db, connector.id)
         if connector.configuration:
             if connector_in.configuration.api_url is not None:
                 connector.configuration.api_url = connector_in.configuration.api_url
@@ -68,5 +74,6 @@ def update_connector(db: Session, connector: Connector, connector_in: ConnectorU
 
 def delete_connector(db: Session, connector: Connector) -> None:
     """Delete a connector from the database."""
+    withdraw_binding(db, connector.id)
     db.delete(connector)
     db.commit()

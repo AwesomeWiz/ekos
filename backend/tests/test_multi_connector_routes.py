@@ -18,7 +18,7 @@ def test_generic_routes_use_existing_clients(client, db, monkeypatch, kind):
     monkeypatch.setattr(cls, "sync", sync)
     graph = MagicMock()
     monkeypatch.setattr("services.normalized_ingestion.Neo4jService", lambda **kwargs: graph)
-    monkeypatch.setattr("api.chat.retrieve_graph_context", lambda *args: [])
+    monkeypatch.setattr("api.chat.retrieve_graph_context", lambda *args, **kwargs: [])
     admin = db.query(User).filter_by(email="admin@aekos.com").one()
     record = Connector(name=f"Team {kind}", type=kind, organization_id=admin.organization_id)
     record.configuration = ConnectorConfiguration(api_url="https://example.invalid", encrypted_token="test-token")

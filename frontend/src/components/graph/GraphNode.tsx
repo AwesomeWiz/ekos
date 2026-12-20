@@ -4,7 +4,7 @@ import { graphNodeLabel } from './graphLabels';
 
 export interface PositionedNode extends GraphNodeData { x: number; y: number }
 export function GraphNode({ entity, selected, onSelect }: { entity: PositionedNode; selected: boolean; onSelect: () => void }) {
-  const kind = entity.type === 'GitHub Repository' ? 'payment' : entity.type === 'Commit' ? 'document' : 'person';
+  const kind = entity.type === 'GitHub Repository' ? 'payment' : entity.type === 'Person' ? 'person' : 'document';
   const label = graphNodeLabel(entity);
   const limit = entity.type === 'Commit' ? 36 : 24;
   return <button data-node-id={entity.id} className={`graph-node node-${kind} ${selected ? 'selected' : ''}`} style={{ left: `${entity.x / 760 * 100}%`, top: `${entity.y / 580 * 100}%` }} onClick={onSelect} aria-label={`${label}, ${entity.type}`} aria-pressed={selected} title={entity.description || label}>

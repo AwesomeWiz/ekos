@@ -1,16 +1,13 @@
 import logging
-import re
-from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from auth.dependencies import require_knowledge_read
 from config.settings import settings
 from graph.neo4j_service import Neo4jService
 from models.base import get_db
-from models.connector import Connector, ConnectorConfiguration
+from services.source_access import authorized_github_scopes, still_authorized
 from models.user import User
 from schemas.graph import GraphResponse
 
@@ -20,18 +17,8 @@ logger = logging.getLogger(__name__)
 
 @router.get("", response_model=GraphResponse)
 def read_graph(db: Session = Depends(get_db), user: User = Depends(require_knowledge_read)):
-    if not user.organization_id:
-        return GraphResponse()
-    configs = db.query(ConnectorConfiguration.api_url).join(Connector).filter(
-        Connector.organization_id == user.organization_id, func.lower(Connector.type) == "github"
-    ).all()
-    repositories = set()
-    for config in configs:
-        url = urlparse(config.api_url or "")
-        path = url.path.strip("/")
-        if url.scheme in {"http", "https"} and url.hostname == "github.com" and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", path):
-            repositories.add(path)
-    if not repositories:
+    scopes = authorized_github_scopes(db, user)
+    if not scopes:
         return GraphResponse()
     service = None
     try:
@@ -39,7 +26,10 @@ def read_graph(db: Session = Depends(get_db), user: User = Depends(require_knowl
             ("uri", "NEO4J_URI"), ("username", "NEO4J_USERNAME"), ("password", "NEO4J_PASSWORD")
         ) if field in settings.model_fields_set}
         service = Neo4jService(**config, connection_timeout=2.0)
-        return GraphResponse(**service.get_github_graph(sorted(repositories)[:3], limit=6))
+        result = service.get_github_graph(scopes, limit=6)
+        if not still_authorized(db, user, scopes):
+            return GraphResponse()
+        return GraphResponse(**result)
     except Exception as error:
         logger.warning("Knowledge graph unavailable (%s)", type(error).__name__)
         raise HTTPException(status_code=503, detail="Knowledge graph is unavailable. Check the local Neo4j service and try again.") from error

@@ -4,7 +4,7 @@ import re
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from api.search import retrieve_knowledge
+from api.search import knowledge_scope, retrieve_knowledge
 from auth.dependencies import require_knowledge_read
 from llm.ollama_service import OllamaError, OllamaService
 from models.base import get_db
@@ -12,6 +12,7 @@ from models.user import User
 from schemas.chat import ChatRequest, ChatResponse, ChatSource
 from services.graph_context_service import (is_contributor_question, permitted_github_repositories,
                                           retrieve_graph_context)
+from services.source_access import authorized_github_scopes, still_authorized
 
 router = APIRouter(prefix="/chat", tags=["Chat"])
 
@@ -52,12 +53,19 @@ def matching_names(question: str, results: list[dict], graph_context: list[dict]
 def chat(request: ChatRequest, db: Session = Depends(get_db),
          current_user: User = Depends(require_knowledge_read)):
     """Answer using the same permitted connector knowledge as the search endpoint."""
-    results = retrieve_knowledge(request.message, 3, db, current_user)["results"]
+    scopes = authorized_github_scopes(db, current_user)
+    initial_scope = knowledge_scope(db, current_user, github_scopes=scopes)
+    results = retrieve_knowledge(request.message, 3, db, current_user, github_scopes=scopes)["results"]
     if is_contributor_question(request.message):
         repositories = permitted_github_repositories(db, current_user, request.message)
-        graph_context = retrieve_graph_context(request.message, results, repository_ids=repositories)
+        graph_context = retrieve_graph_context(request.message, results,
+                                              scopes=tuple(s for s in repositories if s in scopes), contributor=True)
     else:
-        graph_context = retrieve_graph_context(request.message, results) if results else []
+        graph_context = retrieve_graph_context(request.message, results, scopes=scopes) if results else []
+    # A concurrently published scope must not expand a task's initial authority.
+    if (not still_authorized(db, current_user, scopes)
+            or initial_scope != knowledge_scope(db, current_user, github_scopes=scopes)):
+        return ChatResponse(answer=NOT_FOUND)
     if not results and not graph_context:
         return ChatResponse(answer=NOT_FOUND)
     sources = [ChatSource(
@@ -100,4 +108,7 @@ def chat(request: ChatRequest, db: Session = Depends(get_db),
     # This fallback uses verified record/relationship values, never general top-k hits.
     if names and not all(name.casefold() in answer.casefold() for name in names):
         answer = "\n".join(f"- {name}" for name in names)
+    if (not still_authorized(db, current_user, scopes)
+            or initial_scope != knowledge_scope(db, current_user, github_scopes=scopes)):
+        return ChatResponse(answer=NOT_FOUND)
     return ChatResponse(answer=answer, sources=sources, graph_context=graph_context)

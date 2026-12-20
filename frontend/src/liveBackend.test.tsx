@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 // Opt-in: credentials are supplied only to the test process, never to the client bundle.
 import { env } from 'node:process';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
 import { api } from './services/api';
 
-afterEach(() => { cleanup(); sessionStorage.clear(); });
+beforeEach(() => { vi.stubGlobal('innerWidth', 1366); localStorage.clear(); });
+afterEach(() => { cleanup(); sessionStorage.clear(); vi.unstubAllGlobals(); });
 describe.skipIf(!env.EKOS_TEST_EMAIL || !env.EKOS_TEST_PASSWORD)('running FastAPI integration', () => {
   it('signs in through the frontend and renders actual profile and connector data', async () => {
     sessionStorage.clear();
@@ -55,5 +56,13 @@ describe.skipIf(!env.EKOS_TEST_EMAIL || !env.EKOS_TEST_PASSWORD)('running FastAP
     const results = await api.semanticSearch(token, 'repository branches');
     expect(results.results.length).toBeGreaterThan(0);
     expect(results.results.every(result => result.metadata.source === 'github')).toBe(true);
+    if (env.EKOS_TEST_LIVE_GRAPH === '1') {
+      const graph = await api.getGraph(token);
+      expect(graph.nodes.some(node => node.type === 'GitHub Repository')).toBe(true);
+      expect(graph.nodes.every(node => node.id.startsWith('github-source-v1:'))).toBe(true);
+      fireEvent.click(screen.getByRole('link', { name: 'Knowledge graph' }));
+      const canvas = within(await screen.findByRole('group', { name: 'GitHub knowledge graph' }, { timeout: 15000 }));
+      expect(canvas.getAllByRole('button').length).toBeGreaterThan(1);
+    }
   }, 210000);
 });

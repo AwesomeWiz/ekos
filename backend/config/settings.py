@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     LLM_MODEL: str = "qwen3:1.7b"
     EMBEDDING_MODEL: str = "BAAI/bge-base-en-v1.5"
     GITHUB_TOKEN: str = ""
+    GITHUB_CONNECTOR_ID: str = ""
     GITHUB_OWNER: str = ""
     GITHUB_REPO: str = ""
     JIRA_URL: str = ""

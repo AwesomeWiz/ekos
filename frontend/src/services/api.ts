@@ -17,8 +17,8 @@ export interface UserRole { id: string; role_name: string }
 export interface GraphNodeData { id: string; name: string; type: string; description: string }
 export interface GraphEdgeData { source: string; target: string; relationship: string }
 export interface GraphResponse { nodes: GraphNodeData[]; edges: GraphEdgeData[] }
-interface GraphApiResponse { nodes: { id: string; label: string; type: 'User' | 'Commit' | 'Repository' | 'Issue'; description?: string }[]; edges: GraphEdgeData[] }
-const graphDisplayTypes = { User: 'Person', Commit: 'Commit', Repository: 'GitHub Repository', Issue: 'Jira Issue' };
+interface GraphApiResponse { nodes: { id: string; label: string; type: 'User' | 'Commit' | 'Repository' | 'Issue' | 'PullRequest'; description?: string }[]; edges: GraphEdgeData[] }
+const graphDisplayTypes = { User: 'Person', Commit: 'Commit', Repository: 'GitHub Repository', Issue: 'GitHub Issue', PullRequest: 'GitHub Pull Request' };
 
 export interface NewUser { full_name: string; email: string; password: string; role_id: string }
 

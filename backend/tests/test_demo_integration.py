@@ -20,7 +20,10 @@ def configured_seed(db, monkeypatch):
     monkeypatch.setattr(settings, "GITHUB_OWNER", "ekos-team")
     monkeypatch.setattr(settings, "GITHUB_REPO", "demo-repo")
     seed_demo(db)
-    return db.query(Connector).filter(Connector.name == "GitHub").one()
+    connector = db.query(Connector).filter(Connector.name == "GitHub").one()
+    monkeypatch.setattr(settings, "GITHUB_CONNECTOR_ID", connector.id)
+    seed_demo(db)
+    return connector
 
 
 def test_demo_seed_is_idempotent_and_preserves_existing_accounts(db, client, monkeypatch):
@@ -96,7 +99,7 @@ def test_rbac_denies_developer_and_allows_admin_test_and_sync(db, client, monkey
         assert tested.json() == {"status": "connected", "connector": "GitHub", "account": "demo-member"}
         connector_class.assert_called_with("server-only-test-token", "ekos-team", "demo-repo")
         instance.sync.return_value = {
-            "repository": {"full_name": "ekos-team/demo-repo", "default_branch": "main"},
+            "repository": {"id": 200, "full_name": "ekos-team/demo-repo", "default_branch": "main"},
             "branches": [{"name": "main"}, {"name": "develop"}],
             "commits": [{"sha": "abc"}], "issues": [{"number": 42}, {"number": 43}],
         }
@@ -154,7 +157,7 @@ def test_actual_github_connector_adapter_with_stubbed_http(db, client, monkeypat
         if url.endswith("/user"):
             data = {"login": "demo-member"}
         elif url.endswith("/repos/ekos-team/demo-repo"):
-            data = {"full_name": "ekos-team/demo-repo", "name": "demo-repo", "owner": {"login": "ekos-team"}, "default_branch": "main"}
+            data = {"id": 200, "full_name": "ekos-team/demo-repo", "name": "demo-repo", "owner": {"login": "ekos-team"}, "default_branch": "main"}
         elif url.endswith("/branches"):
             data = [{"name": "main", "protected": False}]
         elif url.endswith("/commits"):
@@ -169,7 +172,7 @@ def test_actual_github_connector_adapter_with_stubbed_http(db, client, monkeypat
             raise AssertionError(f"Unexpected GitHub route: {url}")
         return httpx.Response(200, json=data, request=httpx.Request("GET", url))
 
-    with patch("connectors.github.client.httpx.get", side_effect=github_response):
+    with patch("connectors.github.client.httpx.get", side_effect=github_response), patch("services.github_service.Neo4jService"):
         assert client.post(f"/api/connectors/{github.id}/test", headers=administrator).json()["account"] == "demo-member"
         result = client.post(f"/api/connectors/{github.id}/sync", headers=administrator)
     assert result.status_code == 200

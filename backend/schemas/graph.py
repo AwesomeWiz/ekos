@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 class GraphNode(BaseModel):
     id: str
     label: str
-    type: Literal["User", "Commit", "Repository", "Issue"]
+    type: Literal["User", "Commit", "Repository", "Issue", "PullRequest"]
     description: str = ""
 
 

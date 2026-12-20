@@ -32,11 +32,17 @@ describe('connector availability and health', () => {
     }, async () => {
       status = 'synced'; return Response.json({ status: 'success', connector: `Team ${type}`, records_processed: 7, documents_indexed: 0, graph_nodes_updated: 0 });
     });
-    const group = within(await screen.findByRole('group', { name: `Team ${type}` }));
+    let group = within(await screen.findByRole('group', { name: `Team ${type}` }));
     fireEvent.click(group.getByRole('button', { name: 'Test connection' }));
     await group.findByText('Connection verified.');
+    // The refresh temporarily unmounts the connector row. Wait for the
+    // refreshed persisted status before interacting with the replacement.
+    await screen.findByText('connected', { exact: true });
+    group = within(screen.getByRole('group', { name: `Team ${type}` }));
     fireEvent.click(group.getByRole('button', { name: 'Sync' }));
-    await group.findByText(`Synced Team ${type}.`);
+    await screen.findByText('synced', { exact: true });
+    group = within(screen.getByRole('group', { name: `Team ${type}` }));
+    expect(group.getByText(`Synced Team ${type}.`)).toBeTruthy();
     expect(group.getByText(/Processed 7 records/).textContent).toContain('Indexed 0 documents');
     expect(group.queryByText(/Default branch:/)).toBeNull();
     expect(group.queryByText(/undefined/)).toBeNull();

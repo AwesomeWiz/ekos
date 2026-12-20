@@ -5,13 +5,16 @@ import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
 import { GraphNode } from './components/graph/GraphNode';
 
+const repositoryKey = 'github-source-v1:synthetic-org:github.com:connector-1:repository:100';
+const commitKey = repositoryKey + ':commit:abc';
+const accountKey = repositoryKey + ':account:25';
 const graph = { nodes: [
-  { id: 'Repository:team/ekos', label: 'ekos', type: 'Repository', description: 'team/ekos' },
-  { id: 'Commit:abc', label: 'abc', type: 'Commit', description: 'Add Redis caching' },
-  { id: 'User:developer', label: 'Contributor', type: 'User', description: '' },
+  { id: repositoryKey, label: 'ekos', type: 'Repository', description: 'team/ekos' },
+  { id: commitKey, label: 'abc', type: 'Commit', description: 'Add Redis caching' },
+  { id: accountKey, label: 'Contributor', type: 'User', description: '' },
 ], edges: [
-  { source: 'Commit:abc', target: 'Repository:team/ekos', relationship: 'BELONGS_TO' },
-  { source: 'User:developer', target: 'Commit:abc', relationship: 'COMMITTED' },
+  { source: commitKey, target: repositoryKey, relationship: 'BELONGS_TO' },
+  { source: accountKey, target: commitKey, relationship: 'COMMITTED' },
 ] };
 beforeEach(() => {
   vi.stubGlobal('innerWidth', 1366);
@@ -35,6 +38,20 @@ function setup(response: () => Promise<Response>, route = '/knowledge-graph') {
   return fetchMock;
 }
 describe('real knowledge graph', () => {
+  it('renders authorized issue and pull request nodes without interpreting canonical IDs as display values', async () => {
+    const issue = { id: repositoryKey + ':issue:id-900', label: 'Cache issue', type: 'Issue', description: '' };
+    const pull = { id: repositoryKey + ':pull_request:id-901', label: 'Cache fix', type: 'PullRequest', description: '' };
+    setup(async () => Response.json({
+      nodes: [...graph.nodes, issue, pull],
+      edges: [...graph.edges, { source: issue.id, target: repositoryKey, relationship: 'BELONGS_TO' },
+        { source: pull.id, target: repositoryKey, relationship: 'BELONGS_TO' }],
+    }));
+    const canvas = within(await screen.findByRole('group', { name: 'GitHub knowledge graph' }));
+    expect(canvas.getByRole('button', { name: 'Cache issue, GitHub Issue' })).toBeTruthy();
+    expect(canvas.getByRole('button', { name: 'Cache fix, GitHub Pull Request' })).toBeTruthy();
+    fireEvent.click(canvas.getByRole('button', { name: 'Add Redis caching, Commit' }));
+    expect(screen.getByText('Commit SHA: abc')).toBeTruthy();
+  });
   it('truncates commit subjects, preserves full text in the tooltip, and falls back to SHA', () => {
     const message = 'Improve repository indexing with permission scoped retrieval and caching';
     const props = { selected: false, onSelect: vi.fn() };

@@ -7,6 +7,7 @@ from models.user import User
 from models.connector import Connector, ConnectorConfiguration
 from models.permission import Permission
 from services.demo_seed import seed_demo
+from tests.source_fixtures import enroll, add_connector
 from services.graph_context_service import retrieve_graph_context
 
 
@@ -149,8 +150,9 @@ def test_chat_enforces_existing_search_permission(client, db, retrieval):
 
 
 def test_chat_reuses_search_with_actual_organization_and_connector_filters(client, db):
-    seed_demo(db)
-    own = db.query(Connector).filter(Connector.name == "GitHub").one()
+    user = db.query(User).filter_by(email="arnold@aekos.com").one()
+    own = add_connector(db, user.organization_id)
+    scope = enroll(db, user, own)
     db.add(Connector(name="Other tenant", type="GitHub", organization_id=None))
     db.commit()
     with patch("api.search.SemanticSearchService") as search, patch("api.chat.OllamaService") as service:
@@ -158,15 +160,18 @@ def test_chat_reuses_search_with_actual_organization_and_connector_filters(clien
         service.return_value.generate.return_value = "The repository has main and develop branches."
         response = client.post("/api/chat", json={"message": "Repository branches?"}, headers=login(client))
     assert response.status_code == 200
-    search.return_value.search.assert_called_once_with("Repository branches?", 3, where={"$and": [
-        {"organization_id": own.organization_id}, {"connector_id": {"$in": [own.id]}}, {"source": {"$in": ["github", "jira", "confluence", "slack"]}},
-    ]})
+    where = search.return_value.search.call_args.kwargs["where"]
+    assert where["$and"][0] == {"organization_id": user.organization_id}
+    filters = where["$and"][1]["$and"]
+    assert {"connector_id": own.id} in filters and {"projection_id": scope.projection} in filters
+    assert {"resource_key": {"$in": list(scope.resources)}} in filters
     assert response.json()["sources"] == [SOURCE]
     assert response.json()["graph_context"] == []
 
 
 def test_retrieval_failure_returns_existing_search_error_without_calling_ollama(client, db):
-    seed_demo(db)
+    user = db.query(User).filter_by(email="arnold@aekos.com").one()
+    enroll(db, user, add_connector(db, user.organization_id))
     with patch("api.search.SemanticSearchService", side_effect=RuntimeError("private diagnostics")), patch("api.chat.OllamaService") as service:
         response = client.post("/api/chat", json={"message": "Repository branches?"}, headers=login(client))
     assert response.status_code == 503
@@ -185,7 +190,7 @@ def test_chat_includes_graph_relationships_in_prompt_and_response(client, retrie
     assert response.status_code == 200
     assert response.json()["graph_context"] == edges
     assert response.json()["sources"] == [SOURCE]
-    graph_lookup.assert_called_once_with("Who contributed to ekos?", [RESULT], repository_ids=[])
+    graph_lookup.assert_called_once_with("Who contributed to ekos?", [RESULT], scopes=(), contributor=True)
     prompt = service.return_value.generate.call_args.args[0]
     assert RESULT["text"] in prompt
     assert "Retrieved graph relationships" in prompt
@@ -273,19 +278,27 @@ def test_explicit_connector_retrieval_keeps_tenant_and_connector_scope(client, d
     foreign = Connector(name="foreign", type=source, organization_id=None)
     db.add_all([connector, foreign])
     db.commit()
+    if source == "github":
+        connector.configuration = ConnectorConfiguration(api_url="https://github.com/team/ekos")
+        db.commit()
+        authorized = enroll(db, own, connector)
     with patch("api.search.SemanticSearchService") as search:
         search.return_value.search.return_value = {"results": []}
         response = client.post("/api/chat", json={"message": question}, headers=login(client))
     assert response.status_code == 200
     scope = search.return_value.search.call_args.kwargs["where"]["$and"]
+    if source == "github":
+        assert scope[0] == {"organization_id": own.organization_id}
+        assert {"projection_id": authorized.projection} in scope[1]["$and"]
+        assert {"connector_id": connector.id} in scope[1]["$and"]
+        return
     assert scope[:3] == [{"organization_id": own.organization_id}, {"connector_id": {"$in": [connector.id]}}, {"source": {"$in": [source]}}]
     assert scope[3:] == ([{"entity_type": {"$in": [kind, kind.lower()]}}] if kind else [])
 
 
 def test_contributors_use_authorized_graph_even_without_vector_hits(client, db, retrieval, graph_lookup):
     user = db.query(User).filter(User.email == "arnold@aekos.com").one()
-    db.add(Connector(name="GitHub", type="GitHub", organization_id=user.organization_id,
-                     configuration=ConnectorConfiguration(api_url="https://github.com/AwesomeWiz/ekos")))
+    scope = enroll(db, user, add_connector(db, user.organization_id, "AwesomeWiz/ekos"))
     db.add(Connector(name="Foreign GitHub", type="GitHub", organization_id=None,
                      configuration=ConnectorConfiguration(api_url="https://github.com/foreign/secret")))
     db.commit()
@@ -294,5 +307,5 @@ def test_contributors_use_authorized_graph_even_without_vector_hits(client, db, 
     with patch("api.chat.OllamaService") as service:
         service.return_value.generate.return_value = "The information was not found in the retrieved context."
         response = client.post("/api/chat", json={"message": "Who contributed to the ekos repository?"}, headers=login(client))
-    graph_lookup.assert_called_once_with("Who contributed to the ekos repository?", [], repository_ids=["AwesomeWiz/ekos"])
+    graph_lookup.assert_called_once_with("Who contributed to the ekos repository?", [], scopes=(scope,), contributor=True)
     assert response.json() == {"answer": "- AwesomeWiz", "sources": [], "graph_context": graph_lookup.return_value}

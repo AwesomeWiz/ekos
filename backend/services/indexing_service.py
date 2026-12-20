@@ -4,6 +4,7 @@ import base64
 from dataclasses import dataclass
 
 from services.knowledge_runtime import get_chroma_service, get_embedding_service
+from knowledge.source_identity import SourceIdentity, projection_id, storage_id, issue_identity
 
 
 @dataclass
@@ -38,19 +39,20 @@ def chunk_text(text: str, size: int = 2000, overlap: int = 200) -> list[str]:
 def github_documents(data: dict, organization_id: str, connector_id: str, connector_name: str = "GitHub") -> list[KnowledgeDocument]:
     repository = data["repository"]
     repo = repository["full_name"]
-    repo_url = repository.get("url") or f"https://github.com/{repo}"
-    # Scope IDs as well as metadata: two organizations may index the same repository.
-    prefix = f"github:{organization_id}:{connector_id}:{repo}"
-    common = {"source": "github", "connector": connector_name, "connector_id": connector_id,
-              "organization_id": organization_id, "repository": repo}
+    repo_url = f"https://github.com/{repo}"
+    identity = SourceIdentity.from_repository(organization_id, connector_id, repository)
+    projection = projection_id(identity, data, connector_name)
+    common = {**identity.properties(), "connector": connector_name, "projection_id": projection}
     documents = []
 
     def add(entity_type: str, entity_id: str, title: str, text: str, url: str):
         chunks = chunk_text(text)
-        base_id = f"{prefix}:{entity_type}" + (f":{entity_id}" if entity_type not in {"repository", "readme"} else "")
+        key = identity.resource(entity_type, None if entity_type == "repository" else
+                                "root" if entity_type == "readme" else entity_id)
+        base_id = storage_id(projection, key)
         for index, chunk in enumerate(chunks):
             document_id = f"{base_id}:chunk:{index}" if len(chunks) > 1 else base_id
-            metadata = {**common, "entity_type": entity_type, "entity_id": entity_id, "title": title,
+            metadata = {**common, "resource_key": key, "entity_type": entity_type, "entity_id": entity_id, "title": title,
                         "url": url, "chunk_index": index}
             documents.append(KnowledgeDocument(document_id, chunk, metadata))
 
@@ -76,13 +78,20 @@ def github_documents(data: dict, organization_id: str, connector_id: str, connec
         message = (commit.get("message") or "").strip()
         if message:
             add("commit", commit["sha"], message.splitlines()[0][:200], message,
-                commit.get("url") or f"{repo_url}/commit/{commit['sha']}")
+                f"{repo_url}/commit/{commit['sha']}")
 
     for issue in data.get("issues", []):
         kind = "pull_request" if issue.get("is_pull_request") else "issue"
         text = f"{issue['title']}\n{issue.get('body') or ''}".strip()
-        add(kind, str(issue["number"]), f"#{issue['number']} {issue['title']}", text,
-            issue.get("url") or f"{repo_url}/{'pull' if kind == 'pull_request' else 'issues'}/{issue['number']}")
+        add(kind, issue_identity(issue), f"#{issue['number']} {issue['title']}", text,
+            f"{repo_url}/{'pull' if kind == 'pull_request' else 'issues'}/{issue['number']}")
+    for document in data.get("docs", []):
+        content = document.get("content") or ""
+        if content:
+            add("document", document["path"], document["name"], content,
+                f"{repo_url}/blob/{repository['default_branch']}/{document['path']}")
+    if len({document.id for document in documents}) != len(documents):
+        raise ValueError("Duplicate vector projection identity")
     return documents
 
 
@@ -99,18 +108,12 @@ def index_github_data(data: dict, organization_id: str, connector_id: str, conne
         for document, vector in zip(batch, vectors):
             chroma.add_document(document.id, document.text, vector, document.metadata)
 
-    entities = {}
-    for document in documents:
-        key = (document.metadata["entity_type"], document.metadata["entity_id"])
-        entities.setdefault(key, []).append(document.id)
-    for (entity_type, entity_id), ids in entities.items():
-        filters = [
-            {"organization_id": organization_id}, {"connector_id": connector_id},
-            {"repository": data["repository"]["full_name"]}, {"entity_type": entity_type},
-        ]
-        # There is one current README per repository even if its path has changed.
-        if entity_type not in {"readme", "repository"}:
-            filters.append({"entity_id": entity_id})
-        chroma.delete_stale_chunks(ids, {"$and": filters})
+    # Immutable content-versioned projections remain available for offline inventory.
+    # Only a successfully published manifest may make one readable.
+    identity = SourceIdentity.from_repository(organization_id, connector_id, data["repository"])
+    projection = projection_id(identity, data, connector_name)
+    count = chroma.count({"projection_id": projection})
+    if count != len(documents):
+        raise ValueError("Incomplete vector projection")
     return {"status": "indexed", "documents_indexed": len(documents),
-            "chroma_total": chroma.count({"organization_id": organization_id}), "error": None}
+            "chroma_total": count, "error": None}
