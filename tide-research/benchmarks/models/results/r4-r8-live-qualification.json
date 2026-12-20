@@ -1,0 +1,1462 @@
+{
+  "advertised": [
+    "chat",
+    "stream",
+    "structured",
+    "text"
+  ],
+  "application_demo": [
+    {
+      "ambiguous_withheld": true,
+      "case": "nl_exact",
+      "durable_claim": true,
+      "typed": {
+        "params": {
+          "service_id": "synthetic-service"
+        },
+        "template": "service_owners",
+        "template_version": 1
+      },
+      "unauthenticated_withheld": true
+    },
+    {
+      "case": "model_outage",
+      "deterministic_fresh_claim": true,
+      "model_plan_withheld": true
+    },
+    {
+      "case": "canonical_semantic",
+      "context": 512,
+      "dimension": 768,
+      "draft_called": true,
+      "embedding_model": "BAAI/bge-base-en-v1.5",
+      "foreign_excluded": true,
+      "load_ns": 12285344800,
+      "model_version_mismatch_refused": true,
+      "norm": 1.000000049208307,
+      "query_tokens": 13,
+      "recall_at_3": 1,
+      "retrieval_ns": 191930600,
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "sentence_transformers": "5.7.0",
+      "top1": true,
+      "torch": "2.14.0",
+      "verified_revision": true,
+      "weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+    }
+  ],
+  "baseline": "e491d9851e76bbeebb71cf2b910f063789f9d96a",
+  "context_tokens_configured": 2048,
+  "embedding_pilot": {
+    "probe": {
+      "advertised": [],
+      "context_tokens": 512,
+      "devices": [
+        "cpu"
+      ],
+      "failure": null,
+      "identity": {
+        "name": "BAAI/bge-base-en-v1.5",
+        "provider": "bge",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "quantization": "torch.float32",
+      "runtime_version": "5.7.0",
+      "verified": [
+        "embed"
+      ],
+      "weight_bytes": 437955512
+    },
+    "result": {
+      "device": "cpu",
+      "document_batch": {
+        "id": "r3-corpus-v1",
+        "metrics": {
+          "decode_ns": null,
+          "elapsed_ns": 1500000000,
+          "first_text_ns": null,
+          "load_ns": null,
+          "provider_total_ns": null
+        },
+        "phase": "document_batch",
+        "process_cpu_ns": 2890625000,
+        "usage": {
+          "calls": 1,
+          "input_measurement": "caller_token_counter",
+          "input_tokens": 366,
+          "output_tokens": 0
+        },
+        "wall_ns": 1507205500
+      },
+      "documents": 17,
+      "dtype": "torch.float32",
+      "embedding_dimensions": 768,
+      "failures": 0,
+      "first_call": {
+        "id": "replica-check",
+        "metrics": {
+          "decode_ns": null,
+          "elapsed_ns": 375000000,
+          "first_text_ns": null,
+          "load_ns": null,
+          "provider_total_ns": null
+        },
+        "phase": "first_after_load",
+        "process_cpu_ns": 515625000,
+        "usage": {
+          "calls": 1,
+          "input_measurement": "caller_token_counter",
+          "input_tokens": 15,
+          "output_tokens": 0
+        },
+        "wall_ns": 374404600
+      },
+      "load": {
+        "process_cpu_ns": 12453125000,
+        "wall_ns": 16584333100
+      },
+      "over_context_status": "context_overflow",
+      "peak_vram_bytes": null,
+      "pre_cancelled_status": "cancelled",
+      "process_peak_rss_bytes": 890732544,
+      "quality": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "top1": 1
+      },
+      "quality_corpus": "scoped-vector-pilot-v1",
+      "queries": 12,
+      "repeats": 1,
+      "runtime_context_tokens": 512,
+      "runtime_versions": {
+        "sentence-transformers": "5.7.0",
+        "torch": "2.14.0"
+      },
+      "status": "measured",
+      "token_counting": "model tokenizer with special tokens, no truncation",
+      "top_k": 3,
+      "torch_cuda_available_in_run": false,
+      "torch_cuda_build": null,
+      "torch_threads": 2,
+      "warm_process_cpu_ns": {
+        "n": 12,
+        "p50": 359375000.0,
+        "p95": null
+      },
+      "warm_runs": [
+        {
+          "id": "replica-check",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 297000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 562500000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "replica",
+            "offsets",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 292113900
+        },
+        {
+          "id": "cert-rotate",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 312000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 484375000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "identity",
+            "replica",
+            "offsets"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 17,
+            "output_tokens": 0
+          },
+          "wall_ns": 310589400
+        },
+        {
+          "id": "older-records",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 281000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 484375000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "offsets",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 290109100
+        },
+        {
+          "id": "airflow",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 390625000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "probe",
+            "replica",
+            "identity"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 198549900
+        },
+        {
+          "id": "handover",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 157000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 312500000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "shift",
+            "identity",
+            "replica"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 13,
+            "output_tokens": 0
+          },
+          "wall_ns": 150654300
+        },
+        {
+          "id": "practice",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 234000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 375000000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "staging",
+            "locker",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 236104600
+        },
+        {
+          "id": "ribbon",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 156000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 312500000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "printer",
+            "package",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 157143600
+        },
+        {
+          "id": "latch",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 188000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 328125000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "locker",
+            "printer",
+            "container"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 179020100
+        },
+        {
+          "id": "spillage",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 156000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 343750000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "container",
+            "staging",
+            "printer"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 15,
+            "output_tokens": 0
+          },
+          "wall_ns": 163867000
+        },
+        {
+          "id": "settle",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 172000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 343750000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "lease",
+            "claim",
+            "reserve"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 14,
+            "output_tokens": 0
+          },
+          "wall_ns": 167336100
+        },
+        {
+          "id": "bike",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 203000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 390625000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "courier",
+            "lease",
+            "claim"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 201825900
+        },
+        {
+          "id": "suspend",
+          "metrics": {
+            "decode_ns": null,
+            "elapsed_ns": 156000000,
+            "first_text_ns": null,
+            "load_ns": null,
+            "provider_total_ns": null
+          },
+          "phase": "warm",
+          "precision": 0.3333333333333333,
+          "process_cpu_ns": 312500000,
+          "recall": 1.0,
+          "repeat": 0,
+          "retrieved": [
+            "reserve",
+            "claim",
+            "lease"
+          ],
+          "top1": 1,
+          "usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 16,
+            "output_tokens": 0
+          },
+          "wall_ns": 158777200
+        }
+      ],
+      "warm_wall_ns": {
+        "n": 12,
+        "p50": 188785000.0,
+        "p95": null
+      },
+      "weights_bytes": 437955512
+    }
+  },
+  "final_publication_acceptance": {
+    "application_demo": [
+      {
+        "ambiguous_withheld": true,
+        "case": "nl_exact",
+        "durable_claim": true,
+        "typed": {
+          "params": {
+            "service_id": "synthetic-service"
+          },
+          "template": "service_owners",
+          "template_version": 1
+        },
+        "unauthenticated_withheld": true
+      },
+      {
+        "case": "model_outage",
+        "deterministic_fresh_claim": true,
+        "model_plan_withheld": true
+      },
+      {
+        "case": "canonical_semantic",
+        "context": 512,
+        "dimension": 768,
+        "draft_called": true,
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "foreign_excluded": true,
+        "load_ns": 12056540000,
+        "mismatched_principal_refused": true,
+        "model_version_mismatch_refused": true,
+        "norm": 1.000000049208307,
+        "query_tokens": 13,
+        "recall_at_3": 1,
+        "retrieval_ns": 158606800,
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "sentence_transformers": "5.7.0",
+        "top1": true,
+        "torch": "2.14.0",
+        "verified_revision": true,
+        "weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+      }
+    ],
+    "backend": {
+      "elapsed_seconds": 128.52,
+      "live_exact_and_semantic": true,
+      "passed": 204,
+      "skipped": 2
+    },
+    "date_local": "2026-12-21",
+    "decision": "controlled_publication_go_production_delivery_gated",
+    "focused": {
+      "elapsed_seconds": 5.85,
+      "passed": 5
+    },
+    "frozen_integrity_focused": {
+      "elapsed_seconds": 0.08,
+      "passed": 1
+    },
+    "frozen_r8_entry_sha256": "30046dec649cf294a266bbc36318edb907b8c0b7880153fe984db65a292bbe02",
+    "full_research": {
+      "elapsed_seconds": 231.97,
+      "passed": 752,
+      "skipped": 5,
+      "strict_at01": true
+    },
+    "independent_oracle": {
+      "elapsed_seconds": 118.96,
+      "passed": 3241,
+      "skipped": 0
+    },
+    "intermediate_application_demo": [
+      {
+        "ambiguous_withheld": true,
+        "case": "nl_exact",
+        "durable_claim": true,
+        "typed": {
+          "params": {
+            "service_id": "synthetic-service"
+          },
+          "template": "service_owners",
+          "template_version": 1
+        },
+        "unauthenticated_withheld": true
+      },
+      {
+        "case": "model_outage",
+        "deterministic_fresh_claim": true,
+        "model_plan_withheld": true
+      },
+      {
+        "case": "canonical_semantic",
+        "context": 512,
+        "dimension": 768,
+        "draft_called": true,
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "foreign_excluded": true,
+        "load_ns": 12898766900,
+        "mismatched_principal_refused": true,
+        "model_version_mismatch_refused": true,
+        "norm": 1.000000049208307,
+        "query_tokens": 13,
+        "recall_at_3": 1,
+        "retrieval_ns": 171421100,
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "sentence_transformers": "5.7.0",
+        "top1": true,
+        "torch": "2.14.0",
+        "verified_revision": true,
+        "weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+      }
+    ],
+    "intermediate_integrity_failure": {
+      "failed": 1,
+      "passed": 751,
+      "reason": "Frozen R8 entry hash changed; restored and moved grant composition to new live entry.",
+      "skipped": 5
+    },
+    "inventory_files": 11,
+    "runtime": {
+      "disposable_model_copy_removed_bytes": 1359300865,
+      "isolated_listener_stopped": true,
+      "isolated_manifest_digest_reverified": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d",
+      "original_service_digest_reverified": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "quantization": "Q4_K_M",
+      "runtime_version": "0.40.22",
+      "six_content_blobs_reverified": true
+    },
+    "source_grant_fence": {
+      "authenticated_bearer_binding": true,
+      "caller_fence_composed": true,
+      "foreign_tenant_mismatch_refused": true,
+      "missing_or_expired_grant_refused": true,
+      "revocation_before_model_calls": 0,
+      "revocation_during_model_response_withheld": true,
+      "same_tenant_mismatch_refused": true,
+      "unbound_generic_entry_denied_before_retrieval": true,
+      "valid_grant_response_verified": true
+    },
+    "strict_fresh_at01": {
+      "independent-oracle": 94,
+      "real-store/real-policy": 94,
+      "real-store/synthetic-policy": 94,
+      "synthetic-store/real-policy": 94,
+      "synthetic-store/synthetic-policy": 94
+    }
+  },
+  "gpu_layers_requested": 99,
+  "hardware": {
+    "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "logical_processors": 8,
+    "memory_devices": [
+      {
+        "device": "cpu",
+        "driver": null,
+        "free_bytes": 796069888,
+        "label": "host RAM",
+        "total_bytes": 7987257344
+      },
+      {
+        "device": "cuda",
+        "driver": "555.97",
+        "free_bytes": 4126146560,
+        "label": "NVIDIA GeForce GTX 1650",
+        "total_bytes": 4294967296
+      }
+    ]
+  },
+  "initial_measurement": {
+    "advertised": [
+      "chat",
+      "stream",
+      "structured",
+      "text"
+    ],
+    "context_tokens_configured": 2048,
+    "gpu_layers_requested": 99,
+    "hardware": {
+      "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+      "logical_processors": 8,
+      "memory_devices": [
+        {
+          "device": "cpu",
+          "driver": null,
+          "free_bytes": 932376576,
+          "label": "host RAM",
+          "total_bytes": 7987257344
+        },
+        {
+          "device": "cuda",
+          "driver": "555.97",
+          "free_bytes": 2567962624,
+          "label": "NVIDIA GeForce GTX 1650",
+          "total_bytes": 4294967296
+        }
+      ]
+    },
+    "model": {
+      "name": "qwen3:1.7b",
+      "provider": "ollama",
+      "revision": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "quantization": "Q4_K_M",
+    "reported_context": 40960,
+    "resources": {
+      "peak_gpu_used_mib_system_wide": 1487,
+      "peak_observed_server_tree_rss_bytes": null,
+      "samples": 24
+    },
+    "running_model": [
+      {
+        "context_length": 2048,
+        "digest": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d",
+        "name": "qwen3:1.7b",
+        "size": 1469809949,
+        "size_vram": 1469809949
+      }
+    ],
+    "runs": {
+      "after_failure": {
+        "decode_tokens_per_second": 75.53012707943881,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 52959000,
+          "elapsed_ns": 203000000,
+          "first_text_ns": null,
+          "load_ns": 10272200,
+          "provider_total_ns": 151304400
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 25,
+          "output_tokens": 4
+        }
+      },
+      "cancellation": {
+        "after_first_delta_ns": 533200,
+        "status": "cancelled"
+      },
+      "chat": {
+        "decode_tokens_per_second": 83.34375130224612,
+        "matches_expected": false,
+        "metrics": {
+          "decode_ns": 23997000,
+          "elapsed_ns": 234000000,
+          "first_text_ns": null,
+          "load_ns": 9002900,
+          "provider_total_ns": 203307400
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 34,
+          "output_tokens": 2
+        }
+      },
+      "cold": {
+        "decode_tokens_per_second": 79.88496564946477,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 25036000,
+          "elapsed_ns": 9875000000,
+          "first_text_ns": null,
+          "load_ns": 9289209800,
+          "provider_total_ns": 9817460400
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 23,
+          "output_tokens": 2
+        }
+      },
+      "concurrent": [
+        {
+          "decode_tokens_per_second": 79.15358433814411,
+          "matches_expected": true,
+          "metrics": {
+            "decode_ns": 37901000,
+            "elapsed_ns": 250000000,
+            "first_text_ns": null,
+            "load_ns": 29320100,
+            "provider_total_ns": 191810400
+          },
+          "status": "completed",
+          "usage": {
+            "calls": 1,
+            "input_measurement": "provider_reported",
+            "input_tokens": 24,
+            "output_tokens": 3
+          }
+        },
+        {
+          "decode_tokens_per_second": 75.48499106760939,
+          "matches_expected": true,
+          "metrics": {
+            "decode_ns": 39743000,
+            "elapsed_ns": 172000000,
+            "first_text_ns": null,
+            "load_ns": 11026300,
+            "provider_total_ns": 127076000
+          },
+          "status": "completed",
+          "usage": {
+            "calls": 1,
+            "input_measurement": "provider_reported",
+            "input_tokens": 24,
+            "output_tokens": 3
+          }
+        }
+      ],
+      "json": {
+        "decode_tokens_per_second": 70.94283021353792,
+        "matches_expected": false,
+        "metrics": {
+          "decode_ns": 197342000,
+          "elapsed_ns": 343000000,
+          "first_text_ns": null,
+          "load_ns": 8140700,
+          "provider_total_ns": 292293100
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 27,
+          "output_tokens": 14
+        }
+      },
+      "overflow": {
+        "metrics": {
+          "decode_ns": null,
+          "elapsed_ns": 0,
+          "first_text_ns": null,
+          "load_ns": null,
+          "provider_total_ns": null
+        },
+        "status": "context_overflow",
+        "usage": {
+          "calls": 0,
+          "input_measurement": null,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      },
+      "schema": {
+        "decode_tokens_per_second": 25.07669288574223,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 358899000,
+          "elapsed_ns": 563000000,
+          "first_text_ns": null,
+          "load_ns": 19319900,
+          "provider_total_ns": 502170700
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 23,
+          "output_tokens": 9
+        }
+      },
+      "stream": {
+        "decode_tokens_per_second": 79.805275128686,
+        "delta_events": 1,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 25061000,
+          "elapsed_ns": 125000000,
+          "first_text_ns": 110000000,
+          "load_ns": 7637500,
+          "provider_total_ns": 102906400
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 23,
+          "output_tokens": 2
+        }
+      },
+      "timeout": {
+        "metrics": {
+          "decode_ns": null,
+          "elapsed_ns": 157000000,
+          "first_text_ns": null,
+          "load_ns": null,
+          "provider_total_ns": null
+        },
+        "status": "timeout",
+        "usage": {
+          "calls": 1,
+          "input_measurement": null,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      },
+      "warm_1": {
+        "decode_tokens_per_second": 63.70102983331564,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 47095000,
+          "elapsed_ns": 187000000,
+          "first_text_ns": null,
+          "load_ns": 7277900,
+          "provider_total_ns": 148581800
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 23,
+          "output_tokens": 3
+        }
+      },
+      "warm_2": {
+        "decode_tokens_per_second": 78.71743066306315,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 38111000,
+          "elapsed_ns": 188000000,
+          "first_text_ns": null,
+          "load_ns": 9959300,
+          "provider_total_ns": 146963500
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 24,
+          "output_tokens": 3
+        }
+      },
+      "warm_3": {
+        "decode_tokens_per_second": 74.84049619248975,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 53447000,
+          "elapsed_ns": 156000000,
+          "first_text_ns": null,
+          "load_ns": 6331000,
+          "provider_total_ns": 126751700
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 24,
+          "output_tokens": 4
+        }
+      }
+    },
+    "runtime_version": "0.40.22",
+    "seed": 7,
+    "status": "measured",
+    "temperature": 0,
+    "threads_requested": 2,
+    "verified": [
+      "text",
+      "structured",
+      "stream"
+    ],
+    "weight_bytes": 1359294303
+  },
+  "latency_interpretation": {
+    "measurement": "qualification transport from Control creation through terminal validated result including discovery and HTTP; excludes later application wrapper post-probe and application latency",
+    "non_stream_first_visible_ms": null,
+    "provider_decode_tokens_per_second": [
+      72.26651892178354,
+      83.05187974087814,
+      70.6277037167829
+    ],
+    "provider_warm_load_ms": [
+      6.3974,
+      4.7003,
+      5.341
+    ],
+    "stream_first_visible_ms": 109,
+    "warm_client_elapsed_ms": [
+      187,
+      157,
+      156
+    ]
+  },
+  "measurement_dates_local": [
+    "2026-12-20",
+    "2026-12-21"
+  ],
+  "model": {
+    "name": "qwen3:1.7b",
+    "provider": "ollama",
+    "revision": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d"
+  },
+  "model_artifact_identity": {
+    "copied_content_blobs_verified": 6,
+    "installed_service_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "installed_service_size_bytes": 1359293444,
+    "isolated_manifest_digest": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d",
+    "model_family": "qwen3",
+    "offline_isolated_runtime": true,
+    "provider_parameter_metadata": "2.0B",
+    "python": "3.12.14",
+    "qualification_context": 2048,
+    "weights_digest": "sha256:3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6",
+    "weights_size_bytes": 1359279776
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "quantization": "Q4_K_M",
+  "regression": {
+    "backend": {
+      "live_full_run_before_final_capability_narrowing": true,
+      "passed": 201,
+      "skipped": 2
+    },
+    "final_retrieval_focused": {
+      "after_capability_narrowing": true,
+      "elapsed_seconds": 1.44,
+      "passed": 2,
+      "skipped": 0
+    },
+    "r8_matched": 28,
+    "r8_revocation_matched": 12,
+    "r8_revocation_total": 12,
+    "r8_total": 28,
+    "research": {
+      "passed": 292,
+      "skipped": 1
+    },
+    "strict_fresh_at01": {
+      "independent-oracle": 94,
+      "real-store/real-policy": 94,
+      "real-store/synthetic-policy": 94,
+      "synthetic-store/real-policy": 94,
+      "synthetic-store/synthetic-policy": 94
+    }
+  },
+  "reported_context": 40960,
+  "resources": {
+    "peak_gpu_used_mib_system_wide": 1487,
+    "peak_observed_server_tree_rss_bytes": 834945024,
+    "samples": 19
+  },
+  "running_model": [
+    {
+      "context_length": 2048,
+      "digest": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d",
+      "name": "qwen3:1.7b",
+      "size": 1469809949,
+      "size_vram": 1469809949
+    }
+  ],
+  "runs": {
+    "after_failure": {
+      "decode_tokens_per_second": 70.95217823187171,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 56376000,
+        "elapsed_ns": 203000000,
+        "first_text_ns": null,
+        "load_ns": 5569200,
+        "provider_total_ns": 150761100
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 25,
+        "output_tokens": 4
+      }
+    },
+    "cancellation": {
+      "after_first_delta_ns": 540100,
+      "status": "cancelled"
+    },
+    "chat": {
+      "decode_tokens_per_second": 103.67528899486807,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 19291000,
+        "elapsed_ns": 219000000,
+        "first_text_ns": null,
+        "load_ns": 7543500,
+        "provider_total_ns": 187390000
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 37,
+        "output_tokens": 2
+      }
+    },
+    "cold": {
+      "decode_tokens_per_second": 60.8976310821509,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 32842000,
+        "elapsed_ns": 8250000000,
+        "first_text_ns": null,
+        "load_ns": 7575895600,
+        "provider_total_ns": 8188800900
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 23,
+        "output_tokens": 2
+      }
+    },
+    "concurrent": [
+      {
+        "decode_tokens_per_second": 68.35737234260715,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 43887000,
+          "elapsed_ns": 297000000,
+          "first_text_ns": null,
+          "load_ns": 19349100,
+          "provider_total_ns": 208531300
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 24,
+          "output_tokens": 3
+        }
+      },
+      {
+        "decode_tokens_per_second": 58.94951956141558,
+        "matches_expected": true,
+        "metrics": {
+          "decode_ns": 50891000,
+          "elapsed_ns": 203000000,
+          "first_text_ns": null,
+          "load_ns": 13062000,
+          "provider_total_ns": 146782100
+        },
+        "status": "completed",
+        "usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 24,
+          "output_tokens": 3
+        }
+      }
+    ],
+    "json": {
+      "decode_tokens_per_second": 71.2569730037868,
+      "matches_expected": false,
+      "metrics": {
+        "decode_ns": 196472000,
+        "elapsed_ns": 375000000,
+        "first_text_ns": null,
+        "load_ns": 18561500,
+        "provider_total_ns": 303525000
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 27,
+        "output_tokens": 14
+      }
+    },
+    "multi_turn": {
+      "decode_tokens_per_second": 68.74112093854544,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 43642000,
+        "elapsed_ns": 265000000,
+        "first_text_ns": null,
+        "load_ns": 7502200,
+        "provider_total_ns": 224640900
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 61,
+        "output_tokens": 3
+      }
+    },
+    "overflow": {
+      "metrics": {
+        "decode_ns": null,
+        "elapsed_ns": 0,
+        "first_text_ns": null,
+        "load_ns": null,
+        "provider_total_ns": null
+      },
+      "status": "context_overflow",
+      "usage": {
+        "calls": 0,
+        "input_measurement": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "schema": {
+      "decode_tokens_per_second": 24.838480878509472,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 362341000,
+        "elapsed_ns": 594000000,
+        "first_text_ns": null,
+        "load_ns": 14965800,
+        "provider_total_ns": 507997100
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 23,
+        "output_tokens": 9
+      }
+    },
+    "stream": {
+      "decode_tokens_per_second": 103.63231255505467,
+      "delta_events": 1,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 19299000,
+        "elapsed_ns": 125000000,
+        "first_text_ns": 109000000,
+        "load_ns": 8209300,
+        "provider_total_ns": 94419300
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 23,
+        "output_tokens": 2
+      }
+    },
+    "timeout": {
+      "metrics": {
+        "decode_ns": null,
+        "elapsed_ns": 156000000,
+        "first_text_ns": null,
+        "load_ns": null,
+        "provider_total_ns": null
+      },
+      "status": "timeout",
+      "usage": {
+        "calls": 1,
+        "input_measurement": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "warm_1": {
+      "decode_tokens_per_second": 72.26651892178354,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 41513000,
+        "elapsed_ns": 187000000,
+        "first_text_ns": null,
+        "load_ns": 6397400,
+        "provider_total_ns": 142952400
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 23,
+        "output_tokens": 3
+      }
+    },
+    "warm_2": {
+      "decode_tokens_per_second": 83.05187974087814,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 36122000,
+        "elapsed_ns": 157000000,
+        "first_text_ns": null,
+        "load_ns": 4700300,
+        "provider_total_ns": 131560600
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 24,
+        "output_tokens": 3
+      }
+    },
+    "warm_3": {
+      "decode_tokens_per_second": 70.6277037167829,
+      "matches_expected": true,
+      "metrics": {
+        "decode_ns": 56635000,
+        "elapsed_ns": 156000000,
+        "first_text_ns": null,
+        "load_ns": 5341000,
+        "provider_total_ns": 124026700
+      },
+      "status": "completed",
+      "usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 24,
+        "output_tokens": 4
+      }
+    }
+  },
+  "runtime_restart": {
+    "disposable_listener_stopped_after_qualification": true,
+    "installed_service_digest_reverified": true,
+    "listener_ready_ms": 2563,
+    "metrics": {
+      "decode_ns": 17203000,
+      "elapsed_ns": 5172000000,
+      "first_text_ns": null,
+      "load_ns": 4736650300,
+      "provider_total_ns": 5061359900
+    },
+    "outage": "timeout",
+    "recovered": true,
+    "usage": {
+      "calls": 1,
+      "input_measurement": "provider_reported",
+      "input_tokens": 21,
+      "output_tokens": 2
+    }
+  },
+  "runtime_version": "0.40.22",
+  "security_requalification": {
+    "application_demo": [
+      {
+        "ambiguous_withheld": true,
+        "case": "nl_exact",
+        "durable_claim": true,
+        "typed": {
+          "params": {
+            "service_id": "synthetic-service"
+          },
+          "template": "service_owners",
+          "template_version": 1
+        },
+        "unauthenticated_withheld": true
+      },
+      {
+        "case": "model_outage",
+        "deterministic_fresh_claim": true,
+        "model_plan_withheld": true
+      },
+      {
+        "case": "canonical_semantic",
+        "context": 512,
+        "dimension": 768,
+        "draft_called": true,
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "foreign_excluded": true,
+        "load_ns": 12532610600,
+        "mismatched_principal_refused": true,
+        "model_version_mismatch_refused": true,
+        "norm": 1.000000049208307,
+        "query_tokens": 13,
+        "recall_at_3": 1,
+        "retrieval_ns": 168264200,
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "sentence_transformers": "5.7.0",
+        "top1": true,
+        "torch": "2.14.0",
+        "verified_revision": true,
+        "weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+      }
+    ],
+    "backend": {
+      "actual_live_exact_and_semantic": true,
+      "elapsed_seconds": 124.64,
+      "live_neo4j_not_configured": true,
+      "passed": 201,
+      "skipped": 2
+    },
+    "date_local": "2026-12-21",
+    "focused": {
+      "elapsed_seconds": 1.46,
+      "passed": 2
+    },
+    "previous_blocker": "R8 authority could be misbound to a different granted SQL user in the internal vector lane, reproduced with synthetic evidence and mocked model transport.",
+    "principal_binding": {
+      "foreign_tenant_mismatch_rejected": true,
+      "grant_revalidated": true,
+      "model_transport_withheld_for_mismatched_lane": true,
+      "same_tenant_mismatch_rejected": true,
+      "ungranted_principal_rejected": true
+    },
+    "publication": "not_staged_or_published",
+    "r8_integrated": {
+      "matched": 28,
+      "revocation_matched": 12,
+      "revocation_total": 12,
+      "total": 28
+    },
+    "research": {
+      "elapsed_seconds": 39.41,
+      "four_strict_lanes_reexecuted_separately": true,
+      "historical_ollama_offline_attestation_skip": true,
+      "passed": 288,
+      "skipped": 5
+    },
+    "runtime": {
+      "all_six_blob_hashes_reverified": true,
+      "disposable_listener_stopped": true,
+      "disposable_model_copy_removed_bytes": 1359300865,
+      "hardware": {
+        "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+        "logical_processors": 8,
+        "memory_devices": [
+          {
+            "device": "cpu",
+            "driver": null,
+            "free_bytes": 2218496000,
+            "label": "host RAM",
+            "total_bytes": 7987257344
+          },
+          {
+            "device": "cuda",
+            "driver": "555.97",
+            "free_bytes": 4126146560,
+            "label": "NVIDIA GeForce GTX 1650",
+            "total_bytes": 4294967296
+          }
+        ]
+      },
+      "isolated_digest_reverified": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d",
+      "original_service_digest_reverified": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "original_service_digest_verified_after_cleanup": true,
+      "quantization": "Q4_K_M",
+      "runtime_version": "0.40.22"
+    },
+    "strict_at01": {
+      "comparison_counts": {
+        "independent-oracle": 94,
+        "real-store/real-policy": 94,
+        "real-store/synthetic-policy": 94,
+        "synthetic-store/real-policy": 94,
+        "synthetic-store/synthetic-policy": 94
+      },
+      "elapsed_seconds": 26.34,
+      "passed": 10,
+      "skipped": 0
+    }
+  },
+  "seed": 7,
+  "status": "measured",
+  "structured_stream": {
+    "matches_expected": true,
+    "structured_progress_events": 9,
+    "terminal": "Completed",
+    "text_delta_events": 0
+  },
+  "temperature": 0,
+  "threads_requested": 2,
+  "verified": [
+    "text",
+    "chat",
+    "structured",
+    "stream"
+  ],
+  "weight_bytes": 1359294303
+}
