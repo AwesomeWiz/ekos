@@ -1,0 +1,192 @@
+{
+ "identity_schema": "github-source-v1",
+ "provenance": {
+  "commit": "5db9798f76c13863cc8790417384bfebe8da1b0e",
+  "branch": "feature/abhishikth-canonical-source-identity",
+  "path": "backend/knowledge/source_identity.py",
+  "blob": "5a7853caf250a2d1127dec396a11a8c204d640be",
+  "method": "SourceIdentity(tenant, connector_id, repository_id, alias).resource(kind, native) and issue_identity/native_id, executed from the git object with python -I (no edits)"
+ },
+ "vectors": [
+  {
+   "tenant": "synthetic:tenant",
+   "connector_id": "conn-1",
+   "repository_id": "41",
+   "alias": "demo-org/demo-repo",
+   "kind": "repository",
+   "native": null,
+   "key": "github-source-v1:synthetic%3Atenant:github.com:conn-1:repository:41",
+   "source_instance": "conn-1"
+  },
+  {
+   "tenant": "synthetic:tenant",
+   "connector_id": "conn-1",
+   "repository_id": "41",
+   "alias": "demo-org/demo-repo",
+   "kind": "commit",
+   "native": "0123456789abcdef0123456789abcdef01234567",
+   "key": "github-source-v1:synthetic%3Atenant:github.com:conn-1:repository:41:commit:0123456789abcdef0123456789abcdef01234567",
+   "source_instance": "conn-1"
+  },
+  {
+   "tenant": "synthetic:tenant",
+   "connector_id": "conn-1",
+   "repository_id": "41",
+   "alias": "demo-org/demo-repo",
+   "kind": "issue",
+   "native": "id-8042",
+   "key": "github-source-v1:synthetic%3Atenant:github.com:conn-1:repository:41:issue:id-8042",
+   "source_instance": "conn-1"
+  },
+  {
+   "tenant": "synthetic:tenant",
+   "connector_id": "conn-1",
+   "repository_id": "41",
+   "alias": "demo-org/demo-repo",
+   "kind": "issue",
+   "native": "number-5",
+   "key": "github-source-v1:synthetic%3Atenant:github.com:conn-1:repository:41:issue:number-5",
+   "source_instance": "conn-1"
+  },
+  {
+   "tenant": "synthetic:tenant",
+   "connector_id": "conn-1",
+   "repository_id": "41",
+   "alias": "demo-org/demo-repo",
+   "kind": "pull_request",
+   "native": "id-8043",
+   "key": "github-source-v1:synthetic%3Atenant:github.com:conn-1:repository:41:pull_request:id-8043",
+   "source_instance": "conn-1"
+  },
+  {
+   "tenant": "synthetic:tenant",
+   "connector_id": "conn-1",
+   "repository_id": "41",
+   "alias": "demo-org/demo-repo",
+   "kind": "account",
+   "native": "601",
+   "key": "github-source-v1:synthetic%3Atenant:github.com:conn-1:repository:41:account:601",
+   "source_instance": "conn-1"
+  },
+  {
+   "tenant": "org/acme corp",
+   "connector_id": "github:prod/1",
+   "repository_id": "987654321",
+   "alias": "Acme.Org/Big_Repo-2",
+   "kind": "repository",
+   "native": null,
+   "key": "github-source-v1:org%2Facme%20corp:github.com:github%3Aprod%2F1:repository:987654321",
+   "source_instance": "github:prod/1"
+  },
+  {
+   "tenant": "org/acme corp",
+   "connector_id": "github:prod/1",
+   "repository_id": "987654321",
+   "alias": "Acme.Org/Big_Repo-2",
+   "kind": "commit",
+   "native": "0123456789abcdef0123456789abcdef01234567",
+   "key": "github-source-v1:org%2Facme%20corp:github.com:github%3Aprod%2F1:repository:987654321:commit:0123456789abcdef0123456789abcdef01234567",
+   "source_instance": "github:prod/1"
+  },
+  {
+   "tenant": "org/acme corp",
+   "connector_id": "github:prod/1",
+   "repository_id": "987654321",
+   "alias": "Acme.Org/Big_Repo-2",
+   "kind": "issue",
+   "native": "id-8042",
+   "key": "github-source-v1:org%2Facme%20corp:github.com:github%3Aprod%2F1:repository:987654321:issue:id-8042",
+   "source_instance": "github:prod/1"
+  },
+  {
+   "tenant": "org/acme corp",
+   "connector_id": "github:prod/1",
+   "repository_id": "987654321",
+   "alias": "Acme.Org/Big_Repo-2",
+   "kind": "issue",
+   "native": "number-5",
+   "key": "github-source-v1:org%2Facme%20corp:github.com:github%3Aprod%2F1:repository:987654321:issue:number-5",
+   "source_instance": "github:prod/1"
+  },
+  {
+   "tenant": "org/acme corp",
+   "connector_id": "github:prod/1",
+   "repository_id": "987654321",
+   "alias": "Acme.Org/Big_Repo-2",
+   "kind": "pull_request",
+   "native": "id-8043",
+   "key": "github-source-v1:org%2Facme%20corp:github.com:github%3Aprod%2F1:repository:987654321:pull_request:id-8043",
+   "source_instance": "github:prod/1"
+  },
+  {
+   "tenant": "org/acme corp",
+   "connector_id": "github:prod/1",
+   "repository_id": "987654321",
+   "alias": "Acme.Org/Big_Repo-2",
+   "kind": "account",
+   "native": "601",
+   "key": "github-source-v1:org%2Facme%20corp:github.com:github%3Aprod%2F1:repository:987654321:account:601",
+   "source_instance": "github:prod/1"
+  },
+  {
+   "tenant": "ténant-ü",
+   "connector_id": "conn 2%",
+   "repository_id": "7",
+   "alias": "a/b",
+   "kind": "repository",
+   "native": null,
+   "key": "github-source-v1:t%C3%A9nant-%C3%BC:github.com:conn%202%25:repository:7",
+   "source_instance": "conn 2%"
+  },
+  {
+   "tenant": "ténant-ü",
+   "connector_id": "conn 2%",
+   "repository_id": "7",
+   "alias": "a/b",
+   "kind": "commit",
+   "native": "0123456789abcdef0123456789abcdef01234567",
+   "key": "github-source-v1:t%C3%A9nant-%C3%BC:github.com:conn%202%25:repository:7:commit:0123456789abcdef0123456789abcdef01234567",
+   "source_instance": "conn 2%"
+  },
+  {
+   "tenant": "ténant-ü",
+   "connector_id": "conn 2%",
+   "repository_id": "7",
+   "alias": "a/b",
+   "kind": "issue",
+   "native": "id-8042",
+   "key": "github-source-v1:t%C3%A9nant-%C3%BC:github.com:conn%202%25:repository:7:issue:id-8042",
+   "source_instance": "conn 2%"
+  },
+  {
+   "tenant": "ténant-ü",
+   "connector_id": "conn 2%",
+   "repository_id": "7",
+   "alias": "a/b",
+   "kind": "issue",
+   "native": "number-5",
+   "key": "github-source-v1:t%C3%A9nant-%C3%BC:github.com:conn%202%25:repository:7:issue:number-5",
+   "source_instance": "conn 2%"
+  },
+  {
+   "tenant": "ténant-ü",
+   "connector_id": "conn 2%",
+   "repository_id": "7",
+   "alias": "a/b",
+   "kind": "pull_request",
+   "native": "id-8043",
+   "key": "github-source-v1:t%C3%A9nant-%C3%BC:github.com:conn%202%25:repository:7:pull_request:id-8043",
+   "source_instance": "conn 2%"
+  },
+  {
+   "tenant": "ténant-ü",
+   "connector_id": "conn 2%",
+   "repository_id": "7",
+   "alias": "a/b",
+   "kind": "account",
+   "native": "601",
+   "key": "github-source-v1:t%C3%A9nant-%C3%BC:github.com:conn%202%25:repository:7:account:601",
+   "source_instance": "conn 2%"
+  }
+ ]
+}
