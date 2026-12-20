@@ -347,15 +347,22 @@ agreement first because `.gitattributes` is shared.
    - partition identity and certificate shape for `required_partitions`;
    - the source-dependency structure and its invalidation triggers;
    - evidence identity and the C-14 canonical key.
+
+   *Update (21 December 2026):* my owner decisions on Alen's A1-M0 r2 package are in
+   `docs/a1-m0-r2-decisions-arnold.md`. R-2, R-4 (amended) and S-1 (amended) are implemented; Q-C1 partition
+   identity remains open.
 4. **C-17 (Antony).** Rows 5 and 6 approved; the amendments to rows 1–4, 7 and 8 are implemented on the
    storage side (§10). Open: his A3 adapter, the joint regression suite, and workers on more than one host.
 5. **Registry v1.** VT certificates and the frontier follow the handoff's certification conditions.
    Mapping authority is not yet part of the certificate, and the template/version binding is implicit in the
    relation.
-6. **Graph reader.** `tide/graph.py` honours certificate intervals but not the move frontier. Graph answers
-   can be certified where B0 would say insufficient.
-7. **Adapters without `locate`** (GitHub, ownership) keep absence = deletion. GitHub does not set
-   `history_since`, so its certificates are unbounded below.
+6. **Graph reader.** *Resolved (21 December 2026):* `tide/graph.py` now applies the move frontier exactly as
+   `ReadView.certify` does; a randomized test checks that both agree at every epoch.
+7. **Adapters without `locate`.** *Resolved (21 December 2026):* GitHub and ownership implement `locate`, and
+   every adapter takes an attested `history_since`; without one, certificates start at the continuous
+   observation period. Behaviour change: a Jira or GitHub 404 for a vanished issue no longer deletes it (the
+   documented 404 is ambiguous); the scope stays uncertified until an operator resolves it, or until a signed
+   Jira deletion webhook or a GitHub 410 confirms it. See `docs/phase2-ingestion-acceptance-arnold.md`.
 8. **Multiple hosts.** Dispatch claims are verified across processes on one host sharing one SQLite file.
    Workers on several hosts need a networked ledger, which is not built.
 9. **Live source APIs.** Jira and GitHub have only been exercised against fake transports.
