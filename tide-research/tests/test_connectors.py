@@ -35,6 +35,10 @@ JIRA_PRIORITY = {"100": IssuePriority.HIGH, "300": IssuePriority.LOW}
 P100, P200 = "jira:demo:project:100", "jira:demo:project:200"
 REPO = "github:demo:repository:41"
 AUTH = AuthorizationContext(Principal(T, "synthetic:user:analyst"), 0)
+# These tests exercise historical mechanics (changelog reconstruction, moves, deletions, resolvers) on fake
+# sources whose listings carry complete history, so they ATTEST it with ``history_since``. Without an
+# attestation, certificates start at the scope's continuous observation period (test_ingestion_pilot.py).
+ATTESTED = datetime(2025, 1, 1, tzinfo=UTC)
 
 
 def iso(dt, jira=False):
@@ -163,7 +167,7 @@ class JiraSource:
 
 def jira_adapter(http, project="100", page_size=50):
     return JiraIssueAdapter(http, T, "demo", project, "DEMO", JIRA_REV, JIRA_STATUS, JIRA_PRIORITY,
-                            base_url="https://jira.example", page_size=page_size)
+                            base_url="https://jira.example", page_size=page_size, history_since=ATTESTED)
 
 
 def jira_world(tmp_path):
@@ -189,7 +193,7 @@ def test_jira_history_becomes_effective_versions_and_time_travel_is_exact(tmp_pa
     assert report.applied == 2
     fact = jira_adapter(http).normalize(source.issues["7"])
     assert [(d.version, d.valid_from, d.valid_to) for d in fact.drafts] == [
-        ("c-h11", T0, t1), ("h11-h12", t1, t2), ("h12-open", t2, None)]
+        (f"c-h11~{JIRA_REV}", T0, t1), (f"h11-h12~{JIRA_REV}", t1, t2), (f"h12-open~{JIRA_REV}", t2, None)]
     assert all(d.time_basis is TimeBasis.EFFECTIVE for d in fact.drafts)
 
     query = CountOpenHighPriorityQuery(P100)
@@ -254,7 +258,13 @@ def test_jira_reconcile_discovers_deletions(tmp_path):
     runner.sync_incremental()
     runner.reconcile("a")
     del source.issues["8"]
-    runner.reconcile("b")
+    # Jira documents 404 as "not found or no permission": the vanished issue cannot be classified, so the
+    # scope is not certified and nothing is deleted on a guess.
+    assert runner.reconcile("b").status == "not_certified"
+    assert evaluate_at(ledger, CountOpenHighPriorityQuery(P100), T0 + timedelta(days=1)) == {
+        "status": "insufficient_data"}
+    runner.resolve_vanished("jira:demo:issue:8", "deleted", note="confirmed with the project admin")
+    assert runner.reconcile("c").status == "applied"
     assert evaluate_at(ledger, CountOpenHighPriorityQuery(P100), T0 + timedelta(days=1))["visible_count"] == 1
 
 
@@ -277,7 +287,7 @@ def test_jira_webhook_verifies_dedupes_and_refreshes(tmp_path):
     assert evaluate_at(ledger, CountOpenHighPriorityQuery(P100), T0 + timedelta(days=1))["visible_count"] == 1
     assert receiver.handle({"X-Hub-Signature": sig, "X-Atlassian-Webhook-Identifier": "d1"}, body).outcome == "duplicate"
 
-    del source.issues["7"]                                  # deleted at the source -> 404 -> delete event
+    del source.issues["7"]       # a signed jira:issue_deleted event plus a 404 on re-fetch: confirmed deletion
     body2 = json.dumps({"webhookEvent": "jira:issue_deleted", "issue": {"id": "7"}}).encode()
     sig2 = "sha256=" + hmac.new(secret, body2, hashlib.sha256).hexdigest()
     receiver.handle({"X-Hub-Signature": sig2, "X-Atlassian-Webhook-Identifier": "d2"}, body2)
@@ -307,6 +317,7 @@ def github_source(http, *, reopen=False, transferred=False):
     pr = {"id": 8043, "number": 6, "state": "open", "labels": [], "pull_request": {}, "created_at": iso(T0),
           "updated_at": iso(T0)}
     commit = {"sha": "aaaa", "author": {"id": 601}, "commit": {"committer": {"date": iso(T0 + timedelta(days=1, hours=12))}}}
+    http.route("/repos/demo-org/demo-repo", lambda p: {"id": 41, "full_name": "demo-org/demo-repo"})
     http.route("/repos/demo-org/demo-repo/issues", lambda p: [issue, pr])
     http.route("/repos/demo-org/demo-repo/issues/5", lambda p: issue)
     http.route("/repos/demo-org/demo-repo/issues/5/events", lambda p: events)
@@ -319,7 +330,8 @@ def github_source(http, *, reopen=False, transferred=False):
 def github_adapter(http):
     return GitHubRepositoryAdapter(http, T, "demo", "demo-org", "demo-repo", "41", GH_REV,
                                    {"open": IssueStatus.OPEN, "closed": IssueStatus.CLOSED},
-                                   {"priority:high": IssuePriority.HIGH}, base_url="https://api.github.example")
+                                   {"priority:high": IssuePriority.HIGH}, base_url="https://api.github.example",
+                                   history_since=ATTESTED)
 
 
 def test_github_issue_history_resolution_and_resolvers_query(tmp_path):

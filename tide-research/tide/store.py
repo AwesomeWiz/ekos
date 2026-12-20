@@ -115,6 +115,10 @@ class Certification:
     frontier: tuple[tuple[str, str], ...]
     certificates: tuple[PartitionCertificate, ...]
     missing: tuple[tuple[str, str], ...]  # frontier partitions without a proving certificate
+    # Freshness (0008): whether a connector scope owns any frontier partition, and the earliest source
+    # time through which every owning scope's feed is known complete, as known at the read's epoch.
+    freshness_tracked: bool = False
+    fresh_through: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -279,6 +283,40 @@ class ReadView:
         return all(self.certified(r, k, point.known_epoch, point.valid_at)
                    for r, k in self.frontier(relation, key, point.known_epoch))
 
+    def fresh_through(self, relation: str, key: str, known_epoch: int) -> tuple[bool, datetime | None]:
+        """``(tracked, through)`` for the move frontier of ``(relation, key)``.
+
+        ``tracked`` is False when no connector scope owns any frontier partition (direct claims carry
+        no feed). Otherwise ``through`` is the minimum, over the owning scopes, of the freshness
+        visible at ``known_epoch``; None if some owning scope has no freshness yet."""
+        owners = set()
+        for r, k in self.frontier(relation, key, known_epoch):
+            row = self.conn.execute("SELECT source_instance, scope_id FROM scope_partitions WHERE tenant = ? "
+                                    "AND relation = ? AND partition_key = ?", (self.tenant, r, k)).fetchone()
+            if row is not None:
+                owners.add((row["source_instance"], row["scope_id"]))
+        if not owners:
+            return False, None
+        through = []
+        for instance, scope_id in sorted(owners):
+            row = self.conn.execute(
+                "SELECT fresh_through FROM scope_freshness WHERE tenant = ? AND source_instance = ? AND scope_id = ? "
+                "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to)",
+                (self.tenant, instance, scope_id, known_epoch, known_epoch)).fetchone()
+            if row is None:
+                return True, None
+            through.append(row["fresh_through"])
+        return True, from_us(min(through))
+
+    def certify_fresh(self, relation: str, key: str, point: SnapshotPoint) -> bool:
+        """``certify`` plus freshness: for connector-owned partitions, every owning scope's feed must be
+        known complete through ``point.valid_at``. A certificate's interval may be open-ended, but the
+        ledger cannot know source changes after its feeds last ran (the NOW/LATEST question, R-8)."""
+        if not self.certify(relation, key, point):
+            return False
+        tracked, through = self.fresh_through(relation, key, point.known_epoch)
+        return not tracked or (through is not None and point.valid_at <= through)
+
     def certification(self, relation: str, key: str, point: SnapshotPoint) -> Certification:
         """Explain ``certify``: every frontier partition and the certificates visible for it."""
         at = to_us(point.valid_at)
@@ -292,7 +330,9 @@ class ReadView:
                 row["scope_id"], row["generation"], row["watermark"]) for row in rows]
             if not self.certified(r, k, point.known_epoch, point.valid_at):
                 missing.append((r, k))
-        return Certification(relation, key, not missing, frontier, tuple(certificates), tuple(missing))
+        tracked, through = self.fresh_through(relation, key, point.known_epoch)
+        return Certification(relation, key, not missing, frontier, tuple(certificates), tuple(missing),
+                             tracked, through)
 
     def mapping(self, scope: EntityId, point: SnapshotPoint) -> WorkflowMapping | None:
         valid_at = to_us(point.valid_at)
@@ -305,15 +345,20 @@ class ReadView:
             raise LedgerUnavailable("More than one workflow mapping is active for the scope.")
         if not rows:
             return None
-        row = rows[0]
-        payload = json.loads(row["payload"])
-        mapping = WorkflowMapping(
-            scope, row["revision"], {k: IssueStatus(v) for k, v in payload["status"].items()},
-            {k: IssuePriority(v) for k, v in payload["priority"].items()},
-            from_us(row["valid_from"]), from_us(row["valid_to"]), row["tx_from"], row["tx_to"])
-        if mapping.identity.digest != row["digest"]:
+        mapping = mapping_from_row(scope, rows[0])
+        if mapping.identity.digest != rows[0]["digest"]:
             raise LedgerUnavailable("Stored mapping digest does not match its manifest.")
         return mapping
+
+
+def mapping_from_row(scope: EntityId, row, *, tx_to: int | None | object = ...) -> WorkflowMapping:
+    """Decode one ``workflow_mappings`` row; ``tx_to`` overrides the stored one (closing a revision)."""
+    payload = json.loads(row["payload"])
+    return WorkflowMapping(
+        scope, row["revision"], {k: IssueStatus(v) for k, v in payload["status"].items()},
+        {k: IssuePriority(v) for k, v in payload["priority"].items()},
+        from_us(row["valid_from"]), from_us(row["valid_to"]), row["tx_from"],
+        row["tx_to"] if tx_to is ... else tx_to)
 
 
 # --------------------------------------------------------------------------- ledger

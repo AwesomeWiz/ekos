@@ -150,7 +150,7 @@ class World:
     def compile(self, key, query, *, guards=None):
         shape, snapshot, fence = self.evaluate(query)
         evidence = EvidenceDraft(T, key, shape, (), witnessed(shape), (guards or self.guards)(query, snapshot),
-                                 fence.data_epoch)
+                                 snapshot.point.known_epoch)   # the epoch actually evaluated
         return self.m.install(fence, evidence), shape
 
     def state(self, key):
@@ -308,6 +308,42 @@ def test_install_is_stale_when_any_head_moved_after_the_read(world):
         evidence = EvidenceDraft(T, "k", shape, (), (), project_guards(query, snapshot), fence.data_epoch)
         assert world.m.install(fence, evidence) == "stale"
         assert world.m.lookup(T, "k") is None
+
+
+def test_install_refuses_an_answer_evaluated_before_the_fence_data_epoch(world):
+    """The race of a head read before the read view opens: the snapshot is at the old epoch, the fence
+    (read inside the view) already carries the newer data epoch. The answer must not install as latest."""
+    query = CountOpenHighPriorityQuery(P)
+    world.upsert(draft(1, 1, P))
+    old = world.ledger.head()
+    world.upsert(draft(2, 2, P))                                 # lands between the head read and the view
+    snapshot, fence = world.reader.snapshot_and_fence(tenant=T, query=query, point=SnapshotPoint(AT, old))
+    assert snapshot.point.known_epoch < fence.data_epoch
+    evidence = EvidenceDraft(T, "k", {"visible_count": 1}, (), (), sound_guards(query, snapshot),
+                             snapshot.point.known_epoch)
+    assert world.m.install(fence, evidence) == "stale" and world.m.lookup(T, "k") is None
+    assert world.compile("k", query)[0] == "installed"           # evaluated at the head: accepted
+
+
+def test_source_dependencies_are_verified_against_the_dependent_fact_versions(world):
+    """S-1: sources are not indexed separately. A source reference is part of the immutable fact version
+    that carries it, so a source change is a new version and the record dependency fires; install checks
+    that every cited source is carried by a dependent version."""
+    query = CountOpenHighPriorityQuery(P)
+    world.upsert(draft(1, 1, P))
+    shape, snapshot, fence = world.evaluate(query)
+    refs = witnessed(shape)
+    carried = draft(1, 1, P).source
+    ok = EvidenceDraft(T, "k", shape, (), refs, sound_guards(query, snapshot), fence.data_epoch, sources=(carried,))
+    assert world.m.install(fence, ok) == "installed"
+    foreign = SourceReference(carried.source_id, "999", carried.resource_id)       # a version nobody carries
+    bad = EvidenceDraft(T, "k2", shape, (), refs, sound_guards(query, snapshot), fence.data_epoch, sources=(foreign,))
+    with pytest.raises(LedgerIntegrityError):
+        world.m.install(fence, bad)
+    assert world.m.lookup(T, "k2") is None
+    receipt = world.upsert(draft(1, 2, P))            # the source moves to version 2: a new fact version
+    assert receipt.dirty_count == 1 and world.state("k") == "DIRTY"
+    assert any(i["reason"] == "record" for i in world.m.invalidations(T))
 
 
 def test_install_bypasses_oversized_evidence(tmp_path):

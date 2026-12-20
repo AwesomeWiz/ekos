@@ -65,6 +65,10 @@ def verify(path: str | Path) -> VerifyReport:
              LIMIT 5""").fetchall()
         for row in overlaps:
             problems.append(f"L2 overlap: {row[0]}/{row[1]} versions {row[2]} and {row[3]}")
+        doubled = conn.execute("SELECT tenant, scope FROM workflow_mappings WHERE tx_to IS NULL "
+                               "GROUP BY tenant, scope HAVING COUNT(*) > 1 LIMIT 5").fetchall()
+        for row in doubled:
+            problems.append(f"more than one open workflow mapping revision for {row[0]}/{row[1]}")
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
         if "evidence" in tables:
             orphans = conn.execute("""SELECT COUNT(*) FROM predicate_guards g LEFT JOIN evidence e
