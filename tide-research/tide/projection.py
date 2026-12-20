@@ -191,11 +191,18 @@ class ProjectionWorker:
                  max_attempts: int = 5):
         self.m, self.sink, self.name, self.batch, self.max_attempts = maintenance, sink, name, batch, max_attempts
 
+    def lineage_mismatch(self) -> bool:
+        """True when the projection was built from another ledger lineage (e.g. before a restore)."""
+        built = self.m.projection_state(self.name).get("lineage_id")
+        return built is not None and built != self.m.ledger.lineage_id
+
     @property
     def degraded(self) -> bool:
-        return bool(self.m.dead_letters(self.name))
+        return bool(self.m.dead_letters(self.name)) or self.lineage_mismatch()
 
     def run_once(self) -> RunReport:
+        if self.lineage_mismatch():  # the sink may hold changes the restored ledger never made
+            return RunReport(0, False, (), True)
         applied, dead = 0, []
         for message in self.m.outbox_fetch(self.name, self.batch):
             try:
@@ -228,6 +235,7 @@ class ProjectionWorker:
             conn.execute("BEGIN")
             rows = conn.execute("SELECT * FROM fact_versions ORDER BY tenant, fact_id, version").fetchall()
             last = conn.execute("SELECT COALESCE(MAX(seq), 0), COALESCE(MAX(epoch), 0) FROM outbox").fetchone()
+            lineage = conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
             conn.execute("COMMIT")
         finally:
             conn.close()
@@ -239,8 +247,8 @@ class ProjectionWorker:
             w.execute("DELETE FROM delivery_attempts WHERE projection = ?", (self.name,))
             w.execute("INSERT INTO projection_state (projection) VALUES (?) ON CONFLICT (projection) DO NOTHING",
                       (self.name,))
-            w.execute("UPDATE projection_state SET last_seq = ?, last_epoch = ?, last_error = NULL WHERE projection = ?",
-                      (last[0], last[1], self.name))
+            w.execute("UPDATE projection_state SET last_seq = ?, last_epoch = ?, last_error = NULL, lineage_id = ? "
+                      "WHERE projection = ?", (last[0], last[1], lineage, self.name))
         return len(rows)
 
 

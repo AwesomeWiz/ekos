@@ -168,3 +168,15 @@ def test_experimental_rankings_are_well_formed(tmp_path):
     assert abs(sum(rank.values()) - 1.0) < 1e-6
     assert rank["svc:payments"] > rank["team:core"]
     assert rank.get("svc:search", 0.0) == 0.0  # disconnected component receives no mass
+
+
+def test_graph_certificates_are_silent_outside_their_valid_interval(tmp_path):
+    """Requirement A for graph answers: a certificate bounded to [T0+2d, T0+9d) proves the instant
+    T0+5d, but not T0+1d or T0+9d (exclusive end); there an orphan service is unknown, never unowned."""
+    bounded = [CoverageClaim("ownership", "*", True, valid_from=T0 + 2 * DAY, valid_to=T0 + 9 * DAY)]
+    ledger = ledger_with(tmp_path, CHAIN, coverage=bounded)
+    assert graph(ledger, at=T0 + 5 * DAY).ownership_gaps(["svc:orphan"]).value["svc:orphan"] == ("unowned",)
+    for at in (T0 + DAY, T0 + 9 * DAY):
+        answer = graph(ledger, at=at).ownership_gaps(["svc:orphan"])
+        assert answer.value["svc:orphan"] == ("unknown",) and not answer.complete
+    ledger.close()
