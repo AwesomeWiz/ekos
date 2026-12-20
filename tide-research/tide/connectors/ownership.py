@@ -9,6 +9,13 @@ Both read rows ``(row id, service id, owner id, [valid_from, valid_to], updated 
 
 Incremental sync uses a monotone watermark column/field (``updated``), inclusive, so equal timestamps
 are re-read and deduplicated by event id. Deletions are discovered by reconciliation (full listing).
+
+A scope bound to ONE service (``partition`` other than ``*``) lists and feeds only that service's
+rows: a row whose service changed is reported by the destination scope (move frontier), and
+``locate`` re-reads a vanished row by id wherever it is now, so reconciliation tells a deletion
+(no such row) from a move to another service. Both adapters read the owning system of record
+directly, so a missing row is a deletion; for the REST adapter that is a requirement on the API
+(404 must mean "no such row", not "not visible").
 """
 
 import sqlite3
@@ -37,6 +44,7 @@ class _OwnershipNormalizer:
     source_instance: str
     scope_id: str
     partition: str = "*"           # '*' (whole relation) or one service id
+    history_since: datetime | None = None  # operator attestation only (see connectors.core)
 
     @property
     def partitions(self) -> tuple[tuple[str, str], ...]:
@@ -47,6 +55,16 @@ class _OwnershipNormalizer:
 
     def fact_id(self, row_id) -> str:
         return f"{self.source_instance}:ownership:{row_id}"
+
+    def _mine(self, item) -> bool:
+        """Rows outside a single-service partition are another scope's (a move is reported there)."""
+        if self.partition == "*" or not isinstance(item, NormalizedFact) or not item.drafts:
+            return True
+        return item.drafts[-1].fields.service_id == self.partition
+
+    def locate(self, record_key: str, locator: str | None = None) -> NormalizedFact:
+        """The row wherever it is now (NotFound: no such row, i.e. deleted at the source)."""
+        return self.fetch(record_key)[0]
 
     def normalize(self, row: Mapping) -> NormalizedFact | Undecodable:
         key = None
@@ -104,7 +122,7 @@ class SqlOwnershipAdapter(_OwnershipNormalizer):
         updated, row_id = self.columns["updated"], self.columns["id"]
         rows = self._select(f"WHERE {updated} > ? OR ({updated} = ? AND CAST({row_id} AS TEXT) > ?)",
                             (since, since, last_id), f"ORDER BY {updated}, CAST({row_id} AS TEXT) LIMIT {self.page_size}")
-        items = tuple(self.normalize(row) for row in rows)
+        items = tuple(item for item in (self.normalize(row) for row in rows) if self._mine(item))
         if not rows:
             return Page((), cursor, False)
         last = rows[-1]
@@ -112,7 +130,9 @@ class SqlOwnershipAdapter(_OwnershipNormalizer):
 
     def listing(self) -> Iterator[NormalizedFact | Undecodable]:
         for row in self._select(order=f"ORDER BY {self.columns['id']}"):
-            yield self.normalize(row)
+            item = self.normalize(row)
+            if self._mine(item):
+                yield item
 
     def fetch(self, record_key: str) -> list[NormalizedFact]:
         row_id = record_key.rsplit(":", 1)[-1]
@@ -153,7 +173,7 @@ class RestOwnershipAdapter(_OwnershipNormalizer):
         params = {"updated_since": since, **({"page_token": token} if token else {})}
         body = self._page(params)
         rows = [self._map(item) for item in body["items"]]
-        items = tuple(self.normalize(row) for row in rows)
+        items = tuple(item for item in (self.normalize(row) for row in rows) if self._mine(item))
         if body.get("next_page_token"):
             return Page(items, f"{since}|{body['next_page_token']}", True)
         newest = max([since] + [str(r["updated"]) for r in rows if r.get("updated") is not None])
@@ -164,7 +184,9 @@ class RestOwnershipAdapter(_OwnershipNormalizer):
         while True:
             body = self._page({"page_token": token} if token else {})
             for item in body["items"]:
-                yield self.normalize(self._map(item))
+                normalized = self.normalize(self._map(item))
+                if self._mine(normalized):
+                    yield normalized
             token = body.get("next_page_token") or ""
             if not token:
                 return

@@ -13,6 +13,14 @@ decertified): an incomplete history would assert wrong values for earlier valid 
 Moves between projects: the issue is asserted by the scope of its CURRENT project, and the full history
 (including intervals in the old project) is carried in the drafts. The ledger closes the old scope's open
 version (proposal r1 §2.4 membership rule).
+
+Vanished issues. Jira's published OpenAPI description of ``GET /rest/api/3/issue/{issueIdOrKey}``
+documents 404 as "Returned if the issue is not found or the user does not have permission to view
+it": a 404 cannot tell a deletion from a move into a project this credential cannot browse. ``locate``
+and ``fetch`` therefore raise ``Unclassified`` on 404 (the scope stays uncertified until an operator
+resolves it), except when a signed ``jira:issue_deleted`` webhook confirmed the deletion (record key
+suffix ``#deleted``), where 404 is a confirmed deletion. ``history_since`` is an operator
+attestation; by default certificates start at the scope's continuous observation period.
 """
 
 from collections.abc import Iterator, Mapping
@@ -23,7 +31,7 @@ from ..events import VersionDraft
 from ..issue_model import EntityId, Issue, IssuePriority, IssueStatus, IssueValue, RecordKind, ValueState
 from ..model import SourceReference, TimeBasis
 from .core import (
-    NormalizedFact, NotFound, Page, PermanentError, Transport, Undecodable, check,
+    NormalizedFact, NotFound, Page, PermanentError, Transport, Unclassified, Undecodable, check,
 )
 
 TRACKED = {"status": "status", "priority": "priority", "project": "project"}
@@ -50,6 +58,7 @@ class JiraIssueAdapter:
     base_url: str = "https://example.atlassian.net"
     headers: Mapping[str, str] = field(default_factory=dict)
     page_size: int = 50
+    history_since: datetime | None = None  # operator attestation only (see module docstring)
 
     @property
     def source_instance(self) -> str:
@@ -143,7 +152,9 @@ class JiraIssueAdapter:
                        self._value(values["status"], self.status_map), self._value(values["priority"], self.priority_map),
                        self.mapping_revision)
         resource = project.token if project is not None else f"jira:{self.instance_id}:unscoped"
-        version = f"{start_marker}-{end_marker}"
+        # The mapping revision is part of the version id: re-normalizing under a new mapping yields new
+        # immutable versions (L1) instead of a rewrite of the stored ones.
+        version = f"{start_marker}-{end_marker}~{self.mapping_revision}"
         return VersionDraft(version, fields, start, end, resource,
                             SourceReference(f"{self.source_instance}:issue:{issue_id}", version, resource),
                             TimeBasis.EFFECTIVE)
@@ -180,11 +191,20 @@ class JiraIssueAdapter:
             if not issues or start_at >= page.get("total", 0):
                 return
 
-    def locate(self, record_key: str) -> NormalizedFact:
-        """The issue's complete changelog-reconstructed history wherever it lives now (raises NotFound)."""
-        issue_id = record_key.rsplit(":", 1)[-1]
-        issue = self._get(f"/rest/api/3/issue/{issue_id}",
-                          {"expand": "changelog", "fields": "created,updated,status,priority,project"})
+    def locate(self, record_key: str, locator: str | None = None) -> NormalizedFact:
+        """The issue's complete changelog-reconstructed history wherever it lives now.
+
+        A 404 is ``Unclassified`` (deleted, or moved out of this credential's reach); it is a confirmed
+        deletion (``NotFound``) only for a record key carrying the ``#deleted`` webhook confirmation."""
+        key, _, hint = record_key.partition("#")
+        issue_id = key.rsplit(":", 1)[-1]
+        try:
+            issue = self._get(f"/rest/api/3/issue/{issue_id}",
+                              {"expand": "changelog", "fields": "created,updated,status,priority,project"})
+        except NotFound:
+            if hint == "deleted":
+                raise NotFound(f"{key}: deletion confirmed by a signed jira:issue_deleted webhook") from None
+            raise Unclassified(f"{key}: HTTP 404 (not found, or not visible to this credential)") from None
         fact = self.normalize(issue)
         if isinstance(fact, Undecodable):
             raise PermanentError(fact.error)
@@ -200,7 +220,10 @@ class JiraIssueAdapter:
 
 
 def webhook_keys(adapter: JiraIssueAdapter):
-    """Record keys touched by a Jira webhook payload (``jira:issue_*`` events)."""
+    """Record keys touched by a Jira webhook payload (``jira:issue_*`` events). A signed
+    ``jira:issue_deleted`` event marks its key ``#deleted``: together with a 404 on re-fetch it is a
+    confirmed deletion."""
     def extract(payload: dict) -> list[str]:
-        return [adapter.fact_id(str(payload["issue"]["id"]))]
+        key = adapter.fact_id(str(payload["issue"]["id"]))
+        return [key + "#deleted"] if payload.get("webhookEvent") == "jira:issue_deleted" else [key]
     return extract

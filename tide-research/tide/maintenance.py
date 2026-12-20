@@ -12,7 +12,7 @@ import hashlib
 import json
 import uuid
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 
 from .dependencies import (
@@ -21,9 +21,12 @@ from .dependencies import (
 )
 from .events import ChangeEvent, EventReceipt, VersionDraft
 from .issue_model import IssueFactVersion
-from .model import FactReference, FactVersion, Ownership, validate_identifier
-from .store import CoverageClaim, Fence, IdempotencyConflict, Ledger, LedgerIntegrityError, ReadView
-from .store_codec import canonical, encode_version, from_us, to_us
+from .issue_snapshot import WorkflowMapping
+from .model import FactReference, FactVersion, Ownership, SourceReference, validate_identifier
+from .store import (
+    CoverageClaim, Fence, IdempotencyConflict, Ledger, LedgerIntegrityError, ReadView, mapping_from_row,
+)
+from .store_codec import canonical, decode_version, encode_version, from_us, to_us
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,10 +39,16 @@ class EvidenceDraft:
     witnesses: tuple[tuple[str, str, FactReference], ...]  # (row_id, witness_id, fact version)
     record_dependencies: tuple[FactReference, ...]
     guards: tuple[LogicalGuard, ...]
-    compile_epoch: int
+    compile_epoch: int  # the known epoch the answer was evaluated at (install refuses one below the fence's
+                        # data epoch: a latest-mode answer read before the newest data change is stale)
     # A1 metadata agreed in the closure handoff (optional until production A1 exists):
     coverage: tuple[tuple[str, str], ...] = ()  # (relation, partition) certificates the answer relied on
     expires_at: datetime | None = None          # first valid instant at which the answer may change
+    # S-1: the source references the answer relied on (A1 ``dependencies.sources``). Not indexed separately:
+    # a source reference is part of the immutable fact version that carries it (its content hash covers
+    # it, L1), so a source change is a new fact version and the record dependency on the old one fires.
+    # Install only verifies that every listed source is carried by a dependent fact version.
+    sources: tuple[SourceReference, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -438,8 +447,155 @@ class Maintenance:
 
     # ---------------------------------------------------------------- A2: apply(event)
 
+    # ---------------------------------------------------------------- source observation order (0008)
+
+    @staticmethod
+    def _observation_of(event: ChangeEvent) -> tuple[int | None, str | None]:
+        """The fetch ticket and record locator a connector attached to an event (``metadata``, which
+        is not part of the payload hash: re-observing the same content under a new ticket is the same
+        event)."""
+        metadata = event.metadata or {}
+        observation, locator = metadata.get("observation"), metadata.get("locator")
+        if observation is not None and (type(observation) is not int or observation < 1):
+            raise ValueError("An observation ticket is a positive integer.")
+        if locator is not None:
+            validate_identifier(locator)
+        return observation, locator
+
+    @staticmethod
+    def _stored_observation(conn, tenant: str, instance: str, fact_id: str):
+        return conn.execute("SELECT * FROM source_observations WHERE tenant = ? AND source_instance = ? "
+                            "AND fact_id = ?", (tenant, instance, fact_id)).fetchone()
+
+    @classmethod
+    def _observe(cls, conn, tenant: str, instance: str, fact_id: str, observation: int, *, deleted: bool,
+                 locator: str | None, epoch: int) -> None:
+        """Record the newest applied observation of a record (a deletion leaves a tombstone)."""
+        row = cls._stored_observation(conn, tenant, instance, fact_id)
+        if row is not None and row["observation"] > observation:
+            return
+        conn.execute("INSERT INTO source_observations (tenant, source_instance, fact_id, observation, deleted, "
+                     "locator, updated_epoch) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (tenant, source_instance, "
+                     "fact_id) DO UPDATE SET observation = excluded.observation, deleted = excluded.deleted, "
+                     "locator = COALESCE(excluded.locator, source_observations.locator), "
+                     "updated_epoch = excluded.updated_epoch",
+                     (tenant, instance, fact_id, observation, int(deleted), locator, epoch))
+
+    def observation_ticket(self, tenant: str, source_instance: str, scope_id: str, purpose: str,
+                           at: datetime) -> int:
+        """A fetch ticket, taken BEFORE the source is read. Later tickets name later source reads."""
+        if purpose not in ("changes", "listing", "refresh"):
+            raise ValueError("Ticket purpose is changes, listing or refresh.")
+        with self.ledger._write() as conn:
+            return conn.execute("INSERT INTO source_observation_tickets (tenant, source_instance, scope_id, purpose, "
+                                "issued_at_us) VALUES (?, ?, ?, ?, ?)",
+                                (tenant, source_instance, scope_id, purpose, to_us(at))).lastrowid
+
+    def source_observation(self, tenant: str, source_instance: str, fact_id: str) -> dict | None:
+        conn = self.ledger._connect()
+        try:
+            row = self._stored_observation(conn, tenant, source_instance, fact_id)
+            return None if row is None else dict(row)
+        finally:
+            conn.close()
+
+    def open_drafts(self, tenant: str, fact_id: str) -> tuple[VersionDraft, ...]:
+        """The fact's open versions as drafts (what the ledger currently believes), oldest first."""
+        conn = self.ledger._connect()
+        try:
+            rows = conn.execute("SELECT * FROM fact_versions WHERE tenant = ? AND fact_id = ? AND tx_to IS NULL "
+                                "ORDER BY valid_from, version", (tenant, fact_id)).fetchall()
+        finally:
+            conn.close()
+        drafts = []
+        for row in rows:
+            fact = decode_version(row)
+            drafts.append(VersionDraft(fact.key.version, fact.fields, fact.valid_from, fact.valid_to,
+                                       fact.resource_id, fact.source, fact.time_basis,
+                                       fact.additional_resources, fact.additional_sources))
+        return tuple(drafts)
+
+    # ---------------------------------------------------------------- freshness (0008)
+
+    def _freshness_row(self, conn, tenant: str, instance: str, scope_id: str):
+        return conn.execute("SELECT * FROM scope_freshness WHERE tenant = ? AND source_instance = ? AND scope_id = ? "
+                            "AND tx_to IS NULL", (tenant, instance, scope_id)).fetchone()
+
+    def _write_freshness(self, conn, tenant: str, instance: str, scope_id: str, through_us: int, epoch: int) -> None:
+        conn.execute("UPDATE scope_freshness SET tx_to = ? WHERE tenant = ? AND source_instance = ? AND scope_id = ? "
+                     "AND tx_to IS NULL", (epoch, tenant, instance, scope_id))
+        conn.execute("INSERT INTO scope_freshness VALUES (?, ?, ?, ?, ?, NULL)",
+                     (tenant, instance, scope_id, through_us, epoch))
+
+    def record_freshness(self, tenant: str, source_instance: str, scope_id: str, through: datetime) -> bool:
+        """Record that a COMPLETE scope's feed has delivered every source change up to ``through`` (the
+        read start of a feed pass that reached its end). Versioned in transaction time; it does not
+        advance the coverage generation. Returns False (nothing written) when the scope is not
+        complete or the stored freshness is already as recent."""
+        through_us = to_us(through)
+        with self.ledger._write() as conn:
+            scope = self._scope(conn, tenant, source_instance, scope_id)
+            current = self._freshness_row(conn, tenant, source_instance, scope_id)
+            if scope["status"] != "complete" or (current is not None and current["fresh_through"] >= through_us):
+                return False
+            epoch = self._next_epoch(conn)
+            self._write_freshness(conn, tenant, source_instance, scope_id, through_us, epoch)
+            Ledger._record_commit(conn, tenant, epoch, "versions",
+                                  f"fresh:{tenant}:{source_instance}:{scope_id}:{epoch}", str(through_us))
+            return True
+
+    def publish_mapping(self, tenant: str, mapping: WorkflowMapping, *, change_id: str) -> dict:
+        """Replace a scope's workflow mapping in one unit (a new mapping revision).
+
+        Every open revision of the scope is closed at the new epoch and ``mapping`` becomes the only open
+        one (its own ``tx_from``/``tx_to`` are ignored). The tenant's mapping generation advances, so no
+        evidence or release computed under the old mapping matches the fence any more (``reusable`` and
+        release revalidation refuse it), without dirtying anything: like a policy epoch, the old answers
+        stay correct for the old mapping. Reads at earlier epochs still see the old revision (stored
+        with the digest of its closed manifest, since B0's mapping identity covers ``tx_to``).
+
+        Facts keep the values they were normalized with: where the new mapping disagrees, B0 abstains
+        until the connector re-normalizes them (new mapping-qualified version ids; never a rewrite).
+        Idempotent per ``change_id``; reusing one with another mapping raises ``IdempotencyConflict``.
+        """
+        validate_identifier(change_id)
+        if mapping.scope.tenant != tenant:
+            raise LedgerIntegrityError("A mapping belongs to its scope's tenant.")
+        unit = f"mapping:{tenant}:{change_id}"
+        digest = hashlib.sha256(canonical({"scope": mapping.scope.token, "revision": mapping.revision,
+                                           "digest": mapping.identity.digest,
+                                           "valid": [to_us(mapping.valid_from), to_us(mapping.valid_to)]})
+                                .encode("utf-8")).hexdigest()
+        with self.ledger._write() as conn:
+            seen = conn.execute("SELECT epoch, tenant, payload_hash FROM commits WHERE unit_id = ?", (unit,)).fetchone()
+            if seen is not None:
+                if seen["payload_hash"] != digest or seen["tenant"] != tenant:
+                    raise IdempotencyConflict(f"Mapping change {change_id!r} was already published with another mapping.")
+                return {"status": "duplicate", "epoch": seen["epoch"]}
+            epoch = self._next_epoch(conn)
+            # A mapping manifest's digest covers its transaction interval (B0's MappingIdentity), so a
+            # closed revision is stored with the digest of its closed manifest.
+            rows = conn.execute("SELECT * FROM workflow_mappings WHERE tenant = ? AND scope = ? AND tx_to IS NULL",
+                                (tenant, mapping.scope.token)).fetchall()
+            for row in rows:
+                closed_manifest = mapping_from_row(mapping.scope, row, tx_to=epoch)
+                conn.execute("UPDATE workflow_mappings SET tx_to = ?, digest = ? WHERE tenant = ? AND scope = ? "
+                             "AND revision = ?", (epoch, closed_manifest.identity.digest, tenant,
+                                                  mapping.scope.token, row["revision"]))
+            closed = len(rows)
+            Ledger._insert_mapping(conn, tenant, replace(mapping, tx_from=epoch, tx_to=None))
+            Ledger._record_commit(conn, tenant, epoch, "versions", unit, digest)
+            Ledger._bump(conn, tenant, data=False, coverage=False, mapping=True, epoch=epoch)
+            generation = conn.execute("SELECT mapping_generation FROM tenant_heads WHERE tenant = ?",
+                                      (tenant,)).fetchone()[0]
+            self._outbox(conn, tenant, epoch, "ledger.mapping", {"change_id": change_id, "scope": mapping.scope.token,
+                                                                 "revision": mapping.revision,
+                                                                 "mapping_generation": generation})
+            return {"status": "applied", "epoch": epoch, "mapping_generation": generation, "closed": closed}
+
     def apply(self, event: ChangeEvent) -> EventReceipt:
         payload_hash = event.payload_hash()
+        observation, locator = self._observation_of(event)
         with self.ledger._write() as conn:
             seen = conn.execute("SELECT * FROM change_events WHERE tenant = ? AND event_id = ?",
                                 (event.tenant, event.event_id)).fetchone()
@@ -462,6 +618,12 @@ class Maintenance:
                 disposition, status, reason = "unknown_change", "unknown_change", "change with unknown content"
                 hits += fact_dependents(conn, event.tenant, event.fact_id)
                 hits += broad_relation(conn, event.tenant, event.relation, "unknown image")
+            elif observation is not None and (stored := self._stored_observation(
+                    conn, event.tenant, event.source_instance, event.fact_id)) is not None \
+                    and stored["observation"] > observation:
+                # A read that started before the state already applied: never applied over it. The newer
+                # observation is already in the ledger, so nothing is lost and the scope stays as it is.
+                disposition = "stale_not_applied"
             else:
                 if event.source_sequence > last + 1:
                     disposition, status, reason = "applied_after_gap", "gap", "sequence gap"
@@ -471,6 +633,9 @@ class Maintenance:
                                                  event.source_instance, event.source_scope, effects)
                 if effects.self_gap:
                     status, reason = "gap", effects.self_gap[:200]
+                if observation is not None:
+                    self._observe(conn, event.tenant, event.source_instance, event.fact_id, observation,
+                                  deleted=not event.drafts, locator=locator, epoch=epoch)
 
             coverage_changed, lost = self._set_scope_status(conn, event.tenant, event.source_instance,
                                                             event.source_scope, status, epoch, reason,
@@ -539,7 +704,9 @@ class Maintenance:
     def reconcile(self, tenant: str, source_instance: str, scope_id: str, *, through_sequence: int,
                   snapshot: Mapping[str, tuple[VersionDraft, ...]], reconciliation_id: str,
                   valid_from: datetime | None = None, valid_to: datetime | None = None,
-                  moved_out: Mapping[str, tuple[VersionDraft, ...]] | None = None) -> dict:
+                  moved_out: Mapping[str, tuple[VersionDraft, ...]] | None = None,
+                  observation: int | None = None, observed_from: datetime | None = None,
+                  locators: Mapping[str, str] | None = None) -> dict:
         """Apply an authoritative full snapshot of a scope and certify it complete.
 
         Facts open in the ledger within the scope's partitions but absent from ``snapshot`` are
@@ -552,8 +719,26 @@ class Maintenance:
         ``moved_out`` maps facts the source confirmed have LEFT this scope (re-fetched by the caller)
         to their complete current history. They are written as they are now; because the destination
         scope never reported the arrival, that scope is decertified until it reconciles (missed move).
+
+        Connector reconciliation (0008) adds three bindings:
+
+        * ``observation``: the fetch ticket taken before the listing was read. A record whose stored
+          observation is newer (a refresh applied after the listing started) is left exactly as it is,
+          neither overwritten nor deleted; every other record of the unit is stamped with the ticket,
+          and a deletion leaves a tombstone.
+        * ``observed_from``: the listing's read start. When no ``valid_from`` is attested, the
+          certificate's lower bound is the start of the scope's current CONTINUOUS observation period:
+          the stored start if the scope was complete before this unit, otherwise ``observed_from``.
+          A current-state listing never certifies history from before the connector observed the
+          scope, and any gap restarts the period. Replacement itself is not windowed by this bound,
+          so source corrections of older history are still applied. Freshness is set to
+          ``observed_from`` (continuous: never moved backwards; after a gap: reset).
+        * ``locators``: adapter addresses for re-fetching records (stored with the observation).
         """
         moved_out = dict(moved_out or {})
+        locators = dict(locators or {})
+        if observation is not None and (type(observation) is not int or observation < 1):
+            raise ValueError("An observation ticket is a positive integer.")
         low, high = to_us(valid_from), to_us(valid_to)
         if low is not None and high is not None and not low < high:
             raise ValueError("A reconciliation window must be a non-empty valid-time interval.")
@@ -567,6 +752,8 @@ class Maintenance:
                 body["window"] = [low, high]
             if moved_out:
                 body["moved_out"] = {f: [d.digest() for d in drafts] for f, drafts in sorted(moved_out.items())}
+            if observation is not None or observed_from is not None:
+                body["observation"] = [observation, to_us(observed_from)]
             digest = hashlib.sha256(canonical(body).encode()).hexdigest()
             done = conn.execute("SELECT epoch, payload_hash FROM commits WHERE unit_id = ?", (unit,)).fetchone()
             if done is not None:
@@ -588,8 +775,13 @@ class Maintenance:
                     in_scope.add(fact_id)
             window = None if low is None and high is None else (low, high)
             effects = _Effects((source_instance, scope_id))
-            hits, deltas, moved = [], [], []
+            hits, deltas, moved, preserved = [], [], [], []
             for fact_id in sorted(in_scope | set(snapshot) | set(moved_out)):
+                if observation is not None:
+                    stored = self._stored_observation(conn, tenant, source_instance, fact_id)
+                    if stored is not None and stored["observation"] > observation:
+                        preserved.append(fact_id)   # observed after the listing started: keep it as it is
+                        continue
                 departing = fact_id in moved_out
                 drafts = tuple(moved_out[fact_id] if departing else snapshot.get(fact_id, ()))
                 fact_hits, delta = self._replace_fact(conn, tenant, fact_id, drafts, epoch, source_instance, scope_id,
@@ -609,14 +801,29 @@ class Maintenance:
                                            "decertified": None if target is None else "/".join(target)})
                 if delta["closed"] or delta["inserted"]:
                     deltas.append(delta)
+                if observation is not None:
+                    self._observe(conn, tenant, source_instance, fact_id, observation, deleted=not drafts,
+                                  locator=locators.get(fact_id), epoch=epoch)
             generation = scope["generation"] + 1
-            conn.execute("UPDATE source_scopes SET generation = ?, valid_from = ?, valid_to = ? WHERE tenant = ? "
-                         "AND source_instance = ? AND scope_id = ?",
-                         (generation, low, high, tenant, source_instance, scope_id))
+            certificate_low, observed_since = low, scope["observed_since"]
+            if observed_from is not None:
+                continuous = scope["status"] == "complete" and observed_since is not None
+                observed_since = observed_since if continuous else to_us(observed_from)
+                if low is None:
+                    certificate_low = observed_since
+                fresh = self._freshness_row(conn, tenant, source_instance, scope_id)
+                through = to_us(observed_from)
+                if not continuous or fresh is None or fresh["fresh_through"] < through:
+                    self._write_freshness(conn, tenant, source_instance, scope_id, through, epoch)
+            if certificate_low is not None and high is not None and not certificate_low < high:
+                raise ValueError("The observation period leaves an empty certificate interval.")
+            conn.execute("UPDATE source_scopes SET generation = ?, valid_from = ?, valid_to = ?, observed_since = ? "
+                         "WHERE tenant = ? AND source_instance = ? AND scope_id = ?",
+                         (generation, certificate_low, high, observed_since, tenant, source_instance, scope_id))
             coverage_changed, lost = self._set_scope_status(
                 conn, tenant, source_instance, scope_id, "complete", epoch, None,
                 max(scope["last_sequence"], through_sequence),
-                certificate={"valid_from": low, "valid_to": high, "generation": generation})
+                certificate={"valid_from": certificate_low, "valid_to": high, "generation": generation})
             others_changed, others_lost = self._apply_effects(conn, tenant, epoch, effects)
             dirty = self._mark_dirty(conn, tenant, epoch, hits + lost + others_lost)
             Ledger._record_commit(conn, tenant, epoch, "versions", unit, digest)
@@ -630,7 +837,8 @@ class Maintenance:
             return {"epoch": epoch, "status": "applied", "changed_facts": len(deltas),
                     "deleted": sum(1 for d in deltas if not d["inserted"]), "dirty": dirty,
                     "generation": generation, "moved_out": len(moved),
-                    "decertified": sorted("/".join(t) for t in effects.decertify)}
+                    "decertified": sorted("/".join(t) for t in effects.decertify),
+                    "preserved": preserved, "certified_from": from_us(certificate_low)}
 
     # ---------------------------------------------------------------- policy (semantics: A3 / Antony)
 
@@ -745,8 +953,9 @@ class Maintenance:
     def install(self, fence: Fence, draft: EvidenceDraft) -> str:
         """Atomically replace evidence + witnesses + both indexes if the fence still holds.
 
-        Returns 'installed', 'stale' (heads moved since the read; nothing written) or 'bypassed'
-        (over the configured byte ceiling; nothing written).
+        Returns 'installed', 'stale' (heads moved since the read, or the answer was evaluated at a known
+        epoch below the fence's data epoch; nothing written) or 'bypassed' (over the configured byte
+        ceiling; nothing written).
         """
         if draft.tenant != fence.tenant:
             raise LedgerIntegrityError("Draft and fence belong to different tenants.")
@@ -761,13 +970,28 @@ class Maintenance:
         with self.ledger._write() as conn:
             lineage = conn.execute("SELECT lineage_id FROM ledger_meta").fetchone()[0]
             current = view_fence(ReadView(conn, draft.tenant, lineage, 0))
-            if current != fence:
+            if current != fence or draft.compile_epoch < current.data_epoch:
+                # The second test: an answer evaluated at an earlier known epoch than the fence's data
+                # epoch (a head read before the view opened) must not be installed as the latest answer.
                 return "stale"
+            carried: set[tuple[str, str, str]] = set()
             for reference in {*draft.record_dependencies, *(w[2] for w in draft.witnesses)}:
-                if reference.tenant != draft.tenant or conn.execute(
-                        "SELECT 1 FROM fact_versions WHERE tenant = ? AND fact_id = ? AND version = ?",
-                        (reference.tenant, reference.fact_id, reference.version)).fetchone() is None:
+                row = None if reference.tenant != draft.tenant else conn.execute(
+                    "SELECT source_id, source_version, source_resource_id, additional_sources FROM fact_versions "
+                    "WHERE tenant = ? AND fact_id = ? AND version = ?",
+                    (reference.tenant, reference.fact_id, reference.version)).fetchone()
+                if row is None:
                     raise LedgerIntegrityError("Evidence references a fact version the ledger does not hold.")
+                carried.add((row["source_id"], row["source_version"], row["source_resource_id"]))
+                carried.update(tuple(item) for item in json.loads(row["additional_sources"]))
+            if any((s.source_id, s.version, s.resource_id) not in carried for s in draft.sources):
+                raise LedgerIntegrityError("Evidence cites a source that none of its dependent fact versions carries.")
+            stored = conn.execute("SELECT canonical_key FROM evidence WHERE tenant = ? AND evidence_id = ?",
+                                  (draft.tenant, eid)).fetchone()
+            if stored is not None and stored["canonical_key"] != draft.canonical_key:
+                # R-2 / C-14: evidence_id is an index (a truncated digest), never the identity. Another key
+                # owns this slot; replacing it would destroy that entry. Nothing is written.
+                raise LedgerIntegrityError("Evidence index collision: the slot holds another canonical key.")
             for table in _EVIDENCE_TABLES:
                 conn.execute(f"DELETE FROM {table} WHERE tenant = ? AND evidence_id = ?", (draft.tenant, eid))
             conn.execute("INSERT INTO evidence (tenant, evidence_id, canonical_key, state, result, compile_epoch, "
@@ -822,9 +1046,12 @@ class Maintenance:
         """Remove one complete entry and all of its postings in one unit (never a partial set)."""
         eid = evidence_id(tenant, canonical_key)
         with self.ledger._write() as conn:
-            removed = conn.execute("DELETE FROM evidence WHERE tenant = ? AND evidence_id = ?", (tenant, eid)).rowcount
-            for table in _EVIDENCE_TABLES[:-1]:
-                conn.execute(f"DELETE FROM {table} WHERE tenant = ? AND evidence_id = ?", (tenant, eid))
+            # R-2 / C-14: remove the entry only if the slot holds THIS key; never another key's postings.
+            removed = conn.execute("DELETE FROM evidence WHERE tenant = ? AND evidence_id = ? AND canonical_key = ?",
+                                   (tenant, eid, canonical_key)).rowcount
+            if removed:
+                for table in _EVIDENCE_TABLES[:-1]:
+                    conn.execute(f"DELETE FROM {table} WHERE tenant = ? AND evidence_id = ?", (tenant, eid))
             return bool(removed)
 
     def invalidations(self, tenant: str) -> list[dict]:

@@ -266,7 +266,10 @@ def test_jira_reconciliation_does_not_certify_when_a_vanished_issue_cannot_be_cl
     ledger.close()
 
 
-def test_jira_reconciliation_deletes_an_issue_the_source_reports_gone(tmp_path):
+def test_jira_reconciliation_does_not_delete_on_an_ambiguous_404(tmp_path):
+    """Jira's OpenAPI text for GET issue: 404 = "not found or the user does not have permission to view
+    it". Deleted and moved-out-of-reach look the same, so the scope is not certified until an operator
+    resolves the record (or a signed jira:issue_deleted webhook confirmed the deletion)."""
     ledger, m = jira_world(tmp_path)
     source, http = JiraSource(), FakeHttp()
     source.put("7", "100", JT0, [], "1", "100", JT0)
@@ -275,7 +278,10 @@ def test_jira_reconciliation_deletes_an_issue_the_source_reports_gone(tmp_path):
     runner.sync_incremental()
     runner.reconcile("a")
     del source.issues["7"]
-    assert runner.reconcile("b").status == "applied" and m.move_audit(T) == []
+    assert runner.reconcile("b").status == "not_certified" and m.move_audit(T) == []
+    assert evaluate_at(ledger, CountOpenHighPriorityQuery(P100), JT0 + DAY) == {"status": "insufficient_data"}
+    runner.resolve_vanished("jira:demo:issue:7", "deleted")
+    assert runner.reconcile("c").status == "applied"
     assert evaluate_at(ledger, CountOpenHighPriorityQuery(P100), JT0 + DAY)["visible_count"] == 0
     ledger.close()
 

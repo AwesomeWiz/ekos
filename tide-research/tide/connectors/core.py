@@ -16,6 +16,18 @@ Correctness rules (synchronization consistency before performance):
 * Cursors are saved after their page is applied (at-least-once). Losing a cursor costs re-fetching,
   never correctness.
 * Transports are injected (``Transport``); no network library is imported here.
+* Observation order (migration 0008). Every source read takes a ledger ticket BEFORE it starts, and
+  each applied record is stamped with it. A delivery read under an older ticket than the state the
+  ledger already holds is never applied over it, and a deletion leaves a tombstone, so concurrent
+  refreshes, overlapping pages and slow listings cannot reorder a record's history.
+* History is never inferred from a current-state response. Reconciliation certifies only from the
+  start of the scope's current continuous observation period (the read start of the first complete
+  listing after the scope was last uncertified), unless the adapter attests ``history_since``.
+* Freshness: a feed pass that reaches its end on a complete scope records the source time through
+  which the scope is known complete (its read start); ``ReadView.certify_fresh`` checks it.
+* Vanished records are classified, never guessed: deleted (the source says so), moved out (the
+  source shows where), or unclassified, which leaves the scope uncertified until the source answers
+  or an operator records an explicit resolution (``resolve_vanished``).
 """
 
 import hashlib
@@ -24,15 +36,15 @@ import json
 import random
 import time
 from collections.abc import Callable, Iterable, Iterator, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from typing import Protocol
 
 from ..dependencies import partition_matches
 from ..events import ChangeEvent, VersionDraft
 from ..maintenance import Maintenance
-from ..store import LedgerIntegrityError
-from ..store_codec import canonical, encode_fields
+from ..store import IdempotencyConflict, LedgerIntegrityError
+from ..store_codec import canonical, encode_fields, from_us, to_us
 
 
 # ---------------------------------------------------------------- errors and transport
@@ -57,6 +69,26 @@ class PermanentError(ConnectorError):
 
 class NotFound(ConnectorError):
     """The record does not exist at the source (deleted or never existed)."""
+
+
+class Unclassified(ConnectorError):
+    """The source cannot say whether a vanished record was deleted or moved (e.g. HTTP 404 where the
+    provider documents 404 for both). Reconciliation does not certify the scope."""
+
+
+class TransferredOut(ConnectorError):
+    """The record now lives outside this scope, but the source does not supply a verified identity and
+    history across the move. Reconciliation does not certify the scope."""
+
+
+class Unlocatable(ConnectorError):
+    """The adapter has no way to re-fetch this record kind. Only raised for records in whole-relation
+    partitions, where a record cannot move to another partition: the listing is authoritative."""
+
+
+class BindingMismatch(PermanentError):
+    """The configured source alias now resolves to a different native resource (e.g. a repository
+    deleted and recreated under the same name). Nothing may be read through the binding."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -119,6 +151,7 @@ class NormalizedFact:
     relation: str
     drafts: tuple[VersionDraft, ...]   # empty: the fact no longer exists
     update_marker: str                 # the source's own change marker (updated_at, etag, history id)
+    locator: str | None = None         # how to re-fetch the record later (e.g. a GitHub issue number)
 
 
 @dataclass(frozen=True, slots=True)
@@ -148,11 +181,14 @@ class SourceAdapter(Protocol):
     def fetch(self, record_key: str) -> list[NormalizedFact]: ...  # authoritative re-fetch (raises NotFound)
     def relation_of(self, record_key: str) -> str: ...
     # Optional:
-    #   locate(fact_id) -> NormalizedFact   the fact's complete current history WHEREVER it lives now
-    #                                       (raises NotFound when deleted). Lets reconciliation tell a
-    #                                       deletion from a move whose arrival no feed reported.
-    #   history_since: datetime | None      valid time from which listing() carries complete history
-    #                                       (the certificate's lower bound; None means all history).
+    #   locate(fact_id, locator=None) -> NormalizedFact
+    #                                       the fact's complete current history WHEREVER it lives now.
+    #                                       Raises NotFound when the source says it was deleted,
+    #                                       Unclassified / TransferredOut when it cannot say, and
+    #                                       Unlocatable for whole-relation record kinds it cannot fetch.
+    #   history_since: datetime | None      ATTESTATION that listing() carries complete history from this
+    #                                       valid time. None (default): certificates start at the scope's
+    #                                       continuous observation period, never earlier.
 
 
 # ---------------------------------------------------------------- runner
@@ -170,6 +206,19 @@ class SyncReport:
 def event_id(source_instance: str, fact: NormalizedFact) -> str:
     digest = hashlib.sha256(canonical([d.digest() for d in fact.drafts]).encode("utf-8")).hexdigest()[:16]
     return f"{source_instance}:{fact.fact_id}:{fact.update_marker}:{digest}"
+
+
+def truncate(drafts: tuple[VersionDraft, ...], at: datetime) -> tuple[VersionDraft, ...]:
+    """The part of a history before ``at``: versions starting at or after it are dropped, and a version
+    spanning it is closed at ``at`` under a new version id (a stored version never changes, L1)."""
+    out = []
+    for draft in drafts:
+        if draft.valid_from >= at:
+            continue
+        if draft.valid_to is None or draft.valid_to > at:
+            draft = replace(draft, version=f"{draft.version}~until-{to_us(at)}", valid_to=at)
+        out.append(draft)
+    return tuple(out)
 
 
 class SyncRunner:
@@ -237,18 +286,25 @@ class SyncRunner:
     def _next_sequence(self) -> int:
         return self._status()["last_sequence"] + 1
 
-    def _apply(self, fact: NormalizedFact) -> bool:
+    def _ticket(self, purpose: str) -> tuple[int, datetime]:
+        """Take an observation ticket BEFORE reading the source; returns it with the read start time."""
+        at = self.clock()
+        return self.m.observation_ticket(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                                         purpose, at), at
+
+    def _apply(self, fact: NormalizedFact, ticket: int | None = None) -> bool:
         eid = event_id(self.adapter.source_instance, fact)
         if self.m.event_applied(self.tenant, eid):
             return False
+        metadata = {k: v for k, v in (("observation", ticket), ("locator", fact.locator)) if v is not None}
         event = ChangeEvent(self.tenant, eid, self.adapter.source_instance, self.adapter.scope_id,
                             self._next_sequence(), "upsert" if fact.drafts else "delete", fact.fact_id,
-                            fact.relation, self.clock(), fact.drafts)
+                            fact.relation, self.clock(), fact.drafts, metadata=metadata)
         if not fact.drafts:
-            self.m.apply(event)   # callers decide about deleting a fact this scope does not hold
-            return True
+            return self.m.apply(event).disposition != "stale_not_applied"  # callers decide about foreign deletes
         # An upsert the ledger cannot accept is recorded and decertifies the scope (never lost).
-        return self.m.submit(event).status != "rejected"
+        receipt = self.m.submit(event)
+        return receipt.status != "rejected" and receipt.disposition != "stale_not_applied"
 
     def _unknown(self, fact_id: str, relation: str, why: str) -> None:
         stamp = self.clock().strftime("%Y%m%dT%H%M%S%f")
@@ -258,17 +314,27 @@ class SyncRunner:
 
     # -- incremental sync
     def sync_incremental(self, *, max_pages: int = 1000) -> SyncReport:
+        """Apply the feed from the saved cursor. A pass that reaches the end of the feed records the
+        scope's freshness (its read start) when the scope is complete."""
         self.ensure_registered()
         cursor = self.cursor()
         applied = skipped = dead = pages = 0
+        started, finished = None, False
         for _ in range(max_pages):
-            page = self.retry.call(lambda: self.adapter.changes(cursor))
+            ticket, at = self._ticket("changes")
+            started = started or at
+            try:
+                page = self.retry.call(lambda: self.adapter.changes(cursor))
+            except BindingMismatch as error:
+                self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                                f"binding mismatch: {error}"[:200])
+                return SyncReport(applied, skipped, dead, pages, cursor, "binding_mismatch")
             pages += 1
             for item in page.items:
                 if isinstance(item, Undecodable):
                     self._dead_letter(item)
                     dead += 1
-                elif self._apply(item):
+                elif self._apply(item, ticket):
                     applied += 1
                 else:
                     skipped += 1
@@ -276,14 +342,38 @@ class SyncRunner:
                 cursor = page.next_cursor
                 self._save_cursor(cursor)
             if not page.has_more:
+                finished = True
                 break
+        if finished and started is not None:
+            self.m.record_freshness(self.tenant, self.adapter.source_instance, self.adapter.scope_id, started)
         return SyncReport(applied, skipped, dead, pages, cursor, "ok")
+
+    # -- explicit resolution of vanished records (operator decision, durable)
+    def resolve_vanished(self, fact_id: str, disposition: str, *, departed_at: datetime | None = None,
+                         note: str = "") -> None:
+        """Record an operator's resolution for a vanished record the source could not classify.
+
+        ``deleted``: reconciliation deletes it. ``departed``: it left this scope at ``departed_at``; the
+        history the ledger holds is kept up to that instant and nothing is asserted after it. The
+        resolution is durable (connector state) and applied by every later reconciliation."""
+        if disposition not in ("deleted", "departed"):
+            raise ValueError("A vanished record is resolved as deleted or departed.")
+        if (disposition == "departed") != (departed_at is not None):
+            raise ValueError("departed needs departed_at, and only departed takes it.")
+        self._save_cursor(canonical({"disposition": disposition, "departed_at": to_us(departed_at),
+                                     "note": note[:200]}), name=f"vanished:{fact_id}")
+
+    def vanished_resolution(self, fact_id: str) -> dict | None:
+        value = self.cursor(name=f"vanished:{fact_id}")
+        return None if value is None else json.loads(value)
 
     # -- reconciliation (the only path that certifies)
     def reconcile(self, reconciliation_id: str | None = None) -> SyncReport:
         self.ensure_registered()
         through = self._status()["last_sequence"]
         snapshot: dict[str, tuple[VersionDraft, ...]] = {}
+        locators: dict[str, str] = {}
+        ticket, read_start = self._ticket("listing")
         try:
             items = self.retry.call(lambda: list(self.adapter.listing()))
         except ConnectorError as error:
@@ -300,32 +390,54 @@ class SyncRunner:
                 if item.fact_id in snapshot:
                     raise PermanentError(f"Listing returned fact {item.fact_id} twice.")
                 snapshot[item.fact_id] = item.drafts
+                if item.locator is not None:
+                    locators[item.fact_id] = item.locator
         moved_out: dict[str, tuple[VersionDraft, ...]] = {}
         locate = getattr(self.adapter, "locate", None)
-        if locate is not None:
+        for fact_id in sorted(self._held() - set(snapshot)):
+            stored = self.m.source_observation(self.tenant, self.adapter.source_instance, fact_id)
+            if stored is not None and stored["observation"] > ticket:
+                continue                          # observed after the listing started: preserved as is
+            resolution = self.vanished_resolution(fact_id)
+            if resolution is not None:            # an explicit operator decision, applied every time
+                if resolution["disposition"] == "departed":
+                    kept = truncate(self.m.open_drafts(self.tenant, fact_id), from_us(resolution["departed_at"]))
+                    if kept:
+                        snapshot[fact_id] = kept
+                continue
+            if locate is None:
+                continue                          # adapter contract without locate: absence is deletion
             # Missed-move detection: a fact the ledger holds here but the listing lacks was either
             # deleted or moved to a scope whose feed has not reported it. Ask the source which.
-            for fact_id in sorted(self._held() - set(snapshot)):
-                try:
-                    found = self.retry.call(lambda f=fact_id: locate(f))
-                except NotFound:
-                    continue                      # deleted at the source: reconciliation deletes it
-                except ConnectorError as error:
-                    self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
-                                    f"vanished fact unclassified: {type(error).__name__}")
-                    return SyncReport(status="not_certified")
-                if found.drafts and not self._inside(found.drafts):
-                    moved_out[fact_id] = found.drafts
-                else:                             # the listing and the record disagree: do not certify
-                    self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
-                                    "listing omitted a fact the source still places here")
-                    return SyncReport(status="not_certified")
+            locator = None if stored is None else stored["locator"]
+            try:
+                found = self.retry.call(lambda f=fact_id, loc=locator: locate(f, locator=loc))
+            except (NotFound, Unlocatable):
+                continue                          # deleted at the source (or listing authoritative): delete
+            except ConnectorError as error:
+                self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                                f"vanished fact unclassified: {type(error).__name__}: {fact_id}"[:200])
+                return SyncReport(status="not_certified")
+            if found.drafts and not self._inside(found.drafts):
+                moved_out[fact_id] = found.drafts
+            else:                                 # the listing and the record disagree: do not certify
+                self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                                "listing omitted a fact the source still places here")
+                return SyncReport(status="not_certified")
         rid = reconciliation_id or hashlib.sha256(canonical({
             "through": through, "facts": {k: [d.digest() for d in v] for k, v in sorted(snapshot.items())},
-            "at": self.clock().isoformat()}).encode("utf-8")).hexdigest()[:24]
-        result = self.m.reconcile(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
-                                  through_sequence=through, snapshot=snapshot, reconciliation_id=rid,
-                                  valid_from=getattr(self.adapter, "history_since", None), moved_out=moved_out)
+            "at": self.clock().isoformat(), "ticket": ticket}).encode("utf-8")).hexdigest()[:24]
+        try:
+            result = self.m.reconcile(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                                      through_sequence=through, snapshot=snapshot, reconciliation_id=rid,
+                                      valid_from=getattr(self.adapter, "history_since", None), moved_out=moved_out,
+                                      observation=ticket, observed_from=read_start, locators=locators)
+        except (LedgerIntegrityError, IdempotencyConflict) as error:
+            # The source's snapshot cannot be applied (e.g. it rewrote a stored version under the same id).
+            # Nothing of it was written; the scope must not stay certified on the older state.
+            self.m.mark_gap(self.tenant, self.adapter.source_instance, self.adapter.scope_id,
+                            f"reconciliation rejected: {type(error).__name__}: {error}"[:200])
+            return SyncReport(status="rejected")
         return SyncReport(applied=result.get("changed_facts", 0), status=result["status"])
 
     def _held(self) -> set[str]:
@@ -358,6 +470,7 @@ class SyncRunner:
         """``record_key`` is a fact id, optionally followed by '#<source locator>' (e.g. an issue number)."""
         self.ensure_registered()
         fact_key = record_key.split("#", 1)[0]
+        ticket, _ = self._ticket("refresh")
         try:
             facts = self.retry.call(lambda: self.adapter.fetch(record_key))
         except NotFound:
@@ -368,7 +481,7 @@ class SyncRunner:
         applied = 0
         for fact in facts:
             try:
-                applied += self._apply(fact)
+                applied += self._apply(fact, ticket)
             except LedgerIntegrityError:
                 # e.g. a deletion of a fact this scope never held: nothing to delete here
                 if fact.drafts:
