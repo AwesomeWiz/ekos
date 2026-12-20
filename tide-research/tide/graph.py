@@ -17,6 +17,12 @@ Every answer carries the fact versions that witness it and a completeness verdic
 it traversed from that node (partition key = the node, or the whole relation). Absence of an edge is
 reported as a fact only when complete; otherwise it is ``unknown``. Nothing is guessed.
 
+Certification follows the ledger reader's rule exactly (``ReadView.certify``, store L6): a partition
+owned by a connector scope counts only together with its move frontier, every partition of the same
+relation and source instance registered by the read's ``known_epoch``. A fact that leaves one
+partition is reported by the feed of the partition it moves to, so a gap anywhere in that set can
+hide a departure; the graph may not call an answer complete where the ledger reader would not.
+
 Personalized PageRank and degree centrality are marked EXPERIMENTAL: they rank, they do not prove.
 """
 
@@ -79,6 +85,8 @@ class TemporalGraph:
     edges: tuple[Edge, ...]
     coverage: dict[tuple[str, str], bool] = field(repr=False)
     relations: tuple[str, ...] = tuple(RELATIONS)
+    # (relation, partition) -> its move frontier; partitions without an owning scope are absent
+    frontiers: dict[tuple[str, str], tuple[tuple[str, str], ...]] = field(default_factory=dict, repr=False)
     out: dict[str, list[Edge]] = field(init=False, repr=False)
     into: dict[str, list[Edge]] = field(init=False, repr=False)
 
@@ -102,6 +110,7 @@ class TemporalGraph:
                 f"SELECT relation, partition_key, complete, valid_from, valid_to FROM coverage WHERE tenant = ? "
                 f"AND relation IN ({','.join('?' * len(relations))}) AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to)",
                 (tenant, *relations, point.known_epoch, point.known_epoch)).fetchall()
+            frontiers = cls._frontiers(view, relations, point.known_epoch)
             snapshot_id, head = view.snapshot_id, view.head
         coverage: dict[tuple[str, str], bool] = {}
         at = to_us(point.valid_at)
@@ -113,16 +122,39 @@ class TemporalGraph:
         except ReadUnavailable as error:
             raise LedgerUnavailable("A fact's visibility could not be decided.") from error
         edges = tuple(edge for fact in visible for edge in edges_of(fact))
-        return cls(tenant, point, snapshot_id, head, edges, coverage, relations)
+        return cls(tenant, point, snapshot_id, head, edges, coverage, relations, frontiers)
+
+    @staticmethod
+    def _frontiers(view: ReadView, relations: tuple[str, ...], known_epoch: int) -> dict:
+        """Every scope-owned partition's move frontier, read in the graph's own view (same rule and
+        same queries as ``ReadView.frontier``: the owner lookup ignores the registration epoch, the
+        sibling set includes only partitions registered by ``known_epoch``)."""
+        rows = view.conn.execute(
+            f"SELECT relation, partition_key, source_instance, COALESCE(registered_epoch, 0) AS registered "
+            f"FROM scope_partitions WHERE tenant = ? AND relation IN ({','.join('?' * len(relations))})",
+            (view.tenant, *relations)).fetchall()
+        siblings: dict[tuple[str, str], set[str]] = defaultdict(set)
+        for row in rows:
+            if row["registered"] <= known_epoch:
+                siblings[(row["relation"], row["source_instance"])].add(row["partition_key"])
+        return {(row["relation"], row["partition_key"]): tuple(
+                    (row["relation"], k) for k in sorted(siblings[(row["relation"], row["source_instance"])]
+                                                         | {row["partition_key"]}))
+                for row in rows}
 
     # ------------------------------------------------------------ coverage
 
-    def certified(self, relation: str, node: str) -> bool:
+    def _partition_certified(self, relation: str, key: str) -> bool:
         whole = self.coverage.get((relation, WHOLE_RELATION))
-        own = self.coverage.get((relation, node))
+        own = self.coverage.get((relation, key))
         if whole is False or own is False:
             return False
         return bool(whole or own)
+
+    def certified(self, relation: str, node: str) -> bool:
+        """``(relation, node)`` and its whole move frontier are certified (``ReadView.certify``)."""
+        frontier = self.frontiers.get((relation, node), ((relation, node),))
+        return all(self._partition_certified(r, k) for r, k in frontier)
 
     def _answer(self, value, uncovered: Iterable[tuple[str, str]]) -> GraphAnswer:
         uncovered = tuple(sorted(set(uncovered)))

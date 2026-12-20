@@ -180,3 +180,86 @@ def test_graph_certificates_are_silent_outside_their_valid_interval(tmp_path):
         answer = graph(ledger, at=at).ownership_gaps(["svc:orphan"])
         assert answer.value["svc:orphan"] == ("unknown",) and not answer.complete
     ledger.close()
+
+
+# ---------------------------------------------------------------- move frontier (parity with ReadView.certify)
+
+class _Bare:
+    """A ledger with no connector scopes yet (test_maintenance_a2.World registers all of them)."""
+
+    def __init__(self, path):
+        from tide.maintenance import Maintenance
+        self.ledger = Ledger(path, synchronous="NORMAL")
+        self.ledger.restore(T, [], head_epoch=1, unit_id="bootstrap")
+        self.m = Maintenance(self.ledger)
+
+
+def _scoped_world(tmp_path):
+    return _Bare(tmp_path / "frontier.db")
+
+
+def test_graph_certification_requires_the_move_frontier_like_the_ledger_reader(tmp_path):
+    from test_maintenance_a2 import P, Q, SRC, draft
+    world = _scoped_world(tmp_path)
+    m, ledger = world.m, world.ledger
+    m.register_scope(T, SRC, "project-100", [("issue", P)])
+    m.register_scope(T, SRC, "project-200", [("issue", Q)])
+    m.reconcile(T, SRC, "project-100", through_sequence=0, snapshot={"jira:demo:issue:1": (draft(1, "v1", P),)},
+                reconciliation_id="p100")
+    point = SnapshotPoint(T0 + DAY * 40, ledger.head())
+    g = TemporalGraph.build(ledger, T, point, AUTH, allow_all, ("issue",))
+    with ledger.read_view(T) as view:
+        assert view.certified("issue", P, point.known_epoch, point.valid_at)   # its own certificate is complete
+        assert not view.certify("issue", P, point)                             # but project 200 is in its frontier
+    assert not g.certified("issue", P)                                         # the graph agrees (it did not before)
+    answer = g.reachable(P, labels=["IN_PROJECT"], direction="in")
+    assert set(answer.value) == {"jira:demo:issue:1"} and not answer.complete
+    assert ("issue", P) in answer.uncovered
+
+    m.reconcile(T, SRC, "project-200", through_sequence=0, snapshot={}, reconciliation_id="p200")
+    point = SnapshotPoint(T0 + DAY * 40, ledger.head())
+    g = TemporalGraph.build(ledger, T, point, AUTH, allow_all, ("issue",))
+    assert g.certified("issue", P)
+    # The project is now certified with its frontier; the walk still visits the issue node, whose own
+    # partition (issue/<issue id>) carries no certificate, so only that node remains uncovered.
+    assert g.reachable(P, labels=["IN_PROJECT"], direction="in").uncovered == (("issue", "jira:demo:issue:1"),)
+    ledger.close()
+
+
+def test_graph_and_ledger_reader_agree_on_certification_at_every_epoch(tmp_path):
+    """Randomized parity: scopes registered late, gaps, reconciliations with VT windows, direct claims."""
+    import random
+    from test_maintenance_a2 import P, Q, R, SRC, draft
+    world = _scoped_world(tmp_path)
+    m, ledger = world.m, world.ledger
+    rng = random.Random(20261221)
+    scopes = {"project-100": P, "project-200": Q, "project-300": R}
+    registered = []
+    keys = [("issue", P), ("issue", Q), ("issue", R), ("issue", "<unscoped>"), ("issue", "*"), ("issue", "x")]
+    for step in range(40):
+        action = rng.choice(["register", "reconcile", "reconcile", "gap"])
+        if action == "register" or not registered:
+            free = [s for s in scopes if s not in registered]
+            if free:
+                scope = rng.choice(free)
+                m.register_scope(T, SRC, scope, [("issue", scopes[scope])])
+                registered.append(scope)
+            continue
+        scope = rng.choice(registered)
+        if action == "gap":
+            m.mark_gap(T, SRC, scope, "synthetic gap")
+        else:
+            low = rng.choice([None, T0 + DAY * rng.randint(0, 20)])
+            m.reconcile(T, SRC, scope, through_sequence=0, snapshot={}, reconciliation_id=f"r{step}",
+                        valid_from=low)
+    checked = 0
+    for epoch in range(1, ledger.head() + 1):
+        for at in (T0 + DAY, T0 + DAY * 15, T0 + DAY * 40):
+            point = SnapshotPoint(at, epoch)
+            g = TemporalGraph.build(ledger, T, point, AUTH, allow_all, ("issue",))
+            with ledger.read_view(T) as view:
+                for relation, key in keys:
+                    assert g.certified(relation, key) == view.certify(relation, key, point), (epoch, at, key)
+                    checked += 1
+    assert checked > 500
+    ledger.close()
