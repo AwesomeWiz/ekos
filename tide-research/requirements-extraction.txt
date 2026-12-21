@@ -1,0 +1,7 @@
+# Optional dependencies of document_extraction (controlled PDF extraction pilot).
+# Tests that need them skip when absent. reportlab is used only by tests, to generate PDFs at test time.
+pdfplumber==0.11.4
+pdfminer.six==20231228
+pillow==13.0.0
+pypdfium2==5.15.2
+reportlab==4.2.5
