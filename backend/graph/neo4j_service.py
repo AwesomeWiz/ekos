@@ -209,7 +209,7 @@ class Neo4jService:
                         "FOR ()-[e:CANONICAL_RELATION]-() REQUIRE e.id IS UNIQUE").consume()
             session.execute_write(write)
 
-    def _github_edges(self, scopes, limit, *, contributors=False, terms=()):
+    def _github_edges(self, scopes, limit, *, contributors=False, terms=(), resource_keys=None, timeout=5.0):
         from services.source_access import ReadScope, now_us
 
         if not scopes:
@@ -234,6 +234,12 @@ class Neo4jService:
               AND item.resource_key IN scope.resources)
           AND (NOT $contributors OR e.kind = 'COMMITTED')
         """
+        extra = {}
+        if resource_keys is not None:
+            if contributors or not resource_keys or len(resource_keys) > 6:
+                raise ValueError("Bounded relationship evidence keys required")
+            query += " AND e.resource_key IN $resource_keys\n"
+            extra["resource_keys"] = list(resource_keys)
         if contributors:
             query += """
             WITH s.resource_key AS source_id, s.label AS source_label, min(t.label) AS target_label
@@ -249,13 +255,23 @@ class Neo4jService:
         RETURN DISTINCT s.resource_key AS source_id, s.label AS source_label, s.kind AS source_kind,
                s.description AS source_description, t.resource_key AS target_id, t.label AS target_label,
                t.kind AS target_kind, t.description AS target_description, e.kind AS relationship, relevance
+            """
+            if resource_keys is not None:
+                query += ", e.resource_key AS relationship_id, e.projection_id AS projection_id, e.source_instance AS source_instance\n"
+            query += """
         ORDER BY relevance DESC, relationship, source_id, target_id
         LIMIT $limit
             """
         with self.driver.session(default_access_mode="READ") as session:
-            return [record.data() for record in session.run(Query(query, timeout=5.0),
+            return [record.data() for record in session.run(Query(query, timeout=min(5.0, timeout)),
                     scopes=parameters, terms=[term.lower() for term in terms[:8]],
-                    contributors=contributors, limit=max(1, min(limit, 6)))]
+                    contributors=contributors, limit=max(1, min(limit, 6)), **extra)]
+
+    def get_github_evidence(self, scope, resource_keys, *, timeout):
+        """Read bounded native relationship witnesses under the existing canonical scope filter."""
+        if timeout <= 0 or any(not isinstance(key, str) or key not in scope.resources for key in resource_keys):
+            raise ValueError("Authorized relationship keys and positive timeout required")
+        return self._github_edges((scope,), len(resource_keys), resource_keys=resource_keys, timeout=timeout)
 
     def get_github_relationships(self, scopes, terms, limit=6):
         # Terms are a presentation ranking hint. Authorization is always evaluated first.

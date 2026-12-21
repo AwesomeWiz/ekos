@@ -5,6 +5,7 @@ import re
 
 import chromadb
 from chromadb.errors import NotFoundError
+from sqlalchemy.exc import SQLAlchemyError
 
 from api.search import knowledge_scope
 from adaptive_planner.contracts import Batch, Capability, Cost, Estimate, Intent, Modality, Reasoning, Route
@@ -19,6 +20,10 @@ from models.user import User
 from services.fresh_query_service import FreshQueryService
 from services.source_access import still_authorized
 from vector_db.chroma_service import ChromaService
+
+
+class ProjectionUnavailable(ValueError):
+    """Index or embedding execution is unavailable."""
 
 
 def _vector(vector, dimensions):
@@ -71,23 +76,32 @@ class QualifiedEmbeddings:
         return self.embed_many([text])[0]
 
 
+def compatible_index(chroma: QualifiedChroma, adapter: BGEAdapter) -> bool:
+    return (adapter.config.identity == chroma.model.identity
+            and adapter.config.embedding_dimensions == chroma.model.embedding_dimensions
+            and adapter.config.context_tokens == chroma.model.context_tokens
+            and Operation.EMBED in adapter.config.operations)
+
+
 def scoped_candidates(chroma: QualifiedChroma, adapter: BGEAdapter, query, db, user, scope, control, *, top_k=3):
     """Filter canonical scope before ranking, and recheck it after embedding/read."""
-    if (not 1 <= top_k <= 10 or adapter.config.identity != chroma.model.identity
-            or adapter.config.embedding_dimensions != chroma.model.embedding_dimensions
-            or adapter.config.context_tokens != chroma.model.context_tokens
-            or not still_authorized(db, user, (scope,))):
+    if not 1 <= top_k <= 10 or not compatible_index(chroma, adapter):
+        raise ProjectionUnavailable("Retrieval authority or index unavailable")
+    if not still_authorized(db, user, (scope,)):
         raise ValueError("Retrieval authority or index unavailable")
     where = knowledge_scope(db, user, github_scopes=(scope,), sources=["github"])
     if where is None:
         raise ValueError("Retrieval authority unavailable")
     result = adapter.embed_query(query, control)
     if not isinstance(result, EmbeddingResult) or result.model != chroma.model.identity or len(result.vectors) != 1:
-        raise ValueError("Qualified query embedding failed")
+        raise ProjectionUnavailable("Qualified query embedding failed")
     control.remaining()
     if not still_authorized(db, user, (scope,)):
         raise ValueError("Retrieval authority changed")
-    vector = _vector(result.vectors[0], chroma.model.embedding_dimensions)
+    try:
+        vector = _vector(result.vectors[0], chroma.model.embedding_dimensions)
+    except ValueError as error:
+        raise ProjectionUnavailable("Qualified query embedding failed") from error
     raw = chroma.search(vector, top_k=top_k, where=where)
     control.remaining()
     if not still_authorized(db, user, (scope,)):
@@ -103,6 +117,49 @@ def scoped_candidates(chroma: QualifiedChroma, adapter: BGEAdapter, query, db, u
     return tuple(hits), result.usage
 
 
+class ProjectionAuthority:
+    """Bind a controlled source grant to the authenticated application principal."""
+
+    def __init__(self, db, credentials, authorization, scope):
+        self.db, self.credentials, self.authorization, self.scope = db, credentials, authorization, scope
+        if (authorization.principal != FreshQueryService._principal(db, credentials)
+                or authorization.principal.tenant != scope.identity.tenant):
+            raise ValueError("Projection principal does not match application authority")
+        self.current_user()
+
+    def current_user(self):
+        principal = self.authorization.principal
+        if FreshQueryService._principal(self.db, self.credentials) != principal:
+            raise ValueError("Projection principal unavailable")
+        try:
+            current = self.db.get(User, principal.principal_id)
+            if (current is None or current.organization_id != principal.tenant
+                    or not still_authorized(self.db, current, (self.scope,))):
+                raise ValueError("Projection authority unavailable")
+        except SQLAlchemyError:
+            raise ValueError("Projection authority unavailable") from None
+        return current
+
+    def allows(self, authority, resources):
+        if authority != self.authorization or not resources <= set(self.scope.resources):
+            return False
+        try:
+            self.current_user()
+        except ValueError:
+            return False
+        return True
+
+    def fence(self, task):
+        return self.allows(task.authority, frozenset())
+
+
+def matches_vector_artifact(artifact, hit):
+    source, metadata = artifact.base.source, hit["metadata"]
+    return (artifact.payload == hit["text"] and artifact.source_instance == metadata["source_instance"]
+            and source.source_id == metadata["resource_key"] and source.resource_id == metadata["resource_key"]
+            and source.version == metadata["projection_id"] and artifact.base.strategy_id == "qualified-projection")
+
+
 def projection_lane(query, artifacts, required_ids, lease, *, chroma, adapter, db, credentials, scope, policy):
     """Build the R8 vector-only lane from exact, reviewed artifact bindings."""
     if (query.requires_exact or query.capabilities != frozenset({Route.VECTOR})
@@ -110,29 +167,7 @@ def projection_lane(query, artifacts, required_ids, lease, *, chroma, adapter, d
             or query.point is not None or any(need.modality is not Modality.TEXT for need in query.needs)
             or not query.scope <= set(scope.resources)):
         raise ValueError("Expected one authorized semantic projection lane")
-    principal = query.authorization.principal
-    if principal != FreshQueryService._principal(db, credentials) or principal.tenant != scope.identity.tenant:
-        raise ValueError("Projection principal does not match application authority")
-
-    def current_user():
-        if FreshQueryService._principal(db, credentials) != principal:
-            raise ValueError("Projection principal unavailable")
-        current = db.get(User, principal.principal_id)
-        if (current is None or current.organization_id != principal.tenant
-                or not still_authorized(db, current, (scope,))):
-            raise ValueError("Projection authority unavailable")
-        return current
-
-    def source_fence(task):
-        if task.authority != query.authorization:
-            return False
-        try:
-            current_user()
-        except ValueError:
-            return False
-        return True
-
-    current_user()
+    authority = ProjectionAuthority(db, credentials, query.authorization, scope)
     catalog = {item.base.evidence_id: item for item in artifacts}
     if len(catalog) != len(artifacts) or not required_ids <= catalog.keys():
         raise ValueError("Invalid reviewed artifact catalog")
@@ -143,7 +178,7 @@ def projection_lane(query, artifacts, required_ids, lease, *, chroma, adapter, d
         context.authorize(query.scope)
         remaining = lease.input_tokens - context.nested.input_tokens
         try:
-            current = current_user()
+            current = authority.current_user()
             hits, usage = scoped_candidates(
                 chroma, adapter, query.question, db, current, scope,
                 Control(Budget(input_tokens=remaining, output_bytes=32000, max_calls=1,
@@ -156,12 +191,7 @@ def projection_lane(query, artifacts, required_ids, lease, *, chroma, adapter, d
             artifact = catalog.get(hit["document_id"])
             if artifact is None:
                 continue
-            source = artifact.base.source
-            metadata = hit["metadata"]
-            if (artifact.payload != hit["text"] or artifact.source_instance != metadata["source_instance"]
-                    or source.source_id != metadata["resource_key"]
-                    or source.resource_id != metadata["resource_key"] or source.version != metadata["projection_id"]
-                    or artifact.base.strategy_id != "qualified-projection"):
+            if not matches_vector_artifact(artifact, hit):
                 raise Stop(Failure.RESPONSE)
             resources = frozenset(item.resource_id for item in artifact.sources)
             if not resources <= set(scope.resources):
@@ -172,16 +202,10 @@ def projection_lane(query, artifacts, required_ids, lease, *, chroma, adapter, d
                                 modalities=frozenset({Modality.TEXT}))
         strategy = ScriptedStrategy(capability, Estimate(Cost(5, 10), 1000), lambda *_: Batch(tuple(selected)))
 
-        def bound_policy(authority, resources, facts):
-            if authority != query.authorization or not resources <= set(scope.resources):
-                return False
-            try:
-                current_user()
-            except ValueError:
-                return False
-            return policy(authority, resources, facts)
+        def bound_policy(context, resources, facts):
+            return authority.allows(context, resources) and policy(context, resources, facts)
 
         return Planner(Registry((strategy,)), bound_policy)
 
     return GrantBoundLane(query=query, lease=lease, artifacts=tuple(artifacts), required_ids=frozenset(required_ids),
-                          model_backed=True, source_fence=source_fence, _planner_factory=factory)
+                          model_backed=True, source_fence=authority.fence, _planner_factory=factory)

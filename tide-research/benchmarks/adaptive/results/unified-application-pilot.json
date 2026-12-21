@@ -1,0 +1,2867 @@
+{
+  "baseline": "517d18293b951fdf7889d5f446f712f569796647",
+  "branch": "feature/abhishikth-unified-adaptive-intelligence",
+  "date_local": "2026-12-21",
+  "environment": {
+    "context_tokens": 2048,
+    "cpu_logical": 8,
+    "embedding": "BAAI/bge-base-en-v1.5",
+    "embedding_context_tokens": 512,
+    "embedding_dimensions": 768,
+    "embedding_dtype": "CPU float32",
+    "embedding_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "embedding_weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7",
+    "gpu": "NVIDIA GTX 1650",
+    "gpu_mib": 4096,
+    "host_ram_bytes": 7987257344,
+    "installed_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "isolated": true,
+    "isolated_digest": "0f45bae8cd2fec097cf09b400b078cf42388a1f5702f4058d2d6d641a09db46d",
+    "model": "qwen3:1.7b",
+    "neo4j": "2026.11.0",
+    "neo4j_edition": "enterprise",
+    "ollama_runtime": "0.40.22",
+    "python": "3.12.14",
+    "quantization": "Q4_K_M"
+  },
+  "final_publication_acceptance": {
+    "additional_hardening": [
+      "Reject raw/escaped source-instance ambiguity",
+      "Refuse uncertified derivative and additional original-root lineage",
+      "Require resource identity and pinned projection version"
+    ],
+    "arnold_document_blobs": {
+      "a1-m0-r2-decisions-arnold.md": "258db4ad3c5ecd987970568392b5c14d9ff26839",
+      "c17-integration-guide-arnold.md": "53315817693593d3d197f200cccbae3a8975ef6e",
+      "source-identity-compatibility-arnold.md": "cc328a3b1646f51ff5848699801052a18834ce1e"
+    },
+    "backend_after_hardening": {
+      "elapsed_seconds": 99.28,
+      "passed": 204,
+      "skipped": 5
+    },
+    "co_resident_repeat": {
+      "elapsed_seconds": 168.48,
+      "failed": 1,
+      "failure": "Prior live canonical BGE R8 verified draft, unchanged 1500 ms deadline, Failure.TIMEOUT, withheld.",
+      "hardware": {
+        "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+        "logical_processors": 8,
+        "memory_devices": [
+          {
+            "device": "cpu",
+            "driver": null,
+            "free_bytes": 1583906816,
+            "label": "host RAM",
+            "total_bytes": 7987257344
+          },
+          {
+            "device": "cuda",
+            "driver": "555.97",
+            "free_bytes": 4126146560,
+            "label": "NVIDIA GeForce GTX 1650",
+            "total_bytes": 4294967296
+          }
+        ]
+      },
+      "passed": 4,
+      "passed_cases": [
+        "measured unified pilot",
+        "prior live exact",
+        "real canonical Neo4j projection",
+        "real Neo4j cross-store failure and recovery"
+      ]
+    },
+    "comparison_interpretation": "Original paired fixed-order control faster in both splits. Repeat fixed-order retrieval faster in both splits, but end-to-end fixed faster only on development. No adaptive superiority or stable performance claim.",
+    "date_local": "2026-12-21",
+    "frontend": {
+      "build_passed": true,
+      "elapsed_seconds": 38.22,
+      "passed": 58,
+      "skipped": 2,
+      "unchanged_since_measured_regression": true,
+      "vite_elapsed_seconds": 5.72
+    },
+    "full_research": {
+      "command": "python tide-research/verify_team.py --all",
+      "elapsed_seconds": 219.67,
+      "independent_oracle": {
+        "elapsed_seconds": 112.39,
+        "passed": 3241
+      },
+      "passed": 752,
+      "prior_selected_passed": 428,
+      "prior_selected_skipped": 1,
+      "skip_reasons": {
+        "historical_ollama_without_offline_attestation": 1,
+        "optional_disposable_neo4j_research_tests": 4
+      },
+      "skipped": 5,
+      "strict_fresh_at01": {
+        "independent-oracle": 94,
+        "real-store/real-policy": 94,
+        "real-store/synthetic-policy": 94,
+        "synthetic-store/real-policy": 94,
+        "synthetic-store/synthetic-policy": 94
+      }
+    },
+    "isolated_repeat": {
+      "demo": [
+        {
+          "ambiguous_withheld": true,
+          "case": "nl_exact",
+          "durable_claim": true,
+          "typed": {
+            "params": {
+              "service_id": "synthetic-service"
+            },
+            "template": "service_owners",
+            "template_version": 1
+          },
+          "unauthenticated_withheld": true
+        },
+        {
+          "case": "model_outage",
+          "deterministic_fresh_claim": true,
+          "model_plan_withheld": true
+        },
+        {
+          "case": "canonical_semantic",
+          "context": 512,
+          "dimension": 768,
+          "draft_called": true,
+          "embedding_model": "BAAI/bge-base-en-v1.5",
+          "foreign_excluded": true,
+          "load_ns": 13345600800,
+          "mismatched_principal_refused": true,
+          "model_version_mismatch_refused": true,
+          "norm": 1.000000049208307,
+          "query_tokens": 13,
+          "recall_at_3": 1,
+          "retrieval_ns": 181836300,
+          "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+          "sentence_transformers": "5.7.0",
+          "top1": true,
+          "torch": "2.14.0",
+          "verified_revision": true,
+          "weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+        }
+      ],
+      "elapsed_seconds": 36.39,
+      "neo4j_stopped": true,
+      "passed": 2
+    },
+    "production_blockers": [
+      "Startup and periodic release recovery",
+      "Supported public phased fresh execution API",
+      "Application/provider revocation synchronization with ledger claim",
+      "Same-view LATEST epoch binding",
+      "Automatic publisher lineage rotation",
+      "Source-qualified temporal registry coverage",
+      "Unresolved canonical mapping decisions",
+      "Atomic provider model input admission and certified enterprise ACLs",
+      "Recipient-bound semantic/hybrid dispatch"
+    ],
+    "repeat_pilot": [
+      {
+        "case": "graph_warmup",
+        "elapsed_ns": 1059405700,
+        "split": "development"
+      },
+      {
+        "claim_and_ack_ns": 28610600,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 79,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 6710851600,
+        "family": "exact",
+        "precision": null,
+        "process_rss_bytes": 783187968,
+        "ranking": "adaptive_cost_order",
+        "recall": null,
+        "retrieval": [
+          {
+            "admitted": null,
+            "candidates": null,
+            "elapsed_ns": 133987700,
+            "embedding_usage": null,
+            "process_cpu_ns": 109375000,
+            "route": "fresh_exact",
+            "status": "exact"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "exact_ready",
+        "verified_claims": 0,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        }
+      },
+      {
+        "claim_and_ack_ns": 26803400,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 81,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 5588442500,
+        "family": "historical_exact",
+        "precision": null,
+        "process_rss_bytes": 688136192,
+        "ranking": "adaptive_cost_order",
+        "recall": null,
+        "retrieval": [
+          {
+            "admitted": null,
+            "candidates": null,
+            "elapsed_ns": 137588200,
+            "embedding_usage": null,
+            "process_cpu_ns": 125000000,
+            "route": "fresh_exact",
+            "status": "exact"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "exact_ready",
+        "verified_claims": 0,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 84,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 721,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 365,
+          "output_tokens": 9,
+          "retrievals": 0
+        },
+        "elapsed_ns": 6730849500,
+        "family": "semantic",
+        "precision": 1.0,
+        "process_rss_bytes": 584536064,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 172650100,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 10,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 312500000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "supported",
+        "verified_claims": 1,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 89,
+          "cpu_ms": 850,
+          "evidence_bytes": 815,
+          "evidence_items": 1,
+          "inferences": 1,
+          "input_tokens": 10,
+          "output_tokens": 0,
+          "retrievals": 1
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 87,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 6365042500,
+        "family": "graph_relationship",
+        "precision": 1.0,
+        "process_rss_bytes": 562900992,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 44050800,
+            "embedding_usage": null,
+            "process_cpu_ns": 15625000,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "supported",
+        "verified_claims": 1,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 288,
+          "cpu_ms": 200,
+          "evidence_bytes": 888,
+          "evidence_items": 1,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 1
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 91,
+          "output_tokens": 8
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 726,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 365,
+          "output_tokens": 40,
+          "retrievals": 0
+        },
+        "elapsed_ns": 7861136300,
+        "family": "hybrid",
+        "precision": 1.0,
+        "process_rss_bytes": 556367872,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 30667000,
+            "embedding_usage": null,
+            "process_cpu_ns": 15625000,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          },
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 162154300,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 9,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 328125000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "supported",
+        "verified_claims": 2,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 377,
+          "cpu_ms": 1050,
+          "evidence_bytes": 1703,
+          "evidence_items": 2,
+          "inferences": 1,
+          "input_tokens": 9,
+          "output_tokens": 0,
+          "retrievals": 2
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 82,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 719,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 363,
+          "output_tokens": 10,
+          "retrievals": 0
+        },
+        "elapsed_ns": 7746701400,
+        "family": "document_text",
+        "precision": 1.0,
+        "process_rss_bytes": 548544512,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 154536500,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 7,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 296875000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "supported",
+        "verified_claims": 1,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 89,
+          "cpu_ms": 850,
+          "evidence_bytes": 815,
+          "evidence_items": 1,
+          "inferences": 1,
+          "input_tokens": 7,
+          "output_tokens": 0,
+          "retrievals": 1
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 88,
+          "output_tokens": 8
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 733,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 366,
+          "output_tokens": 56,
+          "retrievals": 0
+        },
+        "elapsed_ns": 9030264700,
+        "family": "read_only_investigation",
+        "precision": 1.0,
+        "process_rss_bytes": 511901696,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 31132400,
+            "embedding_usage": null,
+            "process_cpu_ns": 15625000,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          },
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 251677500,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 9,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 437500000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "supported",
+        "verified_claims": 2,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 377,
+          "cpu_ms": 1050,
+          "evidence_bytes": 1703,
+          "evidence_items": 2,
+          "inferences": 1,
+          "input_tokens": 9,
+          "output_tokens": 0,
+          "retrievals": 2
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": null,
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 5374700,
+        "family": "visual",
+        "precision": null,
+        "process_rss_bytes": 512000000,
+        "ranking": "adaptive_cost_order",
+        "recall": null,
+        "retrieval": [],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "unsupported",
+        "verified_claims": 0,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 91,
+          "output_tokens": 8
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 726,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 365,
+          "output_tokens": 40,
+          "retrievals": 0
+        },
+        "elapsed_ns": 7788765900,
+        "family": "hybrid",
+        "precision": 1.0,
+        "process_rss_bytes": 493977600,
+        "ranking": "fixed_vector_first",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 147243300,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 9,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 265625000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          },
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 29173400,
+            "embedding_usage": null,
+            "process_cpu_ns": 46875000,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "supported",
+        "verified_claims": 2,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 377,
+          "cpu_ms": 1050,
+          "evidence_bytes": 1703,
+          "evidence_items": 2,
+          "inferences": 1,
+          "input_tokens": 9,
+          "output_tokens": 0,
+          "retrievals": 2
+        }
+      },
+      {
+        "case": "graph_warmup",
+        "elapsed_ns": 14587600,
+        "split": "held_out"
+      },
+      {
+        "claim_and_ack_ns": 27534100,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 81,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 4946092700,
+        "family": "exact",
+        "precision": null,
+        "process_rss_bytes": 508047360,
+        "ranking": "adaptive_cost_order",
+        "recall": null,
+        "retrieval": [
+          {
+            "admitted": null,
+            "candidates": null,
+            "elapsed_ns": 123367300,
+            "embedding_usage": null,
+            "process_cpu_ns": 93750000,
+            "route": "fresh_exact",
+            "status": "exact"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "exact_ready",
+        "verified_claims": 0,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        }
+      },
+      {
+        "claim_and_ack_ns": 30917500,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 82,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 4754226700,
+        "family": "historical_exact",
+        "precision": null,
+        "process_rss_bytes": 508461056,
+        "ranking": "adaptive_cost_order",
+        "recall": null,
+        "retrieval": [
+          {
+            "admitted": null,
+            "candidates": null,
+            "elapsed_ns": 112328500,
+            "embedding_usage": null,
+            "process_cpu_ns": 109375000,
+            "route": "fresh_exact",
+            "status": "exact"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "exact_ready",
+        "verified_claims": 0,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 83,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 717,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 373,
+          "output_tokens": 10,
+          "retrievals": 0
+        },
+        "elapsed_ns": 6350875700,
+        "family": "semantic",
+        "precision": 1.0,
+        "process_rss_bytes": 476266496,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 171927500,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 8,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 343750000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "supported",
+        "verified_claims": 1,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 89,
+          "cpu_ms": 850,
+          "evidence_bytes": 815,
+          "evidence_items": 1,
+          "inferences": 1,
+          "input_tokens": 8,
+          "output_tokens": 0,
+          "retrievals": 1
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 86,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 5981756500,
+        "family": "graph_relationship",
+        "precision": 1.0,
+        "process_rss_bytes": 469639168,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 34398900,
+            "embedding_usage": null,
+            "process_cpu_ns": 15625000,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "supported",
+        "verified_claims": 1,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 288,
+          "cpu_ms": 200,
+          "evidence_bytes": 888,
+          "evidence_items": 1,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 1
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 96,
+          "output_tokens": 8
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 726,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 379,
+          "output_tokens": 25,
+          "retrievals": 0
+        },
+        "elapsed_ns": 7418724300,
+        "family": "hybrid",
+        "precision": 1.0,
+        "process_rss_bytes": 469975040,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 42574800,
+            "embedding_usage": null,
+            "process_cpu_ns": 0,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          },
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 217740700,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 13,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 421875000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "supported",
+        "verified_claims": 2,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 377,
+          "cpu_ms": 1050,
+          "evidence_bytes": 1703,
+          "evidence_items": 2,
+          "inferences": 1,
+          "input_tokens": 13,
+          "output_tokens": 0,
+          "retrievals": 2
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 84,
+          "output_tokens": 7
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 721,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 374,
+          "output_tokens": 10,
+          "retrievals": 0
+        },
+        "elapsed_ns": 7212811100,
+        "family": "document_text",
+        "precision": 1.0,
+        "process_rss_bytes": 459735040,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 160475500,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 10,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 296875000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "supported",
+        "verified_claims": 1,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 89,
+          "cpu_ms": 850,
+          "evidence_bytes": 815,
+          "evidence_items": 1,
+          "inferences": 1,
+          "input_tokens": 10,
+          "output_tokens": 0,
+          "retrievals": 1
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 87,
+          "output_tokens": 8
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 726,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 374,
+          "output_tokens": 27,
+          "retrievals": 0
+        },
+        "elapsed_ns": 7419094600,
+        "family": "read_only_investigation",
+        "precision": 1.0,
+        "process_rss_bytes": 458313728,
+        "ranking": "adaptive_cost_order",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 31437000,
+            "embedding_usage": null,
+            "process_cpu_ns": 15625000,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          },
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 156398200,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 9,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 296875000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "supported",
+        "verified_claims": 2,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 377,
+          "cpu_ms": 1050,
+          "evidence_bytes": 1703,
+          "evidence_items": 2,
+          "inferences": 1,
+          "input_tokens": 9,
+          "output_tokens": 0,
+          "retrievals": 2
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": null,
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        },
+        "elapsed_ns": 8210100,
+        "family": "visual",
+        "precision": null,
+        "process_rss_bytes": 458358784,
+        "ranking": "adaptive_cost_order",
+        "recall": null,
+        "retrieval": [],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "unsupported",
+        "verified_claims": 0,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 0,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "retrievals": 0
+        }
+      },
+      {
+        "claim_and_ack_ns": null,
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 96,
+          "output_tokens": 8
+        },
+        "correct": true,
+        "draft_usage": {
+          "context_bytes": 726,
+          "cpu_ms": 0,
+          "evidence_bytes": 0,
+          "evidence_items": 0,
+          "inferences": 1,
+          "input_tokens": 379,
+          "output_tokens": 25,
+          "retrievals": 0
+        },
+        "elapsed_ns": 8003510200,
+        "family": "hybrid",
+        "precision": 1.0,
+        "process_rss_bytes": 457883648,
+        "ranking": "fixed_vector_first",
+        "recall": 1.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 215858300,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 13,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 421875000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          },
+          {
+            "admitted": 1,
+            "candidates": 1,
+            "elapsed_ns": 33605500,
+            "embedding_usage": null,
+            "process_cpu_ns": 46875000,
+            "route": "multi_hop_graph",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "held_out",
+        "status": "supported",
+        "verified_claims": 2,
+        "workflow_estimated": false,
+        "workflow_usage": {
+          "context_bytes": 377,
+          "cpu_ms": 1050,
+          "evidence_bytes": 1703,
+          "evidence_items": 2,
+          "inferences": 1,
+          "input_tokens": 13,
+          "output_tokens": 0,
+          "retrievals": 2
+        }
+      },
+      {
+        "case": "hybrid_no_graph",
+        "retrieval": [],
+        "status": "unavailable"
+      },
+      {
+        "case": "hybrid_no_vector",
+        "retrieval": [],
+        "status": "unavailable"
+      },
+      {
+        "case": "ambiguous",
+        "status": "clarification_required"
+      },
+      {
+        "case": "invalid_bearer",
+        "status": "authorization_denied"
+      },
+      {
+        "case": "model_outage",
+        "direct_exact_claim": true,
+        "nl_withheld": true
+      },
+      {
+        "case": "revoked_grant",
+        "status": "authorization_denied"
+      },
+      {
+        "case": "authorized_model_context",
+        "draft_calls": 10,
+        "foreign_excluded": true,
+        "injected_instruction_seen": true
+      }
+    ],
+    "repeat_summary": {
+      "cases": 18,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "correct": 18,
+      "exact_claims": 4,
+      "native_route_attempts": 22,
+      "paired_hybrid_results": [
+        {
+          "ranking": "adaptive_cost_order",
+          "retrieval_ms": 192.8213,
+          "service_elapsed_ms": 7861.1363,
+          "split": "development"
+        },
+        {
+          "ranking": "fixed_vector_first",
+          "retrieval_ms": 176.4167,
+          "service_elapsed_ms": 7788.7659,
+          "split": "development"
+        },
+        {
+          "ranking": "adaptive_cost_order",
+          "retrieval_ms": 260.3155,
+          "service_elapsed_ms": 7418.7243,
+          "split": "held_out"
+        },
+        {
+          "ranking": "fixed_vector_first",
+          "retrieval_ms": 249.4638,
+          "service_elapsed_ms": 8003.5102,
+          "split": "held_out"
+        }
+      ],
+      "ranked_responses": 12,
+      "route_selection_correct": 18,
+      "unsupported_visual_correct": 2,
+      "vector_precision_at_3": 0.3333333333333333,
+      "vector_recall_at_3": 1.0,
+      "verified_ranked_claims": 18
+    },
+    "reviewed_arnold_commit": "551eeb38844446c53b4a90ba52b356f5d42e0a09",
+    "runtime_cleanup": {
+      "disposable_listeners_stopped": true,
+      "isolated_model_copy_removed_bytes": 1359300865,
+      "isolated_neo4j_copy_removed_bytes": 352257427,
+      "original_model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "original_ollama_operational": true,
+      "original_quantization": "Q4_K_M",
+      "original_version": "0.40.22",
+      "synthetic_credential_removed": true
+    },
+    "scope": "Controlled fixed-point single-ledger exact claims and current canonical projections only. No simultaneous legacy deadline guarantee, enterprise ACL certification or production semantic release.",
+    "timeout_diagnosis": {
+      "baseline_window_ms": 1500,
+      "cause": "Existing deadline includes transport and validation. Memory pressure and scheduling variability plausible, exact resource attribution unproven. Warm preflight preceded failed draft. Reproduced under co-residency, passed on isolated repeat.",
+      "initial_co_resident_free_host_gib": 1.1,
+      "initial_isolated_free_host_gib": 1.6,
+      "isolated_decode_ms": 193.0,
+      "isolated_output_tokens": 10,
+      "isolated_prompt_evaluation_ms": 1124.95,
+      "isolated_prompt_tokens": 385,
+      "original_co_resident_draft_http500_seconds": 1.47,
+      "original_co_resident_warmup_http200_seconds": 5.07,
+      "original_isolated_draft_http200_seconds": 1.33,
+      "original_isolated_warmup_http200_seconds": 4.79,
+      "unified_application_review_max_ms": 8000,
+      "unified_total_deadline_ms": 30000
+    }
+  },
+  "intermediate_failures": [
+    {
+      "case": "initial_live_graph",
+      "diagnostic_authorized_witness_wall_ms": 543.98,
+      "reservation_ms": 500,
+      "resolution": "Bounded 700 ms graph allocation and explicit graph warmup.",
+      "status": "unavailable"
+    },
+    {
+      "case": "intermediate_live_semantic",
+      "measurement": {
+        "classification_usage": {
+          "calls": 1,
+          "input_measurement": "provider_reported",
+          "input_tokens": 84,
+          "output_tokens": 7
+        },
+        "correct": false,
+        "elapsed_ns": 9558574400,
+        "family": "semantic",
+        "precision": null,
+        "process_rss_bytes": 471289856,
+        "ranking": "adaptive_cost_order",
+        "recall": 0.0,
+        "retrieval": [
+          {
+            "admitted": 1,
+            "candidates": 3,
+            "elapsed_ns": 501636700,
+            "embedding_usage": {
+              "calls": 1,
+              "input_measurement": "caller_token_counter",
+              "input_tokens": 10,
+              "output_tokens": 0
+            },
+            "process_cpu_ns": 687500000,
+            "route": "vector",
+            "status": "heuristically_sufficient"
+          }
+        ],
+        "route_selection_correct": true,
+        "split": "development",
+        "status": "budget_exhausted",
+        "verified_claims": 0,
+        "workflow_estimated": true,
+        "workflow_usage": {
+          "context_bytes": 40000,
+          "cpu_ms": 850,
+          "evidence_bytes": 815,
+          "evidence_items": 1,
+          "inferences": 2,
+          "input_tokens": 1610,
+          "output_tokens": 64,
+          "retrievals": 1
+        }
+      },
+      "resolution": "Keep frozen R8 verifier; bounded existing draft review after verified citations under a separate 8-second reservation."
+    },
+    {
+      "case": "controlled_conflict",
+      "resolution": "Require successful R8 terminal status and no failure; abstained Response must not be treated as supported."
+    }
+  ],
+  "limitations": [
+    "Synthetic controlled source grants, not live provider ACL certification.",
+    "Matched fixed versus adaptive ordering has only two paired cases, fixed order follows adaptive and cache effects are uncontrolled.",
+    "Citation set precision and recall, not general retrieval ranking quality.",
+    "Per-case observed application RSS, not system peak or provider memory.",
+    "Fresh route timing includes preparation/sealing; claim and acknowledgment time recorded separately.",
+    "No production A1, guarded reuse, A4, public semantic/hybrid dispatch or native vision."
+  ],
+  "pilot": [
+    {
+      "case": "graph_warmup",
+      "elapsed_ns": 14046700,
+      "split": "development"
+    },
+    {
+      "claim_and_ack_ns": 34834400,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 79,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 7258885500,
+      "family": "exact",
+      "precision": null,
+      "process_rss_bytes": 1005207552,
+      "ranking": "adaptive_cost_order",
+      "recall": null,
+      "retrieval": [
+        {
+          "admitted": null,
+          "candidates": null,
+          "elapsed_ns": 144816800,
+          "embedding_usage": null,
+          "process_cpu_ns": 109375000,
+          "route": "fresh_exact",
+          "status": "exact"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "exact_ready",
+      "verified_claims": 0,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      }
+    },
+    {
+      "claim_and_ack_ns": 27301600,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 81,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 6468509600,
+      "family": "historical_exact",
+      "precision": null,
+      "process_rss_bytes": 1005285376,
+      "ranking": "adaptive_cost_order",
+      "recall": null,
+      "retrieval": [
+        {
+          "admitted": null,
+          "candidates": null,
+          "elapsed_ns": 127708300,
+          "embedding_usage": null,
+          "process_cpu_ns": 109375000,
+          "route": "fresh_exact",
+          "status": "exact"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "exact_ready",
+      "verified_claims": 0,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 84,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 721,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 386,
+        "output_tokens": 9,
+        "retrievals": 0
+      },
+      "elapsed_ns": 7118160300,
+      "family": "semantic",
+      "precision": 1.0,
+      "process_rss_bytes": 976011264,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 290220700,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 10,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 421875000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "supported",
+      "verified_claims": 1,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 89,
+        "cpu_ms": 850,
+        "evidence_bytes": 815,
+        "evidence_items": 1,
+        "inferences": 1,
+        "input_tokens": 10,
+        "output_tokens": 0,
+        "retrievals": 1
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 87,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 6660511400,
+      "family": "graph_relationship",
+      "precision": 1.0,
+      "process_rss_bytes": 775974912,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 35746800,
+          "embedding_usage": null,
+          "process_cpu_ns": 15625000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "supported",
+      "verified_claims": 1,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 288,
+        "cpu_ms": 200,
+        "evidence_bytes": 888,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 91,
+        "output_tokens": 8
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 726,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 386,
+        "output_tokens": 35,
+        "retrievals": 0
+      },
+      "elapsed_ns": 8201200000,
+      "family": "hybrid",
+      "precision": 1.0,
+      "process_rss_bytes": 658976768,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 39134900,
+          "embedding_usage": null,
+          "process_cpu_ns": 15625000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        },
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 227376300,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 9,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 390625000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "supported",
+      "verified_claims": 2,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 377,
+        "cpu_ms": 1050,
+        "evidence_bytes": 1703,
+        "evidence_items": 2,
+        "inferences": 1,
+        "input_tokens": 9,
+        "output_tokens": 0,
+        "retrievals": 2
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 82,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 719,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 384,
+        "output_tokens": 10,
+        "retrievals": 0
+      },
+      "elapsed_ns": 7567759000,
+      "family": "document_text",
+      "precision": 1.0,
+      "process_rss_bytes": 651517952,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 157174900,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 7,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 296875000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "supported",
+      "verified_claims": 1,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 89,
+        "cpu_ms": 850,
+        "evidence_bytes": 815,
+        "evidence_items": 1,
+        "inferences": 1,
+        "input_tokens": 7,
+        "output_tokens": 0,
+        "retrievals": 1
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 88,
+        "output_tokens": 8
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 733,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 387,
+        "output_tokens": 47,
+        "retrievals": 0
+      },
+      "elapsed_ns": 8180898900,
+      "family": "read_only_investigation",
+      "precision": 1.0,
+      "process_rss_bytes": 572358656,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 24951900,
+          "embedding_usage": null,
+          "process_cpu_ns": 31250000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        },
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 221178500,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 9,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 390625000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "supported",
+      "verified_claims": 2,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 377,
+        "cpu_ms": 1050,
+        "evidence_bytes": 1703,
+        "evidence_items": 2,
+        "inferences": 1,
+        "input_tokens": 9,
+        "output_tokens": 0,
+        "retrievals": 2
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": null,
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 7194700,
+      "family": "visual",
+      "precision": null,
+      "process_rss_bytes": 572399616,
+      "ranking": "adaptive_cost_order",
+      "recall": null,
+      "retrieval": [],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "unsupported",
+      "verified_claims": 0,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 91,
+        "output_tokens": 8
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 726,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 386,
+        "output_tokens": 35,
+        "retrievals": 0
+      },
+      "elapsed_ns": 7655002500,
+      "family": "hybrid",
+      "precision": 1.0,
+      "process_rss_bytes": 566530048,
+      "ranking": "fixed_vector_first",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 175767200,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 9,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 328125000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        },
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 27169800,
+          "embedding_usage": null,
+          "process_cpu_ns": 46875000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "development",
+      "status": "supported",
+      "verified_claims": 2,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 377,
+        "cpu_ms": 1050,
+        "evidence_bytes": 1703,
+        "evidence_items": 2,
+        "inferences": 1,
+        "input_tokens": 9,
+        "output_tokens": 0,
+        "retrievals": 2
+      }
+    },
+    {
+      "case": "graph_warmup",
+      "elapsed_ns": 540702900,
+      "split": "held_out"
+    },
+    {
+      "claim_and_ack_ns": 29854800,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 81,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 5064803200,
+      "family": "exact",
+      "precision": null,
+      "process_rss_bytes": 592261120,
+      "ranking": "adaptive_cost_order",
+      "recall": null,
+      "retrieval": [
+        {
+          "admitted": null,
+          "candidates": null,
+          "elapsed_ns": 136921500,
+          "embedding_usage": null,
+          "process_cpu_ns": 125000000,
+          "route": "fresh_exact",
+          "status": "exact"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "exact_ready",
+      "verified_claims": 0,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      }
+    },
+    {
+      "claim_and_ack_ns": 23117700,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 82,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 5146727700,
+      "family": "historical_exact",
+      "precision": null,
+      "process_rss_bytes": 575844352,
+      "ranking": "adaptive_cost_order",
+      "recall": null,
+      "retrieval": [
+        {
+          "admitted": null,
+          "candidates": null,
+          "elapsed_ns": 133194000,
+          "embedding_usage": null,
+          "process_cpu_ns": 109375000,
+          "route": "fresh_exact",
+          "status": "exact"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "exact_ready",
+      "verified_claims": 0,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 83,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 717,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 377,
+        "output_tokens": 10,
+        "retrievals": 0
+      },
+      "elapsed_ns": 6549480900,
+      "family": "semantic",
+      "precision": 1.0,
+      "process_rss_bytes": 536334336,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 169580600,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 8,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 343750000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "supported",
+      "verified_claims": 1,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 89,
+        "cpu_ms": 850,
+        "evidence_bytes": 815,
+        "evidence_items": 1,
+        "inferences": 1,
+        "input_tokens": 8,
+        "output_tokens": 0,
+        "retrievals": 1
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 86,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 6636790600,
+      "family": "graph_relationship",
+      "precision": 1.0,
+      "process_rss_bytes": 533725184,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 40809200,
+          "embedding_usage": null,
+          "process_cpu_ns": 31250000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "supported",
+      "verified_claims": 1,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 288,
+        "cpu_ms": 200,
+        "evidence_bytes": 888,
+        "evidence_items": 1,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 1
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 96,
+        "output_tokens": 8
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 726,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 383,
+        "output_tokens": 25,
+        "retrievals": 0
+      },
+      "elapsed_ns": 8740517400,
+      "family": "hybrid",
+      "precision": 1.0,
+      "process_rss_bytes": 494706688,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 25574400,
+          "embedding_usage": null,
+          "process_cpu_ns": 31250000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        },
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 240193900,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 13,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 468750000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "supported",
+      "verified_claims": 2,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 377,
+        "cpu_ms": 1050,
+        "evidence_bytes": 1703,
+        "evidence_items": 2,
+        "inferences": 1,
+        "input_tokens": 13,
+        "output_tokens": 0,
+        "retrievals": 2
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 84,
+        "output_tokens": 7
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 721,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 378,
+        "output_tokens": 10,
+        "retrievals": 0
+      },
+      "elapsed_ns": 7730095900,
+      "family": "document_text",
+      "precision": 1.0,
+      "process_rss_bytes": 472944640,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 164248500,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 10,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 312500000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "supported",
+      "verified_claims": 1,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 89,
+        "cpu_ms": 850,
+        "evidence_bytes": 815,
+        "evidence_items": 1,
+        "inferences": 1,
+        "input_tokens": 10,
+        "output_tokens": 0,
+        "retrievals": 1
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 87,
+        "output_tokens": 8
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 726,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 378,
+        "output_tokens": 26,
+        "retrievals": 0
+      },
+      "elapsed_ns": 7877223200,
+      "family": "read_only_investigation",
+      "precision": 1.0,
+      "process_rss_bytes": 452055040,
+      "ranking": "adaptive_cost_order",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 26067400,
+          "embedding_usage": null,
+          "process_cpu_ns": 31250000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        },
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 162854700,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 9,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 296875000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "supported",
+      "verified_claims": 2,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 377,
+        "cpu_ms": 1050,
+        "evidence_bytes": 1703,
+        "evidence_items": 2,
+        "inferences": 1,
+        "input_tokens": 9,
+        "output_tokens": 0,
+        "retrievals": 2
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": null,
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      },
+      "elapsed_ns": 9192900,
+      "family": "visual",
+      "precision": null,
+      "process_rss_bytes": 452067328,
+      "ranking": "adaptive_cost_order",
+      "recall": null,
+      "retrieval": [],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "unsupported",
+      "verified_claims": 0,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 0,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retrievals": 0
+      }
+    },
+    {
+      "claim_and_ack_ns": null,
+      "classification_usage": {
+        "calls": 1,
+        "input_measurement": "provider_reported",
+        "input_tokens": 96,
+        "output_tokens": 8
+      },
+      "correct": true,
+      "draft_usage": {
+        "context_bytes": 726,
+        "cpu_ms": 0,
+        "evidence_bytes": 0,
+        "evidence_items": 0,
+        "inferences": 1,
+        "input_tokens": 383,
+        "output_tokens": 25,
+        "retrievals": 0
+      },
+      "elapsed_ns": 8018293100,
+      "family": "hybrid",
+      "precision": 1.0,
+      "process_rss_bytes": 441769984,
+      "ranking": "fixed_vector_first",
+      "recall": 1.0,
+      "retrieval": [
+        {
+          "admitted": 1,
+          "candidates": 3,
+          "elapsed_ns": 171926600,
+          "embedding_usage": {
+            "calls": 1,
+            "input_measurement": "caller_token_counter",
+            "input_tokens": 13,
+            "output_tokens": 0
+          },
+          "process_cpu_ns": 328125000,
+          "route": "vector",
+          "status": "heuristically_sufficient"
+        },
+        {
+          "admitted": 1,
+          "candidates": 1,
+          "elapsed_ns": 26210200,
+          "embedding_usage": null,
+          "process_cpu_ns": 31250000,
+          "route": "multi_hop_graph",
+          "status": "heuristically_sufficient"
+        }
+      ],
+      "route_selection_correct": true,
+      "split": "held_out",
+      "status": "supported",
+      "verified_claims": 2,
+      "workflow_estimated": false,
+      "workflow_usage": {
+        "context_bytes": 377,
+        "cpu_ms": 1050,
+        "evidence_bytes": 1703,
+        "evidence_items": 2,
+        "inferences": 1,
+        "input_tokens": 13,
+        "output_tokens": 0,
+        "retrievals": 2
+      }
+    },
+    {
+      "case": "hybrid_no_graph",
+      "retrieval": [],
+      "status": "unavailable"
+    },
+    {
+      "case": "hybrid_no_vector",
+      "retrieval": [],
+      "status": "unavailable"
+    },
+    {
+      "case": "ambiguous",
+      "status": "clarification_required"
+    },
+    {
+      "case": "invalid_bearer",
+      "status": "authorization_denied"
+    },
+    {
+      "case": "model_outage",
+      "direct_exact_claim": true,
+      "nl_withheld": true
+    },
+    {
+      "case": "revoked_grant",
+      "status": "authorization_denied"
+    },
+    {
+      "case": "authorized_model_context",
+      "draft_calls": 10,
+      "foreign_excluded": true,
+      "injected_instruction_seen": true
+    }
+  ],
+  "proposed_inventory": [
+    "backend/graph/neo4j_service.py",
+    "backend/services/qualified_retrieval.py",
+    "backend/services/adaptive_intelligence.py",
+    "backend/tests/test_adaptive_intelligence.py",
+    "tide-research/intelligence/live_text.py",
+    "tide-research/benchmarks/adaptive/results/unified-application-pilot.json",
+    "tide-research/docs/research/unified-adaptive-intelligence.md"
+  ],
+  "regression": {
+    "all_live_backend_attempt": {
+      "elapsed_seconds": 259.94,
+      "failed": 1,
+      "failure": "Existing live-model R8 semantic draft timed out with disposable Neo4j resident; no assertion relaxed.",
+      "passed": 208
+    },
+    "backend_final_standard": {
+      "all_five_opt_in_cases_exercised_across_live_runs": true,
+      "elapsed_seconds": 103.24,
+      "final_precheck_tested": true,
+      "passed": 204,
+      "skip_reasons": [
+        "unified live pilot",
+        "prior live exact",
+        "prior live semantic",
+        "two disposable Neo4j tests"
+      ],
+      "skipped": 5
+    },
+    "focused_backend": {
+      "elapsed_seconds": 9.75,
+      "passed": 7,
+      "skipped": 1
+    },
+    "frontend": {
+      "elapsed_seconds": 38.22,
+      "passed": 58,
+      "skipped": 2
+    },
+    "frontend_build": {
+      "passed": true,
+      "vite_elapsed_seconds": 5.72
+    },
+    "initial_backend_run": {
+      "elapsed_seconds": 184.87,
+      "failed": 1,
+      "passed": 207
+    },
+    "integrity_focused": {
+      "elapsed_seconds": 1.31,
+      "passed": 12
+    },
+    "previous_live_rerun_demo": [
+      {
+        "ambiguous_withheld": true,
+        "case": "nl_exact",
+        "durable_claim": true,
+        "typed": {
+          "params": {
+            "service_id": "synthetic-service"
+          },
+          "template": "service_owners",
+          "template_version": 1
+        },
+        "unauthenticated_withheld": true
+      },
+      {
+        "case": "model_outage",
+        "deterministic_fresh_claim": true,
+        "model_plan_withheld": true
+      },
+      {
+        "case": "canonical_semantic",
+        "context": 512,
+        "dimension": 768,
+        "draft_called": true,
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "foreign_excluded": true,
+        "load_ns": 12667508600,
+        "mismatched_principal_refused": true,
+        "model_version_mismatch_refused": true,
+        "norm": 1.000000049208307,
+        "query_tokens": 13,
+        "recall_at_3": 1,
+        "retrieval_ns": 234700000,
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "sentence_transformers": "5.7.0",
+        "top1": true,
+        "torch": "2.14.0",
+        "verified_revision": true,
+        "weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+      }
+    ],
+    "prior_live_rerun": {
+      "elapsed_seconds": 36.55,
+      "passed": 2,
+      "skipped": 0,
+      "sole_failed_case_passed": true
+    },
+    "r8_integrated": {
+      "matched": 28,
+      "revocation_matched": 12,
+      "revocation_total": 12,
+      "total": 28
+    },
+    "research_final": {
+      "elapsed_seconds": 101.82,
+      "passed": 428,
+      "skip_reason": "historical un-attested Ollama probe",
+      "skipped": 1
+    },
+    "strict_fresh_at01": {
+      "independent-oracle": 94,
+      "real-store/real-policy": 94,
+      "real-store/synthetic-policy": 94,
+      "synthetic-store/real-policy": 94,
+      "synthetic-store/synthetic-policy": 94
+    }
+  },
+  "reservations": {
+    "draft_window_ms": 8000,
+    "graph": {
+      "elapsed_ms": 700,
+      "process_cpu_ms": 200
+    },
+    "ranked_planner_elapsed_ms": 1400,
+    "read_verify_tool_ms": 1500,
+    "total_wall_ms": 30000,
+    "vector": {
+      "elapsed_ms": 650,
+      "process_cpu_ms": 850
+    }
+  },
+  "runtime_cleanup": {
+    "disposable_auth_file_removed": true,
+    "disposable_model_listener_stopped": true,
+    "disposable_neo4j_listener_stopped": true,
+    "model_copy_removed_bytes": 1359300865,
+    "neo4j_copy_removed_bytes": 353908506,
+    "original_ollama_digest_reverified": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "original_ollama_runtime": "0.40.22"
+  },
+  "split_protocol": "Separately seeded synthetic repository/native commit/reviewed revision and exact ledger/owner labels, with predeclared held-out wording. No open-domain classifier claim.",
+  "summary": {
+    "cases": 18,
+    "correct": 18,
+    "exact_claims": 4,
+    "matched_hybrid_controls": [
+      {
+        "routes": [
+          {
+            "combined_retrieval_ms": 266.5112,
+            "precision": 1.0,
+            "ranking": "adaptive_cost_order",
+            "recall": 1.0,
+            "route_order": [
+              "multi_hop_graph",
+              "vector"
+            ],
+            "service_elapsed_ms": 8201.2
+          },
+          {
+            "combined_retrieval_ms": 202.937,
+            "precision": 1.0,
+            "ranking": "fixed_vector_first",
+            "recall": 1.0,
+            "route_order": [
+              "vector",
+              "multi_hop_graph"
+            ],
+            "service_elapsed_ms": 7655.0025
+          }
+        ],
+        "split": "development"
+      },
+      {
+        "routes": [
+          {
+            "combined_retrieval_ms": 265.7683,
+            "precision": 1.0,
+            "ranking": "adaptive_cost_order",
+            "recall": 1.0,
+            "route_order": [
+              "multi_hop_graph",
+              "vector"
+            ],
+            "service_elapsed_ms": 8740.5174
+          },
+          {
+            "combined_retrieval_ms": 198.1368,
+            "precision": 1.0,
+            "ranking": "fixed_vector_first",
+            "recall": 1.0,
+            "route_order": [
+              "vector",
+              "multi_hop_graph"
+            ],
+            "service_elapsed_ms": 8018.2931
+          }
+        ],
+        "split": "held_out"
+      }
+    ],
+    "native_route_attempts": 22,
+    "peak_observed_application_rss_bytes": 1005285376,
+    "per_family": {
+      "document_text": {
+        "cases": 2,
+        "elapsed_ms": [
+          7567.759,
+          7730.096
+        ],
+        "route_orders": [
+          [
+            "vector"
+          ],
+          [
+            "vector"
+          ]
+        ],
+        "statuses": [
+          "supported",
+          "supported"
+        ],
+        "verified_claims": [
+          1,
+          1
+        ]
+      },
+      "exact": {
+        "cases": 2,
+        "elapsed_ms": [
+          7258.886,
+          5064.803
+        ],
+        "route_orders": [
+          [
+            "fresh_exact"
+          ],
+          [
+            "fresh_exact"
+          ]
+        ],
+        "statuses": [
+          "exact_ready",
+          "exact_ready"
+        ],
+        "verified_claims": [
+          0,
+          0
+        ]
+      },
+      "graph_relationship": {
+        "cases": 2,
+        "elapsed_ms": [
+          6660.511,
+          6636.791
+        ],
+        "route_orders": [
+          [
+            "multi_hop_graph"
+          ],
+          [
+            "multi_hop_graph"
+          ]
+        ],
+        "statuses": [
+          "supported",
+          "supported"
+        ],
+        "verified_claims": [
+          1,
+          1
+        ]
+      },
+      "historical_exact": {
+        "cases": 2,
+        "elapsed_ms": [
+          6468.51,
+          5146.728
+        ],
+        "route_orders": [
+          [
+            "fresh_exact"
+          ],
+          [
+            "fresh_exact"
+          ]
+        ],
+        "statuses": [
+          "exact_ready",
+          "exact_ready"
+        ],
+        "verified_claims": [
+          0,
+          0
+        ]
+      },
+      "hybrid": {
+        "cases": 2,
+        "elapsed_ms": [
+          8201.2,
+          8740.517
+        ],
+        "route_orders": [
+          [
+            "multi_hop_graph",
+            "vector"
+          ],
+          [
+            "multi_hop_graph",
+            "vector"
+          ]
+        ],
+        "statuses": [
+          "supported",
+          "supported"
+        ],
+        "verified_claims": [
+          2,
+          2
+        ]
+      },
+      "read_only_investigation": {
+        "cases": 2,
+        "elapsed_ms": [
+          8180.899,
+          7877.223
+        ],
+        "route_orders": [
+          [
+            "multi_hop_graph",
+            "vector"
+          ],
+          [
+            "multi_hop_graph",
+            "vector"
+          ]
+        ],
+        "statuses": [
+          "supported",
+          "supported"
+        ],
+        "verified_claims": [
+          2,
+          2
+        ]
+      },
+      "semantic": {
+        "cases": 2,
+        "elapsed_ms": [
+          7118.16,
+          6549.481
+        ],
+        "route_orders": [
+          [
+            "vector"
+          ],
+          [
+            "vector"
+          ]
+        ],
+        "statuses": [
+          "supported",
+          "supported"
+        ],
+        "verified_claims": [
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "cases": 2,
+        "elapsed_ms": [
+          7.195,
+          9.193
+        ],
+        "route_orders": [
+          [],
+          []
+        ],
+        "statuses": [
+          "unsupported",
+          "unsupported"
+        ],
+        "verified_claims": [
+          0,
+          0
+        ]
+      }
+    },
+    "ranked_cases": 12,
+    "ranked_citation_precision_mean": 1.0,
+    "ranked_citation_recall_mean": 1.0,
+    "raw_candidate_quality": {
+      "multi_hop_graph": {
+        "attempts": 8,
+        "expected_relevant": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "relevant_admitted": 8,
+        "returned_candidates": 8
+      },
+      "vector": {
+        "attempts": 10,
+        "expected_relevant": 10,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "relevant_admitted": 10,
+        "returned_candidates": 30
+      }
+    },
+    "route_latency_ms": {
+      "fresh_exact": {
+        "max": 144.8168,
+        "median": 135.05775,
+        "min": 127.7083,
+        "n": 4
+      },
+      "multi_hop_graph": {
+        "max": 40.8092,
+        "median": 26.69,
+        "min": 24.9519,
+        "n": 8
+      },
+      "vector": {
+        "max": 290.2207,
+        "median": 173.8469,
+        "min": 157.1749,
+        "n": 10
+      }
+    },
+    "route_selection_correct": 18,
+    "tokens": {
+      "classification": {
+        "calls": 16,
+        "input": 1378,
+        "output": 118
+      },
+      "draft": {
+        "calls": 10,
+        "input": 3828,
+        "output": 232
+      },
+      "embedding": {
+        "calls": 10,
+        "input": 97
+      }
+    },
+    "unsupported_visual_correct": 2,
+    "verified_ranked_claims": 18
+  }
+}
