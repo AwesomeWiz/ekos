@@ -974,6 +974,13 @@ class Maintenance:
                 # The second test: an answer evaluated at an earlier known epoch than the fence's data
                 # epoch (a head read before the view opened) must not be installed as the latest answer.
                 return "stale"
+            # Contract-independent (R-5 left open): a coverage partition the evidence declares it relied on
+            # must hold a complete certificate visible at the epoch the answer was evaluated. Uncertified
+            # coverage can never back reusable evidence, whatever partition identity Q-C1 settles on. The
+            # full "recorded coverage equals A2's certification" rule (Q-C3) still awaits R-5.
+            view = ReadView(conn, draft.tenant, lineage, 0)
+            if any(not view.certified(relation, key, draft.compile_epoch) for relation, key in set(draft.coverage)):
+                raise LedgerIntegrityError("Evidence declares coverage that is not certified at its compile epoch.")
             carried: set[tuple[str, str, str]] = set()
             for reference in {*draft.record_dependencies, *(w[2] for w in draft.witnesses)}:
                 row = None if reference.tenant != draft.tenant else conn.execute(
