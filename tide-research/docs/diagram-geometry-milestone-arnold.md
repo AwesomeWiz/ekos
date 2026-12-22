@@ -5,6 +5,8 @@
 - **Owner:** Arnold. **Date:** 2026-12-22.
 - **Status:** awaiting review. Nothing has been committed, pushed or merged.
 - **Interface:** [`document-geometry-v1`](document-geometry-interface-v1.md).
+- **Later update:** this report describes extractor 1.0.0 as published at 830848a. Extractor 1.1.0 adds fields
+  additively and changes every id; see [diagram-geometry-qualification-arnold.md](diagram-geometry-qualification-arnold.md).
 
 ## 1. Outcome
 
