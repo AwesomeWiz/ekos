@@ -1,6 +1,12 @@
 # M3: A1-M0 ownership reassignment and shared-contract reconciliation (proposal for approval)
 
 **Author:** Arnold. **Date:** 2026-12-22. **For:** Alen, Abhishikth and Antony.
+**Reassignment status (2026-12-22):** accepted in principle by the project lead, and recorded as a
+**proposed reassignment pending explicit confirmation** from Alen, Abhishikth and Antony.
+- Alen keeps his decision authority. Nothing is approved on his behalf.
+- Every future oracle modification requires independent correctness review by Abhishikth.
+- Authorization-sensitive changes also require Antony's review.
+
 **Status:** proposal. Nothing in this document approves a decision, and nothing here records a position for
 Alen.
 
