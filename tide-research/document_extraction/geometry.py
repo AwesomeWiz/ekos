@@ -24,6 +24,7 @@ extractor, and change with either. No document identity is defined here: the rev
 
 from collections import Counter
 from dataclasses import dataclass, field
+from fractions import Fraction
 import hashlib
 import io
 import math
@@ -34,7 +35,7 @@ from .pdf import DRAWING_GAP, TABLE_MARGIN, Limits, _clusters, _inside, _version
 
 GEOMETRY_INTERFACE = "document-geometry-v1"
 GEOMETRY_EXTRACTOR = "aekos-pdf-geometry"
-GEOMETRY_VERSION = "1.0.0"
+GEOMETRY_VERSION = "1.1.0"   # 1.1.0: crop box, visible area, marked content, derived tight bounds
 PAGE_COORDINATES = "pdf-points-top-left-displayed"
 QUANTIZATION = "centipoint-round-half-even"
 _REVISION = re.compile(r"rev-[0-9a-f]{32}")
@@ -83,7 +84,11 @@ def text_id(extraction: str, page: int, ordinal: int) -> str:
 
 
 def v1_locator(v1_extraction: str, path: tuple) -> str:
-    """The v1 locator of a group or text block path recorded here, for a given v1 extraction id."""
+    """The v1 locator of a page, group or text block path recorded here, for a given v1 extraction id.
+
+    ``("page", n)`` gives the v1 PAGE locator: the page identity is v1's, not a new one."""
+    if len(path) == 2 and path[0] == "page":
+        return locator_id(v1_extraction, EvidenceKind.PAGE, tuple(path))
     kind = {"drawing": EvidenceKind.DRAWING_REGION, "table": EvidenceKind.TABLE,
             "text": EvidenceKind.TEXT_BLOCK}[path[2]]
     return locator_id(v1_extraction, kind, tuple(path))
@@ -173,6 +178,8 @@ class Primitive:
     style: Style
     group: tuple                              # v1 structural path: ("page", n, "drawing", d) or ("page", n, "table", t)
     provenance: Provenance
+    marked_content: tuple = (None, None)      # innermost marked-content (tag, mcid) as the library reports it
+    tight: Box | None = None                  # derived: exact Bezier extent, outward-rounded (see tight_bounds)
 
     @property
     def points(self) -> tuple[tuple[int, int], ...]:
@@ -183,6 +190,8 @@ class Primitive:
                 "segments": [s.to_json() for s in self.segments], "bbox": list(self.bbox), "hull": list(self.hull),
                 "closed": self.closed,
                 "style": self.style.to_json(), "group": list(self.group), "provenance": self.provenance.to_json(),
+                "marked_content": {"tag": self.marked_content[0], "mcid": self.marked_content[1]},
+                "derived": {"tight_bbox": None if self.tight is None else list(self.tight), "basis": TIGHT_BASIS},
                 "interpretation": None}
 
 
@@ -229,6 +238,8 @@ class PageGeometry:
     operators: tuple[tuple[str, int], ...]    # content-stream operator census (page stream only, sorted)
     unrepresented: tuple[tuple[str, int, str], ...]
     groups: tuple[Group, ...]
+    cropbox: Box | None = None                # raw /CropBox, PDF user space, centipoints; None when absent
+    visible: Box | None = None                # the crop box (else media box) in page coordinates
 
     def to_page(self, x: float, y: float) -> tuple[int, int]:
         a, b, c, d, e, f = self.user_to_page
@@ -246,7 +257,9 @@ class PageGeometry:
                 "mediabox": list(self.mediabox), "user_to_page": list(self.user_to_page),
                 "operators": dict(self.operators),
                 "unrepresented": [{"operator": o, "count": n, "effect": e} for o, n, e in self.unrepresented],
-                "groups": [g.to_json() for g in self.groups]}
+                "groups": [g.to_json() for g in self.groups],
+                "cropbox": None if self.cropbox is None else list(self.cropbox),
+                "visible": None if self.visible is None else list(self.visible)}
 
 
 @dataclass(slots=True)
@@ -285,6 +298,94 @@ def _ctm(rotation: int, mediabox) -> tuple:
     x0, y0, x1, y1 = mediabox
     return {90: (0, -1, 1, 0, -y0, x1), 180: (-1, 0, 0, -1, x1, y1),
             270: (0, 1, -1, 0, y1, -x0)}.get(rotation, (1, 0, 0, 1, -x0, -y0))
+
+
+TIGHT_BASIS = "exact cubic Bezier extrema of the recorded segments, rounded outward to whole centipoints"
+
+
+def _cubic_extent(p0, p1, p2, p3) -> tuple:
+    """Min and max of one coordinate of a cubic Bezier over t in [0, 1] (integer inputs).
+
+    Rational roots are evaluated exactly (``Fraction``); irrational roots in floating point."""
+    values = [p0, p3]
+    a, b, c = p1 - p0, p2 - p1, p3 - p2              # B'(t) / 3 = A t^2 + B t + C
+    A, B, C = a - 2 * b + c, 2 * (b - a), a
+    roots = []
+    if A == 0:
+        if B != 0:
+            roots.append(Fraction(-C, B))
+    else:
+        disc = B * B - 4 * A * C                      # exact: integer arithmetic
+        if disc >= 0:
+            r = math.isqrt(disc)
+            if r * r == disc:
+                roots += [Fraction(-B - r, 2 * A), Fraction(-B + r, 2 * A)]
+            else:
+                roots += [(-B - math.sqrt(disc)) / (2 * A), (-B + math.sqrt(disc)) / (2 * A)]
+    for t in roots:
+        if 0 < t < 1:
+            u = 1 - t
+            values.append(u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3)
+    return min(values), max(values)
+
+
+def tight_bounds(segments) -> Box | None:
+    """Derived geometry: the smallest axis-aligned box of the path the segments draw.
+
+    Lines contribute their endpoints; ``c``, ``v`` (first control point = current point) and ``y`` (second control
+    point = end point) contribute their exact extrema. Rational extrema are computed exactly; irrational ones in
+    floating point. Non-integer extrema are rounded outward (floating values with a 1e-7 cpt guard), so the box
+    always encloses the path and is at most 1 cpt larger per side; it is then clipped
+    to the control-point hull, which always encloses a Bezier. Raw segments and the hull are not changed.
+    This is a box, not a shape: two overlapping boxes do not mean two paths intersect.
+    """
+    xs: list[float] = []
+    ys: list[float] = []
+    hull = [p for s in segments for p in s.points]
+    current = start = None
+    for s in segments:
+        if s.op == "m":
+            current = start = s.points[0]
+            xs.append(current[0])
+            ys.append(current[1])
+        elif s.op == "l":
+            current = s.points[0]
+            xs.append(current[0])
+            ys.append(current[1])
+        elif s.op in ("c", "v", "y") and current is not None:
+            if s.op == "c":
+                p1, p2, p3 = s.points
+            elif s.op == "v":
+                (p2, p3), p1 = s.points, current
+            else:
+                (p1, p3), p2 = s.points, s.points[1]
+            for axis, out in ((0, xs), (1, ys)):
+                out.extend(_cubic_extent(current[axis], p1[axis], p2[axis], p3[axis]))
+            current = p3
+        elif s.op == "h":
+            current = start
+    if not xs:
+        return None
+    guard = lambda v: 0 if isinstance(v, (int, Fraction)) else 1e-7   # exact values are not widened  # noqa: E731
+    lo = lambda v, h: max(int(math.floor(v - guard(v))), h)   # noqa: E731
+    hi = lambda v, h: min(int(math.ceil(v + guard(v))), h)    # noqa: E731
+    hx0, hy0 = min(p[0] for p in hull), min(p[1] for p in hull)
+    hx1, hy1 = max(p[0] for p in hull), max(p[1] for p in hull)
+    return lo(min(xs), hx0), lo(min(ys), hy0), hi(max(xs), hx1), hi(max(ys), hy1)
+
+
+def _visible(plumber_page, user_to_page) -> tuple[Box | None, Box]:
+    crop = plumber_page.page_obj.attrs.get("CropBox")
+    if crop is not None:
+        from pdfminer.pdftypes import resolve1
+        crop = [float(resolve1(v)) for v in resolve1(crop)]
+    box = crop if crop is not None else [float(v) for v in plumber_page.page_obj.mediabox]
+    a, b, c, d, e, f = user_to_page
+    corners = [(a * x * 100 + c * y * 100 + e, b * x * 100 + d * y * 100 + f)
+               for x in (box[0], box[2]) for y in (box[1], box[3])]
+    visible = (int(round(min(p[0] for p in corners))), int(round(min(p[1] for p in corners))),
+               int(round(max(p[0] for p in corners))), int(round(max(p[1] for p in corners))))
+    return (None if crop is None else tuple(_cpt(v) for v in crop)), visible
 
 
 def _user_to_page(plumber_page) -> tuple:
@@ -377,7 +478,8 @@ def _page(plumber_page, number: int, out: GeometryExtraction, limits: Limits) ->
             bool(segments) and (segments[-1].op == "h" or (len(points) > 1 and points[0] == points[-1])),
             style, groups[order],
             Provenance(out.revision_id, extraction, number, order, layout_class,
-                       "".join(s.op for s in segments), figures)))
+                       "".join(s.op for s in segments), figures),
+            (o.get("tag"), o.get("mcid")), tight_bounds(segments)))
 
     # Text boxes: the library's layout boxes; orientation from glyph matrices. Never linked to shapes.
     texts = []
@@ -418,11 +520,13 @@ def _page(plumber_page, number: int, out: GeometryExtraction, limits: Limits) ->
 
     census = _census(plumber_page)
     raw = plumber_page.page_obj.mediabox
+    user_to_page = _user_to_page(plumber_page)
+    cropbox, visible = _visible(plumber_page, user_to_page)
     out.pages.append(PageGeometry(
         number, int(plumber_page.rotation or 0), _cpt(plumber_page.width), _cpt(plumber_page.height),
-        tuple(_cpt(v) for v in raw), _user_to_page(plumber_page), tuple(sorted(census.items())),
+        tuple(_cpt(v) for v in raw), user_to_page, tuple(sorted(census.items())),
         tuple((op, census[op], UNREPRESENTED[op]) for op in sorted(UNREPRESENTED) if census[op]),
-        page_groups))
+        page_groups, cropbox, visible))
     out.primitives.extend(primitives)
     out.text.extend(texts)
 

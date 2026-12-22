@@ -4,8 +4,21 @@ Status: **proposal for review** (branch `feature/arnold-diagram-geometry`). Owne
 Required reviews: Abhishikth (multimodal consumer, document identity), Antony (only if geometry is later served
 through authorized reads).
 
-Implementation: `tide-research/document_extraction/geometry.py`. Acceptance corpus: `tests/diagram_geometry_corpus.py`
-(`diagram-geometry-corpus-v1`). Tests: `tests/test_document_geometry.py`.
+Implementation: `tide-research/document_extraction/geometry.py`, extractor **1.1.0**.
+
+Corpora and tests:
+
+| Corpus | Purpose | Tests |
+|---|---|---|
+| `tests/diagram_geometry_corpus.py` (`diagram-geometry-corpus-v1`) | acceptance | `tests/test_document_geometry.py` |
+| `tests/diagram_qualification_corpus.py` (`diagram-qualification-corpus-v1`, generated) | qualification | `tests/test_geometry_qualification.py` |
+
+Tight bounds are tested separately in `tests/test_geometry_tight_bounds.py`.
+
+**Revision history**
+- **1.0.0** (published at 830848a): the initial interface.
+- **1.1.0** (additive): page `cropbox` and `visible`, primitive `marked_content`, and derived `tight_bbox`. The
+  version bump changes every id, as §7 requires.
 
 ## 1. Relationship to `document-evidence-v1`
 
@@ -14,7 +27,7 @@ The `document-geometry-v1` extension adds to v1 and is versioned separately from
 - **v1 extractor unchanged.** `pdf.extract`, the v1 extractor identity (`aekos-pdf-extractor` 1.0.0), the evidence
   kinds, the locators and the `DRAWING_REGION` content (`primitives` counts, `interpretation: null`) are unchanged.
   A test asserts this.
-- **Separate extractor.** Geometry comes from a second extractor, `aekos-pdf-geometry` 1.0.0. It reads the same
+- **Separate extractor.** Geometry comes from a second extractor, `aekos-pdf-geometry` 1.1.0. It reads the same
   immutable revision bytes and is keyed by the v1 **revision id**.
 - **No new document identity.** No document, revision or canonical-key identity is defined here. The canonical
   document identity remains with Abhishikth.
@@ -50,6 +63,9 @@ the extractor changes.
   coordinates. It is derived from pdfminer's initial CTM and pdfplumber's `point2coord`.
   - `to_page(x, y)` applies the map, and `to_user(X, Y)` inverts it.
   - The raw `/MediaBox`, in user space, is recorded too.
+- **Visible area (1.1.0):** the raw `/CropBox` is recorded when present. `visible` is the crop box, or the media
+  box when there is no crop box, mapped into page coordinates through `user_to_page`. Geometry outside `visible`
+  is kept; it is not dropped or clamped.
 
 ## 4. Records
 
@@ -59,7 +75,8 @@ the extractor changes.
 - `user_to_page`;
 - `operators`: a census of the page content stream;
 - `unrepresented`: every operator whose effect is not represented, with its count and effect (§6);
-- `groups`.
+- `groups`;
+- `cropbox` (raw, user space, or `null`) and `visible` (page coordinates), both added in 1.1.0.
 
 **Primitive** fields:
 
@@ -73,6 +90,8 @@ the extractor changes.
 | `style` | `stroke`, `fill`, `evenodd`, `linewidth`, `stroking_color`, `stroking_pattern`, `non_stroking_color`, `non_stroking_pattern`, `dash` (pattern, phase). Values are kept as the library parsed them. |
 | `group` | v1 structural path `("page", n, "drawing", d)`, or `("page", n, "table", t)` if the primitive lies in a table |
 | `provenance` | revision id, extraction id, page, `content_order`, `layout_class` (pdfminer class), `source_shape` (operator string of the painted subpath, e.g. `mllll`), `figures` (enclosing form XObject names) |
+| `marked_content` | (1.1.0) `{tag, mcid}`: the innermost marked-content tag and MCID as the library reports them (e.g. `OC`, `Layer`). The optional-content group a `BDC` names is **not** resolved, and visibility is not evaluated. |
+| `derived.tight_bbox` | (1.1.0) derived geometry: the exact extent of the drawn path (cubic extrema; `v` and `y` with their implicit control points). Rational extrema are computed exactly, irrational ones in floating point, then rounded outward to whole centipoints, so the box is never smaller than the path and at most 1 cpt larger per side. It is clipped to `hull`. A box is not a shape: overlapping boxes do **not** mean that paths intersect. |
 | `interpretation` | always `null` |
 
 **Text box** fields:
@@ -122,6 +141,8 @@ The census covers the page content stream only, not the content of forms.
   additive change.
 - **Breaking changes** need `document-geometry-v2`. These include changing the meaning of a field, the
   coordinate convention, the quantization or the identity derivation.
+- **1.1.0 bump:** this was an additive bump: fields were added, none changed. No geometry had been persisted
+  under 1.0.0.
 - **Library upgrades** change the extractor identity, and with it every id. This is intended: ids are only
   guaranteed stable for one revision and one extractor.
 - **Serving through `DocumentStore`** (persisting geometry and authorized reads) is a separate proposal. It would
