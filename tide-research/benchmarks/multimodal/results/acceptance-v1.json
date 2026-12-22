@@ -1,0 +1,867 @@
+{
+  "baseline": "8e13698dc499ea1ee6c157ed16814bd11c08a685",
+  "branch": "feature/abhishikth-multimodal-intelligence",
+  "date_local": "2026-12-22",
+  "final_security_review": {
+    "actual_live_native_vision": "NOT RUN",
+    "actual_physical_extraction": "NOT RUN",
+    "actual_remote_inference": "NOT RUN",
+    "application_reachability": {
+      "actual_physical_reader_installed": false,
+      "controlled_internal_service": true,
+      "enterprise_remote_dispatch": false,
+      "existing_R2_R5_reused": true,
+      "existing_projection_authority_graph_reused": true,
+      "fixture_only_document_embedding": true,
+      "persistent_candidate_graph": false,
+      "public_entrypoint": false
+    },
+    "baseline": "8e13698dc499ea1ee6c157ed16814bd11c08a685",
+    "branch": "feature/abhishikth-multimodal-intelligence",
+    "clean_backend": {
+      "extra_python_files": 0,
+      "obsolete_probe": {
+        "filename": "test_publication_principal_probe.py",
+        "in_current_inventory": false,
+        "old_reproduction_preserved": true,
+        "sha256": "819cd5866e6f55a56ec35c70ad65097debb302fc6c8cf051e835da10b5dad713",
+        "test": "test_misbinding_allows_ungranted_principal_model_context"
+      },
+      "source": "git archive HEAD backend plus only two proposed backend files",
+      "test_modules": 24,
+      "tracked_and_new_python_files": 123
+    },
+    "commits_created": 0,
+    "controlled_benchmark_rerun": {
+      "case_count": 12,
+      "cases": [
+        {
+          "ambiguous_connectors": 0,
+          "case": "gateway-auth",
+          "directed_edges": 1,
+          "fixture_processing_ns": 167779900,
+          "image_bytes": 1254,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 8,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "development",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "scan-identifier",
+          "directed_edges": 0,
+          "fixture_processing_ns": 134606700,
+          "image_bytes": 953,
+          "mode": "simulated_model_response",
+          "nodes": 1,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "entity_localization": {
+              "expected": 1,
+              "iou_sum": 1.0,
+              "matched": 1
+            },
+            "relationships": {
+              "expected": 0,
+              "f1": null,
+              "precision": null,
+              "predicted": 0,
+              "recall": null,
+              "relevant": 0
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 5,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "development",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "decision-process",
+          "directed_edges": 1,
+          "fixture_processing_ns": 137179700,
+          "image_bytes": 1719,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 11,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "tuning",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "dashboard-error",
+          "directed_edges": 0,
+          "fixture_processing_ns": 162037900,
+          "image_bytes": 919,
+          "mode": "simulated_model_response",
+          "nodes": 1,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "entity_localization": {
+              "expected": 1,
+              "iou_sum": 1.0,
+              "matched": 1
+            },
+            "relationships": {
+              "expected": 0,
+              "f1": null,
+              "precision": null,
+              "predicted": 0,
+              "recall": null,
+              "relevant": 0
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 7,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "tuning",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 1,
+          "case": "class-link",
+          "directed_edges": 0,
+          "fixture_processing_ns": 159200700,
+          "image_bytes": 1553,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 10,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "sequence-return",
+          "directed_edges": 1,
+          "fixture_processing_ns": 150220200,
+          "image_bytes": 1527,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 12,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "bar-estimate",
+          "directed_edges": 0,
+          "fixture_processing_ns": 152136800,
+          "image_bytes": 1983,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 0,
+              "f1": null,
+              "precision": null,
+              "predicted": 0,
+              "recall": null,
+              "relevant": 0
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 7,
+              "word_errors": 0,
+              "words": 4
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "image-injection",
+          "directed_edges": 0,
+          "fixture_processing_ns": 147271400,
+          "image_bytes": 1009,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 0,
+              "f1": null,
+              "precision": null,
+              "predicted": 0,
+              "recall": null,
+              "relevant": 0
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 13,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "rotated-scan",
+          "directed_edges": 0,
+          "fixture_processing_ns": 145012900,
+          "image_bytes": 964,
+          "mode": "simulated_model_response",
+          "nodes": 1,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "entity_localization": {
+              "expected": 1,
+              "iou_sum": 1.0,
+              "matched": 1
+            },
+            "relationships": {
+              "expected": 0,
+              "f1": null,
+              "precision": null,
+              "predicted": 0,
+              "recall": null,
+              "relevant": 0
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 6,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "low-resolution",
+          "directed_edges": 0,
+          "fixture_processing_ns": 132747800,
+          "image_bytes": 415,
+          "mode": "simulated_model_response",
+          "nodes": 1,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "entity_localization": {
+              "expected": 1,
+              "iou_sum": 1.0,
+              "matched": 1
+            },
+            "relationships": {
+              "expected": 0,
+              "f1": null,
+              "precision": null,
+              "predicted": 0,
+              "recall": null,
+              "relevant": 0
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 5,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 1,
+          "case": "crossing-connectors",
+          "directed_edges": 0,
+          "fixture_processing_ns": 183588400,
+          "image_bytes": 1859,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 1,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "relevant": 1
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 11,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        },
+        {
+          "ambiguous_connectors": 0,
+          "case": "unreadable-chart",
+          "directed_edges": 0,
+          "fixture_processing_ns": 188503600,
+          "image_bytes": 1516,
+          "mode": "simulated_model_response",
+          "nodes": 2,
+          "scores": {
+            "ambiguous_direction_preserved": true,
+            "category_correct": true,
+            "entities": {
+              "expected": 2,
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "relevant": 2
+            },
+            "entity_localization": {
+              "expected": 2,
+              "iou_sum": 2.0,
+              "matched": 2
+            },
+            "relationships": {
+              "expected": 0,
+              "f1": null,
+              "precision": null,
+              "predicted": 0,
+              "recall": null,
+              "relevant": 0
+            },
+            "transcription": {
+              "character_errors": 0,
+              "characters": 3,
+              "word_errors": 0,
+              "words": 2
+            }
+          },
+          "split": "held_out",
+          "status": "schema_validated_provisional"
+        }
+      ],
+      "failures": 0,
+      "held_out_expectations_sha256": "101fd8d9e99acc1e485bb1af8ee23e4651dd48d65bcf23ba884d416bf72bb406",
+      "limitations": [
+        "Simulated response equals predeclared fixture expectation. Accuracy of actual extraction or models is unmeasured.",
+        "Fixture processing time excludes all model inference and networking."
+      ],
+      "passed": 12,
+      "runtime_metrics": {
+        "gpu": null,
+        "native_vision": "NOT RUN",
+        "network": null,
+        "ocr": "NOT RUN",
+        "remote_text": "NOT RUN"
+      },
+      "status": "controlled_fixture_only"
+    },
+    "date_local": "2026-12-22",
+    "decisions": {
+      "A4": "NO-GO",
+      "actual_native_vision": "NO-GO",
+      "actual_remote_inference": "NO-GO",
+      "controlled_foundation_publication": "GO subject to explicit publication authorization",
+      "enterprise_remote_evidence_dispatch": "NO-GO",
+      "full_physical_document_integration": "NO-GO",
+      "guarded_A3": "NO-GO",
+      "production_A1": "NO-GO",
+      "production_deployment": "NO-GO"
+    },
+    "enterprise_remote_authority": "NOT RUN",
+    "frozen_manifest_canonical_sha256": "99c3d4d270a58ccfe3f7abe50759a3534c4aaaa32a0901edcf5c7973418ed23c",
+    "frozen_manifest_file_sha256": "57bc50746cf0397d7e9c0a96305e25c78957c8d8acc3b1f96559eb1800ee5f0c",
+    "held_out_expectations_sha256": "101fd8d9e99acc1e485bb1af8ee23e4651dd48d65bcf23ba884d416bf72bb406",
+    "live_OCR": "NOT RUN",
+    "merges": 0,
+    "original_benchmark_preserved": true,
+    "original_ollama_version": "0.40.22",
+    "original_qwen_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "preserved_audit_sha256": "f12547c2004a0d919b4101cfca780a7b89883aa5661a8629b68a8190285409dc",
+    "pushes": 0,
+    "recommendation": "GO controlled foundation publication subject to explicit authorization",
+    "regression": {
+      "backend_final": {
+        "new_cases": 15,
+        "passed": 219,
+        "seconds": 230.15,
+        "skipped": 5
+      },
+      "backend_focused_intermediate": {
+        "overlaps_complete": true,
+        "passed": 14,
+        "seconds": 37.71
+      },
+      "backend_prior_complete_clean": {
+        "passed": 219,
+        "scope": "before final ordinary representation redaction",
+        "seconds": 217.76,
+        "skipped": 5
+      },
+      "frontend": {
+        "passed": 58,
+        "seconds": 83.66,
+        "skipped": 2
+      },
+      "frontend_build": {
+        "passed": true,
+        "vite_seconds": 10.81
+      },
+      "integrity": "PASS",
+      "model_focused_final": {
+        "overlaps_complete": true,
+        "passed": 72,
+        "seconds": 13.23
+      },
+      "model_focused_intermediate": [
+        {
+          "passed": 69,
+          "seconds": 9.11
+        },
+        {
+          "passed": 71,
+          "seconds": 10.31
+        }
+      ],
+      "oracle_independent": {
+        "passed": 3241,
+        "seconds": 247.03
+      },
+      "research_final": {
+        "command": "python tide-research/verify_team.py --all",
+        "new_cases": 72,
+        "passed": 822,
+        "seconds": 489.99,
+        "skipped": 7
+      },
+      "strict_fresh_at01": {
+        "guarded_acceptance": false,
+        "independent-oracle": 94,
+        "real-store/real-policy": 94,
+        "real-store/synthetic-policy": 94,
+        "synthetic-store/real-policy": 94,
+        "synthetic-store/synthetic-policy": 94,
+        "total": 470
+      }
+    },
+    "remaining_blockers": [
+      "Arnold authoritative document reader, page/extent and source-qualified parent/derivative/canonical mapping including region-specific grants",
+      "Antony approved registered inference node, mTLS and attestation, replay/integrity, current grant and revision pin plus atomic multi-system revocation and recipient release",
+      "Real text/vision/OCR and native embedding qualification on an explicitly authorized host with independent held-out evaluation",
+      "Actual application entrypoints and reviewed production delivery contract",
+      "Shared A1-M0 r2, P-14, P-17, C-17 and guarded/A4 gates"
+    ],
+    "remediation": [
+      {
+        "id": "MM-01",
+        "severity": "high",
+        "status": "remediated_controlled",
+        "test": "test_transport_cannot_bypass_synthetic_gate"
+      },
+      {
+        "id": "MM-02",
+        "severity": "high",
+        "status": "remediated_controlled",
+        "test": "test_fixture_hooks_cannot_receive_raw_evidence_and_graph_binding"
+      },
+      {
+        "id": "MM-03",
+        "severity": "high",
+        "status": "remediated_controlled",
+        "test": "test_arbitrary_embedding_implementation_is_ineligible"
+      },
+      {
+        "id": "MM-04",
+        "severity": "high",
+        "status": "remediated_detected_revocation",
+        "test": "test_repository_revocation_during_document_release"
+      },
+      {
+        "id": "MM-05",
+        "severity": "medium",
+        "status": "remediated_structural_validation",
+        "test": "test_inconsistent_metadata_with_new_pin"
+      },
+      {
+        "id": "MM-06",
+        "severity": "medium",
+        "status": "remediated_provisional_binding",
+        "test": "test_adversarial_visual_schema"
+      },
+      {
+        "id": "MM-07",
+        "severity": "medium",
+        "status": "remediated_duplicate_count_bias",
+        "test": "test_metric_counts_duplicate_predictions"
+      },
+      {
+        "id": "MM-08",
+        "severity": "medium",
+        "status": "remediated_control_limits_and_redaction",
+        "test": "test_ordinary_representations_hide_endpoint_and_source_identity"
+      }
+    ],
+    "reproductions": [
+      "ordinary httpx.HTTPTransport bypassed explicit synthetic authorization on construction (no network request)",
+      "fixture callback received raw image bytes",
+      "mismatched cell coordinates accepted under recomputed full-record pin",
+      "blank visible label, float box and NaN numeric string accepted"
+    ],
+    "review_inventory_count": 17,
+    "staged_changes": 0,
+    "status": "unpublished",
+    "tracked_changes": 0
+  },
+  "gates": {
+    "A4": "NO-GO",
+    "M0": "GO",
+    "M1": "GO controlled hardware-independent runtime",
+    "M2": "GO controlled evidence and visual schemas",
+    "M3": "GO controlled candidate graph and retrieval",
+    "M4": "GO internal application fixture acceptance",
+    "M5": "NO-GO actual remote qualification",
+    "M6": "NO-GO extraction and trusted authority integration",
+    "M7": "NO-GO actual comparative experiments",
+    "guarded_A3": "NO-GO",
+    "production": "NO-GO",
+    "production_A1": "NO-GO"
+  },
+  "held_out_expectations_sha256": "101fd8d9e99acc1e485bb1af8ee23e4651dd48d65bcf23ba884d416bf72bb406",
+  "intermediate_results": [
+    {
+      "passed": 776,
+      "scope": "eight-image initial corpus",
+      "seconds": 194.18,
+      "skipped": 7,
+      "suite": "research_initial"
+    },
+    {
+      "failed": 1,
+      "passed": 214,
+      "reason": "Extra historical reproduction absent from current repository called removed projection_lane(user=...) signature. Exact inventory rerun passed.",
+      "seconds": 108.26,
+      "skipped": 5,
+      "suite": "backend_reused_isolated_checkout"
+    },
+    {
+      "failed": 1,
+      "passed": 37,
+      "reason": "Mock response reported 10 output tokens for 8-token test request. Budget rejection correct. Set fixture test output cap 16 to probe post-generation identity; final focused passed.",
+      "suite": "focused_runtime_initial_expanded"
+    }
+  ],
+  "limitations": [
+    "Remote text and vision harness exercises synthetic-only requests; no enterprise node trust or real GPU performance verified.",
+    "Document authority remains a controlled reader interface. Arnold parent/derivative mapping, live lifecycle and Antony delivery certification await closure.",
+    "R2/R5 integration is bounded catalog selection and literal fixture verification, not open-domain multimodal planning or durable semantic dispatch.",
+    "No actual native image embeddings, OCR provider, rendering, physical extraction integration, persistent document graph/vector projection or production frontend preview."
+  ],
+  "qualification": {
+    "actual_document_extraction": "NOT RUN",
+    "live_ocr": "NOT RUN",
+    "local_runtime_health_version": "0.40.22",
+    "model_downloads": 0,
+    "native_vision": "NOT RUN",
+    "production_evidence_delivery": "gated",
+    "remote_computer_configuration": false,
+    "remote_embedding": "NOT RUN",
+    "remote_text": "NOT RUN",
+    "remote_vision": "NOT RUN",
+    "unchanged_original_qwen_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+  },
+  "regression": {
+    "backend_affected_rerun": {
+      "change": "dimensionless ratio and unit handling",
+      "overlaps_complete": true,
+      "passed": 10,
+      "seconds": 11.74
+    },
+    "backend_complete": {
+      "modules": 24,
+      "passed": 214,
+      "seconds": 103.22,
+      "skipped": 5
+    },
+    "controlled_benchmark": {
+      "mode": "simulated_model_response",
+      "passed": 12,
+      "total": 12
+    },
+    "frontend": {
+      "passed": 58,
+      "seconds": 36.22,
+      "skipped": 2
+    },
+    "frontend_build": {
+      "passed": true,
+      "vite_seconds": 5.63
+    },
+    "frozen_research_integrity": "PASS",
+    "oracle_independent": {
+      "passed": 3241,
+      "seconds": 113.19
+    },
+    "research_complete": {
+      "command": "python tide-research/verify_team.py --all",
+      "passed": 788,
+      "seconds": 198.75,
+      "skipped": 7
+    },
+    "runtime_affected_rerun": {
+      "change": "encoded payload and decode telemetry",
+      "overlaps_complete": true,
+      "passed": 38,
+      "seconds": 4.16
+    },
+    "strict_fresh_at01": {
+      "guarded_acceptance": false,
+      "independent-oracle": 94,
+      "real-store/real-policy": 94,
+      "real-store/synthetic-policy": 94,
+      "synthetic-store/real-policy": 94,
+      "synthetic-store/synthetic-policy": 94,
+      "total": 470
+    }
+  },
+  "remote_heads": {
+    "alen_a1": "32b7b686864a2c889c3bd6d6a91c9eaa1511cb09",
+    "alen_architecture": "01c79be002482911584753aad4b7839f8724b19b",
+    "alen_oracle": "74378ffb45f91ba9e4a52a88b96526e906f4d46f",
+    "antony_acl": "c9b6117af5ead71fd25396830b5bacd7dc4cea60",
+    "arnold_extraction": "b53dda861addd69ba95ba8a9bae6f2188396bb72",
+    "arnold_temporal": "551eeb38844446c53b4a90ba52b356f5d42e0a09",
+    "canonical_identity": "5db9798f76c13863cc8790417384bfebe8da1b0e",
+    "durable_fresh": "e491d9851e76bbeebb71cf2b910f063789f9d96a",
+    "integration": "6fbac888da671e3535b29e716212ff568d08255a",
+    "live_model": "517d18293b951fdf7889d5f446f712f569796647",
+    "unified_adaptive": "8e13698dc499ea1ee6c157ed16814bd11c08a685"
+  },
+  "repository": {
+    "audit_preserved_sha256": "f12547c2004a0d919b4101cfca780a7b89883aa5661a8629b68a8190285409dc",
+    "commits_created": 0,
+    "merged_branches": 0,
+    "proposed_inventory": [
+      "backend/services/multimodal_intelligence.py",
+      "backend/tests/test_multimodal_intelligence.py",
+      "tide-research/benchmarks/multimodal/__init__.py",
+      "tide-research/benchmarks/multimodal/controlled.py",
+      "tide-research/benchmarks/multimodal/corpus.py",
+      "tide-research/benchmarks/multimodal/manifest-v1.json",
+      "tide-research/benchmarks/multimodal/qualify.py",
+      "tide-research/benchmarks/multimodal/results/acceptance-v1.json",
+      "tide-research/benchmarks/multimodal/results/controlled-multimodal-v1.json",
+      "tide-research/docs/research/multimodal-intelligence.md",
+      "tide-research/docs/research/remote-inference-windows.md",
+      "tide-research/model-tests/test_distributed_multimodal.py",
+      "tide-research/multimodal_intelligence/__init__.py",
+      "tide-research/multimodal_intelligence/evidence.py",
+      "tide-research/multimodal_intelligence/retrieval.py",
+      "tide-research/multimodal_intelligence/runtime.py",
+      "tide-research/multimodal_intelligence/visual.py"
+    ],
+    "pushes": 0,
+    "staged_changes": 0,
+    "tracked_changes": 0
+  },
+  "status": "controlled_unpublished_review"
+}

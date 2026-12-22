@@ -1,0 +1,524 @@
+{
+  "case_count": 12,
+  "cases": [
+    {
+      "ambiguous_connectors": 0,
+      "case": "gateway-auth",
+      "directed_edges": 1,
+      "fixture_processing_ns": 60159500,
+      "image_bytes": 1254,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 8,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "development",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "scan-identifier",
+      "directed_edges": 0,
+      "fixture_processing_ns": 58844000,
+      "image_bytes": 953,
+      "mode": "simulated_model_response",
+      "nodes": 1,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "entity_localization": {
+          "expected": 1,
+          "iou_sum": 1.0,
+          "matched": 1
+        },
+        "relationships": {
+          "expected": 0,
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "relevant": 0
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 5,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "development",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "decision-process",
+      "directed_edges": 1,
+      "fixture_processing_ns": 59387800,
+      "image_bytes": 1719,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 11,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "tuning",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "dashboard-error",
+      "directed_edges": 0,
+      "fixture_processing_ns": 48541000,
+      "image_bytes": 919,
+      "mode": "simulated_model_response",
+      "nodes": 1,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "entity_localization": {
+          "expected": 1,
+          "iou_sum": 1.0,
+          "matched": 1
+        },
+        "relationships": {
+          "expected": 0,
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "relevant": 0
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 7,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "tuning",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 1,
+      "case": "class-link",
+      "directed_edges": 0,
+      "fixture_processing_ns": 53832800,
+      "image_bytes": 1553,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 10,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "sequence-return",
+      "directed_edges": 1,
+      "fixture_processing_ns": 52966900,
+      "image_bytes": 1527,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 12,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "bar-estimate",
+      "directed_edges": 0,
+      "fixture_processing_ns": 51031900,
+      "image_bytes": 1983,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 0,
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "relevant": 0
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 7,
+          "word_errors": 0,
+          "words": 4
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "image-injection",
+      "directed_edges": 0,
+      "fixture_processing_ns": 50101000,
+      "image_bytes": 1009,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 0,
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "relevant": 0
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 13,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "rotated-scan",
+      "directed_edges": 0,
+      "fixture_processing_ns": 50506000,
+      "image_bytes": 964,
+      "mode": "simulated_model_response",
+      "nodes": 1,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "entity_localization": {
+          "expected": 1,
+          "iou_sum": 1.0,
+          "matched": 1
+        },
+        "relationships": {
+          "expected": 0,
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "relevant": 0
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 6,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "low-resolution",
+      "directed_edges": 0,
+      "fixture_processing_ns": 58401200,
+      "image_bytes": 415,
+      "mode": "simulated_model_response",
+      "nodes": 1,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "entity_localization": {
+          "expected": 1,
+          "iou_sum": 1.0,
+          "matched": 1
+        },
+        "relationships": {
+          "expected": 0,
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "relevant": 0
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 5,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 1,
+      "case": "crossing-connectors",
+      "directed_edges": 0,
+      "fixture_processing_ns": 76076400,
+      "image_bytes": 1859,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "relevant": 1
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 11,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    },
+    {
+      "ambiguous_connectors": 0,
+      "case": "unreadable-chart",
+      "directed_edges": 0,
+      "fixture_processing_ns": 82791600,
+      "image_bytes": 1516,
+      "mode": "simulated_model_response",
+      "nodes": 2,
+      "scores": {
+        "ambiguous_direction_preserved": true,
+        "category_correct": true,
+        "entities": {
+          "expected": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "relevant": 2
+        },
+        "entity_localization": {
+          "expected": 2,
+          "iou_sum": 2.0,
+          "matched": 2
+        },
+        "relationships": {
+          "expected": 0,
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "relevant": 0
+        },
+        "transcription": {
+          "character_errors": 0,
+          "characters": 3,
+          "word_errors": 0,
+          "words": 2
+        }
+      },
+      "split": "held_out",
+      "status": "schema_validated_provisional"
+    }
+  ],
+  "failures": 0,
+  "held_out_expectations_sha256": "101fd8d9e99acc1e485bb1af8ee23e4651dd48d65bcf23ba884d416bf72bb406",
+  "limitations": [
+    "Simulated response equals predeclared fixture expectation. Accuracy of actual extraction or models is unmeasured.",
+    "Fixture processing time excludes all model inference and networking."
+  ],
+  "passed": 12,
+  "runtime_metrics": {
+    "gpu": null,
+    "native_vision": "NOT RUN",
+    "network": null,
+    "ocr": "NOT RUN",
+    "remote_text": "NOT RUN"
+  },
+  "status": "controlled_fixture_only"
+}

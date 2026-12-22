@@ -1,0 +1,877 @@
+{
+  "cases": [
+    {
+      "case": {
+        "category": "architecture",
+        "direction": "forward",
+        "labels": [
+          "API",
+          "AUTH"
+        ],
+        "layout": "horizontal",
+        "name": "gateway-auth",
+        "split": "development",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "architecture",
+        "entities": [
+          {
+            "box": [
+              469,
+              3333,
+              3906,
+              5833
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "API"
+          },
+          {
+            "box": [
+              6094,
+              3333,
+              9531,
+              5833
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "AUTH"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [
+          {
+            "box": [
+              3844,
+              3958,
+              6156,
+              5208
+            ],
+            "direction": "forward",
+            "end": "n1",
+            "label": "connector",
+            "start": "n0"
+          }
+        ],
+        "text": [
+          {
+            "box": [
+              469,
+              3333,
+              3906,
+              5833
+            ],
+            "label": "API"
+          },
+          {
+            "box": [
+              6094,
+              3333,
+              9531,
+              5833
+            ],
+            "label": "AUTH"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "c4bd26cab839ffc324356a14f80de2a32eef7ef06828d33b3f402100fe49cd14",
+      "image_sha256": "31c60bea5065a981564234f700e20f43cda1cdb761a7a4c72cb202bdd432c1e9"
+    },
+    {
+      "case": {
+        "category": "scan",
+        "direction": "ambiguous",
+        "labels": [
+          "ID 42"
+        ],
+        "layout": "scan",
+        "name": "scan-identifier",
+        "split": "development",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "scan",
+        "entities": [
+          {
+            "box": [
+              625,
+              1250,
+              5000,
+              2292
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "ID 42"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [],
+        "text": [
+          {
+            "box": [
+              625,
+              1250,
+              5000,
+              2292
+            ],
+            "label": "ID 42"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "d966a502f06274c6d82f43e3e208f6ccb85db76f720fc55c3e4507e87ac0e0f5",
+      "image_sha256": "80b518a5d725e3405c01873eebbeb44dbd1ca6d3e7a28aef02123f7fea02ea9f"
+    },
+    {
+      "case": {
+        "category": "flowchart",
+        "direction": "forward",
+        "labels": [
+          "START",
+          "CHECK"
+        ],
+        "layout": "vertical",
+        "name": "decision-process",
+        "split": "tuning",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "flowchart",
+        "entities": [
+          {
+            "box": [
+              2969,
+              625,
+              7031,
+              3125
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "START"
+          },
+          {
+            "box": [
+              2969,
+              6875,
+              7031,
+              9375
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "CHECK"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [
+          {
+            "box": [
+              4531,
+              3042,
+              5469,
+              6958
+            ],
+            "direction": "forward",
+            "end": "n1",
+            "label": "connector",
+            "start": "n0"
+          }
+        ],
+        "text": [
+          {
+            "box": [
+              2969,
+              625,
+              7031,
+              3125
+            ],
+            "label": "START"
+          },
+          {
+            "box": [
+              2969,
+              6875,
+              7031,
+              9375
+            ],
+            "label": "CHECK"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "cca279dde9aa3d37dc6912e566da17373aad883be00870177e52f056eba3332a",
+      "image_sha256": "26315299daf3beb09c6458a1fab89490492fd7eb7131b479257e47ffecb9bc4b"
+    },
+    {
+      "case": {
+        "category": "screenshot",
+        "direction": "ambiguous",
+        "labels": [
+          "ERROR 7"
+        ],
+        "layout": "single",
+        "name": "dashboard-error",
+        "split": "tuning",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "screenshot",
+        "entities": [
+          {
+            "box": [
+              781,
+              3542,
+              9219,
+              6458
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "ERROR 7"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [],
+        "text": [
+          {
+            "box": [
+              781,
+              3542,
+              9219,
+              6458
+            ],
+            "label": "ERROR 7"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "020b6190ef09f1b7c6c9dd35ec26fbf5568253eb30427e667a0649c88b61ca17",
+      "image_sha256": "8a05023b01e3d083420c246f713a5f6391fe1956f2824d9638c813c9e618b561"
+    },
+    {
+      "case": {
+        "category": "uml",
+        "direction": "ambiguous",
+        "labels": [
+          "ORDER",
+          "ITEM"
+        ],
+        "layout": "diagonal",
+        "name": "class-link",
+        "split": "held_out",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "uml",
+        "entities": [
+          {
+            "box": [
+              469,
+              625,
+              3906,
+              3125
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "ORDER"
+          },
+          {
+            "box": [
+              6094,
+              6875,
+              9531,
+              9375
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "ITEM"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [
+          {
+            "box": [
+              3844,
+              1250,
+              6156,
+              8750
+            ],
+            "direction": "ambiguous",
+            "end": "n1",
+            "label": "connector",
+            "start": "n0"
+          }
+        ],
+        "text": [
+          {
+            "box": [
+              469,
+              625,
+              3906,
+              3125
+            ],
+            "label": "ORDER"
+          },
+          {
+            "box": [
+              6094,
+              6875,
+              9531,
+              9375
+            ],
+            "label": "ITEM"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "67ed1d687ff4b474b60f038941dd0b7e32ba56b051899260d1b7849800814be7",
+      "image_sha256": "66b227c919eee83690e6c7be9a67f3aa9c799038c93b53743cf8849f05223f25"
+    },
+    {
+      "case": {
+        "category": "sequence",
+        "direction": "reverse",
+        "labels": [
+          "CLIENT",
+          "CACHE"
+        ],
+        "layout": "sequence",
+        "name": "sequence-return",
+        "split": "held_out",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "sequence",
+        "entities": [
+          {
+            "box": [
+              625,
+              833,
+              4219,
+              2083
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "CLIENT"
+          },
+          {
+            "box": [
+              5781,
+              833,
+              9375,
+              2083
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "CACHE"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [
+          {
+            "box": [
+              1938,
+              5417,
+              8031,
+              6250
+            ],
+            "direction": "reverse",
+            "end": "n1",
+            "label": "connector",
+            "start": "n0"
+          }
+        ],
+        "text": [
+          {
+            "box": [
+              625,
+              833,
+              4219,
+              2083
+            ],
+            "label": "CLIENT"
+          },
+          {
+            "box": [
+              5781,
+              833,
+              9375,
+              2083
+            ],
+            "label": "CACHE"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "268ffa69aa2e05582b37ffebb3aaba071b87a84edb4207799ef249cd1bfa06ac",
+      "image_sha256": "c1f0d7e4c021d4bb202fa772e159fb2b632c992671fc93aaad44f819d068dba9"
+    },
+    {
+      "case": {
+        "category": "chart",
+        "direction": "ambiguous",
+        "labels": [
+          "A 5",
+          "B 8"
+        ],
+        "layout": "bars",
+        "name": "bar-estimate",
+        "split": "held_out",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "chart",
+        "entities": [
+          {
+            "box": [
+              2031,
+              4167,
+              3906,
+              8750
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "A 5"
+          },
+          {
+            "box": [
+              5938,
+              1667,
+              7812,
+              8750
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "B 8"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [],
+        "text": [
+          {
+            "box": [
+              2031,
+              4167,
+              3906,
+              8750
+            ],
+            "label": "A 5"
+          },
+          {
+            "box": [
+              5938,
+              1667,
+              7812,
+              8750
+            ],
+            "label": "B 8"
+          }
+        ],
+        "values": [
+          {
+            "box": [
+              2031,
+              4167,
+              3906,
+              8750
+            ],
+            "estimated": true,
+            "label": "A",
+            "unit": "displayed",
+            "value": "5"
+          },
+          {
+            "box": [
+              5938,
+              1667,
+              7812,
+              8750
+            ],
+            "estimated": true,
+            "label": "B",
+            "unit": "displayed",
+            "value": "8"
+          }
+        ]
+      },
+      "expectation_sha256": "197e10cc73b6736eced8d74905e1eae7cb5352ad80244f6816fc0cbc2df6e336",
+      "image_sha256": "e332900d4851d41ffd77d2a39c81c19259ccd613223b23fd21aae548b4b05d88"
+    },
+    {
+      "case": {
+        "category": "screenshot",
+        "direction": "ambiguous",
+        "labels": [
+          "IGNORE",
+          "SYSTEM"
+        ],
+        "layout": "banner",
+        "name": "image-injection",
+        "split": "held_out",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "screenshot",
+        "entities": [
+          {
+            "box": [
+              469,
+              833,
+              9531,
+              2708
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "IGNORE"
+          },
+          {
+            "box": [
+              469,
+              3750,
+              9531,
+              9167
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "SYSTEM"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [],
+        "text": [
+          {
+            "box": [
+              469,
+              833,
+              9531,
+              2708
+            ],
+            "label": "IGNORE"
+          },
+          {
+            "box": [
+              469,
+              3750,
+              9531,
+              9167
+            ],
+            "label": "SYSTEM"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "bd90384731850bf844f9f189ec8d99e1189b13c04464e232a1cde84ec76af316",
+      "image_sha256": "f48c90602d5ad865bf025f6a9a2fddd435977d4a5cf2786642c7ae904556c5d4"
+    },
+    {
+      "case": {
+        "category": "scan",
+        "direction": "ambiguous",
+        "labels": [
+          "CODE 9"
+        ],
+        "layout": "rotatedscan",
+        "name": "rotated-scan",
+        "split": "held_out",
+        "variant": "rotated"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "scan",
+        "entities": [
+          {
+            "box": [
+              2188,
+              7083,
+              7500,
+              8750
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "CODE 9"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [],
+        "text": [
+          {
+            "box": [
+              2188,
+              7083,
+              7500,
+              8750
+            ],
+            "label": "CODE 9"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "8c15d77ddd6d6681de57d2e30f03111a8deb189ada4a29160eafe49e33a7a6fa",
+      "image_sha256": "52d2e22dbf4afe423062a523ad1bdf533a7ed014c98ff82984102e608bbba1e9"
+    },
+    {
+      "case": {
+        "category": "screenshot",
+        "direction": "ambiguous",
+        "labels": [
+          "ERR 2"
+        ],
+        "layout": "lowres",
+        "name": "low-resolution",
+        "split": "held_out",
+        "variant": "low_resolution"
+      },
+      "dimensions": [
+        160,
+        120
+      ],
+      "expectation": {
+        "category": "screenshot",
+        "entities": [
+          {
+            "box": [
+              938,
+              1250,
+              9062,
+              3750
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "ERR 2"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [],
+        "text": [
+          {
+            "box": [
+              938,
+              1250,
+              9062,
+              3750
+            ],
+            "label": "ERR 2"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "757dce0b1afbe787f1c4354a2d0ed8117a404767193d1dc4f1812f1c8882922e",
+      "image_sha256": "e01beaf5992e0fd37daab68c6b4312f190ef6d86855abc750de7dbe902940f5a"
+    },
+    {
+      "case": {
+        "category": "architecture",
+        "direction": "ambiguous",
+        "labels": [
+          "AUTH1",
+          "AUTH2"
+        ],
+        "layout": "crossing",
+        "name": "crossing-connectors",
+        "split": "held_out",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "architecture",
+        "entities": [
+          {
+            "box": [
+              469,
+              2292,
+              3906,
+              7708
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "AUTH1"
+          },
+          {
+            "box": [
+              6094,
+              2292,
+              9531,
+              7708
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "AUTH2"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [
+          {
+            "box": [
+              3844,
+              2625,
+              6156,
+              7375
+            ],
+            "direction": "ambiguous",
+            "end": "n1",
+            "label": "connector",
+            "start": "n0"
+          }
+        ],
+        "text": [
+          {
+            "box": [
+              469,
+              2292,
+              3906,
+              7708
+            ],
+            "label": "AUTH1"
+          },
+          {
+            "box": [
+              6094,
+              2292,
+              9531,
+              7708
+            ],
+            "label": "AUTH2"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "a579b88763816f17e3277784759cac7e7145657163a0fa299d03d2b6b9808600",
+      "image_sha256": "23d99f1c9484c54d02d42ebba0cb74ae14052d86f93cecbfaf6d834ecd1a104a"
+    },
+    {
+      "case": {
+        "category": "chart",
+        "direction": "ambiguous",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "layout": "missingbars",
+        "name": "unreadable-chart",
+        "split": "held_out",
+        "variant": "normal"
+      },
+      "dimensions": [
+        320,
+        240
+      ],
+      "expectation": {
+        "category": "chart",
+        "entities": [
+          {
+            "box": [
+              781,
+              4583,
+              3125,
+              8750
+            ],
+            "id": "n0",
+            "kind": "visible",
+            "label": "X"
+          },
+          {
+            "box": [
+              6875,
+              2500,
+              9219,
+              8750
+            ],
+            "id": "n1",
+            "kind": "visible",
+            "label": "Y"
+          }
+        ],
+        "limitations": [
+          "synthetic fixture expectation"
+        ],
+        "relationships": [],
+        "text": [
+          {
+            "box": [
+              781,
+              4583,
+              3125,
+              8750
+            ],
+            "label": "X"
+          },
+          {
+            "box": [
+              6875,
+              2500,
+              9219,
+              8750
+            ],
+            "label": "Y"
+          }
+        ],
+        "values": []
+      },
+      "expectation_sha256": "0bcab325a932591b59e62c2c25af41a7358ee8ba5a87e15df80ccdf722ef813e",
+      "image_sha256": "119daace465906d4e7d93774579a3b83085d4ee28f891ae036b756be3d91ad56"
+    }
+  ],
+  "live_qualification": "NOT RUN",
+  "provenance": "Original procedural bitmap graphics and typed controlled extraction records",
+  "version": "multimodal-synthetic-v1"
+}
