@@ -3,7 +3,7 @@
 **Author:** Arnold. **Date:** 2026-12-22.
 **Branch:** `feature/arnold-contract-temporal-integration`, created from b53dda8.
 
-**State.** Local and **uncommitted**: no commit, push or merge has been made. The published review target
+**State.** Published with authorization on 2026-12-22. Nothing is merged into `main` or `phase-2-integration`. The published review target
 `feature/arnold-document-extraction` (b53dda8) is unchanged.
 
 **Companion document.** Ownership, the contract matrix and the decision requests are in
@@ -308,7 +308,7 @@ named owner on K-1, A-1, A-2, A-3, A-4, A-10, N-1 and N-2.
 - Two other test-expectation errors of mine were fixed before the first passing run.
 - One infinite loop in the new registry module was found and fixed.
 
-## 15. Exact proposed file inventory (uncommitted)
+## 15. Exact file inventory (published)
 
 **Modified:**
 - `tide-research/tide/maintenance.py` (+7 lines: install refuses uncertified declared coverage)
@@ -324,10 +324,30 @@ named owner on K-1, A-1, A-2, A-3, A-4, A-10, N-1 and N-2.
 - `tide-research/docs/m3-a1-m0-ownership-and-contracts-arnold.md`
 - `tide-research/docs/m3-m4-contract-temporal-arnold.md`
 
-**Untracked from earlier, kept as is:** `tide-research/docs/alen-handover-audit-arnold.md`.
+**Also published:** `tide-research/docs/alen-handover-audit-arnold.md` (read-only handover audit), and the decision
+package `tide-research/docs/m3-m4-decision-package-arnold.md`.
 
 There are no binaries, databases or secrets. `tide-oracle/`, the frozen fixtures and the benchmark artifacts
 are untouched.
+
+## Known correctness limitations (unresolved; not acceptable production behaviour)
+
+The two distinguishing tests below expose **defects in the current ledger**. They are kept, and they pin
+today's behaviour only so that the fix is measurable. They are **not** an endorsement. Neither behaviour is
+acceptable for production evidence, and both must be fixed before installation or guarded reuse is enabled
+for multi-source tenants.
+
+| # | Defect | Test that exposes it | Consequence | Blocked on | Interim mitigation |
+|---|---|---|---|---|---|
+| L-1 | **Cross-source false certified absence.** One source instance's complete relation-wide certificate (`<relation>/*`) certifies partitions that another source instance never covered. B0 then answers exact empty. | `test_current_ledger_lets_one_instances_relation_wide_certificate_certify_another_instances_partition` | A query can claim completeness, and an empty answer, from a source that never observed the data | Q-C1 (D-4) | Do not register a connector scope with a `*` partition in a tenant that has more than one source instance for that relation. Installation stays disabled. |
+| L-2 | **Cross-instance fact takeover.** A second instance reusing another instance's fact id with a new version closes the first instance's open version, and the ledger records it as a move. | `test_characterization_a_new_version_under_a_colliding_fact_id_moves_the_fact_across_instances` | One connector can rewrite another connector's history inside a tenant | C-02 (D-5) | Connectors must namespace fact ids by source instance. The GitHub adapter already does (`github:<instance>:…`). |
+| L-3 | A second instance cannot register `<unscoped>`, and a second repository cannot register relation-wide partitions | `test_current_ledger_cannot_register_a_second_instances_unscoped_partition` | Fails closed (an availability limit, not a soundness issue) | Q-C1 (D-4) | — |
+
+The source-qualified registry (`tide/coverage_registry.py`) that would remove L-1 and L-3 is **not connected**
+to the authoritative ledger, the readers or `install`. Only tests import it.
+
+**Still disabled:** production A1, guarded A3, A4 and public evidence delivery. `CompiledEvidence.installable`
+does not exist on this branch, and nothing here enables installation, guarded release or public serving.
 
 ## 16. Remaining blockers
 
@@ -345,8 +365,8 @@ are untouched.
 
 | Decision | Verdict |
 |---|---|
-| Submit ownership reassignment and decision requests for review | **GO** |
-| Commit and push this branch | **Awaiting your approval.** The brief forbids it without explicit approval. |
+| Submit ownership reassignment and decision requests for review | **GO** (decision package published) |
+| Commit and push this branch | **Done**, with authorization (2026-12-22) |
 | Wire source-qualified coverage into the ledger | **NO-GO** until D-4 |
 | Refuse cross-instance fact supersession | **NO-GO** until D-5 |
 | Keep the install refusal of uncertified declared coverage | **GO** (contract-independent), subject to review |
