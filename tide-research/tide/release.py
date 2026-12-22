@@ -180,6 +180,13 @@ class ReleaseStore:
     def _now(self) -> int:
         return to_us(self.clock())
 
+    def now(self) -> int:
+        """The store's trusted clock in UTC microseconds: the same clock seal, claim and recovery use.
+
+        Supported public interface. Callers that need the release clock (authority expiry checks, pin
+        ``require``) use this instead of the private ``_now``; behaviour is identical."""
+        return self._now()
+
     def _evidence_problem(self, conn, tenant: str, key: str, fence: Fence) -> bool:
         """True unless the A2 entry is reusable now: READY, same lineage, current policy, coverage and
         mapping generations, not expired. A2's dependency tracking then certifies that no relevant data,
