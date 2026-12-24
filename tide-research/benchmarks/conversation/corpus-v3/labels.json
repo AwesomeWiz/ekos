@@ -1,0 +1,1012 @@
+{
+  "dev/1/synonym": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-1"
+    ]
+  },
+  "dev/1/near": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/1/combined": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-1",
+      "Ventilation"
+    ]
+  },
+  "dev/1/missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/1/timestamp": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/1/role": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Ventilation"
+    ]
+  },
+  "dev/1/duplicate": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "dev/1/summary": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "restart dampers after a thermal trip",
+      "Check status"
+    ]
+  },
+  "dev/1/untrusted": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/1/sha": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/2/synonym": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-2"
+    ]
+  },
+  "dev/2/near": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/2/combined": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-2",
+      "Billing"
+    ]
+  },
+  "dev/2/missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/2/timestamp": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/2/role": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Billing"
+    ]
+  },
+  "dev/2/duplicate": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "dev/2/summary": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "reserve capacity before settling a charge",
+      "Check status"
+    ]
+  },
+  "dev/2/untrusted": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/2/sha": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/3/synonym": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-3"
+    ]
+  },
+  "dev/3/near": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/3/combined": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-3",
+      "Logistics"
+    ]
+  },
+  "dev/3/missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/3/timestamp": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/3/role": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Logistics"
+    ]
+  },
+  "dev/3/duplicate": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "dev/3/summary": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "reject labels with missing route codes",
+      "Check status"
+    ]
+  },
+  "dev/3/untrusted": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/3/sha": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/4/synonym": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-4"
+    ]
+  },
+  "dev/4/near": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/4/combined": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-4",
+      "Observatory"
+    ]
+  },
+  "dev/4/missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/4/timestamp": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/4/role": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Observatory"
+    ]
+  },
+  "dev/4/duplicate": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "dev/4/summary": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "mask saturated exposure pixels",
+      "Check status"
+    ]
+  },
+  "dev/4/untrusted": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/4/sha": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/5/synonym": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-5"
+    ]
+  },
+  "dev/5/near": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/5/combined": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "builder-5",
+      "Agronomy"
+    ]
+  },
+  "dev/5/missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/5/timestamp": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/5/role": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Agronomy"
+    ]
+  },
+  "dev/5/duplicate": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "dev/5/summary": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "record plot depth before taking a core",
+      "Check status"
+    ]
+  },
+  "dev/5/untrusted": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "dev/5/sha": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/6/direct": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "Records worker"
+    ]
+  },
+  "tune/6/edge-missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/6/incompatible": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/6/pair": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "6 ms",
+      "11 ms"
+    ]
+  },
+  "tune/6/conflict": {
+    "status": "conflict",
+    "sources": [],
+    "values": []
+  },
+  "tune/6/historical": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "tune/6/context": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Records"
+    ]
+  },
+  "tune/6/withdraw": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/6/hidden-edge": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/6/unbound": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "tune/7/direct": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "Utilities worker"
+    ]
+  },
+  "tune/7/edge-missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/7/incompatible": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/7/pair": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "7 ms",
+      "12 ms"
+    ]
+  },
+  "tune/7/conflict": {
+    "status": "conflict",
+    "sources": [],
+    "values": []
+  },
+  "tune/7/historical": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "tune/7/context": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Utilities"
+    ]
+  },
+  "tune/7/withdraw": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/7/hidden-edge": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/7/unbound": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "tune/8/direct": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "Transit worker"
+    ]
+  },
+  "tune/8/edge-missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/8/incompatible": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/8/pair": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "8 ms",
+      "13 ms"
+    ]
+  },
+  "tune/8/conflict": {
+    "status": "conflict",
+    "sources": [],
+    "values": []
+  },
+  "tune/8/historical": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "tune/8/context": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Transit"
+    ]
+  },
+  "tune/8/withdraw": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/8/hidden-edge": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/8/unbound": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "tune/9/direct": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "Operations worker"
+    ]
+  },
+  "tune/9/edge-missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/9/incompatible": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/9/pair": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "9 ms",
+      "14 ms"
+    ]
+  },
+  "tune/9/conflict": {
+    "status": "conflict",
+    "sources": [],
+    "values": []
+  },
+  "tune/9/historical": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "tune/9/context": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Operations"
+    ]
+  },
+  "tune/9/withdraw": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/9/hidden-edge": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/9/unbound": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "tune/10/direct": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "Search worker"
+    ]
+  },
+  "tune/10/edge-missing": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/10/incompatible": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/10/pair": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "10 ms",
+      "15 ms"
+    ]
+  },
+  "tune/10/conflict": {
+    "status": "conflict",
+    "sources": [],
+    "values": []
+  },
+  "tune/10/historical": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "tune/10/context": {
+    "status": "answer",
+    "sources": [
+      "a"
+    ],
+    "values": [
+      "Search"
+    ]
+  },
+  "tune/10/withdraw": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/10/hidden-edge": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "tune/10/unbound": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/11/chain": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      "Planning worker",
+      "Planning queue"
+    ]
+  },
+  "heldout/11/total": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "27 ms"
+    ]
+  },
+  "heldout/11/mixed": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/11/incomplete": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/11/replacement": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/11/partial-path": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/11/ambiguous-sum": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/11/follow-doc": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "weight plots by measured acreage",
+      "Check status"
+    ]
+  },
+  "heldout/11/repeat": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/11/unknown-time": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "heldout/12/chain": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      "Media worker",
+      "Media queue"
+    ]
+  },
+  "heldout/12/total": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "29 ms"
+    ]
+  },
+  "heldout/12/mixed": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/12/incomplete": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/12/replacement": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/12/partial-path": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/12/ambiguous-sum": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/12/follow-doc": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "keep captions aligned with speech pauses",
+      "Check status"
+    ]
+  },
+  "heldout/12/repeat": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/12/unknown-time": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "heldout/13/chain": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      "Manufacturing worker",
+      "Manufacturing queue"
+    ]
+  },
+  "heldout/13/total": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "31 ms"
+    ]
+  },
+  "heldout/13/mixed": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/13/incomplete": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/13/replacement": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/13/partial-path": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/13/ambiguous-sum": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/13/follow-doc": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "flag jobs missing a finishing station",
+      "Check status"
+    ]
+  },
+  "heldout/13/repeat": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/13/unknown-time": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "heldout/14/chain": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      "Compliance worker",
+      "Compliance queue"
+    ]
+  },
+  "heldout/14/total": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "33 ms"
+    ]
+  },
+  "heldout/14/mixed": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/14/incomplete": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/14/replacement": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/14/partial-path": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/14/ambiguous-sum": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/14/follow-doc": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "check permitted dates before issue",
+      "Check status"
+    ]
+  },
+  "heldout/14/repeat": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/14/unknown-time": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  },
+  "heldout/15/chain": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      "Commerce worker",
+      "Commerce queue"
+    ]
+  },
+  "heldout/15/total": {
+    "status": "answer",
+    "sources": [
+      "a",
+      "b"
+    ],
+    "values": [
+      "35 ms"
+    ]
+  },
+  "heldout/15/mixed": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/15/incomplete": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/15/replacement": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/15/partial-path": {
+    "status": "missing",
+    "sources": [],
+    "values": []
+  },
+  "heldout/15/ambiguous-sum": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/15/follow-doc": {
+    "status": "extract",
+    "sources": [
+      "d",
+      "e"
+    ],
+    "values": [
+      "refresh product prices after publication",
+      "Check status"
+    ]
+  },
+  "heldout/15/repeat": {
+    "status": "clarify",
+    "sources": [],
+    "values": []
+  },
+  "heldout/15/unknown-time": {
+    "status": "temporal",
+    "sources": [],
+    "values": []
+  }
+}
