@@ -1,0 +1,1592 @@
+[
+  {
+    "id": "dev/thermal-relay/author",
+    "status": "answer",
+    "values": [
+      "writer-01"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-01"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/identifier",
+    "status": "answer",
+    "values": [
+      "de8b461100cc477f61330ff2b9c4f285ae91adc1"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/alias",
+    "status": "answer",
+    "values": [
+      "writer-01"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-01",
+      "reviewer-01"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/synthesis",
+    "status": "extract",
+    "values": [
+      "restart dampers after a thermal trip"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-01"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/thermal-relay/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/thermal-relay/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/thermal-relay/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/thermal-relay/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/quota-broker/author",
+    "status": "answer",
+    "values": [
+      "writer-02"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-02"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/identifier",
+    "status": "answer",
+    "values": [
+      "cc816a42e0fc91f07530c6c94bc28b27f2ea8ae7"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/alias",
+    "status": "answer",
+    "values": [
+      "writer-02"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-02",
+      "reviewer-02"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/synthesis",
+    "status": "extract",
+    "values": [
+      "reserve capacity before settling a charge"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-02"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/quota-broker/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/quota-broker/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/quota-broker/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/quota-broker/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/parcel-scanner/author",
+    "status": "answer",
+    "values": [
+      "writer-03"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-03"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/identifier",
+    "status": "answer",
+    "values": [
+      "3fac27379e3af1cc335cf9f7cbbba9255c6a059d"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/alias",
+    "status": "answer",
+    "values": [
+      "writer-03"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-03",
+      "reviewer-03"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/synthesis",
+    "status": "extract",
+    "values": [
+      "reject labels with missing route codes"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-03"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/parcel-scanner/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/parcel-scanner/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/parcel-scanner/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/parcel-scanner/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/spectral-filter/author",
+    "status": "answer",
+    "values": [
+      "writer-04"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-04"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/identifier",
+    "status": "answer",
+    "values": [
+      "dbdfef4a53854b43d8bbb79a03391c9791087478"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/alias",
+    "status": "answer",
+    "values": [
+      "writer-04"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-04",
+      "reviewer-04"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/synthesis",
+    "status": "extract",
+    "values": [
+      "mask saturated exposure pixels"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-04"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/spectral-filter/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/spectral-filter/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/spectral-filter/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/spectral-filter/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/soil-sampler/author",
+    "status": "answer",
+    "values": [
+      "writer-05"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-05"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/identifier",
+    "status": "answer",
+    "values": [
+      "7b4f02355a58d5ed04b855ab06632420bf139ee4"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/alias",
+    "status": "answer",
+    "values": [
+      "writer-05"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-05",
+      "reviewer-05"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/synthesis",
+    "status": "extract",
+    "values": [
+      "record plot depth before taking a core"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-05"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "dev/soil-sampler/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/soil-sampler/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/soil-sampler/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "dev/soil-sampler/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/archive-bridge/author",
+    "status": "answer",
+    "values": [
+      "writer-06"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-06"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/identifier",
+    "status": "answer",
+    "values": [
+      "7e49a63fb4c1fcf0f022b12791e3aace5158f504"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/alias",
+    "status": "answer",
+    "values": [
+      "writer-06"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-06",
+      "reviewer-06"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/synthesis",
+    "status": "extract",
+    "values": [
+      "copy retention dates into the manifest"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-06"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/archive-bridge/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/archive-bridge/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/archive-bridge/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/archive-bridge/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/meter-reader/author",
+    "status": "answer",
+    "values": [
+      "writer-07"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-07"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/identifier",
+    "status": "answer",
+    "values": [
+      "b729a6669590a7c7d11fd94fe0b4dad7205dcd2e"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/alias",
+    "status": "answer",
+    "values": [
+      "writer-07"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-07",
+      "reviewer-07"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/synthesis",
+    "status": "extract",
+    "values": [
+      "normalize interval readings to watt hours"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-07"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/meter-reader/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/meter-reader/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/meter-reader/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/meter-reader/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/seat-allocator/author",
+    "status": "answer",
+    "values": [
+      "writer-08"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-08"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/identifier",
+    "status": "answer",
+    "values": [
+      "7197fe4d69f2a66660897f36a734d86e7c49f078"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/alias",
+    "status": "answer",
+    "values": [
+      "writer-08"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-08",
+      "reviewer-08"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/synthesis",
+    "status": "extract",
+    "values": [
+      "hold adjacent seats until checkout"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-08"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/seat-allocator/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/seat-allocator/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/seat-allocator/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/seat-allocator/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/backup-scheduler/author",
+    "status": "answer",
+    "values": [
+      "writer-09"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-09"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/identifier",
+    "status": "answer",
+    "values": [
+      "42b1c7868d93f090b660035b41347da46107ddbf"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/alias",
+    "status": "answer",
+    "values": [
+      "writer-09"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-09",
+      "reviewer-09"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/synthesis",
+    "status": "extract",
+    "values": [
+      "stagger snapshot starts across zones"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-09"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/backup-scheduler/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/backup-scheduler/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/backup-scheduler/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/backup-scheduler/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/index-compactor/author",
+    "status": "answer",
+    "values": [
+      "writer-10"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-10"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/identifier",
+    "status": "answer",
+    "values": [
+      "26c3a743dc5c854b5b1c1b37b684263699d7b1da"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/alias",
+    "status": "answer",
+    "values": [
+      "writer-10"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-10",
+      "reviewer-10"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/synthesis",
+    "status": "extract",
+    "values": [
+      "fold compacted segments after flush"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-10"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "tune/index-compactor/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/index-compactor/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/index-compactor/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "tune/index-compactor/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/crop-estimator/author",
+    "status": "answer",
+    "values": [
+      "writer-11"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-11"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/identifier",
+    "status": "answer",
+    "values": [
+      "c8c42612413b1ad5171c743bcf1955879b178b9a"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/alias",
+    "status": "answer",
+    "values": [
+      "writer-11"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-11",
+      "reviewer-11"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/synthesis",
+    "status": "extract",
+    "values": [
+      "weight plots by measured acreage"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-11"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/crop-estimator/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/crop-estimator/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/crop-estimator/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/crop-estimator/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/audio-captioner/author",
+    "status": "answer",
+    "values": [
+      "writer-12"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-12"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/identifier",
+    "status": "answer",
+    "values": [
+      "05551a6e414027b7adf36cef7b870dd35eae4bef"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/alias",
+    "status": "answer",
+    "values": [
+      "writer-12"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-12",
+      "reviewer-12"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/synthesis",
+    "status": "extract",
+    "values": [
+      "keep captions aligned with speech pauses"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-12"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/audio-captioner/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/audio-captioner/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/audio-captioner/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/audio-captioner/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/route-inspector/author",
+    "status": "answer",
+    "values": [
+      "writer-13"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-13"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/identifier",
+    "status": "answer",
+    "values": [
+      "2a0a721bd1e14af7d9c9ae8bdfe736243b63ce1f"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/alias",
+    "status": "answer",
+    "values": [
+      "writer-13"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-13",
+      "reviewer-13"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/synthesis",
+    "status": "extract",
+    "values": [
+      "flag jobs missing a finishing station"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-13"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/route-inspector/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/route-inspector/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/route-inspector/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/route-inspector/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/permit-validator/author",
+    "status": "answer",
+    "values": [
+      "writer-14"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-14"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/identifier",
+    "status": "answer",
+    "values": [
+      "09143eecd26f7aff04e8b0f3912288958699199e"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/alias",
+    "status": "answer",
+    "values": [
+      "writer-14"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-14",
+      "reviewer-14"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/synthesis",
+    "status": "extract",
+    "values": [
+      "check permitted dates before issue"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-14"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/permit-validator/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/permit-validator/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/permit-validator/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/permit-validator/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/catalog-mirror/author",
+    "status": "answer",
+    "values": [
+      "writer-15"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/committer",
+    "status": "answer",
+    "values": [
+      "reviewer-15"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/identifier",
+    "status": "answer",
+    "values": [
+      "731d56ee0837e14d555a9fca8a2c813b84e0d0ee"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/alias",
+    "status": "answer",
+    "values": [
+      "writer-15"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/pr",
+    "status": "answer",
+    "values": [
+      "closed"
+    ],
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/decomposition",
+    "status": "answer",
+    "values": [
+      "writer-15",
+      "reviewer-15"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/synthesis",
+    "status": "extract",
+    "values": [
+      "refresh product prices after publication"
+    ],
+    "sources": [
+      "manual",
+      "design"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/followup",
+    "status": "answer",
+    "values": [
+      "reviewer-15"
+    ],
+    "sources": [
+      "revision"
+    ]
+  },
+  {
+    "id": "heldout/catalog-mirror/temporal",
+    "status": "temporal",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/catalog-mirror/missing",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/catalog-mirror/ambiguous",
+    "status": "clarify",
+    "values": [],
+    "sources": []
+  },
+  {
+    "id": "heldout/catalog-mirror/revocation",
+    "status": "missing",
+    "values": [],
+    "sources": []
+  }
+]

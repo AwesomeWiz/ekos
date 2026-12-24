@@ -72,6 +72,10 @@ class GitHubConnector(BaseConnector):
                     else None
                 ),
                 "author_id": commit["author"].get("id") if commit.get("author") else None,
+                "committer": (commit.get("committer") or {}).get("login"),
+                "committer_id": (commit.get("committer") or {}).get("id"),
+                "authored_at": (commit["commit"].get("author") or {}).get("date"),
+                "committed_at": (commit["commit"].get("committer") or {}).get("date"),
                 "url": commit.get("html_url"),
             }
             for commit in data.get("commits", [])
@@ -83,6 +87,11 @@ class GitHubConnector(BaseConnector):
                 "title": issue["title"],
                 "body": issue.get("body"),
                 "state": issue["state"],
+                "creator": (issue.get("user") or {}).get("login"),
+                "created_at": issue.get("created_at"),
+                "updated_at": issue.get("updated_at"),
+                "closed_at": issue.get("closed_at"),
+                "merged_at": (issue.get("pull_request") or {}).get("merged_at"),
                 "is_pull_request": bool(issue.get("pull_request")),
                 "url": issue.get("html_url"),
             }

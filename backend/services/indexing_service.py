@@ -45,7 +45,7 @@ def github_documents(data: dict, organization_id: str, connector_id: str, connec
     common = {**identity.properties(), "connector": connector_name, "projection_id": projection}
     documents = []
 
-    def add(entity_type: str, entity_id: str, title: str, text: str, url: str):
+    def add(entity_type: str, entity_id: str, title: str, text: str, url: str, **facts):
         chunks = chunk_text(text)
         key = identity.resource(entity_type, None if entity_type == "repository" else
                                 "root" if entity_type == "readme" else entity_id)
@@ -54,6 +54,7 @@ def github_documents(data: dict, organization_id: str, connector_id: str, connec
             document_id = f"{base_id}:chunk:{index}" if len(chunks) > 1 else base_id
             metadata = {**common, "resource_key": key, "entity_type": entity_type, "entity_id": entity_id, "title": title,
                         "url": url, "chunk_index": index}
+            metadata.update({name: value for name, value in facts.items() if value is not None})
             documents.append(KnowledgeDocument(document_id, chunk, metadata))
 
     branches = ", ".join(branch["name"] for branch in data.get("branches", []))
@@ -78,13 +79,19 @@ def github_documents(data: dict, organization_id: str, connector_id: str, connec
         message = (commit.get("message") or "").strip()
         if message:
             add("commit", commit["sha"], message.splitlines()[0][:200], message,
-                f"{repo_url}/commit/{commit['sha']}")
+                f"{repo_url}/commit/{commit['sha']}",
+                author=commit.get("author"), committer=commit.get("committer"),
+                author_id=commit.get("author_id"), committer_id=commit.get("committer_id"),
+                authored_at=commit.get("authored_at"), committed_at=commit.get("committed_at"))
 
     for issue in data.get("issues", []):
         kind = "pull_request" if issue.get("is_pull_request") else "issue"
         text = f"{issue['title']}\n{issue.get('body') or ''}".strip()
         add(kind, issue_identity(issue), f"#{issue['number']} {issue['title']}", text,
-            f"{repo_url}/{'pull' if kind == 'pull_request' else 'issues'}/{issue['number']}")
+            f"{repo_url}/{'pull' if kind == 'pull_request' else 'issues'}/{issue['number']}",
+            number=issue['number'], state=issue.get('state'), creator=issue.get('creator'),
+            created_at=issue.get('created_at'), updated_at=issue.get('updated_at'),
+            closed_at=issue.get('closed_at'), merged_at=issue.get('merged_at'))
     for document in data.get("docs", []):
         content = document.get("content") or ""
         if content:

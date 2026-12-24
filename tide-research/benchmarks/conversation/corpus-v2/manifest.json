@@ -1,0 +1,17 @@
+{
+  "version": "conversation-v2",
+  "provenance": "Self-authored synthetic operational scenarios",
+  "independent_review": false,
+  "split_by": "disjoint scenario/project; families stratified",
+  "scenarios": 15,
+  "cases": 180,
+  "partitions": {
+    "dev": 60,
+    "tune": 60,
+    "heldout": 60
+  },
+  "sha256": {
+    "scenarios.json": "5d65a3ee921601d3ebf04b18c7face5e91406de0fed63e7f7bc709cd24ae8af7",
+    "expectations.json": "1bae38ce6b984cad075b0e4b7c018680488b6f949bf70e3015132030c25a4e35"
+  }
+}
