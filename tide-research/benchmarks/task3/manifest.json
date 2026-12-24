@@ -1,0 +1,820 @@
+{
+  "baseline": "cba5c77d64f338ef272a6f15b5e5566ca494149b",
+  "checkpoint_sha256": "fcc44b248aea0fe87813ccfe88e7c356599a29d62d4aed287e070b25b6ac6be9",
+  "scope": "Controlled V3. SHA-256 of Git blob contents. Manifest excludes its own hash.",
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "head": "modified",
+      "task3": "publication",
+      "sha256": "b1cb545dfc2685871941ee312a3f91b10c8849bb4dd1652efc9367f05278e90e"
+    },
+    {
+      "path": "backend/api/chat.py",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "cfa1941a1ca3fb2232fc549468c09b67b54e244dc90a83ad32c8ff83604888e4"
+    },
+    {
+      "path": "backend/config/settings.py",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "e98a081644089b2cbfe8adf2f64b2cc879693e15a9398ccbfc629bec8c5f3c4d"
+    },
+    {
+      "path": "backend/connectors/github/connector.py",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "4ce063b43fc9600e7285dd2448271285063ec7b358379ea1c4339c15741c01f0"
+    },
+    {
+      "path": "backend/schemas/chat.py",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "24a5aee4feab8c29ecf2e5bb0a80fad93d16ef0a031eb0ae537b850a41450f53"
+    },
+    {
+      "path": "backend/services/controlled_conversation.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "c42b14ef5c6080bef2f297cc0e50533deb8dd8de5abf03ab5e54735798130762"
+    },
+    {
+      "path": "backend/services/indexing_service.py",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "f521bf65f6456c09c7a422eb34c2a32add668296ca3843cc43eaab45b70dd058"
+    },
+    {
+      "path": "backend/services/knowledge_chat.py",
+      "head": "new",
+      "task3": "modified",
+      "sha256": "e73b57570cd675562c97313572c6c38bc4ac1e1fc9d66e575ed26185c8f31dbf"
+    },
+    {
+      "path": "backend/tests/test_chat.py",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "dd5259e436b7f0c583cae7dbe4f05ef8007f3be6fa18b570f209c19d062e73a5"
+    },
+    {
+      "path": "backend/tests/test_controlled_conversation.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "7356b31743b4f3ad5f0edccd807a19e5cb728eb48ea686d284db61f0842b5d80"
+    },
+    {
+      "path": "backend/tests/test_fixture_workflows.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "51ee76fd19e951525f1194c474c3f74ffd5eaaabffe5c85322b293c249366192"
+    },
+    {
+      "path": "backend/tests/test_github_evidence.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "7db088ccd336a04cca8ffa7c802d045733551df4ece941692febd251dc6cdab2"
+    },
+    {
+      "path": "backend/tests/test_knowledge_chat.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "ae6ad57904b529dd0a19d4d8df38e2aa4c45cff7d315ed802b542e4e630a7970"
+    },
+    {
+      "path": "backend/tests/test_native_knowledge.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "8be0d90aaff96ca1f923336af823f5f4abcb0e075566fc7e041a6a1f2d3cc421"
+    },
+    {
+      "path": "frontend/src/hooks/useChat.tsx",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "a55fbe60879903b36e806966affcb4fb1a01642a8e2d8d1d18a502f939536715"
+    },
+    {
+      "path": "frontend/src/pages/ChatPage.tsx",
+      "head": "modified",
+      "task3": "modified",
+      "sha256": "facfd22376581ce6b116eb415f126b91cb04fb5b1453f53c4af28ff834fe9479"
+    },
+    {
+      "path": "frontend/src/semanticSearch.test.tsx",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "b9efbe94335d894a338fef5cce83b71e18c389998ac0e477929c1a2faee50eba"
+    },
+    {
+      "path": "frontend/src/services/api.ts",
+      "head": "modified",
+      "task3": "prior",
+      "sha256": "14afcfed84da24ce72d545d91735cf674be6345c47db5b928263a7d5e29b4b34"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-measured/cases.jsonl",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "0bba68a84bb71e41e608c785ad456d2639cca41ed5b071b6d0fd670e83fd0f39"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-measured/failures.jsonl",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-measured/manifest.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "3fa5d3416a8070d4d8553b1460cccb5300343af10df99c427465db07cf1742bb"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-measured/summary.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "558751221ca7d41049cb5061fa75a35aba3045cdc353dad2a282310c56b7bd47"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-measured/summary.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "bdf951c979e64d9ff4015f429607438b8e22ef3e58cce06d4842287c57f56168"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-simulated/cases.jsonl",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "1ff05e99a71f83d80fb542ad3b5a743d0c6c34046107f6bb939ed0a33146e755"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-simulated/failures.jsonl",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "7d7a88f6bfb02a8866ecc8e3d1756002c511c30b4404ca179af9b63189654245"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-simulated/labels.jsonl",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "4dbc709bd80490bf1a7bf811024a63e4a2da0c813c5086a05a7500cd16622359"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-simulated/manifest.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "849c3004a8b0fe26ca61a6bd823b94e5295464df60f775a762981bd57df2e78b"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-simulated/summary.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "613939afdbf899af1bcb0cbd859dcb000bcda540e1784fd0b6922b5ed86b2ba4"
+    },
+    {
+      "path": "tide-research/benchmarks/adaptive/consolidation-simulated/summary.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "b60cadc20e776805770326e3e127fc06b92d9ee7341a862faf8bcf47ec41d00d"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/__init__.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "d69ede21ba2d229d4ce051a6e10ac2d42622b4e0db29ca38b854e17b55369c62"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/__main__.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "d7fdd3012d3f9e07f425b5de1ef4a17b6c17b4bd1b87c29e9af481e49a3ee901"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/audit_v3.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "fe22b13293ce66c66bb582a7cd7ec0e75938cc695c8ad4cdee3390b6f4ddbe48"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/browser_smoke.py",
+      "head": "new",
+      "task3": "modified",
+      "sha256": "b0f612623845ed23b2f9041c0a4bfc7a4d33489c254ff680ef1f4fd0d721d583"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/corpus-v2/expectations.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "1bae38ce6b984cad075b0e4b7c018680488b6f949bf70e3015132030c25a4e35"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/corpus-v2/manifest.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "97e8d3e3ca81b4fa4afeb5114901bdf705af0efaac904b5b7ca48ff08a210b6d"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/corpus-v2/scenarios.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "5d65a3ee921601d3ebf04b18c7face5e91406de0fed63e7f7bc709cd24ae8af7"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/corpus-v3/labels.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "6a2572eb204bd6ede6213d51ee58d8105f33813f719df2c3ccb87a6ebe9f164c"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/corpus-v3/manifest.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "2f27859c1099ab7ce9559eee18e7c9dd2630fea4cc6d53d0713262a3a53e3a17"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/corpus-v3/questions.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "4e69fcbf20054e4fcb6c668f9db628e2a57b32ca4a74261b00598dea65d96248"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/corpus_v2.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "778440d8a26ecea9d343649b305f79afefd5287ac170ef54bc8519fb3f9b39c7"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/evaluate_v2.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "90a74f24822a3fe5abb0813562950bf31d006f57918e2f7898d8b08d37c15773"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/evaluate_v3.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "abdd8a4cc0556ef9d26ab7dc481bc7efb4a0f25f726cc468f9c2551b5d99fffb"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/freeze_v3.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "16c2465e4a5f20ddfde52b4b466916c523aac82a40108ec59d00960d98bff530"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/local_probe.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "d2cacc46372889f5a0ddfe939bc7c7a9329ea5af019d3304feca8fba7280ab69"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/model_v2.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "47a3bd5375ca6b74194e9bcdac4e271aee04a87950b6bbad89279a6b9600bad9"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/controlled-v1.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "b77abd4d4e2621984a8c4a2d6006a3de9f2bc3dbbac91c9922c71609cba74aa2"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/local-text-probe.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "f04c2aaafb0eac4bf7dfbea9b46232d596c74fbd17d16b75016663531664c436"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/local-text-retry.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "30ec678a5718e60e890b4a8082509f3926c6a1dfd3cc653b7bc1cdac870b2821"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/r5-heldout.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "236c936fb604be9c74ba24aaaca01ab21d77e16633f6b8226ac078d1196215f3"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v2-browser.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "4c24fcd0a9ec54cd44ea6371cb6df06d968ef83511cb8bed56b70f6cf8e1bd93"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v2-comparative.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "450db78a178add418d4b8c00ad8182889d57420dea5bf7587b66340070aca39f"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v2-dev.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "162bd86d7960589627fb7f80ff12568fb33ef3f0024ab01bde3d85ad5d011068"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v2-model-extended.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "0802ebcae4dcef0bac03c3d6ab669288063a285d1a7ebca4934fda09af119eb4"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v2-model.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "546fcfc01c97bdab27239fc047342ddfd128e0b018b68f886577ddf0884f2b58"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v3-audit.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "2c5091cd40cc226c523079aa6ab01e23001d617e8092145571d5c9629b107da3"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v3-comparative.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "fe76b3a9237391273bb84298dafd16703243727f6073c7de338f9aa889823ec3"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v3-local-qualified.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "79a7d52bcfa9aa068d5b64d60786c6b83a35c6636f79cc4b42333e7e9642333c"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v3-local-ready.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "b7c015f887952e7c13abac8ecb73e9f9a727ed1b7bc9a909d13fd44a4cc16e12"
+    },
+    {
+      "path": "tide-research/benchmarks/conversation/results/v3-local.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "b7c015f887952e7c13abac8ecb73e9f9a727ed1b7bc9a909d13fd44a4cc16e12"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/controls-results.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "1bc522fed311559a65275f49976bfc9e9a474078b7efba2f3aa92fa133494ee5"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/controls.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "d4da27c0cc8e0fe8b28b2c4904ee339edf74ce71b2c5f5f1f17f1b49ea2ba1c6"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/embedding-results.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "166d04075c76138c2a3799a4ef6f0033ca4d255073c0bb7be7ac063c0d72339c"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/fixtures.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "6ae4c4267a67b004424117a4966e86d376b7190568024144c113ebb425c19807"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/manifest.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "974932833914f0ce5c4b07b7ca7fafb4fd4a1439cae8705bd028767ebc10323b"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/prepare.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "264f5faf695d4b2f87169cecc0e97aab90c4f8e2c20276bc1f09ecdccb257249"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/qualification-results.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "7f3a373ab347708ad410c144f2072793767d451bfeb3296ec0a0cedcda7f4f8b"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/qualification.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "1810302c269b4448dfc58566a24998fdbb35e92b7659118399e143acf267e5df"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/scale-results.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "2d113839ed5af257372e5656f4077889a28ccb2ed50000b0c8cc69a606154c70"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/scale.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "590ba5e34ab366a38141b17269cb9b98d32ec316de16efc24e7dff576913cf56"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/temporal.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "b74b476c53be409edfaf6845de18799bac4b92be67cd1f55bc82af5dbfdaffa5"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/transfer-results.json",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "dd0e41c7cbfed1328555020e3844b9c0315131a66fc34b7f79ad539cb5d65733"
+    },
+    {
+      "path": "tide-research/benchmarks/task2/transfer.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "6c1ef139e3518e388b1ac749d98b864f33d8db2e1a81e2af387e61468512ca79"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/browser.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "5274af28c386b0244a0be08a6342ba14b99d04c40ed0cc22c239bd64d4b2e2e2"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/candidates.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "ce5044710be2ce3e7d628caa2d9cd5a6a985c9835a44ed321cf93f772c67122b"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/candidates.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "9cda631011ea5c6f21b21164e50becf8f0e00386977555b7dfac2c754ca50856"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/compare.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "6a4b499b9897ce791a775158404faa11e98f16a80aea2f0e28e7cb8a1ea74dc5"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/comparison.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "952430ad85b83e45ac7b73a2ee230728661ff95b5b3399018fa5f530a81a98da"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/geometry.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "cb94a24e19d4c6977784953fb634c3ca80e7f951b4061b87c15d69783d19735c"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/geometry.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "85d74e537437df1cff69b8da857ea10fbae4c6c6a35fe1abd9f15328a9ef01ed"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/instrument.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "b224d9999559bb83a279755f222c6d6872eafae3e7c9bcdb9272321442b2c003"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/lifecycle.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "b23353e287e8f05a7be0914fb4d468859febed5bcf682fb458d9ac1d7972cfbd"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/local.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "c4905141c43b77a627450b81eb0f3fc876fd73830a194405ea1bcdad21660586"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/manifest.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": null
+    },
+    {
+      "path": "tide-research/benchmarks/task3/recovery.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "e99ad6de47d30f6016bbd5700ae64649ef31a2e65e09f13b86e0389a49cfc838"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/recovery.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "9a9fab0ae1fd927a75cc2db7646302ce067f44d43396cc5c7ac4b212b1e5b5a4"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/replay.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "3cdabe342f0368e96b58f2e4f355a334f98a395daf6eacdfc4eba6b826390d6d"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/replay.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "45499baf834b251669bb42bf73b89a7b9fd8614764be564e6895d2dad91e37e9"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/scale.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "cf44d93acefef2ec19480068a2175b53c5d4cee5d6edae41a98d50b54851bb37"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/scale.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "1838ae3cbdd235534ec8bf06938ac0ebf8e25a90d0a4346eabba91415da9e7df"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/simulation.json",
+      "head": "new",
+      "task3": "new",
+      "sha256": "0894aa1e1d4b7d7a42502975644862f4f107f0a39aa49f48dfce5db41cf93478"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/workers.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "e1133fd33d3d6357f77c028855cb262d56c6a6858b40a05476cdcf5c05b0abb1"
+    },
+    {
+      "path": "tide-research/benchmarks/task3/workflows.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "29b0f6ffe62a9c0d81d61b9aa4071342f53de9152b52f134a7202a990657cf5f"
+    },
+    {
+      "path": "tide-research/docs/research/conversational-benchmark-methodology-v2.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "5bd94df273c8f8ea70d9b73e83f87a706c00eb6b12fbaad6949f555f964d809d"
+    },
+    {
+      "path": "tide-research/docs/research/conversational-continuity-contract.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "142c7b3a01d3e3770d2b489d6447083442aaf9b1a962fe1b4f1df7afd4551f34"
+    },
+    {
+      "path": "tide-research/docs/research/conversational-evaluation-methodology.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "5e232ad9c7c3c1859b5844b85293584b6854f047d5154881c379e7d06546127d"
+    },
+    {
+      "path": "tide-research/docs/research/conversational-intelligence-architecture.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "e08dc0696d58bc1ef0dfabb5484d3e443410bc4d1f96fff2687029dc91b6d4f0"
+    },
+    {
+      "path": "tide-research/docs/research/conversational-intelligence-qualification.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "d36228ac9dafb7fdf4a4a9ad522e499b032c72b179964597619d125b04b4e388"
+    },
+    {
+      "path": "tide-research/docs/research/entity-aware-conversational-intelligence.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "c693af8363dacd11cdc5cc57d15e360365b9b8c189ce3f4915fa7151c1c92430"
+    },
+    {
+      "path": "tide-research/docs/research/knowledge-execution-contracts.md",
+      "head": "new",
+      "task3": "modified",
+      "sha256": "580ce8bed25b32ba6db897e90632142cb8bb9af721ded1fd16ab5f0e65ef3384"
+    },
+    {
+      "path": "tide-research/docs/research/phase2-integration-dependency-map.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "4dbf8d5a10fa993f341c5f49e75cd57e0836daf326032c85f14a22415f69e554"
+    },
+    {
+      "path": "tide-research/docs/research/phase2-intelligence-consolidation.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "2eff712d276d6fe8e751829f0c7713d3f7f0ced3589db7e626b3452051070d3b"
+    },
+    {
+      "path": "tide-research/docs/research/unified-knowledge-execution-architecture-v3.md",
+      "head": "new",
+      "task3": "modified",
+      "sha256": "7c38c716155121374e4ccb8029a1fe4720ac05b1b82b6a8fc276997982de72d0"
+    },
+    {
+      "path": "tide-research/docs/research/v3-document-geometry-intelligence.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "df484f86e8af49e198fd828ab4d6e005f680c164d70e9ddd103609ae2ec462d2"
+    },
+    {
+      "path": "tide-research/docs/research/v3-final-integration-handover.md",
+      "head": "new",
+      "task3": "new",
+      "sha256": "c080fc908efc10cb0d88ee7c45bd1b5f42bddbaef7e12a87ad620dbcfb2c1feb"
+    },
+    {
+      "path": "tide-research/docs/research/v3-implementation-and-qualification.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "2299ffc9715ac9d6fed5213c4eedcee1c8591e9fa8195b332ad370931f494cac"
+    },
+    {
+      "path": "tide-research/docs/research/v3-incremental-knowledge-maintenance.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "9066647434d672c7c2e8db66705e55f36b800feb37656d44e6ea9b6b76b46a6e"
+    },
+    {
+      "path": "tide-research/docs/research/v3-integration-handover.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "d597e2bd11b7b7e942c54ebb687110bb071b6ed3bd172b7adb382ae6353459db"
+    },
+    {
+      "path": "tide-research/docs/research/v3-progress-ledger.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "7da0999c0dc011bfbff37823ba7fe59471b5df9d6b9c6248a9aed4f187fd8930"
+    },
+    {
+      "path": "tide-research/docs/research/v3-research-evaluation.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "5e55dedc3738f08d234fe9676e9d4b7ea0e4db57d8f14c5453b5a438076eb46d"
+    },
+    {
+      "path": "tide-research/docs/research/v3-task2-integration-handover.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "9b3021a64ca1ab9d78982d16841d9307c8e2d2498c5b1205750308b772358899"
+    },
+    {
+      "path": "tide-research/docs/research/v3-task2-progress-ledger.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "7489f8ab1361bfc86a6aa8bdad1b7160db82ab4a8fab1e9487e2882fc609a806"
+    },
+    {
+      "path": "tide-research/docs/research/v3-task2-qualification.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "d7736e5001f91b9a79c187353017ba94139930e9375f553abc4dd14fd3d0f6db"
+    },
+    {
+      "path": "tide-research/docs/research/v3-task3-progress-ledger.md",
+      "head": "new",
+      "task3": "new",
+      "sha256": "b2afd2be81f3bce45a1293d7879c98fb3d7082fd53c903b418ab264cf496112d"
+    },
+    {
+      "path": "tide-research/docs/research/v3-task3-qualification.md",
+      "head": "new",
+      "task3": "new",
+      "sha256": "2d3d199a2a8cdff3181ac8548cdfb8d3c71c3aaac6d19e4c0cf75934b6b2cb89"
+    },
+    {
+      "path": "tide-research/docs/research/v3-temporal-multimodal-integration.md",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "129159c81ac5b14030a4eb2921d79d918b26dcd757e5c1961058083b74e01fb7"
+    },
+    {
+      "path": "tide-research/enterprise_workflows/knowledge.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "e6cfc446860626667fa904107e5eecc0226e0250f762dc09071be7985b56abd5"
+    },
+    {
+      "path": "tide-research/integration-tests/test_conversation.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "bd44f66a3ddbf39888ee481ca0f0c341293643ac4e4beb93c8d8c55f472c1e99"
+    },
+    {
+      "path": "tide-research/integration-tests/test_entity_conversation.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "80e8a1372b574c1c3a2466e15be2ebd6ae34b1c97f8a979c5a8c2ca956010439"
+    },
+    {
+      "path": "tide-research/integration-tests/test_knowledge_v3.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "f6b8efb5dc08afbe29b1adf50c072f97cfa5988386b3c85d729b1656711adb2d"
+    },
+    {
+      "path": "tide-research/integration-tests/test_task2.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "54e22fcd350087635a341b39e7365af9ba458499ab6e30aced2be8ffede4eb4f"
+    },
+    {
+      "path": "tide-research/integration-tests/test_task3.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "0c88d00c4d85407b2bc3b2e8942efa0efd9b79190b7832d578cc444273f4e142"
+    },
+    {
+      "path": "tide-research/intelligence/conversation.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "55f4d46e4e1b86724a6c5ab3697ec8b9e09d88c66aa5da4a48715fbd0a360f34"
+    },
+    {
+      "path": "tide-research/intelligence/diagram_structure.py",
+      "head": "new",
+      "task3": "modified",
+      "sha256": "f1da242e591842289b42b1d91c1620d7f1969270f1c014436ab89a28c703ff05"
+    },
+    {
+      "path": "tide-research/intelligence/eligible_snapshot.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "2985db00ae92351d3dc3194cbed3b88656318a0bfed05a36d220400c9ca22102"
+    },
+    {
+      "path": "tide-research/intelligence/entity_conversation.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "820c05f329475c6e62a0f2861dafe4a1bcb3d0d4d025a6fcb94750ebec7d046a"
+    },
+    {
+      "path": "tide-research/intelligence/incremental.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "75a0a7d4b15293bd072498470a4beb8d77329906a0b113968f3b27ece44881a1"
+    },
+    {
+      "path": "tide-research/intelligence/knowledge.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "7175b7d6e0f104029c0c43889f0ab62781e13ba99addebca3132183f74e00c88"
+    },
+    {
+      "path": "tide-research/intelligence/knowledge_execution.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "ca7666621b5451efaa6c895bbb817733045ffe9d86e69ef4d3f0679c83375a41"
+    },
+    {
+      "path": "tide-research/intelligence/knowledge_plan.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "5e2347f2d2d440654f771a3097b5aab13073622cc4656481c07bd116cd836c95"
+    },
+    {
+      "path": "tide-research/intelligence/maintenance_policy.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "98451fe51b6cdca7e19c546f4d077415b19b9c867a6915c292c1b3fed243d1b6"
+    },
+    {
+      "path": "tide-research/intelligence/native_turn.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "082ad7b44d46aebbce8ee479153ee058d5d7f6c9b7eaeb427353487d3051a2d6"
+    },
+    {
+      "path": "tide-research/intelligence/physical_evidence.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "1aa5dcbaf29da0d92eb422af926275b329b2310795c769b7584b9c7510610215"
+    },
+    {
+      "path": "tide-research/intelligence/temporal_execution.py",
+      "head": "new",
+      "task3": "prior",
+      "sha256": "b8b6258d4001bb38d6cb32e06641bd9f002d7a688ed47095fdc59987c3b2bd85"
+    },
+    {
+      "path": "tide-research/intelligence/view_lifecycle.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "e9fba0ede49acd8963f0e049ef5ef535a43ba4fd7a82acda97362a7dc1769c06"
+    },
+    {
+      "path": "tide-research/model_runtime/placement.py",
+      "head": "new",
+      "task3": "new",
+      "sha256": "f6584ebef0eba50b249f3a9f0b39d2fb15fb098dc1fccda129cf77ba809fc8d8"
+    }
+  ],
+  "reviewed_archive_sha256": "b3ca0f65f852dc714248348cc204233a271f43b962b2bcb03788956a0d3e51da",
+  "implementation_commit": "5964c4ca6aa33580e26bd3027ff761a6adb39be6",
+  "task2_commit": "93cedfcc6969dace777682517b927f429896417a"
+}

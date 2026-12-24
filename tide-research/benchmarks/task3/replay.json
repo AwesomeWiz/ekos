@@ -1,0 +1,106 @@
+{
+  "matches": {
+    "temporal": true,
+    "correction": true,
+    "regression": true,
+    "physical": true,
+    "vision": true,
+    "refusals": true,
+    "diagrams": true,
+    "unified": true
+  },
+  "controls": [
+    [
+      "changed-content",
+      "PermissionError"
+    ],
+    [
+      "revoked-cell",
+      "PermissionError"
+    ],
+    [
+      "missing-cell",
+      "PermissionError"
+    ],
+    [
+      "duplicate",
+      "ValueError"
+    ],
+    [
+      "repeated",
+      "ValueError"
+    ],
+    [
+      "mixed",
+      "ValueError"
+    ],
+    [
+      "empty",
+      "ValueError"
+    ],
+    [
+      "illegible",
+      "ValueError"
+    ],
+    [
+      "zero",
+      "ValueError"
+    ],
+    [
+      "different-units",
+      "ValueError"
+    ],
+    [
+      "replacement",
+      "PermissionError"
+    ]
+  ],
+  "history": [
+    {
+      "effective": "2026-01-10T00:00:00+00:00",
+      "observed": [
+        4,
+        5
+      ],
+      "earlier": [
+        {
+          "owner_id": "synthetic:alice",
+          "sources": [
+            {
+              "id": "synthetic:registry-a",
+              "version": "1"
+            }
+          ]
+        }
+      ],
+      "later": [
+        {
+          "owner_id": "synthetic:bob",
+          "sources": [
+            {
+              "id": "synthetic:registry-a",
+              "version": "2"
+            }
+          ]
+        }
+      ],
+      "owners_changed": true
+    }
+  ],
+  "regression": {
+    "v2": {
+      "n": 180,
+      "correct": 180,
+      "unsupported": 0,
+      "authorization_violations": 0,
+      "mean_ms": 0.3530561111111111
+    },
+    "v3_correct": 150,
+    "v3_cases": 150,
+    "v3_releases": 50,
+    "v2_hashes": {
+      "scenarios.json": "5d65a3ee921601d3ebf04b18c7face5e91406de0fed63e7f7bc709cd24ae8af7",
+      "expectations.json": "1bae38ce6b984cad075b0e4b7c018680488b6f949bf70e3015132030c25a4e35"
+    }
+  }
+}

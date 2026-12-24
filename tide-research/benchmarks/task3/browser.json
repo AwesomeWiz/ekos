@@ -1,0 +1,54 @@
+{
+  "login_ms": 551.9949999870732,
+  "requests": [
+    {
+      "total_ms": 510.6365000101505,
+      "snapshot_ms": 0.9121000039158389,
+      "status": 200,
+      "sources": 1,
+      "answer": "The recorded author for Relay is Dana. [S1]"
+    },
+    {
+      "total_ms": 133.95809999201447,
+      "snapshot_ms": 0.8421999955317006,
+      "status": 200,
+      "sources": 1,
+      "answer": "The recorded committer for Relay is Kay. [S1]"
+    },
+    {
+      "total_ms": 184.09879998944234,
+      "snapshot_ms": 0.8254999993368983,
+      "status": 200,
+      "sources": 3,
+      "answer": "[S1] Relay \u2014 \u201cRoutes jobs.\u201d\n\nThe recorded dependent of Relay is Console. [S1] [S2]\n\nDocumentation excerpts (partial)\n\n[S3] \u201cDispatch guide\u201d\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 143.93170000403188,
+      "snapshot_ms": 0.7858000026317313,
+      "status": 200,
+      "sources": 3,
+      "answer": "Summary\n\n[S1] Relay \u2014 \u201cRoutes jobs.\u201d\n\nRelationships\n\nThe recorded dependent of Relay is Console. [S1] [S2]\n\nDocumentation\n\nDocumentation excerpts (partial)\n\n[S3] \u201cDispatch guide\u201d\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 121.53279999620281,
+      "snapshot_ms": 0.8688999951118603,
+      "status": 200,
+      "sources": 3,
+      "answer": "[S1] Delay \u2014 \u201cQueue stalled\u201d\n\nThe recorded commit at 2026-01-02T00:00:00+00:00 is Update (reported). [S1] [S2]\n\nThe recorded issue at 2026-01-03T00:00:00+00:00 is Repair (resolved). [S1] [S3]\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 119.8100999899907,
+      "snapshot_ms": 0.5377000052249059,
+      "status": 200,
+      "sources": 3,
+      "answer": "[S1] Launch \u2014 \u201cRelease\u201d\n\nThe recorded milestone at 2026-01-01T00:00:00+00:00 is Rollout (blocked). [S1] [S2]\n\nThe recorded commit at 2026-01-02T00:00:00+00:00 is Update (reported). [S1] [S3]\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 114.52370000188239,
+      "snapshot_ms": 0.03029999788850546,
+      "status": 200,
+      "sources": 0,
+      "answer": "The information was not found in the retrieved context."
+    }
+  ]
+}

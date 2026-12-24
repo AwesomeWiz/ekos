@@ -1,0 +1,14 @@
+{
+  "runtime": "0.40.25",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model": "qwen3:1.7b",
+  "device": "cpu",
+  "context": 2048,
+  "threads": 2,
+  "gpu_layers": 0,
+  "think": false,
+  "temperature": 0,
+  "cases": [],
+  "advertised": [],
+  "probe_failure": "missing_model"
+}

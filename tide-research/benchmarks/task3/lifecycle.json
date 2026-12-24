@@ -1,0 +1,139 @@
+{
+  "login_ms": 439.4915000011679,
+  "requests": [
+    {
+      "total_ms": 297.959700008505,
+      "snapshot_ms": 1.1689000093610957,
+      "spans": {
+        "ingress_auth_ms": 26.964799995766953,
+        "adapter_ms": 7.264600004418753,
+        "server_ms": 36.9524999987334
+      },
+      "status": 200,
+      "sources": 1,
+      "answer": "The recorded author for Relay is Dana. [S1]"
+    },
+    {
+      "total_ms": 140.04900000873022,
+      "snapshot_ms": 0.8487000013701618,
+      "spans": {
+        "ingress_auth_ms": 9.7548000048846,
+        "adapter_ms": 4.376800003228709,
+        "server_ms": 15.71620001050178
+      },
+      "status": 200,
+      "sources": 1,
+      "answer": "The recorded committer for Relay is Kay. [S1]"
+    },
+    {
+      "total_ms": 144.8316000023624,
+      "snapshot_ms": 0.7106999983079731,
+      "spans": {
+        "ingress_auth_ms": 9.139300003880635,
+        "binding_ms": 0.07979999645613134,
+        "workflow_ms": 10.899600005359389,
+        "planning_ms": 2.678399992873892,
+        "read_ms": [
+          0,
+          0,
+          16
+        ],
+        "verify_ms": [
+          0
+        ],
+        "invocations": 0,
+        "adapter_ms": 12.127299996791407,
+        "references_and_recheck_ms": 0.4321000014897436,
+        "server_ms": 22.57129999634344
+      },
+      "status": 200,
+      "sources": 3,
+      "answer": "[S1] Relay \u2014 \u201cRoutes jobs.\u201d\n\nThe recorded dependent of Relay is Console. [S1] [S2]\n\nDocumentation excerpts (partial)\n\n[S3] \u201cDispatch guide\u201d\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 106.59679998934735,
+      "snapshot_ms": 0.6823000003350899,
+      "spans": {
+        "ingress_auth_ms": 11.93069999862928,
+        "binding_ms": 0.05280000914353877,
+        "workflow_ms": 9.025899998960085,
+        "planning_ms": 0.9189999982481822,
+        "read_ms": [
+          0,
+          0,
+          16
+        ],
+        "verify_ms": [
+          0
+        ],
+        "invocations": 0,
+        "adapter_ms": 10.150200003408827,
+        "references_and_recheck_ms": 0.36020000698044896,
+        "server_ms": 23.08210000046529
+      },
+      "status": 200,
+      "sources": 3,
+      "answer": "Summary\n\n[S1] Relay \u2014 \u201cRoutes jobs.\u201d\n\nRelationships\n\nThe recorded dependent of Relay is Console. [S1] [S2]\n\nDocumentation\n\nDocumentation excerpts (partial)\n\n[S3] \u201cDispatch guide\u201d\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 101.74659999029245,
+      "snapshot_ms": 0.8224000048357993,
+      "spans": {
+        "ingress_auth_ms": 9.993899991968647,
+        "binding_ms": 0.04230000195093453,
+        "workflow_ms": 7.060000003548339,
+        "planning_ms": 1.043199998093769,
+        "read_ms": [
+          0,
+          16
+        ],
+        "verify_ms": [
+          0
+        ],
+        "invocations": 0,
+        "adapter_ms": 8.752900001127273,
+        "references_and_recheck_ms": 0.7749999931547791,
+        "server_ms": 20.339700000477023
+      },
+      "status": 200,
+      "sources": 3,
+      "answer": "[S1] Delay \u2014 \u201cQueue stalled\u201d\n\nThe recorded commit at 2026-01-02T00:00:00+00:00 is Update (reported). [S1] [S2]\n\nThe recorded issue at 2026-01-03T00:00:00+00:00 is Repair (resolved). [S1] [S3]\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 111.87999999674503,
+      "snapshot_ms": 0.7239999977173284,
+      "spans": {
+        "ingress_auth_ms": 11.954500005231239,
+        "binding_ms": 0.041400009649805725,
+        "workflow_ms": 3.2312999974237755,
+        "planning_ms": 0.9142000053543597,
+        "read_ms": [
+          0,
+          15
+        ],
+        "verify_ms": [
+          0
+        ],
+        "invocations": 0,
+        "adapter_ms": 4.400699996040203,
+        "references_and_recheck_ms": 0.3634000022429973,
+        "server_ms": 17.40280000376515
+      },
+      "status": 200,
+      "sources": 3,
+      "answer": "[S1] Launch \u2014 \u201cRelease\u201d\n\nThe recorded milestone at 2026-01-01T00:00:00+00:00 is Rollout (blocked). [S1] [S2]\n\nThe recorded commit at 2026-01-02T00:00:00+00:00 is Update (reported). [S1] [S3]\n\nCoverage is limited to the cited snapshot. Links alone cannot establish causation, resolution or completion."
+    },
+    {
+      "total_ms": 95.80969999660738,
+      "snapshot_ms": 0.0168999977177009,
+      "spans": {
+        "ingress_auth_ms": 8.804100012639537,
+        "adapter_ms": 0.08949999755714089,
+        "server_ms": 9.651900007156655
+      },
+      "status": 200,
+      "sources": 0,
+      "answer": "The information was not found in the retrieved context."
+    }
+  ]
+}

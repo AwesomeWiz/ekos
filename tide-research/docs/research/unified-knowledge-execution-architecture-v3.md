@@ -1,0 +1,15 @@
+# Unified knowledge execution V3
+
+The original Task 1 description below applies to the tuple-based provider. [Task 2 integration](v3-temporal-multimodal-integration.md) adds an optional manifest-bound fixture provider, indexed resolution, physical document and diagram plans, plus an internal fresh-only temporal operator. The HTTP boundary still withholds temporal results. [Qualification](v3-task2-qualification.md) lists measured scope and open gates.
+
+React sends a question and optional immediately preceding user text over the authenticated FastAPI chat contract. The existing opt-in development adapter obtains current source scope, bounds the canonical Chroma catalog and checks each row. Connector identity, revision, publication, principal and grant generation come from trusted services only. No text confers authority. V3 operates on one request snapshot. Return only cited sources or a neutral refusal. Recheck before return. There is still a check-to-delivery gap.
+
+R8 orchestrates. Compile a bounded typed pipeline above R2. A linear pipeline has one predecessor per stage and bounded data joins inside operators. Resolve against eligible records before reducing the working set. Cost estimates rank feasible retrieval stages. R2 and R5 continue to handle exact provider observations. Verify derived answers against complete named contributors. Explain by quoting eligible documentation. R4 remains an offline experiment. R6 and R7 receive no new action or release rights. R1 materialization research stays separate.
+
+Existing ingestion and stores remain authoritative. Neo4j paths require complete edge and endpoint authorization. Historical requests must use FreshRequest, certified snapshots, run_fresh and recipient-bound claim_fresh in their governed service. Never infer coverage from provider timestamps. No new temporal executor, storage, proof cache or remote dispatch. Future document and device ports require signed-off evidence and admission contracts. See knowledge-execution-contracts.md and v3-integration-handover.md.
+
+## Task 3 controlled execution
+
+The existing V3 development gate can now send explicit analysis requests from an authenticated FixtureProvider to enterprise_workflows/knowledge.py. The adapter builds a versioned R7 definition and runs the R6 registry with exactly one plan and no write or inference budget. The same eligible snapshot feeds V3 native document and repository operators. A verifier replays every step and rechecks the bound snapshot. Ordinary conversation still uses native_turn. Historical audit stays in the synthetic recipient harness after C-17. R8 durable orchestration and the frozen registry are unchanged.
+
+The eligible posting lifecycle, maintenance policy and synthetic hardware placement extensions are separate experiments. The app remains deterministic. No application request reaches an experimental worker, no provider ACL is inferred and no new durable store is required. See [the Task 3 report](v3-task3-qualification.md).

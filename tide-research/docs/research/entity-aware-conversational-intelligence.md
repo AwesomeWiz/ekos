@@ -1,0 +1,23 @@
+﻿# Entity-aware conversational intelligence
+
+24 December 2026. Controlled application integration on feature/abhishikth-phase2-intelligence-consolidation, parent cba5c77d64f338ef272a6f15b5e5566ca494149b.
+
+## Application boundary
+
+The existing authenticated POST /api/chat dispatches to the experimental lane only when AEKOS_CONTROLLED_CONVERSATION=true, AEKOS_DEMO_MODE=true and AEKOS_ENVIRONMENT=development. Disabled is the default. Run with tide-research on PYTHONPATH. Existing source grant issuance and FastAPI permission dependencies remain in charge. No new endpoint, grant type, migration, model dependency or identity format is introduced. The API defaults and ordinary chat response contract remain compatible. Controlled responses add the optional cited_evidence flag so the browser can link references to the response's actual sources.
+
+Only canonical GitHub grant scopes are eligible in this lane. The store query uses the existing tenant/source/projection/resource filter before any candidate participates. Each result is revalidated against its scope, including native identity properties. A complete scoped query is required up to 256 vector records, eight scopes and 4096 resource keys. An over-limit catalog withholds results. These limits avoid treating a truncated vector top-k as a complete ambiguity check. They need a proper authorized entity catalog for scale. The existing policy interface is called before reading, before and after reasoning, and at the application response boundary. A concurrent publication or grant change clears the controlled output. This research path has no atomic C-17 dispatch claim and is not production authorization.
+
+## Binding and answer plans
+
+- Entity candidates come from eligible record titles, canonical commit SHAs, PR numbers and normalized title acronyms. An explicit repository qualifier narrows selection. No question or answer label is used as an entity catalog. Identically named distinct canonical resources cause clarification. An absent match or attribute causes abstention.
+- Factual questions bind to provider-backed fields using a small grammar. The grammar covers author, committer, relevant dates, SHA, PR state and creator. It supports exact title matches, short acronyms and bounded independent clauses. It does not infer generalized semantic equivalence or fabricate identities.
+- The application creates the existing R2 Evidence / Need and R5 Observation / Claim from a matching native record. It executes through the existing planner and verifier and renders a sentence from the resulting finding. Author attribution means the provider author field. It cannot establish who independently implemented a feature. Distinct values on one current canonical entity are withheld as conflicts.
+- Explanatory responses are extractive. Candidate documentation must match the resolved title prefix and, where available, source instance and projection. A bounded lexical rank chooses at most one excerpt per canonical resource. Concise, standard and detailed sizes select maximum budgets of 300, 600 and 1200 characters respectively. Sentences are marked as documentation excerpts, not asserted as independently verified truth. Extractive quoting is not free-form synthesis or entailment checking. Source content is treated as text and never used as instructions.
+- Analytical comparisons and arbitrary graph reasoning remain separate from the controlled answer lane. Existing native graph exploration is unchanged. Temporal phrases are refused with an explicit typed-execution message for the supported phrase patterns. This lane cannot emit a certified TIDE answer. Existing typed durable fresh and guarded release requirements remain unchanged.
+
+The benchmark tests real cached BGE and lexical/reciprocal-rank top-three controls and the complete-catalog binding path. The app deliberately uses the bounded catalog for exact entity decisions, with lexical extractive retrieval for explanations. It has no vector fallback that could turn a missing or ambiguous exact lookup into a guessed answer. R2/R5 provenance is internal. The controlled application never sends repository content to Ollama.
+
+## Outstanding decisions
+
+Abhishikth and Arnold need to agree on authorized, versioned aliases and source-instance relationship context without collapsing native identities. Antony must specify a complete provider-backed entity and derivative scope, revocation and response dispatch. Alen must ratify the typed temporal entry and witness obligations alongside all four owners. Existing K-1, P-14/P-17, source coverage, C-17 and C-09 gates remain. No owner decision was treated as ratified. See the existing [dependency map](phase2-integration-dependency-map.md).

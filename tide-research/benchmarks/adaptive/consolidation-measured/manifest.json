@@ -1,0 +1,243 @@
+{
+  "argv": [
+    "--mode",
+    "measured",
+    "--repeats",
+    "1",
+    "--output",
+    "benchmarks/adaptive/consolidation-measured"
+  ],
+  "config": {
+    "cost_error": 0.0,
+    "disabled": [],
+    "max_evidence": 20,
+    "max_steps": 4,
+    "prices": {
+      "cpu_ms": 4,
+      "elapsed_ms": 2,
+      "inferences": 20,
+      "tokens": 1
+    },
+    "seed": 20261211,
+    "utility_shift": []
+  },
+  "dataset": "aekos-adaptive-v1",
+  "files_sha256": {
+    "backend/embeddings/bge_embeddings.py": "7932f2b495b9bbed92ef6483ef28dc34739c511e03186b467336c23c58091ba2",
+    "backend/services/semantic_search_service.py": "294e86b361aad3ad63043c2cd9e0b786e14eca094b8cffd3da32c63f1bf22860",
+    "backend/vector_db/chroma_service.py": "84347d5e3c6edc50c4e92919ef3c3b0fb5b560149495a66ca29c2df4528986ee",
+    "tide-research/adaptive_planner/contracts.py": "543ea3da4f646e49eeb14db761e6fb508aa1dc2de83f9d0040d2c077f2dc9c14",
+    "tide-research/adaptive_planner/planner.py": "f630b9ff12db600c03e4c0edafd7aebeb4d4c75271587b0207cfc65f626122da",
+    "tide-research/adaptive_planner/synthetic.py": "f19bf5f9a5a2896051c5d25274ba70df12bfe2852ef458d3d5155ea7e35dff39",
+    "tide-research/benchmarks/adaptive/__init__.py": "7c59c86e2e757e7eb54784e33878bf926c9f22bf6016a1e76278f08c9f3d63db",
+    "tide-research/benchmarks/adaptive/__main__.py": "f76d3ba0255a799af6c3632dc17a1ddad72b23bed32d9360a4d68537eab7735c",
+    "tide-research/benchmarks/adaptive/catalog_v1.py": "532f7bfd05935207ac03d1069527c98c7cd51a91e713226bc2b62ea34c19a2d6",
+    "tide-research/benchmarks/adaptive/dataset.py": "0dc4f2e948b0d3ec1062af7c292e1c62b96f0670a176555955671e8fd74d29d3",
+    "tide-research/benchmarks/adaptive/measured.py": "b5c3e578fb0667228005e0e2c1786b7f56f531da8006e2675f58b2057293d8b9",
+    "tide-research/benchmarks/adaptive/replay.py": "bcafc89127b09912f9596fd9d5803f7d5142f119ef2d69b1e5f38aa6ececb0c3",
+    "tide-research/tide/evaluator.py": "0f64fef35beb6fae607f78769602e14517a1711d27505acc8cd64aa31f2f537a",
+    "tide-research/tide/issue_evaluator.py": "22513c0fcaff14582a1d986821eac621e7df377a8e55200d756d0026917d0630",
+    "tide-research/tide/visibility.py": "229a28514d19fe41e81e63843167ece5044fceb3744fb97482351a1d0bb8957d"
+  },
+  "git_commit": "cba5c77d64f338ef272a6f15b5e5566ca494149b",
+  "heldout_perturbation_seeds": [],
+  "logical_cores": 8,
+  "measured_corpus": "scoped-vector-pilot-v1",
+  "mode": "measured",
+  "partition": "heldout",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "python": "3.12.14",
+  "request_budgets": [
+    [
+      1,
+      300,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      150,
+      300,
+      1200,
+      8,
+      4,
+      4
+    ]
+  ],
+  "seed": 20261211,
+  "simulated_base_cost": {
+    "bm25": {
+      "cpu_ms": 4,
+      "elapsed_ms": 6,
+      "inferences": 0,
+      "tokens": 0
+    },
+    "fresh_exact": {
+      "cpu_ms": 7,
+      "elapsed_ms": 10,
+      "inferences": 0,
+      "tokens": 0
+    },
+    "graphrag": {
+      "cpu_ms": 22,
+      "elapsed_ms": 31,
+      "inferences": 1,
+      "tokens": 90
+    },
+    "multi_hop_graph": {
+      "cpu_ms": 14,
+      "elapsed_ms": 20,
+      "inferences": 0,
+      "tokens": 0
+    },
+    "structured_database": {
+      "cpu_ms": 8,
+      "elapsed_ms": 11,
+      "inferences": 0,
+      "tokens": 0
+    },
+    "temporal_graph": {
+      "cpu_ms": 19,
+      "elapsed_ms": 26,
+      "inferences": 0,
+      "tokens": 0
+    },
+    "vector": {
+      "cpu_ms": 11,
+      "elapsed_ms": 16,
+      "inferences": 0,
+      "tokens": 0
+    },
+    "visual": {
+      "cpu_ms": 21,
+      "elapsed_ms": 28,
+      "inferences": 1,
+      "tokens": 60
+    }
+  },
+  "simulated_per_target_cost": {
+    "cpu_ms": 2,
+    "elapsed_ms": 3,
+    "inferences": 0,
+    "tokens": 0
+  },
+  "strategies": {
+    "bm25": {
+      "historical": false,
+      "intents": [
+        "cross_document",
+        "lexical",
+        "semantic"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "reasoning": [
+        "cross_document",
+        "lookup"
+      ],
+      "route": "bm25",
+      "strategy_id": "bm25"
+    },
+    "graphrag": {
+      "historical": false,
+      "intents": [
+        "cross_document",
+        "lexical",
+        "semantic"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "reasoning": [
+        "cross_document",
+        "lookup"
+      ],
+      "route": "graphrag",
+      "strategy_id": "graphrag"
+    },
+    "multi_hop_graph": {
+      "historical": false,
+      "intents": [
+        "cross_document",
+        "dependency",
+        "historical"
+      ],
+      "modalities": [
+        "graph"
+      ],
+      "reasoning": [
+        "cross_document",
+        "lookup",
+        "multi_hop"
+      ],
+      "route": "multi_hop_graph",
+      "strategy_id": "multi_hop_graph"
+    },
+    "structured_database": {
+      "historical": false,
+      "intents": [
+        "lookup",
+        "table"
+      ],
+      "modalities": [
+        "table"
+      ],
+      "reasoning": [
+        "lookup"
+      ],
+      "route": "structured_database",
+      "strategy_id": "structured_database"
+    },
+    "temporal_graph": {
+      "historical": true,
+      "intents": [
+        "historical"
+      ],
+      "modalities": [
+        "graph"
+      ],
+      "reasoning": [
+        "lookup"
+      ],
+      "route": "temporal_graph",
+      "strategy_id": "temporal_graph"
+    },
+    "vector": {
+      "historical": false,
+      "intents": [
+        "cross_document",
+        "lexical",
+        "semantic",
+        "visual"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "reasoning": [
+        "cross_document",
+        "lookup"
+      ],
+      "route": "vector",
+      "strategy_id": "vector"
+    },
+    "visual": {
+      "historical": false,
+      "intents": [
+        "visual"
+      ],
+      "modalities": [
+        "image"
+      ],
+      "reasoning": [
+        "lookup"
+      ],
+      "route": "visual",
+      "strategy_id": "visual"
+    }
+  },
+  "timing_reserve_multiplier": 1.25,
+  "working_tree_has_changes": true
+}

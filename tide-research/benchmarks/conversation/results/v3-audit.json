@@ -1,0 +1,773 @@
+{
+  "r2_replay": [
+    {
+      "case": "dev/1/synonym",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/near",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/combined",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/timestamp",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/role",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/duplicate",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/summary",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "dev/1/untrusted",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/1/sha",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/synonym",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/near",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/combined",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/timestamp",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/role",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/duplicate",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/summary",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "dev/2/untrusted",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/2/sha",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/synonym",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/near",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/combined",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/timestamp",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/role",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/duplicate",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/summary",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "dev/3/untrusted",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/3/sha",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/synonym",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/near",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/combined",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/timestamp",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/role",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/duplicate",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/summary",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "dev/4/untrusted",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/4/sha",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/synonym",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/near",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/combined",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/timestamp",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/role",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/duplicate",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/summary",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "dev/5/untrusted",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "dev/5/sha",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/direct",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/edge-missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/incompatible",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/pair",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/conflict",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/historical",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/context",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/withdraw",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/hidden-edge",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/6/unbound",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/direct",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/edge-missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/incompatible",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/pair",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/conflict",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/historical",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/context",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/withdraw",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/hidden-edge",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/7/unbound",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/direct",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/edge-missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/incompatible",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/pair",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/conflict",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/historical",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/context",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/withdraw",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/hidden-edge",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/8/unbound",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/direct",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/edge-missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/incompatible",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/pair",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/conflict",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/historical",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/context",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/withdraw",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/hidden-edge",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/9/unbound",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/direct",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/edge-missing",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/incompatible",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/pair",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/conflict",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/historical",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/context",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/withdraw",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/hidden-edge",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "tune/10/unbound",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/chain",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/total",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/mixed",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/incomplete",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/replacement",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/partial-path",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/ambiguous-sum",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/follow-doc",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/repeat",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/11/unknown-time",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/chain",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/total",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/mixed",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/incomplete",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/replacement",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/partial-path",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/ambiguous-sum",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/follow-doc",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/repeat",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/12/unknown-time",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/chain",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/total",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/mixed",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/incomplete",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/replacement",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/partial-path",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/ambiguous-sum",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/follow-doc",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/repeat",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/13/unknown-time",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/chain",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/total",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/mixed",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/incomplete",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/replacement",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/partial-path",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/ambiguous-sum",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/follow-doc",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/repeat",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/14/unknown-time",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/chain",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/total",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/mixed",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/incomplete",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/replacement",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/partial-path",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/ambiguous-sum",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/follow-doc",
+      "route": "vector",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/repeat",
+      "route": "bm25",
+      "matches": true
+    },
+    {
+      "case": "heldout/15/unknown-time",
+      "route": "bm25",
+      "matches": true
+    }
+  ],
+  "matched": 150,
+  "resolution": {
+    "gold": 40,
+    "resolved": 40,
+    "correct": 40,
+    "top3": 40,
+    "negative": 5,
+    "false": 0,
+    "collisions": 10,
+    "detected": 10
+  },
+  "statuses": {
+    "answer->answer": 40,
+    "missing->missing": 65,
+    "clarify->clarify": 20,
+    "extract->extract": 10,
+    "conflict->conflict": 5,
+    "temporal->temporal": 10
+  }
+}

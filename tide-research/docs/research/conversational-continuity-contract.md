@@ -1,0 +1,9 @@
+﻿# Conversational continuity contract
+
+24 December 2026. The optional previous_message is a bounded prior user utterance, capped at 2000 characters. The frontend sends it only from the immediately previous cited controlled turn. It never submits prior assistant text, prior citations, identifiers, grants or stored authority. Current API authentication supplies identity. The hint is treated identically to an untrusted search string.
+
+The supported references are explicit short anaphora such as “Who committed that?” and “Explain that in more detail”. The controlled resolver derives the antecedent's entity mention from a prior parsable factual question and resolves it against the current eligible catalog. Exact binding happens again on every request. Missing and ambiguous antecedents withhold results. Immediate previous question is the only available window. Multi-entity comparisons, reference chains and automatic multi-turn disambiguation require additional approved design.
+
+The app revalidates tenant, principal-derived grant, projection, resource set and expiry before lookup and before response. Tests exercise grant expiry, withdrawal, publication replacement, a different account and an organization change on an authenticated API. Hidden records cannot turn a unique visible title into an ambiguous title. No authenticated session can rely on the content of an earlier answer as evidence.
+
+The browser still persists prior successfully rendered answers in the existing per-account session history. This work does not retract already delivered content. A new follow-up reacquires evidence and exposes zero old evidence after loss of access. Future durable context needs a jointly agreed principal/organization and publication binding plus revocation lifecycle, retention limits and a frontend policy for old cached answers. No durable session token or server-side conversation table is introduced.

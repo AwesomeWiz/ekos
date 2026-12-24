@@ -1,0 +1,18 @@
+{
+  "fact": {
+    "status": 200,
+    "sources": 1,
+    "answer": "The recorded author for Relay Scheduler is fictional-author. [S1]"
+  },
+  "citation": "https://github.com/fixture/relay/commit/abc123",
+  "followup": {
+    "status": 200,
+    "sources": 1,
+    "answer": "The recorded committer for Relay Scheduler is fictional-committer. [S1]"
+  },
+  "revoked": {
+    "status": 200,
+    "sources": 0,
+    "answer": "The information was not found in the retrieved context."
+  }
+}

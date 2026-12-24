@@ -1,0 +1,64 @@
+{
+  "runtime": "0.40.25",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "manifest": "99c3d4d270a58ccfe3f7abe50759a3534c4aaaa32a0901edcf5c7973418ed23c",
+  "context": 2048,
+  "idle_ms": 30000,
+  "timeout_ms": 60000,
+  "cases": [
+    {
+      "keep_alive": "0",
+      "wall_ns": 9520155800,
+      "matches_expected": true,
+      "metrics": {
+        "elapsed_ns": 9391000000,
+        "first_text_ns": null,
+        "provider_total_ns": 9314150600,
+        "load_ns": 7530965600,
+        "decode_ns": 215969000
+      },
+      "usage": {
+        "input_tokens": 22,
+        "output_tokens": 2,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      }
+    },
+    {
+      "keep_alive": "5m",
+      "wall_ns": 8588179100,
+      "matches_expected": true,
+      "metrics": {
+        "elapsed_ns": 8531000000,
+        "first_text_ns": null,
+        "provider_total_ns": 8376981300,
+        "load_ns": 6133631300,
+        "decode_ns": 180272000
+      },
+      "usage": {
+        "input_tokens": 22,
+        "output_tokens": 2,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      }
+    },
+    {
+      "keep_alive": "5m",
+      "wall_ns": 496915700,
+      "matches_expected": true,
+      "metrics": {
+        "elapsed_ns": 438000000,
+        "first_text_ns": null,
+        "provider_total_ns": 375354600,
+        "load_ns": 12672100,
+        "decode_ns": 166229000
+      },
+      "usage": {
+        "input_tokens": 22,
+        "output_tokens": 2,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      }
+    }
+  ]
+}

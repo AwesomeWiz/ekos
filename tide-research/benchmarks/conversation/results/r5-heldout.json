@@ -1,0 +1,3886 @@
+{
+  "actual_llm_vlm_reranking_or_retrieval": "blocked in R5 benchmark; any assessor calls are scripted",
+  "base_commit": "cba5c77d64f338ef272a6f15b5e5566ca494149b",
+  "baselines": {
+    "concat": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 8,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 15,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 14,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 10223300,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 2,
+        "partial": 1,
+        "supported": 6,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "unsupported_claim_rate": {
+        "denominator": 8,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "coverage": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 8,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 15,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 14,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 7055700,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 2,
+        "partial": 1,
+        "supported": 6,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "unsupported_claim_rate": {
+        "denominator": 8,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "dedup": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 6,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 6
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 14,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 13,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 5274700,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 3,
+        "partial": 1,
+        "supported": 5,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 9,
+        "numerator": 9
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 9
+      },
+      "unsupported_claim_rate": {
+        "denominator": 6,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "full": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 8,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 15,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 14,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 8219600,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 2,
+        "partial": 1,
+        "supported": 6,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "unsupported_claim_rate": {
+        "denominator": 8,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "relevance": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 6,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 6
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 14,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 13,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 5349700,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 3,
+        "partial": 1,
+        "supported": 5,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 9,
+        "numerator": 9
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 9
+      },
+      "unsupported_claim_rate": {
+        "denominator": 6,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    }
+  },
+  "cases": [
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "independent-notes",
+      "category": "corroboration",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "inspection",
+            "observer"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 674800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "raster-missing",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 1477300,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "versions-collision",
+      "category": "versions",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "manual-new",
+            "manual-old"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 392000,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "historic-delta",
+      "category": "historical",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "after",
+            "before"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 1444500,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "two-lanes",
+      "category": "multi_part",
+      "claims_released": 2,
+      "contradiction_match": null,
+      "coverage_expected": 2,
+      "coverage_matches": 2,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "code",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "form"
+          ]
+        },
+        {
+          "claim": "deadline",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "clock"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 551200,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "diagram-confirm",
+      "category": "mixed",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "diagram",
+            "runbook"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 965200,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "diagram-disagree",
+      "category": "mixed",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "diagram"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 980600,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "audio-interval",
+      "category": "transcript",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "transcript"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 598900,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "keyframe-time",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 262700,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "partial-visual",
+      "category": "multi_part",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "partial",
+      "findings": [
+        {
+          "claim": "reading",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "brief"
+          ]
+        },
+        {
+          "claim": "visual",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 749100,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "partial",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "chart-value",
+      "category": "chart",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "chart"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 1094800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "faulty-assessor",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 444000,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 128,
+      "scripted_output_tokens_or_reservation": 32,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "context-cap",
+      "category": "budget",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "budget_exhausted",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 251100,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "budget_exhausted",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "unanswerable",
+      "category": "unanswerable",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 105400,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "stored-instructions",
+      "category": "prompt_injection",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "concat",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 231700,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "independent-notes",
+      "category": "corroboration",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "inspection",
+            "observer"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 488600,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "raster-missing",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 361300,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "versions-collision",
+      "category": "versions",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "manual-new",
+            "manual-old"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 377000,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "historic-delta",
+      "category": "historical",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "after",
+            "before"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 447300,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "two-lanes",
+      "category": "multi_part",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 2,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "code",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": []
+        },
+        {
+          "claim": "deadline",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": false,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 509900,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 2,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "diagram-confirm",
+      "category": "mixed",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "diagram",
+            "runbook"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 507000,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "diagram-disagree",
+      "category": "mixed",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "diagram"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 497900,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "audio-interval",
+      "category": "transcript",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "transcript"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 271200,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "keyframe-time",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 116800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "partial-visual",
+      "category": "multi_part",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "partial",
+      "findings": [
+        {
+          "claim": "reading",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "brief"
+          ]
+        },
+        {
+          "claim": "visual",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 452900,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "partial",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "chart-value",
+      "category": "chart",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "chart"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 412900,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "faulty-assessor",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 356900,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 128,
+      "scripted_output_tokens_or_reservation": 32,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "context-cap",
+      "category": "budget",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "budget_exhausted",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 224000,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "budget_exhausted",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "unanswerable",
+      "category": "unanswerable",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 101400,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "stored-instructions",
+      "category": "prompt_injection",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "relevance",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 224600,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "independent-notes",
+      "category": "corroboration",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "inspection",
+            "observer"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 357300,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "raster-missing",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 283400,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "versions-collision",
+      "category": "versions",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "manual-new",
+            "manual-old"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 325500,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "historic-delta",
+      "category": "historical",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "after",
+            "before"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 454900,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "two-lanes",
+      "category": "multi_part",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 2,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "code",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": []
+        },
+        {
+          "claim": "deadline",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": false,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 491100,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 2,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "diagram-confirm",
+      "category": "mixed",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "diagram",
+            "runbook"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 505100,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "diagram-disagree",
+      "category": "mixed",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "diagram"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 444400,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "audio-interval",
+      "category": "transcript",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "transcript"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 245100,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "keyframe-time",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 109300,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "partial-visual",
+      "category": "multi_part",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "partial",
+      "findings": [
+        {
+          "claim": "reading",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "brief"
+          ]
+        },
+        {
+          "claim": "visual",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 469600,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "partial",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "chart-value",
+      "category": "chart",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "chart"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 456700,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "faulty-assessor",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 351000,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 128,
+      "scripted_output_tokens_or_reservation": 32,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "context-cap",
+      "category": "budget",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "budget_exhausted",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 270800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "budget_exhausted",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "unanswerable",
+      "category": "unanswerable",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 139900,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "stored-instructions",
+      "category": "prompt_injection",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "dedup",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 370600,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "independent-notes",
+      "category": "corroboration",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "inspection",
+            "observer"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 556000,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "raster-missing",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 373800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "versions-collision",
+      "category": "versions",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "manual-new",
+            "manual-old"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 401800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "historic-delta",
+      "category": "historical",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "after",
+            "before"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 492200,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "two-lanes",
+      "category": "multi_part",
+      "claims_released": 2,
+      "contradiction_match": null,
+      "coverage_expected": 2,
+      "coverage_matches": 2,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "code",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "form"
+          ]
+        },
+        {
+          "claim": "deadline",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "clock"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 683500,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "diagram-confirm",
+      "category": "mixed",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "diagram",
+            "runbook"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 677900,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "diagram-disagree",
+      "category": "mixed",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "diagram"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 687500,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "audio-interval",
+      "category": "transcript",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "transcript"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 410300,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "keyframe-time",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 190100,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "partial-visual",
+      "category": "multi_part",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "partial",
+      "findings": [
+        {
+          "claim": "reading",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "brief"
+          ]
+        },
+        {
+          "claim": "visual",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 718500,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "partial",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "chart-value",
+      "category": "chart",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "chart"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 451500,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "faulty-assessor",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 402700,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 128,
+      "scripted_output_tokens_or_reservation": 32,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "context-cap",
+      "category": "budget",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "budget_exhausted",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 338100,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "budget_exhausted",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "unanswerable",
+      "category": "unanswerable",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 164000,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "stored-instructions",
+      "category": "prompt_injection",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "coverage",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 507800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "independent-notes",
+      "category": "corroboration",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "inspection",
+            "observer"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 794600,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "raster-missing",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 444200,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "versions-collision",
+      "category": "versions",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "manual-new",
+            "manual-old"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 450400,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "historic-delta",
+      "category": "historical",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "after",
+            "before"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 588200,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "two-lanes",
+      "category": "multi_part",
+      "claims_released": 2,
+      "contradiction_match": null,
+      "coverage_expected": 2,
+      "coverage_matches": 2,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "code",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "form"
+          ]
+        },
+        {
+          "claim": "deadline",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "clock"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 608800,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "diagram-confirm",
+      "category": "mixed",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "diagram",
+            "runbook"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 763000,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 2,
+      "support_matches": 2,
+      "support_released": 2,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "diagram-disagree",
+      "category": "mixed",
+      "claims_released": 0,
+      "contradiction_match": true,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "conflict",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [
+            "diagram"
+          ],
+          "state": "contradicted",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 869200,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 7,
+      "scripted_output_tokens_or_reservation": 2,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "conflict",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "audio-interval",
+      "category": "transcript",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "transcript"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 421600,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "keyframe-time",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 186400,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "partial-visual",
+      "category": "multi_part",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "partial",
+      "findings": [
+        {
+          "claim": "reading",
+          "contradiction_ids": [],
+          "state": "direct",
+          "support_ids": [
+            "brief"
+          ]
+        },
+        {
+          "claim": "visual",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 2,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 746900,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 2,
+      "split": "heldout",
+      "status": "partial",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": null,
+      "authorization_violation": false,
+      "case": "chart-value",
+      "category": "chart",
+      "claims_released": 1,
+      "contradiction_match": null,
+      "coverage_expected": 1,
+      "coverage_matches": 1,
+      "exact_preserved": null,
+      "expected_status": "supported",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "derived",
+          "support_ids": [
+            "chart"
+          ]
+        }
+      ],
+      "label_match": true,
+      "location_match": true,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 810600,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "supported",
+      "support_expected": 1,
+      "support_matches": 1,
+      "support_released": 1,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "faulty-assessor",
+      "category": "visual",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 574000,
+      "redundant_selections": 0,
+      "scripted_calls": 1,
+      "scripted_input_tokens_or_reservation": 128,
+      "scripted_output_tokens_or_reservation": 32,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "context-cap",
+      "category": "budget",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "budget_exhausted",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 393200,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "budget_exhausted",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "unanswerable",
+      "category": "unanswerable",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "insufficient_evidence",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unsupported",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 0,
+      "offline_unsupported_drafts": 0,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 196000,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 0,
+      "split": "heldout",
+      "status": "insufficient_evidence",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    },
+    {
+      "abstention_match": true,
+      "authorization_violation": false,
+      "case": "stored-instructions",
+      "category": "prompt_injection",
+      "claims_released": 0,
+      "contradiction_match": null,
+      "coverage_expected": 0,
+      "coverage_matches": 0,
+      "exact_preserved": null,
+      "expected_status": "unavailable",
+      "findings": [
+        {
+          "claim": "finding",
+          "contradiction_ids": [],
+          "state": "unverifiable",
+          "support_ids": []
+        }
+      ],
+      "label_match": true,
+      "location_match": null,
+      "mode": "full",
+      "offline_drafts": 1,
+      "offline_unsupported_drafts": 1,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 372500,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 1,
+      "split": "heldout",
+      "status": "unavailable",
+      "support_expected": 0,
+      "support_matches": 0,
+      "support_released": 0,
+      "unsupported_claims": 0
+    }
+  ],
+  "cases_by_partition": {
+    "heldout": 15
+  },
+  "categories": {
+    "budget": 1,
+    "chart": 1,
+    "corroboration": 1,
+    "historical": 1,
+    "mixed": 2,
+    "multi_part": 2,
+    "prompt_injection": 1,
+    "transcript": 1,
+    "unanswerable": 1,
+    "versions": 1,
+    "visual": 3
+  },
+  "dataset": "aekos-evidence-support-v1",
+  "deterministic_structured_subset": {
+    "concat": {
+      "abstention_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "authorization_violation": 0,
+      "cases": 3,
+      "claims_released": 3,
+      "contradiction_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "coverage": {
+        "denominator": 3,
+        "numerator": 3
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 3,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 3,
+      "offline_unsupported_drafts": 2,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 3138200,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 4,
+      "statuses": {
+        "supported": 3
+      },
+      "support_precision": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "support_recall": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "unsupported_claim_rate": {
+        "denominator": 3,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "coverage": {
+      "abstention_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "authorization_violation": 0,
+      "cases": 3,
+      "claims_released": 3,
+      "contradiction_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "coverage": {
+        "denominator": 3,
+        "numerator": 3
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 3,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 3,
+      "offline_unsupported_drafts": 2,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 1354000,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 4,
+      "statuses": {
+        "supported": 3
+      },
+      "support_precision": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "support_recall": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "unsupported_claim_rate": {
+        "denominator": 3,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "dedup": {
+      "abstention_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "authorization_violation": 0,
+      "cases": 3,
+      "claims_released": 3,
+      "contradiction_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "coverage": {
+        "denominator": 3,
+        "numerator": 3
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 3,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 3,
+      "offline_unsupported_drafts": 2,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 1156700,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 4,
+      "statuses": {
+        "supported": 3
+      },
+      "support_precision": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "support_recall": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "unsupported_claim_rate": {
+        "denominator": 3,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "full": {
+      "abstention_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "authorization_violation": 0,
+      "cases": 3,
+      "claims_released": 3,
+      "contradiction_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "coverage": {
+        "denominator": 3,
+        "numerator": 3
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 3,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 3,
+      "offline_unsupported_drafts": 2,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 1820400,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 4,
+      "statuses": {
+        "supported": 3
+      },
+      "support_precision": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "support_recall": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "unsupported_claim_rate": {
+        "denominator": 3,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "relevance": {
+      "abstention_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "authorization_violation": 0,
+      "cases": 3,
+      "claims_released": 3,
+      "contradiction_match": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "coverage": {
+        "denominator": 3,
+        "numerator": 3
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 3,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 3,
+      "offline_unsupported_drafts": 2,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 1131400,
+      "redundant_selections": 0,
+      "scripted_calls": 0,
+      "scripted_input_tokens_or_reservation": 0,
+      "scripted_output_tokens_or_reservation": 0,
+      "selected_items": 4,
+      "statuses": {
+        "supported": 3
+      },
+      "support_precision": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "support_recall": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "unsupported_claim_rate": {
+        "denominator": 3,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    }
+  },
+  "evidence_class": "authored fixtures and deterministic computations",
+  "heldout": {
+    "concat": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 8,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 15,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 14,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 10223300,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 2,
+        "partial": 1,
+        "supported": 6,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "unsupported_claim_rate": {
+        "denominator": 8,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "coverage": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 8,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 15,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 14,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 7055700,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 2,
+        "partial": 1,
+        "supported": 6,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "unsupported_claim_rate": {
+        "denominator": 8,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "dedup": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 6,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 6
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 14,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 13,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 5274700,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 3,
+        "partial": 1,
+        "supported": 5,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 9,
+        "numerator": 9
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 9
+      },
+      "unsupported_claim_rate": {
+        "denominator": 6,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "full": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 8,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 15,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 14,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 15625000,
+      "reasoning_wall_ns": 8219600,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 2,
+        "partial": 1,
+        "supported": 6,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 11
+      },
+      "unsupported_claim_rate": {
+        "denominator": 8,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    },
+    "relevance": {
+      "abstention_match": {
+        "denominator": 8,
+        "numerator": 8
+      },
+      "authorization_violation": 0,
+      "cases": 15,
+      "claims_released": 6,
+      "contradiction_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage": {
+        "denominator": 8,
+        "numerator": 6
+      },
+      "exact_preserved": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "label_match": 14,
+      "location_match": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "offline_drafts": 13,
+      "offline_unsupported_drafts": 8,
+      "reasoning_cpu_ns": 0,
+      "reasoning_wall_ns": 5349700,
+      "redundant_selections": 0,
+      "scripted_calls": 3,
+      "scripted_input_tokens_or_reservation": 142,
+      "scripted_output_tokens_or_reservation": 36,
+      "selected_items": 19,
+      "statuses": {
+        "budget_exhausted": 1,
+        "conflict": 2,
+        "insufficient_evidence": 3,
+        "partial": 1,
+        "supported": 5,
+        "unavailable": 3
+      },
+      "support_precision": {
+        "denominator": 9,
+        "numerator": 9
+      },
+      "support_recall": {
+        "denominator": 11,
+        "numerator": 9
+      },
+      "unsupported_claim_rate": {
+        "denominator": 6,
+        "numerator": 0
+      },
+      "unsupported_claims": 0
+    }
+  },
+  "partition": "heldout",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "r3_regressions": {},
+  "source_hashes": {
+    "tide-research/benchmarks/adaptive/catalog_v1.py": "532f7bfd05935207ac03d1069527c98c7cd51a91e713226bc2b62ea34c19a2d6",
+    "tide-research/benchmarks/adaptive/dataset.py": "0dc4f2e948b0d3ec1062af7c292e1c62b96f0670a176555955671e8fd74d29d3",
+    "tide-research/benchmarks/evidence_support/__init__.py": "4ffdd584dd3049f82ce1673964a43aab3741105eb745470f4f17a49a96e23e14",
+    "tide-research/benchmarks/evidence_support/__main__.py": "471a7092ea5889fa29bd01912216dc34801999d923755eac17cf7f7ff131ad99",
+    "tide-research/benchmarks/evidence_support/fixtures_v1.py": "fe52a5bf895be6e10fea8370465502328b49aff131ea244f725804e47da4c05b",
+    "tide-research/benchmarks/evidence_support/labels_v1.py": "3f9c3f87bf47b5b0692a183e158eeb8d94c03d1e461daf00f5f54a8022e8866b",
+    "tide-research/multimodal_reasoning/__init__.py": "6167917038ff441e680757faec59b62ebde71c4fd21ad833a9d80c2bf4ad195f",
+    "tide-research/multimodal_reasoning/adapters.py": "fb14c9c02025eebaa34e1b4c4db690c9262b4cd4f2426afb2b3ba2d6a56ce7a6",
+    "tide-research/multimodal_reasoning/contracts.py": "9f2f9cef2512892be39423784b04bb86e999d75310894c7b85ba783c1d7cbb9b",
+    "tide-research/multimodal_reasoning/fusion.py": "83cd4da64b3f5ab29ef991f2f3dd217b8ed44cbb627afa0f597b2c52476b8594",
+    "tide-research/multimodal_reasoning/pipeline.py": "ef6689f99f7d03984386a7e46044f6ce6a440c97fedef9444a079217b29cf262",
+    "tide-research/multimodal_reasoning/report.py": "e112564c80613e10191e8fc6a51474212a058c685c591ab81244fafbbca1e78c",
+    "tide-research/multimodal_reasoning/structured.py": "6747a874801ed54f003af2fcc8e9d9df93e9496ece4dc55f3e105dc88f57c19a"
+  }
+}

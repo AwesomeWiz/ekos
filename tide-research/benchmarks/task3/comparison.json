@@ -1,0 +1,303 @@
+{
+  "summary": {
+    "B1": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 0.6066666666666667,
+      "reasoning_ms": 1.221732,
+      "cpu_ms": 1.4583333333333333
+    },
+    "B2": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 0.85,
+      "reasoning_ms": 1.1413393333333333,
+      "cpu_ms": 1.25
+    },
+    "B3": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 0.85,
+      "reasoning_ms": 1.1543966666666667,
+      "cpu_ms": 1.25
+    },
+    "B4": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 0.84,
+      "reasoning_ms": 1.1480893333333333,
+      "cpu_ms": 0.7291666666666666
+    },
+    "B5": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 0.91,
+      "reasoning_ms": 1.1394146666666667,
+      "cpu_ms": 1.0416666666666667
+    },
+    "eager": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 1.0,
+      "reasoning_ms": 1.2007753333333333,
+      "cpu_ms": 0.7291666666666666
+    },
+    "indexed": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 1.0,
+      "reasoning_ms": 1.3451593333333334,
+      "cpu_ms": 1.3541666666666667
+    },
+    "progressive": {
+      "released": 50,
+      "correct_release": 50,
+      "correct": 150,
+      "unsupported": 0,
+      "citation_match": 50,
+      "false_abstain": 0,
+      "recall": 1.0,
+      "reasoning_ms": 1.1576593333333334,
+      "cpu_ms": 1.0416666666666667
+    }
+  },
+  "paired": {
+    "comparison": [
+      "indexed",
+      "eager"
+    ],
+    "scenario_blocks": 15,
+    "delta": 0,
+    "descriptive_95_interval": [
+      0,
+      0
+    ]
+  },
+  "retrieval": {
+    "B1": {
+      "acquisition_ms": 0.33768533333333334,
+      "batch_ms": 532.7319006666667,
+      "recall": 0.6066666666666667
+    },
+    "B2": {
+      "acquisition_ms": 0.2848966666666667,
+      "batch_ms": 532.7319006666667,
+      "recall": 0.85
+    },
+    "B3": {
+      "acquisition_ms": 0.334432,
+      "batch_ms": 532.7319006666667,
+      "recall": 0.85
+    },
+    "B4": {
+      "acquisition_ms": 0.3652646666666667,
+      "batch_ms": 532.7319006666667,
+      "recall": 0.84
+    },
+    "B5": {
+      "acquisition_ms": 0.283954,
+      "batch_ms": 532.7319006666667,
+      "recall": 0.91
+    }
+  },
+  "workflows": [
+    {
+      "mode": "fixed",
+      "question": "Impact: Relay",
+      "citations": [
+        "a",
+        "b",
+        "c"
+      ],
+      "complete": true,
+      "operators_ms": null,
+      "planning_ms": null,
+      "ms": 2.6899,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "workflow",
+      "question": "Impact: Relay",
+      "citations": [
+        "a",
+        "b",
+        "c"
+      ],
+      "complete": true,
+      "operators_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "planning_ms": 0.5756999889854342,
+      "ms": 5.95,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "fixed",
+      "question": "Detailed research: Relay",
+      "citations": [
+        "a",
+        "b",
+        "c"
+      ],
+      "complete": true,
+      "operators_ms": null,
+      "planning_ms": null,
+      "ms": 3.3721,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "workflow",
+      "question": "Detailed research: Relay",
+      "citations": [
+        "a",
+        "b",
+        "c"
+      ],
+      "complete": true,
+      "operators_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "planning_ms": 0.717400005669333,
+      "ms": 6.3055,
+      "cpu_ms": 15.625
+    },
+    {
+      "mode": "fixed",
+      "question": "Incident: Delay",
+      "citations": [
+        "d",
+        "e",
+        "g"
+      ],
+      "complete": true,
+      "operators_ms": null,
+      "planning_ms": null,
+      "ms": 1.3755,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "workflow",
+      "question": "Incident: Delay",
+      "citations": [
+        "d",
+        "e",
+        "g"
+      ],
+      "complete": true,
+      "operators_ms": [
+        0,
+        0,
+        0
+      ],
+      "planning_ms": 0.6836999964434654,
+      "ms": 3.1211,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "fixed",
+      "question": "Progress: Launch",
+      "citations": [
+        "f",
+        "h",
+        "e"
+      ],
+      "complete": true,
+      "operators_ms": null,
+      "planning_ms": null,
+      "ms": 1.7314,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "workflow",
+      "question": "Progress: Launch",
+      "citations": [
+        "f",
+        "h",
+        "e"
+      ],
+      "complete": true,
+      "operators_ms": [
+        0,
+        0,
+        0
+      ],
+      "planning_ms": 0.9847000037552789,
+      "ms": 3.5808,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "fixed",
+      "question": "Impact: Absent",
+      "citations": [],
+      "complete": true,
+      "operators_ms": null,
+      "planning_ms": null,
+      "ms": 1.2461,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "workflow",
+      "question": "Impact: Absent",
+      "citations": [],
+      "complete": true,
+      "operators_ms": [],
+      "planning_ms": null,
+      "ms": 1.2857,
+      "cpu_ms": 15.625
+    },
+    {
+      "mode": "fixed",
+      "question": "Incident: Relay",
+      "citations": [],
+      "complete": true,
+      "operators_ms": null,
+      "planning_ms": null,
+      "ms": 1.1497,
+      "cpu_ms": 0.0
+    },
+    {
+      "mode": "workflow",
+      "question": "Incident: Relay",
+      "citations": [],
+      "complete": true,
+      "operators_ms": [],
+      "planning_ms": null,
+      "ms": 1.257,
+      "cpu_ms": 0.0
+    }
+  ]
+}

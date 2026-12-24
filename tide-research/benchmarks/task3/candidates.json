@@ -1,0 +1,111 @@
+[
+  {
+    "page": 1,
+    "nodes": {
+      "hits": 6,
+      "predicted": 7,
+      "expected": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0
+    },
+    "directed": {
+      "hits": 4,
+      "predicted": 4,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "labels": [
+      "Database",
+      "Web UI",
+      "Admin UI",
+      "Service",
+      "Service",
+      "Queue",
+      "Database"
+    ],
+    "arrows": [
+      [
+        "Web UI",
+        "Service"
+      ],
+      [
+        "Admin UI",
+        "Queue"
+      ],
+      [
+        "Service",
+        "Database"
+      ],
+      [
+        "Service",
+        "Queue"
+      ]
+    ]
+  },
+  {
+    "page": 3,
+    "nodes": {
+      "hits": 4,
+      "predicted": 4,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "directed": {
+      "hits": 4,
+      "predicted": 4,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "labels": [
+      "Start",
+      "Process",
+      "Valid?",
+      "End"
+    ],
+    "arrows": [
+      [
+        "Start",
+        "Process"
+      ],
+      [
+        "Process",
+        "Valid?"
+      ],
+      [
+        "Valid?",
+        "End"
+      ],
+      [
+        "Valid?",
+        "Process"
+      ]
+    ]
+  },
+  {
+    "page": 5,
+    "nodes": {
+      "hits": 4,
+      "predicted": 4,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "directed": {
+      "hits": 0,
+      "predicted": 0,
+      "expected": 0,
+      "precision": null,
+      "recall": null
+    },
+    "labels": [
+      "Internet",
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "arrows": []
+  }
+]

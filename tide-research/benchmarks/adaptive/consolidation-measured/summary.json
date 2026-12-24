@@ -1,0 +1,51 @@
+{
+  "dataset": "aekos-adaptive-v1",
+  "dataset_counts": {
+    "vector-document-pilot": 12
+  },
+  "mode": "measured",
+  "partition": "heldout",
+  "unavailable": {
+    "adaptive": "No vetted local measured adapter for this control.",
+    "adaptive-collect-all": "No vetted local measured adapter for this control.",
+    "adaptive-no-fallback": "No vetted local measured adapter for this control.",
+    "exact-first": "No vetted local measured adapter for this control.",
+    "fixed-bm25": "No vetted local measured adapter for this control.",
+    "fixed-graphrag": "No vetted local measured adapter for this control.",
+    "fixed-hybrid": "No vetted local measured adapter for this control.",
+    "future-tide": "Validated TIDE A3 provider and approved dispatch contract unavailable."
+  },
+  "vector_pilot": {
+    "authorization_violations": 0,
+    "corpus": "scoped-vector-pilot-v1",
+    "device": "cpu",
+    "documents": 17,
+    "failed_calls": 0,
+    "logical_cores": 8,
+    "measured_embedding_calls": 12,
+    "method": "existing SemanticSearchService with BGE and Chroma",
+    "model_snapshot": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "n": 12,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "precision": 0.3333333333333333,
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "queries": 12,
+    "recall": 1.0,
+    "repeats": 1,
+    "setup": {
+      "cpu_ns": 28359375000,
+      "wall_ns": 93980199700
+    },
+    "status": "measured",
+    "threads": 2,
+    "tokens": null,
+    "top1": 1.0,
+    "top_k": 3,
+    "versions": {
+      "chromadb": "1.5.9",
+      "sentence-transformers": "5.7.0",
+      "torch": "2.14.0"
+    },
+    "warmup": "one pass over all questions"
+  }
+}

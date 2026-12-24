@@ -1,0 +1,57 @@
+{
+  "runtime": "0.40.25",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model": "qwen3:1.7b",
+  "device": "cpu",
+  "context": 2048,
+  "threads": 2,
+  "gpu_layers": 0,
+  "think": false,
+  "temperature": 0,
+  "cases": [
+    {
+      "case": "bounded_explanation",
+      "cap": 128,
+      "usage": {
+        "input_tokens": 73,
+        "output_tokens": 25,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      },
+      "metrics": {
+        "elapsed_ns": 9687000000,
+        "first_text_ns": null,
+        "provider_total_ns": 9667462000,
+        "load_ns": 4380890900,
+        "decode_ns": 2341808000
+      },
+      "text": "The trigger is when a request expires, and the retry action is to queue a retry with backoff [S1].",
+      "structured": null
+    },
+    {
+      "case": "longer_explanation",
+      "cap": 256,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "calls": 1,
+        "input_measurement": null
+      },
+      "metrics": {
+        "elapsed_ns": 30063000000,
+        "first_text_ns": null,
+        "provider_total_ns": null,
+        "load_ns": null,
+        "decode_ns": null
+      },
+      "failure": "timeout"
+    }
+  ],
+  "advertised": [
+    "chat",
+    "stream",
+    "structured",
+    "text"
+  ],
+  "probe_failure": null
+}

@@ -1,0 +1,138 @@
+{
+  "runtime": "0.40.25",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model": "qwen3:1.7b",
+  "device": "cpu",
+  "context": 2048,
+  "threads": 2,
+  "gpu_layers": 0,
+  "think": false,
+  "temperature": 0,
+  "cases": [
+    {
+      "case": "structured_reload",
+      "cap": 64,
+      "usage": {
+        "input_tokens": 71,
+        "output_tokens": 21,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      },
+      "metrics": {
+        "elapsed_ns": 12234000000,
+        "first_text_ns": null,
+        "provider_total_ns": 12181982500,
+        "load_ns": 5713702200,
+        "decode_ns": 2882868000
+      },
+      "text": "{\n  \"answer\": \"queue with backoff\",\n  \"source\": \"S1\"\n}",
+      "structured": {
+        "answer": "queue with backoff",
+        "source": "S1"
+      },
+      "grounded_pair": true
+    },
+    {
+      "case": "explanation_reload",
+      "cap": 96,
+      "usage": {
+        "input_tokens": 70,
+        "output_tokens": 96,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      },
+      "metrics": {
+        "elapsed_ns": 20781000000,
+        "first_text_ns": null,
+        "provider_total_ns": 20705345700,
+        "load_ns": 5327241500,
+        "decode_ns": 11946997000
+      },
+      "failure": "incomplete"
+    },
+    {
+      "case": "structured_warm",
+      "cap": 64,
+      "usage": {
+        "input_tokens": 71,
+        "output_tokens": 21,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      },
+      "metrics": {
+        "elapsed_ns": 4500000000,
+        "first_text_ns": null,
+        "provider_total_ns": 4452789300,
+        "load_ns": 9055000,
+        "decode_ns": 2823855000
+      },
+      "text": "{\n  \"answer\": \"queue with backoff\",\n  \"source\": \"S1\"\n}",
+      "structured": {
+        "answer": "queue with backoff",
+        "source": "S1"
+      },
+      "grounded_pair": true
+    },
+    {
+      "case": "explanation_warm",
+      "cap": 96,
+      "usage": {
+        "input_tokens": 70,
+        "output_tokens": 96,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      },
+      "metrics": {
+        "elapsed_ns": 13688000000,
+        "first_text_ns": null,
+        "provider_total_ns": 13633362900,
+        "load_ns": 10057200,
+        "decode_ns": 11966940000
+      },
+      "failure": "incomplete"
+    },
+    {
+      "case": "short_output",
+      "cap": 2,
+      "usage": {
+        "input_tokens": 70,
+        "output_tokens": 2,
+        "calls": 1,
+        "input_measurement": "provider_reported"
+      },
+      "metrics": {
+        "elapsed_ns": 328000000,
+        "first_text_ns": null,
+        "provider_total_ns": 288650800,
+        "load_ns": 7382300,
+        "decode_ns": 128390999
+      },
+      "failure": "incomplete"
+    },
+    {
+      "case": "cancelled",
+      "cap": 96,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "calls": 0,
+        "input_measurement": null
+      },
+      "metrics": {
+        "elapsed_ns": 0,
+        "first_text_ns": null,
+        "provider_total_ns": null,
+        "load_ns": null,
+        "decode_ns": null
+      },
+      "failure": "cancelled"
+    }
+  ],
+  "advertised": [
+    "chat",
+    "stream",
+    "structured",
+    "text"
+  ],
+  "probe_failure": null
+}

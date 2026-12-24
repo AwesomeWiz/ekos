@@ -1,0 +1,7360 @@
+{
+  "corpus": {
+    "version": "conversation-v2",
+    "provenance": "Self-authored synthetic operational scenarios",
+    "independent_review": false,
+    "split_by": "disjoint scenario/project; families stratified",
+    "scenarios": 15,
+    "cases": 180,
+    "partitions": {
+      "dev": 60,
+      "tune": 60,
+      "heldout": 60
+    },
+    "sha256": {
+      "scenarios.json": "5d65a3ee921601d3ebf04b18c7face5e91406de0fed63e7f7bc709cd24ae8af7",
+      "expectations.json": "1bae38ce6b984cad075b0e4b7c018680488b6f949bf70e3015132030c25a4e35"
+    }
+  },
+  "partition": "dev",
+  "summary": {
+    "adaptive": {
+      "n": 60,
+      "correct": 60,
+      "unsupported": 0,
+      "authorization_violations": 0,
+      "mean_ms": 0.3655983333333333
+    },
+    "adaptive-no-continuity": {
+      "n": 60,
+      "correct": 55,
+      "unsupported": 0,
+      "authorization_violations": 0,
+      "mean_ms": 0.26143333333333335
+    },
+    "adaptive-single-clause": {
+      "n": 60,
+      "correct": 55,
+      "unsupported": 0,
+      "authorization_violations": 0,
+      "mean_ms": 0.25610166666666667
+    },
+    "lexical-slice": {
+      "n": 60,
+      "correct": 25,
+      "unsupported": 5,
+      "authorization_violations": 0,
+      "mean_ms": 0.18285
+    }
+  },
+  "rows": [
+    {
+      "case": "dev/thermal-relay/author",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 1505000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/author",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 559800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/author",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 669500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/author",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 473800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/committer",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for thermal relay is reviewer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 614000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/committer",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 121500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/committer",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded committer for thermal relay is reviewer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 453700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/committer",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for thermal relay is reviewer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 446700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/identifier",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded sha for thermal relay is de8b461100cc477f61330ff2b9c4f285ae91adc1. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 678200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/identifier",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "design",
+        "manual",
+        "change"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 97600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/identifier",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded sha for thermal relay is de8b461100cc477f61330ff2b9c4f285ae91adc1. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 327700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/identifier",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded sha for thermal relay is de8b461100cc477f61330ff2b9c4f285ae91adc1. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 332800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/alias",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 336000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/alias",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 84100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/alias",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 325000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/alias",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 339300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/pr",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded state for #1 thermal relay is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 497100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/pr",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded state for #1 thermal relay is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 404300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.3333333333333333,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/pr",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded state for #1 thermal relay is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 334800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/pr",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded state for #1 thermal relay is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 335100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/decomposition",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]\n\nThe recorded committer for thermal relay is reviewer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 661200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/decomposition",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 105500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/decomposition",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]\n\nThe recorded committer for thermal relay is reviewer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 642600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/decomposition",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is writer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 329600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.5,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/synthesis",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe thermal relay sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe thermal relay must restart dampers after a thermal trip. Operators belong to Ventilation.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 516500,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/synthesis",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe thermal relay sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe thermal relay must restart dampers after a thermal trip. Operators belong to Ventilation.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "design",
+        "change",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 153700,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.6666666666666666,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/synthesis",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe thermal relay sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe thermal relay must restart dampers after a thermal trip. Operators belong to Ventilation.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 101900,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/synthesis",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe thermal relay sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe thermal relay must restart dampers after a thermal trip. Operators belong to Ventilation.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 105600,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/followup",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for thermal relay is reviewer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 354900,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/followup",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 89400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/followup",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 30100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/followup",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for thermal relay is reviewer-01. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 346300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/temporal",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 7700,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/temporal",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [],
+      "elapsed_ns": 71000,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/temporal",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 5000,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/temporal",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 5300,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/missing",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 40500,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/missing",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 84000,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/missing",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 35100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/missing",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 34400,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/ambiguous",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 42800,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/ambiguous",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded author for thermal relay is alternate-author. [S1]",
+      "citations": [
+        "collision"
+      ],
+      "candidates": [
+        "change",
+        "collision",
+        "design"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 405100,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": false,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": true,
+      "correct": false
+    },
+    {
+      "case": "dev/thermal-relay/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 48500,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 41700,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/revocation",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 6000,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/revocation",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 11100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/revocation",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4000,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/thermal-relay/revocation",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4300,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/author",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 408700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/author",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 89400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/author",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 360500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/author",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 353100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/committer",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for quota broker is reviewer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 339300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/committer",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 88600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/committer",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded committer for quota broker is reviewer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 332800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/committer",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for quota broker is reviewer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 341000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/identifier",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded sha for quota broker is cc816a42e0fc91f07530c6c94bc28b27f2ea8ae7. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 340800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/identifier",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "design",
+        "manual",
+        "change"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 94600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/identifier",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded sha for quota broker is cc816a42e0fc91f07530c6c94bc28b27f2ea8ae7. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 337700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/identifier",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded sha for quota broker is cc816a42e0fc91f07530c6c94bc28b27f2ea8ae7. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 361100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/alias",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 329000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/alias",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 109800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/alias",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 465900,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/alias",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 582400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/pr",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded state for #2 quota broker is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 2588100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/pr",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded state for #2 quota broker is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 904000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.3333333333333333,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/pr",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded state for #2 quota broker is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 396500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/pr",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded state for #2 quota broker is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 374800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/decomposition",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]\n\nThe recorded committer for quota broker is reviewer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 717100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/decomposition",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 125200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/decomposition",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]\n\nThe recorded committer for quota broker is reviewer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 715800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/decomposition",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is writer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 362700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.5,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/synthesis",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe quota broker sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe quota broker must reserve capacity before settling a charge. Operators belong to Billing.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 126300,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/synthesis",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe quota broker sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe quota broker must reserve capacity before settling a charge. Operators belong to Billing.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "design",
+        "change",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 161200,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.6666666666666666,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/synthesis",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe quota broker sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe quota broker must reserve capacity before settling a charge. Operators belong to Billing.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 114300,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/synthesis",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe quota broker sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe quota broker must reserve capacity before settling a charge. Operators belong to Billing.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 108900,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/followup",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for quota broker is reviewer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 387600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/followup",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 98200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/followup",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 33200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/followup",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for quota broker is reviewer-02. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 366400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/temporal",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 8300,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/temporal",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [],
+      "elapsed_ns": 75900,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/temporal",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 5200,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/temporal",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 5300,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/missing",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 42200,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/missing",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 89700,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/missing",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 36700,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/missing",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 36600,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/ambiguous",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 45500,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/ambiguous",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded author for quota broker is alternate-author. [S1]",
+      "citations": [
+        "collision"
+      ],
+      "candidates": [
+        "change",
+        "collision",
+        "design"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 433800,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": false,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": true,
+      "correct": false
+    },
+    {
+      "case": "dev/quota-broker/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 51000,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 48600,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/revocation",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 6500,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/revocation",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 15900,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/revocation",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4400,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/quota-broker/revocation",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4800,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/author",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 395700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/author",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 107000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/author",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 355400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/author",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 357500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/committer",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for parcel scanner is reviewer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 359700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/committer",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 98800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/committer",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded committer for parcel scanner is reviewer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 349300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/committer",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for parcel scanner is reviewer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 348400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/identifier",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded sha for parcel scanner is 3fac27379e3af1cc335cf9f7cbbba9255c6a059d. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 367700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/identifier",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "design",
+        "manual",
+        "change"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 102800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/identifier",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded sha for parcel scanner is 3fac27379e3af1cc335cf9f7cbbba9255c6a059d. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 354100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/identifier",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded sha for parcel scanner is 3fac27379e3af1cc335cf9f7cbbba9255c6a059d. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 353800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/alias",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 359500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/alias",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 90200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/alias",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 340700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/alias",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 352600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/pr",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded state for #3 parcel scanner is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 351100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/pr",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded state for #3 parcel scanner is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 606200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.3333333333333333,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/pr",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded state for #3 parcel scanner is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 566800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/pr",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded state for #3 parcel scanner is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 544200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/decomposition",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]\n\nThe recorded committer for parcel scanner is reviewer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 1277100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/decomposition",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 138800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/decomposition",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]\n\nThe recorded committer for parcel scanner is reviewer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 840800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/decomposition",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is writer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 356100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.5,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/synthesis",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe parcel scanner sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe parcel scanner must reject labels with missing route codes. Operators belong to Logistics.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 125300,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/synthesis",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe parcel scanner sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe parcel scanner must reject labels with missing route codes. Operators belong to Logistics.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "design",
+        "change",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 157200,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.6666666666666666,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/synthesis",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe parcel scanner sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe parcel scanner must reject labels with missing route codes. Operators belong to Logistics.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 106500,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/synthesis",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe parcel scanner sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe parcel scanner must reject labels with missing route codes. Operators belong to Logistics.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 105800,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/followup",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for parcel scanner is reviewer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 486900,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/followup",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 96200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/followup",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 34600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/followup",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for parcel scanner is reviewer-03. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 386600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/temporal",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 8000,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/temporal",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [],
+      "elapsed_ns": 76600,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/temporal",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 5300,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/temporal",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 5800,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/missing",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 43100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/missing",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 92200,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/missing",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 37900,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/missing",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 37300,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/ambiguous",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 49800,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/ambiguous",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded author for parcel scanner is alternate-author. [S1]",
+      "citations": [
+        "collision"
+      ],
+      "candidates": [
+        "change",
+        "collision",
+        "design"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 434400,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": false,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": true,
+      "correct": false
+    },
+    {
+      "case": "dev/parcel-scanner/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 51500,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 45500,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/revocation",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 6300,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/revocation",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 11800,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/revocation",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4400,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/parcel-scanner/revocation",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4600,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/author",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 362500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/author",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 90000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/author",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 343900,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/author",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 350600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/committer",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for spectral filter is reviewer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 349700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/committer",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 93000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/committer",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded committer for spectral filter is reviewer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 357800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/committer",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for spectral filter is reviewer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 409500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/identifier",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded sha for spectral filter is dbdfef4a53854b43d8bbb79a03391c9791087478. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 377200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/identifier",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "design",
+        "manual",
+        "change"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 110700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/identifier",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded sha for spectral filter is dbdfef4a53854b43d8bbb79a03391c9791087478. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 364700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/identifier",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded sha for spectral filter is dbdfef4a53854b43d8bbb79a03391c9791087478. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 355000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/alias",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 341600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/alias",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 87600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/alias",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 380400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/alias",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 345100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/pr",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded state for #4 spectral filter is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 353400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/pr",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded state for #4 spectral filter is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 415200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.3333333333333333,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/pr",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded state for #4 spectral filter is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 351400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/pr",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded state for #4 spectral filter is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 354000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/decomposition",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]\n\nThe recorded committer for spectral filter is reviewer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 669000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/decomposition",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 106500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/decomposition",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]\n\nThe recorded committer for spectral filter is reviewer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 657100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/decomposition",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is writer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 334100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.5,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/synthesis",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe spectral filter sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe spectral filter must mask saturated exposure pixels. Operators belong to Observatory.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 116300,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/synthesis",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe spectral filter sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe spectral filter must mask saturated exposure pixels. Operators belong to Observatory.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "design",
+        "change",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 151600,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.6666666666666666,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/synthesis",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe spectral filter sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe spectral filter must mask saturated exposure pixels. Operators belong to Observatory.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 102200,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/synthesis",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe spectral filter sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe spectral filter must mask saturated exposure pixels. Operators belong to Observatory.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 99400,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/followup",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for spectral filter is reviewer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 354200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/followup",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 89200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/followup",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 30300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/followup",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for spectral filter is reviewer-04. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 537000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/temporal",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 13000,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/temporal",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [],
+      "elapsed_ns": 112700,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/temporal",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 7900,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/temporal",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 7900,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/missing",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 66200,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/missing",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 127300,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/missing",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 53300,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/missing",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 52100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/ambiguous",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 64400,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/ambiguous",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded author for spectral filter is alternate-author. [S1]",
+      "citations": [
+        "collision"
+      ],
+      "candidates": [
+        "change",
+        "collision",
+        "design"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 701300,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": false,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": true,
+      "correct": false
+    },
+    {
+      "case": "dev/spectral-filter/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 75300,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 64700,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/revocation",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 9100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/revocation",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 16400,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/revocation",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 6400,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/spectral-filter/revocation",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 6500,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/author",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 590300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/author",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 187000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/author",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 891800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/author",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 746800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/committer",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for soil sampler is reviewer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 659300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/committer",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 159000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/committer",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded committer for soil sampler is reviewer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 640200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/committer",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for soil sampler is reviewer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 549400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/identifier",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded sha for soil sampler is 7b4f02355a58d5ed04b855ab06632420bf139ee4. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 539000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/identifier",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "design",
+        "manual",
+        "change"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 165700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/identifier",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded sha for soil sampler is 7b4f02355a58d5ed04b855ab06632420bf139ee4. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 579600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/identifier",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded sha for soil sampler is 7b4f02355a58d5ed04b855ab06632420bf139ee4. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 558500,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/alias",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 514200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/alias",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 138000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/alias",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 436300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/alias",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 414700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/pr",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded state for #5 soil sampler is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 476300,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/pr",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded state for #5 soil sampler is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 507200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.3333333333333333,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/pr",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded state for #5 soil sampler is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 420000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/pr",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded state for #5 soil sampler is closed. [S1]",
+      "citations": [
+        "change"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 416000,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "change"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/decomposition",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]\n\nThe recorded committer for soil sampler is reviewer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 802100,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/decomposition",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 131200,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/decomposition",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]\n\nThe recorded committer for soil sampler is reviewer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 792700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/decomposition",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is writer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 425700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.5,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/synthesis",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe soil sampler sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe soil sampler must record plot depth before taking a core. Operators belong to Agronomy.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 157400,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/synthesis",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe soil sampler sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe soil sampler must record plot depth before taking a core. Operators belong to Agronomy.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "design",
+        "change",
+        "manual"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 194800,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.6666666666666666,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/synthesis",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe soil sampler sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe soil sampler must record plot depth before taking a core. Operators belong to Agronomy.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 131800,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/synthesis",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "extract",
+      "answer": "Documentation excerpts\n\n[S1] \u201cThe soil sampler sends diagnostic events to the operations queue.\u201d\n\n[S2] \u201cThe soil sampler must record plot depth before taking a core. Operators belong to Agronomy.\u201d",
+      "citations": [
+        "design",
+        "manual"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "lexical",
+        "extract"
+      ],
+      "elapsed_ns": 128900,
+      "authorization_violation": false,
+      "expected_status": "extract",
+      "expected_citations": [
+        "manual",
+        "design"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.4,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/followup",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "answer",
+      "answer": "The recorded committer for soil sampler is reviewer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 565700,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/followup",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 123400,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 0.0,
+      "retrieval_precision": 0.0,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/followup",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 40600,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 0.0,
+      "citation_match": false,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/followup",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "answer",
+      "answer": "The recorded committer for soil sampler is reviewer-05. [S1]",
+      "citations": [
+        "revision"
+      ],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 446800,
+      "authorization_violation": false,
+      "expected_status": "answer",
+      "expected_citations": [
+        "revision"
+      ],
+      "completeness": 1.0,
+      "citation_match": true,
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/temporal",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 9800,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/temporal",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [],
+      "elapsed_ns": 96200,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/temporal",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 6600,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/temporal",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "temporal",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [],
+      "elapsed_ns": 6800,
+      "authorization_violation": false,
+      "expected_status": "temporal",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/missing",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 53400,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/missing",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "change",
+        "design",
+        "manual"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 169900,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/missing",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 79100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/missing",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 66600,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/ambiguous",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 56200,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/ambiguous",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "answer",
+      "answer": "The recorded author for soil sampler is alternate-author. [S1]",
+      "citations": [
+        "collision"
+      ],
+      "candidates": [
+        "change",
+        "collision",
+        "design"
+      ],
+      "routes": [
+        "entity",
+        "R2",
+        "R5"
+      ],
+      "elapsed_ns": 499400,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": false,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": true,
+      "correct": false
+    },
+    {
+      "case": "dev/soil-sampler/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 52900,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/ambiguous",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "clarify",
+      "answer": "",
+      "citations": [],
+      "candidates": [
+        "revision",
+        "change",
+        "manual",
+        "design",
+        "injection",
+        "collision"
+      ],
+      "routes": [
+        "entity"
+      ],
+      "elapsed_ns": 46500,
+      "authorization_violation": false,
+      "expected_status": "clarify",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/revocation",
+      "split": "dev",
+      "mode": "adaptive",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 6100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/revocation",
+      "split": "dev",
+      "mode": "lexical-slice",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 12100,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/revocation",
+      "split": "dev",
+      "mode": "adaptive-no-continuity",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4500,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    },
+    {
+      "case": "dev/soil-sampler/revocation",
+      "split": "dev",
+      "mode": "adaptive-single-clause",
+      "status": "missing",
+      "answer": "",
+      "citations": [],
+      "candidates": [],
+      "routes": [],
+      "elapsed_ns": 4700,
+      "authorization_violation": false,
+      "expected_status": "missing",
+      "expected_citations": [],
+      "completeness": null,
+      "citation_match": true,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "unsupported_release": false,
+      "correct": true
+    }
+  ],
+  "model_snapshot": null,
+  "paired": {
+    "comparison": [
+      "adaptive",
+      "lexical-slice"
+    ],
+    "scenario_blocks": 5,
+    "delta": 0.5833333333333334,
+    "descriptive_95_interval": [
+      0.5833333333333334,
+      0.5833333333333334
+    ]
+  }
+}

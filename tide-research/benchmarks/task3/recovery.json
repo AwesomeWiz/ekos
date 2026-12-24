@@ -1,0 +1,147 @@
+{
+  "controls": {
+    "rotation_during_lookup": {
+      "outcome": "PermissionError",
+      "ms": 0.1085,
+      "cpu_ms": 0.0
+    },
+    "issuer_outage": {
+      "outcome": "OSError",
+      "ms": 0.0164,
+      "cpu_ms": 0.0
+    },
+    "stale_after_interruption": {
+      "outcome": "PermissionError",
+      "ms": 0.017,
+      "cpu_ms": 0.0
+    },
+    "restart": {
+      "outcome": "PermissionError",
+      "ms": 0.005,
+      "cpu_ms": 0.0
+    },
+    "rebuild": {
+      "ms": 0.3422,
+      "cpu_ms": 0.0
+    },
+    "replacement": {
+      "outcome": "PermissionError",
+      "ms": 0.013,
+      "cpu_ms": 0.0
+    },
+    "withdrawn_turn": {
+      "outcome": "PermissionError",
+      "ms": 0.0201,
+      "cpu_ms": 0.0
+    },
+    "simulated_deadline": {
+      "outcome": "TimeoutError",
+      "ms": 0.102,
+      "cpu_ms": 0.0
+    },
+    "workers_unavailable": {
+      "outcome": "TimeoutError",
+      "ms": 0.058,
+      "cpu_ms": 0.0
+    },
+    "cancel_in_flight": {
+      "outcome": "TimeoutError",
+      "ms": 0.0495,
+      "cpu_ms": 0.0
+    }
+  },
+  "serving": [
+    {
+      "n": 100,
+      "snapshot": {
+        "ms": 7.9343,
+        "cpu_ms": 0.0
+      },
+      "scan": {
+        "ms": 5.4869,
+        "cpu_ms": 15.625
+      },
+      "rebuild": {
+        "ms": 16.6415,
+        "cpu_ms": 15.625
+      },
+      "reuse": {
+        "ms": 1.7164,
+        "cpu_ms": 0.0
+      },
+      "incremental": {
+        "ms": 2.3154,
+        "cpu_ms": 0.0
+      }
+    },
+    {
+      "n": 1000,
+      "snapshot": {
+        "ms": 68.3717,
+        "cpu_ms": 62.5
+      },
+      "scan": {
+        "ms": 13.8102,
+        "cpu_ms": 15.625
+      },
+      "rebuild": {
+        "ms": 145.2403,
+        "cpu_ms": 140.625
+      },
+      "reuse": {
+        "ms": 1.6772,
+        "cpu_ms": 0.0
+      },
+      "incremental": {
+        "ms": 7.5058,
+        "cpu_ms": 15.625
+      }
+    },
+    {
+      "n": 10000,
+      "snapshot": {
+        "ms": 949.1286,
+        "cpu_ms": 906.25
+      },
+      "scan": {
+        "ms": 139.8207,
+        "cpu_ms": 140.625
+      },
+      "rebuild": {
+        "ms": 1700.3296,
+        "cpu_ms": 1671.875
+      },
+      "reuse": {
+        "ms": 1.9071,
+        "cpu_ms": 15.625
+      },
+      "incremental": {
+        "ms": 38.5918,
+        "cpu_ms": 31.25
+      }
+    },
+    {
+      "n": 100000,
+      "snapshot": {
+        "ms": 7899.643,
+        "cpu_ms": 7765.625
+      },
+      "scan": {
+        "ms": 1348.0874,
+        "cpu_ms": 1328.125
+      },
+      "rebuild": {
+        "ms": 18730.4379,
+        "cpu_ms": 18218.75
+      },
+      "reuse": {
+        "ms": 2.035,
+        "cpu_ms": 0.0
+      },
+      "incremental": {
+        "ms": 463.7413,
+        "cpu_ms": 453.125
+      }
+    }
+  ]
+}
