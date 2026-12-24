@@ -5,6 +5,7 @@ import { api, type ChatSource, type GraphRelationship } from '../services/api';
 
 export interface ChatTurn {
   id: string; question: string; answer: string | null;
+  citedEvidence?: boolean;
   mode: 'chat' | 'error' | 'sign-in'; sources: ChatSource[]; graphContext: GraphRelationship[];
 }
 export interface Conversation { id: string; title: string; turns: ChatTurn[]; example?: boolean }
@@ -39,7 +40,7 @@ function SessionChats({ children, storageKey }: { children: ReactNode; storageKe
     return () => { active.forEach(controller => controller.abort()); active.clear(); };
   }, [token]);
   useEffect(() => {
-    for (const chat of conversations) for (const turn of chat.turns) {
+    for (const chat of conversations) for (const [index, turn] of chat.turns.entries()) {
       if (turn.answer !== null || requests.current.has(turn.id)) continue;
       const controller = new AbortController();
       requests.current.set(turn.id, controller);
@@ -51,8 +52,9 @@ function SessionChats({ children, storageKey }: { children: ReactNode; storageKe
         requests.current.delete(turn.id);
         continue;
       }
-      void api.chat(token, turn.question, controller.signal).then(response => {
-        finish({ mode: 'chat', answer: response.answer, sources: response.sources, graphContext: response.graph_context || [] });
+      const prior = chat.turns[index - 1];
+      void api.chat(token, turn.question, controller.signal, prior?.citedEvidence ? prior.question : undefined).then(response => {
+        finish({ mode: 'chat', answer: response.answer, citedEvidence: response.cited_evidence === true, sources: response.sources, graphContext: response.graph_context || [] });
       }).catch(reason => {
         finish({ mode: 'error', answer: reason instanceof Error ? reason.message : 'Chat could not be completed.', sources: [], graphContext: [] });
       }).finally(() => { if (requests.current.get(turn.id) === controller) requests.current.delete(turn.id); });

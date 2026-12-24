@@ -96,6 +96,25 @@ describe('backend chat', () => {
     expect(screen.getAllByText(response.answer)).toHaveLength(2);
     expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/chat'))).toHaveLength(2);
   });
+  it('renders controlled claim citations and submits only the prior user question for context', async () => {
+    const cited = { ...response, answer: 'The recorded author for Relay is Mira. [S1]', cited_evidence: true };
+    const fetchMock = setup(async () => Response.json(cited));
+    await openRoute(); submit('Who authored Relay?');
+    const citation = await screen.findByRole('link', { name: '[S1]' });
+    expect(citation.getAttribute('href')).toBe(source.url);
+    submit('Who committed that?', 'Ask a follow-up...');
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith(
+      'http://127.0.0.1:8000/api/chat', expect.objectContaining({
+        body: JSON.stringify({ message: 'Who committed that?', previous_message: 'Who authored Relay?' }),
+      })));
+  });
+  it('links joint computation contributors separately', async () => {
+    setup(async () => Response.json({ ...response, cited_evidence: true,
+      answer: 'The recorded total is 13 ms. [S1] [S2]', sources: [source, { ...source, title: 'Second' }] }));
+    await openRoute(); submit('Sum values of relay and worker');
+    expect((await screen.findByRole('link', { name: '[S2]' })).getAttribute('href')).toBe(source.url);
+    expect(screen.getByRole('link', { name: '[S1]' }).getAttribute('href')).toBe(source.url);
+  });
   it('disables legacy sample histories', async () => {
     setup(async () => { throw new Error('No request expected'); });
     sessionStorage.setItem('ekos.chats.search-user', JSON.stringify([{ id: 'legacy', title: 'Old sample', turns: [{ id: 'old', question: 'Old question', answer: 'Fake answer', sourceIds: ['issue'], relatedIds: [] }] }]));

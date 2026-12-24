@@ -24,7 +24,7 @@ export interface NewUser { full_name: string; email: string; password: string; r
 
 export interface ChatSource { title?: string | null; source?: string | null; connector?: string | null; entity_type?: string | null; type?: string | null; url?: string | null; repository?: string | null; snippet: string }
 export interface GraphRelationship { source: string; relationship: string; target: string }
-export interface ChatResponse { answer: string; sources: ChatSource[]; graph_context: GraphRelationship[] }
+export interface ChatResponse { answer: string; sources: ChatSource[]; graph_context: GraphRelationship[]; cited_evidence?: boolean }
 export function chatSourceUrl(source: ChatSource): string | undefined {
   return sourceUrl({ document_id: '', text: '', distance: 0, metadata: { url: source.url || '' } });
 }
@@ -86,7 +86,7 @@ export const api = {
   getUserRoles: (token: string, signal?: AbortSignal) => request<UserRole[]>('/users/roles', { token, signal }),
   createUser: (token: string, body: NewUser, signal?: AbortSignal) => request<ManagedUser>('/users', { method: 'POST', token, body, signal }),
   updateUser: (token: string, id: string, body: { role_id?: string; status?: boolean }, signal?: AbortSignal) => request<ManagedUser>(`/users/${encodeURIComponent(id)}`, { method: 'PUT', token, body, signal }),
-  chat: (token: string, message: string, signal?: AbortSignal) => request<ChatResponse>('/chat', { method: 'POST', token, body: { message }, signal, timeoutMs: 180000 }),
+  chat: (token: string, message: string, signal?: AbortSignal, previousMessage?: string) => request<ChatResponse>('/chat', { method: 'POST', token, body: { message, ...(previousMessage ? { previous_message: previousMessage } : {}) }, signal, timeoutMs: 180000 }),
   login: (email: string, password: string) => request<TokenResponse>('/login', { method: 'POST', body: { email, password } }),
   logout: () => request<{ message: string; details: string }>('/logout', { method: 'POST' }),
   getProfile: (token: string, signal?: AbortSignal) => request<UserProfile>('/profile', { token, signal }),

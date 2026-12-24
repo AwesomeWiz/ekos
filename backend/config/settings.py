@@ -13,6 +13,8 @@ class Settings(BaseSettings):
 
     # JWT Settings
     AEKOS_DEMO_MODE: bool = False
+    AEKOS_CONTROLLED_CONVERSATION: bool = False
+    AEKOS_KNOWLEDGE_V3: bool = False
     AEKOS_ENVIRONMENT: Literal["development", "production"] = "development"
     JWT_SECRET: str = Field(default_factory=lambda: token_urlsafe(48), repr=False)
     JWT_ALGORITHM: Literal["HS256"] = "HS256"

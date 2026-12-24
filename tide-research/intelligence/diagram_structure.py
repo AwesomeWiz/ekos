@@ -43,8 +43,13 @@ def reconstruct(page, primitives, texts):
             return Diagram((),(),True)
         if p.kind=="rect":
             nodes.append(p)
-        elif tuple(s.op for s in p.segments)==("m","l"):
-            lines.append((p.id,p.segments[0].points[0],p.segments[1].points[0]))
+        elif (not p.closed and 2<=len(p.segments)<=13 and p.segments[0].op=="m"
+              and all(s.op=="l" for s in p.segments[1:])):
+            points = [s.points[0] for s in p.segments]
+            if len(set(points))!=len(points):
+                return Diagram((),(),True)
+            for ordinal,(a,b) in enumerate(zip(points,points[1:])):
+                lines.append(((p.id,ordinal),a,b))
         else:
             return Diagram((),(),True)
     labels = {}
@@ -59,6 +64,8 @@ def reconstruct(page, primitives, texts):
         labels[node.id]=matches[0]
     names = tuple((k,t.text.strip()) for k,t in labels.items())
     if not nodes or len({s.casefold() for _,s in names if s})!=len(nodes):
+        return Diagram(names,(),True)
+    if len(lines)>256:
         return Diagram(names,(),True)
     adj = defaultdict(list)
     for identifier,a,b in lines:
@@ -110,7 +117,7 @@ def reconstruct(page, primitives, texts):
             used.update(path)
             direction = "both" if a and b else "forward" if a or b else "undirected"
             l,r = (right,left) if a and not b else (left,right)
-            refs = (l.id,r.id,labels[l.id].id,labels[r.id].id,*path)
+            refs = (l.id,r.id,labels[l.id].id,labels[r.id].id,*dict.fromkeys(k for k,_ in path))
             edges.append(Connection(labels[l.id].text.strip(),labels[r.id].text.strip(),direction,refs))
     if len(used)!=len(lines):
         return Diagram(names,(),True)

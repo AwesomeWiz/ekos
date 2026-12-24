@@ -1,8 +1,13 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
+
+    previous_message: str | None = Field(default=None, max_length=2000)
+    detail: Literal["concise", "standard", "detailed"] = "standard"
 
     @field_validator("message")
     @classmethod
@@ -31,5 +36,6 @@ class GraphRelationship(BaseModel):
 
 class ChatResponse(BaseModel):
     answer: str
+    cited_evidence: bool | None = None
     sources: list[ChatSource] = Field(default_factory=list)
     graph_context: list[GraphRelationship] = Field(default_factory=list)

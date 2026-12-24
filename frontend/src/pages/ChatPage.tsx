@@ -10,6 +10,27 @@ import { useChat } from '../hooks/useChat';
 import { useAuth } from '../hooks/useAuth';
 import { chatSourceUrl } from '../services/api';
 
+function citedParagraph(paragraph: string, sources: Parameters<typeof chatSourceUrl>[0][]) {
+  if (/^## (Summary|Relationships|Documentation|Page|Diagram|Table)$/.test(paragraph)) return <strong>{paragraph.slice(3)}</strong>;
+  if (paragraph.startsWith('Coverage is limited to ')) return <em>{paragraph}</em>;
+  if (paragraph === '## Documentation excerpts (partial)') return <strong>{paragraph.slice(3)}</strong>;
+  const multiple = /^(The recorded .+?\.)((?: \[S[1-9]\d*\]){2,32})$/u.exec(paragraph);
+  if (multiple) return <>{multiple[1]}{multiple[2].trim().split(' ').map((label, i) => {
+    const source = sources[Number(label.slice(2, -1)) - 1];
+    const url = source && chatSourceUrl(source);
+    return <span key={i}> {url ? <a href={url} target="_blank" rel="noopener noreferrer">{label}</a> : label}</span>;
+  })}</>;
+  if (paragraph === 'Documentation excerpts') return <strong>{paragraph}</strong>;
+  const excerpt = /^\[S([1-9]\d*)\] (.+)$/u.exec(paragraph);
+  const fact = /^(The recorded .+) \[S([1-9]\d*)\]$/u.exec(paragraph);
+  const sourceNumber = Number(excerpt?.[1] ?? fact?.[2]);
+  const source = sources[sourceNumber - 1];
+  if (!source) return paragraph;
+  const url = chatSourceUrl(source);
+  const ref = url ? <a href={url} target="_blank" rel="noopener noreferrer">[S{sourceNumber}]</a> : <span>[S{sourceNumber}]</span>;
+  return excerpt ? <>{ref} {excerpt[2]}</> : <>{fact?.[1]} {ref}</>;
+}
+
 export function ChatPage() {
   const { conversationId } = useParams();
   const { error: authError } = useAuth();
@@ -29,7 +50,7 @@ export function ChatPage() {
     <div className="conversation" aria-label="Conversation">
       {chat.turns.map(turn => <div className={`chat-turn ${initialTurns.current.has(turn.id) ? '' : 'new-turn'}`} key={turn.id}><div className="user-message">{turn.question}</div><div className="assistant-message"><div>
         {turn.answer === null ? <WaitingStatus /> : <>
-          <div className={turn.mode === 'error' ? 'inline-error' : 'answer-copy'} role={turn.mode === 'error' ? 'alert' : undefined}>{turn.answer.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+          <div className={turn.mode === 'error' ? 'inline-error' : 'answer-copy'} role={turn.mode === 'error' ? 'alert' : undefined}>{turn.answer.split('\n\n').map((paragraph, index) => <p key={index}>{turn.citedEvidence ? citedParagraph(paragraph, turn.sources) : paragraph}</p>)}</div>
           {turn.mode === 'sign-in' && <Link className="text-link" to="/login">Sign in →</Link>}
           {!!turn.sources.length && <section className="retrieved-knowledge" aria-label="Sources"><h2>Sources</h2>{turn.sources.map((source, index) => {
             const url = chatSourceUrl(source);

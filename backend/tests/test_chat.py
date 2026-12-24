@@ -1,3 +1,4 @@
+import json
 from unittest.mock import patch
 
 import pytest
@@ -115,9 +116,12 @@ def test_commit_list_uses_separate_authoritative_records_and_returns_grounded_an
     retrieval.return_value = {"results": commits, "document_count": 2}
 
     def grounded_answer(prompt):
-        for index, commit in enumerate(commits, start=1):
-            assert (f"SOURCE {index}\nType: commit\nTitle: {commit['metadata']['title']}\n"
-                    f"Repository: team/demo\nSource: github\nContent:\n{commit['text']}\nEND SOURCE {index}") in prompt
+        records = json.loads(prompt.split("Retrieved records:\n")[1].split("\n\n")[0])
+        assert [item["ref"] for item in records] == ["S1", "S2"]
+        for record, commit in zip(records, commits, strict=True):
+            assert record["title"] == commit["metadata"]["title"]
+            assert record["entity_type"] == "commit"
+            assert record["content"] == commit["text"]
         assert "authoritative context" in prompt
         assert "For list questions, list matching titles, names, or messages" in prompt
         assert "Do not say information is missing" in prompt
@@ -233,7 +237,7 @@ def test_matching_normalized_records_ground_false_model_abstention(client, retri
     assert response.json()["answer"] == "\n".join(f"- {title}" for title in titles)
     assert [value["title"] for value in response.json()["sources"]] == titles
     prompt = service.return_value.generate.call_args.args[0]
-    assert f"Source: {source}" in prompt
+    assert f'"source": "{source}"' in prompt
     assert "Matching names/titles explicitly present" in prompt
     for result in results:
         assert result["text"] in prompt
