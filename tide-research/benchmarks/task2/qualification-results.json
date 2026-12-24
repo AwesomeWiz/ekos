@@ -1,0 +1,1172 @@
+{
+  "temporal": {
+    "basic": [
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-10T00:00:00Z at epoch 4",
+        "ms": 217.2446,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 1,
+        "released": true,
+        "rows": [
+          {
+            "owner_id": "synthetic:alice",
+            "sources": [
+              {
+                "id": "synthetic:registry-a",
+                "version": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "template": "open_high_priority",
+        "question": "List open high priority issues for jira:demo:project:100 as of 2026-01-12T00:00:00Z at epoch 3",
+        "ms": 266.1185,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 1,
+        "released": true,
+        "rows": [
+          {
+            "issue_id": "jira:demo:issue:30042",
+            "sources": [
+              {
+                "id": "synthetic:source:j42",
+                "version": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "template": "count_open_high_priority",
+        "question": "Count open high priority issues for jira:demo:project:100 as of 2026-01-12T00:00:00Z at epoch 3",
+        "ms": 244.5381,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 1,
+        "released": true,
+        "rows": [
+          {
+            "issue_id": "jira:demo:issue:30042",
+            "sources": [
+              {
+                "id": "synthetic:source:j42",
+                "version": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "template": "issue_resolvers",
+        "question": "Who resolved issue jira:demo:issue:30042 as of 2026-01-12T00:00:00Z at epoch 4",
+        "ms": 266.9255,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 1,
+        "released": true,
+        "rows": [
+          {
+            "author_id": "github:demo:account:601",
+            "commit_id": "github:demo:commit:41:aaaa",
+            "sources": [
+              {
+                "id": "synthetic:source:author-a",
+                "version": "1"
+              },
+              {
+                "id": "synthetic:source:commit-a",
+                "version": "1"
+              },
+              {
+                "id": "synthetic:source:link-a",
+                "version": "1"
+              },
+              {
+                "id": "synthetic:source:link-b",
+                "version": "1"
+              },
+              {
+                "id": "synthetic:source:root-a",
+                "version": "1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-01T00:00:00Z at epoch 1",
+        "ms": 239.9913,
+        "status": "exact_empty",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 2,
+        "released": true,
+        "rows": []
+      },
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-10T00:00:00Z at epoch 4",
+        "ms": 245.883,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 2,
+        "released": true,
+        "rows": [
+          {
+            "owner_id": "synthetic:alice",
+            "sources": [
+              {
+                "id": "synthetic:registry-a",
+                "version": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-09T23:59:59.999999Z at epoch 5",
+        "ms": 223.5698,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 2,
+        "released": true,
+        "rows": [
+          {
+            "owner_id": "synthetic:alice",
+            "sources": [
+              {
+                "id": "synthetic:registry-a",
+                "version": "2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-10T00:00:00Z at epoch 5",
+        "ms": 225.973,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 2,
+        "released": true,
+        "rows": [
+          {
+            "owner_id": "synthetic:bob",
+            "sources": [
+              {
+                "id": "synthetic:registry-a",
+                "version": "2"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-10T00:00:00Z at epoch 4",
+        "ms": 128.2941,
+        "status": "insufficient_data",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 1,
+        "released": false,
+        "rows": null
+      },
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-10T00:00:00Z at epoch 4",
+        "ms": 0.1993,
+        "status": "unavailable",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 1,
+        "released": false,
+        "rows": null
+      },
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-10T00:00:00Z at epoch 4",
+        "ms": 234.5146,
+        "status": "exact",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 1,
+        "released": false,
+        "rows": null
+      },
+      {
+        "template": "service_owners",
+        "question": "Who owned service synthetic:payments as of 2026-01-01T00:00:00Z at epoch 1",
+        "ms": 0.3177,
+        "status": "unavailable",
+        "recipient": [
+          "synthetic:alpha",
+          "synthetic:reader"
+        ],
+        "policy_epoch": 2,
+        "released": false,
+        "rows": null
+      }
+    ],
+    "latest": "synthetic:bob",
+    "latest_correct": 1
+  },
+  "correction": [
+    {
+      "epoch": "4",
+      "effective": "2026-01-10T00:00:00Z",
+      "owner": "synthetic:alice",
+      "changed": [
+        "routing"
+      ]
+    },
+    {
+      "epoch": "5",
+      "effective": "2026-01-10T00:00:00Z",
+      "owner": "synthetic:bob",
+      "changed": [
+        "routing"
+      ]
+    }
+  ],
+  "regression": {
+    "v2": {
+      "n": 180,
+      "correct": 180,
+      "unsupported": 0,
+      "authorization_violations": 0,
+      "mean_ms": 0.3633355555555556
+    },
+    "v3_correct": 150,
+    "v3_cases": 150,
+    "v3_releases": 50,
+    "v2_hashes": {
+      "scenarios.json": "5d65a3ee921601d3ebf04b18c7face5e91406de0fed63e7f7bc709cd24ae8af7",
+      "expectations.json": "1bae38ce6b984cad075b0e4b7c018680488b6f949bf70e3015132030c25a4e35"
+    }
+  },
+  "physical": {
+    "corpus_sha256": "25a470bb369564a35075f046eab3a1ef0d40ae0e42a813ddaa2140842d3d1dbf",
+    "corpus_bytes": 4657,
+    "pages": [
+      "complete",
+      3
+    ],
+    "items_by_kind": {
+      "drawing_region": 1,
+      "image": 3,
+      "page": 3,
+      "table": 2,
+      "table_cell": 21,
+      "text_block": 4
+    },
+    "table_cells": {
+      "expected": 21,
+      "extracted": 21,
+      "exact": 21
+    },
+    "tables_exact": [
+      true
+    ],
+    "text_blocks": {
+      "expected": 4,
+      "exact": 4,
+      "table_text_leaked": 0
+    },
+    "images": {
+      "extracted": 3,
+      "jpeg_byte_identical": 1,
+      "png_pixels_exact": 1,
+      "gray_pixels_exact": 1,
+      "interpreted": 0
+    },
+    "drawing_regions": [
+      {
+        "curve": 0,
+        "line": 3,
+        "rect": 2
+      }
+    ],
+    "locator_stability": {
+      "independent_stores_identical": true,
+      "reingest_created_revision": false,
+      "reprocess_created_extraction": false
+    },
+    "extractor": {
+      "name": "aekos-pdf-extractor",
+      "version": "1.0.0",
+      "libraries": {
+        "pdfminer.six": "20231228",
+        "pdfplumber": "0.11.4",
+        "pillow": "13.0.0"
+      },
+      "settings": {
+        "drawing_gap_pt": "2.0",
+        "max_bytes": "52428800",
+        "max_image_pixels": "25000000",
+        "max_items": "20000",
+        "max_pages": "500",
+        "table_margin_pt": "1.0",
+        "tables": "pdfplumber-default",
+        "text": "pdfminer-laparams-default"
+      },
+      "digest": "e3bcf088e458ccb66b99bd56348832f767fe339cbc7d18dce9fa8f3fa6d38f39"
+    }
+  },
+  "vision": {
+    "status": "not run",
+    "live_calls": 0
+  },
+  "refusals": {
+    "broken": "failed",
+    "encrypted": "failed",
+    "oversize": "failed"
+  },
+  "diagrams": [
+    {
+      "style": "forward",
+      "expected": [
+        [
+          "Relay",
+          "Queue",
+          "forward"
+        ]
+      ],
+      "observed": [
+        [
+          "Relay",
+          "Queue",
+          "forward"
+        ]
+      ],
+      "labels": [
+        "Relay",
+        "Queue"
+      ],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": false,
+      "peak_python_bytes": 666100,
+      "primitive_counts": [
+        7
+      ],
+      "status": "candidate",
+      "revision": "rev-71099cb1c4bcb78a3b728422ad4252dc",
+      "sha256": "3fc100430323b8c092bd5422f63dd2a13887eb22a9b49a5ef3e9e45f18945a3f",
+      "ms": 34.4086,
+      "cpu_ms": 46.875
+    },
+    {
+      "style": "segments",
+      "expected": [
+        [
+          "Relay",
+          "Queue",
+          "forward"
+        ]
+      ],
+      "observed": [
+        [
+          "Relay",
+          "Queue",
+          "forward"
+        ]
+      ],
+      "labels": [
+        "Relay",
+        "Queue"
+      ],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": false,
+      "peak_python_bytes": 101855,
+      "primitive_counts": [
+        8
+      ],
+      "status": "candidate",
+      "revision": "rev-442277869d43e5f1ba2ec4c0206044a4",
+      "sha256": "31d43d80a21f6f105ff875d66e93cf7ace56cca67409cd96af14afeb171d51f5",
+      "ms": 16.2276,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "plain",
+      "expected": [
+        [
+          "Relay",
+          "Queue",
+          "undirected"
+        ]
+      ],
+      "observed": [
+        [
+          "Relay",
+          "Queue",
+          "undirected"
+        ]
+      ],
+      "labels": [
+        "Relay",
+        "Queue"
+      ],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": false,
+      "peak_python_bytes": 85827,
+      "primitive_counts": [
+        5
+      ],
+      "status": "candidate",
+      "revision": "rev-49216832b754a44be4aeefb03a0ce7af",
+      "sha256": "18a4cca70401a0774ccb3a80ee824cf7aa51436c888cee75d0144f4e010831ea",
+      "ms": 16.9626,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "both",
+      "expected": [
+        [
+          "Relay",
+          "Queue",
+          "both"
+        ]
+      ],
+      "observed": [
+        [
+          "Relay",
+          "Queue",
+          "both"
+        ]
+      ],
+      "labels": [
+        "Relay",
+        "Queue"
+      ],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": false,
+      "peak_python_bytes": 107923,
+      "primitive_counts": [
+        9
+      ],
+      "status": "candidate",
+      "revision": "rev-5111d0cd9b6a851aba07d5073edb62da",
+      "sha256": "6ed0767a2440e2c64b029148c0290da75a10db1965ad8f498df27291c851c426",
+      "ms": 24.6104,
+      "cpu_ms": 31.25
+    },
+    {
+      "style": "crossing",
+      "expected": [
+        [
+          "Relay",
+          "Queue",
+          "forward"
+        ],
+        [
+          "Audit",
+          "Cache",
+          "undirected"
+        ]
+      ],
+      "observed": [
+        [
+          "Relay",
+          "Queue",
+          "forward"
+        ],
+        [
+          "Audit",
+          "Cache",
+          "undirected"
+        ]
+      ],
+      "labels": [
+        "Relay",
+        "Queue",
+        "Audit",
+        "Cache"
+      ],
+      "correct": true,
+      "text_only": [
+        "Audit",
+        "Relay",
+        "Queue",
+        "Cache"
+      ],
+      "uncertain": false,
+      "peak_python_bytes": 118931,
+      "primitive_counts": [
+        7,
+        5
+      ],
+      "status": "candidate",
+      "revision": "rev-4eb542d5675edcea447cf8f6b4bff9d9",
+      "sha256": "de4d5af0b13f8e372fa52dd4f4529fa450c4b6a86bcf41875d6668e78d704661",
+      "ms": 26.3909,
+      "cpu_ms": 31.25
+    },
+    {
+      "style": "repeat",
+      "expected": [],
+      "observed": [],
+      "labels": [
+        "Relay",
+        "Relay"
+      ],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Relay"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 96987,
+      "primitive_counts": [],
+      "status": "uncertain",
+      "revision": "rev-6031fac9027f8b606d5b9314ac4d36c6",
+      "sha256": "56a16e5fb201ed607b2e18b379234cd0014090dbcf97fd7a7d0e0bd0d4f691a3",
+      "ms": 24.874,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "curve",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 94347,
+      "primitive_counts": [],
+      "status": "uncertain",
+      "revision": "rev-7d9a67824504c88480b03a23ad472f31",
+      "sha256": "6ce7418fe86b2a62041ef647fa4b5940b8548f1a95509c029786d3adb1a666ab",
+      "ms": 15.7406,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "mixed",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 94557,
+      "primitive_counts": [],
+      "status": "uncertain",
+      "revision": "rev-1d468143b394b3f305b1ad5f043edf76",
+      "sha256": "9623648c2e663430dfad600dbf6fc8b2666baff4ba6f48f31e577a77c50c113b",
+      "ms": 17.4687,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "overlap",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [
+        "Queue"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 100321,
+      "primitive_counts": [],
+      "status": "unmapped",
+      "revision": "rev-1ae12da7854c69cddd29fe6b7bc4ad2e",
+      "sha256": "a388f8e0166627c4df35975baa61d46377763197592ecd7d7a2d99062745b6c3",
+      "ms": 22.9343,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "touch",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [
+        "Queue"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 100321,
+      "primitive_counts": [],
+      "status": "unmapped",
+      "revision": "rev-b89a977ca25afa67541f8d08fb220d80",
+      "sha256": "f55e4bd32f65b50318c112662f740771a25ddc42c8d622d39da63bb934d64a40",
+      "ms": 17.1035,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "nested",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 100607,
+      "primitive_counts": [],
+      "status": "uncertain",
+      "revision": "rev-0960487fe895bd667fa2d030e491bcb8",
+      "sha256": "03a44b049d6aaf2a70ce3d970ae043f6c3963d987ea5402d38ec970220259172",
+      "ms": 32.9855,
+      "cpu_ms": 31.25
+    },
+    {
+      "style": "rotated",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [
+        "Relay\nX",
+        "Queue"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 94167,
+      "primitive_counts": [],
+      "status": "uncertain",
+      "revision": "rev-16b4361d71de61e4eddfe58b3069d173",
+      "sha256": "8a5304ac65729cb4a6b8e5155e748be0de906c788e4bcbed9a827b8ef9b11fd9",
+      "ms": 15.7972,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "crop",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [
+        "Relay",
+        "Queue"
+      ],
+      "uncertain": true,
+      "peak_python_bytes": 91495,
+      "primitive_counts": [],
+      "status": "uncertain",
+      "revision": "rev-ca8f26e02562cc15542e5a911387b3ec",
+      "sha256": "b58eed167769f04e39100fd91d7157a945b3eb941f65924e638ef11140d92964",
+      "ms": 16.174,
+      "cpu_ms": 15.625
+    },
+    {
+      "style": "raster",
+      "expected": [],
+      "observed": [],
+      "labels": [],
+      "correct": true,
+      "text_only": [],
+      "uncertain": true,
+      "peak_python_bytes": 10474,
+      "primitive_counts": [],
+      "status": "uncertain",
+      "revision": "rev-08b4443db14e82d0ccec1e76fc8a9b6d",
+      "sha256": "1d83b2403a400d6b9506491a31df2620f260b1773b1eb7a8b5bfd6fcdb7198be",
+      "ms": 1.4912,
+      "cpu_ms": 0.0
+    }
+  ],
+  "unified": {
+    "numbers": [
+      {
+        "operation": "sum",
+        "expected": "31.5 USD",
+        "value": "31.5 USD",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            1,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "operation": "minimum",
+        "expected": "10.5 USD",
+        "value": "10.5 USD",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            1,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "operation": "maximum",
+        "expected": "21 USD",
+        "value": "21 USD",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            1,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "operation": "average",
+        "expected": "15.75 USD",
+        "value": "15.75 USD",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            1,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "operation": "difference",
+        "expected": "10.5 USD",
+        "value": "10.5 USD",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            1,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "operation": "percentage change",
+        "expected": "100 %",
+        "value": "100 %",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            1,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "operation": "count",
+        "expected": "2",
+        "value": "2",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            1,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "operation": "cell",
+        "expected": "21 USD",
+        "value": "21 USD",
+        "cells": [
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            0,
+            1
+          ],
+          [
+            "page",
+            1,
+            "table",
+            0,
+            "cell",
+            2,
+            1
+          ]
+        ]
+      }
+    ],
+    "comparison": {
+      "operation": "difference of totals",
+      "value": "26.5 USD",
+      "unit": "USD",
+      "evidence": [
+        "loc-3fa67a80085b53796d8857e030852a2f",
+        "loc-84403e65e210adca0f96809a2189750a",
+        "loc-211568162fe26b402b349e279a6c0b59",
+        "loc-358785c3e1443e8d538d11de2067d50d",
+        "loc-1b2156b6ba42ccda1089339543f27319"
+      ]
+    },
+    "answers": [
+      {
+        "question": "Sum cost in metrics page 1 table 1",
+        "expected": [
+          "31.5 USD"
+        ],
+        "answer": "The recorded sum for cost is 31.5 USD. [S1] [S2] [S3]",
+        "correct": true,
+        "routes": [
+          "table"
+        ],
+        "citations": [
+          "loc-7ca33eb5cff078d59920c9cae638b1f2",
+          "loc-ea1dc8770dc69fa6fe2371ca0c9be9bb",
+          "loc-4f5f8f7d32ca7a87ee38682a7e63af77"
+        ],
+        "foreign": [],
+        "ms": 1.2484,
+        "cpu_ms": 0.0
+      },
+      {
+        "question": "Connections in metrics page 2 + Read metrics page 1",
+        "expected": [
+          "Relay → Queue",
+          "Relay manual",
+          "Café metrics"
+        ],
+        "answer": "The recorded geometric connection is Relay → Queue. [S1] [S2] [S3]\n\n[S4] “Relay manual”\n\n[S5] “Café metrics”",
+        "correct": true,
+        "routes": [
+          "diagram",
+          "page"
+        ],
+        "citations": [
+          "loc-e28425c1db4d606cb3484b89756efa2a",
+          "loc-df26cfee14e98be250e7cbb233aa4d5d",
+          "loc-4fe58dcd797ffdbe46a9e80547f0c9b6",
+          "loc-13e2986486d66f6226855fd46dd995b4",
+          "loc-87723db101fecb661cbc00d109d90466"
+        ],
+        "foreign": [],
+        "ms": 6.0682,
+        "cpu_ms": 0.0
+      },
+      {
+        "question": "Who authored Relay + Sum cost in metrics page 1 table 1",
+        "expected": [
+          "designer",
+          "31.5 USD"
+        ],
+        "answer": "The recorded author for Relay is designer. [S1]\n\nThe recorded sum for cost is 31.5 USD. [S2] [S3] [S4]",
+        "correct": true,
+        "routes": [
+          "metadata",
+          "table"
+        ],
+        "citations": [
+          "Relay",
+          "loc-7ca33eb5cff078d59920c9cae638b1f2",
+          "loc-ea1dc8770dc69fa6fe2371ca0c9be9bb",
+          "loc-4f5f8f7d32ca7a87ee38682a7e63af77"
+        ],
+        "foreign": [],
+        "ms": 3.4806,
+        "cpu_ms": 0.0
+      },
+      {
+        "question": "What does Relay depend on + Read metrics page 1",
+        "expected": [
+          "Relay",
+          "Queue",
+          "Café metrics"
+        ],
+        "answer": "The recorded dependency path is Relay → Queue. [S1] [S2]\n\n[S3] “Relay manual”\n\n[S4] “Café metrics”",
+        "correct": true,
+        "routes": [
+          "edge",
+          "page"
+        ],
+        "citations": [
+          "Relay",
+          "Queue",
+          "loc-13e2986486d66f6226855fd46dd995b4",
+          "loc-87723db101fecb661cbc00d109d90466"
+        ],
+        "foreign": [],
+        "ms": 1.5351,
+        "cpu_ms": 0.0
+      },
+      {
+        "question": "Who authored Relay + Connections in metrics page 2 + Sum cost in metrics page 1 table 1",
+        "expected": [
+          "designer",
+          "Relay → Queue",
+          "31.5 USD"
+        ],
+        "answer": "The recorded author for Relay is designer. [S1]\n\nThe recorded geometric connection is Relay → Queue. [S2] [S3] [S4]\n\nThe recorded sum for cost is 31.5 USD. [S5] [S6] [S7]",
+        "correct": true,
+        "routes": [
+          "metadata",
+          "diagram",
+          "table"
+        ],
+        "citations": [
+          "Relay",
+          "loc-e28425c1db4d606cb3484b89756efa2a",
+          "loc-df26cfee14e98be250e7cbb233aa4d5d",
+          "loc-4fe58dcd797ffdbe46a9e80547f0c9b6",
+          "loc-7ca33eb5cff078d59920c9cae638b1f2",
+          "loc-ea1dc8770dc69fa6fe2371ca0c9be9bb",
+          "loc-4f5f8f7d32ca7a87ee38682a7e63af77"
+        ],
+        "foreign": [],
+        "ms": 8.36,
+        "cpu_ms": 15.625
+      },
+      {
+        "question": "Sum cost in metrics page 1 table 3",
+        "expected": [],
+        "answer": "",
+        "correct": true,
+        "routes": [],
+        "citations": [],
+        "foreign": [],
+        "ms": 0.5603,
+        "cpu_ms": 0.0
+      },
+      {
+        "question": "Read metrics page 3",
+        "expected": [],
+        "answer": "",
+        "correct": true,
+        "routes": [],
+        "citations": [],
+        "foreign": [],
+        "ms": 0.3426,
+        "cpu_ms": 0.0
+      },
+      {
+        "question": "Who owned service Relay as of 2025 + Sum cost in metrics page 1 table 1",
+        "expected": [],
+        "answer": "",
+        "correct": true,
+        "routes": [],
+        "citations": [],
+        "foreign": [],
+        "ms": 0.5802,
+        "cpu_ms": 0.0
+      },
+      {
+        "question": "Connections in metrics page 1",
+        "expected": [],
+        "answer": "",
+        "correct": true,
+        "routes": [],
+        "citations": [],
+        "foreign": [],
+        "ms": 5.1427,
+        "cpu_ms": 0.0
+      }
+    ]
+  }
+}

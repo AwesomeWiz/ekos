@@ -1,0 +1,113 @@
+{
+  "native_a2": [
+    {
+      "n": 16,
+      "initial": {
+        "ms": 232.8177,
+        "cpu_ms": 125.0
+      },
+      "fresh": {
+        "ms": 14.8365,
+        "cpu_ms": 15.625
+      },
+      "withdrawal": {
+        "ms": 3.7701,
+        "cpu_ms": 15.625
+      },
+      "recompute": {
+        "ms": 17.2742,
+        "cpu_ms": 15.625
+      },
+      "before": 16,
+      "after": 15
+    },
+    {
+      "n": 64,
+      "initial": {
+        "ms": 912.8267,
+        "cpu_ms": 312.5
+      },
+      "fresh": {
+        "ms": 24.4269,
+        "cpu_ms": 15.625
+      },
+      "withdrawal": {
+        "ms": 3.3175,
+        "cpu_ms": 15.625
+      },
+      "recompute": {
+        "ms": 25.255,
+        "cpu_ms": 15.625
+      },
+      "before": 64,
+      "after": 63
+    },
+    {
+      "n": 160,
+      "initial": {
+        "ms": 2415.9385,
+        "cpu_ms": 890.625
+      },
+      "fresh": {
+        "ms": 45.8329,
+        "cpu_ms": 15.625
+      },
+      "withdrawal": {
+        "ms": 3.7723,
+        "cpu_ms": 15.625
+      },
+      "recompute": {
+        "ms": 42.058,
+        "cpu_ms": 31.25
+      },
+      "before": 160,
+      "after": 159
+    }
+  ],
+  "withheld": [
+    [
+      "changed-content",
+      "PermissionError"
+    ],
+    [
+      "revoked-cell",
+      "PermissionError"
+    ],
+    [
+      "missing-cell",
+      "PermissionError"
+    ],
+    [
+      "duplicate",
+      "ValueError"
+    ],
+    [
+      "repeated",
+      "ValueError"
+    ],
+    [
+      "mixed",
+      "ValueError"
+    ],
+    [
+      "empty",
+      "ValueError"
+    ],
+    [
+      "illegible",
+      "ValueError"
+    ],
+    [
+      "zero",
+      "ValueError"
+    ],
+    [
+      "different-units",
+      "ValueError"
+    ],
+    [
+      "replacement",
+      "PermissionError"
+    ]
+  ]
+}

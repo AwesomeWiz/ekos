@@ -1,0 +1,80 @@
+{
+  "snapshot": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "n": 100,
+  "batch": {
+    "ms": 5517.3077,
+    "cpu_ms": 10953.125
+  },
+  "results": [
+    {
+      "query": "package bridge",
+      "mode": "semantic3",
+      "expected": "ambiguous",
+      "actual": "ambiguous",
+      "correct": true
+    },
+    {
+      "query": "package bridge",
+      "mode": "hybrid3",
+      "expected": "ambiguous",
+      "actual": "resolved",
+      "correct": false
+    },
+    {
+      "query": "task 1",
+      "mode": "semantic3",
+      "expected": "resolved",
+      "actual": "resolved",
+      "correct": true
+    },
+    {
+      "query": "task 1",
+      "mode": "hybrid3",
+      "expected": "resolved",
+      "actual": "resolved",
+      "correct": true
+    },
+    {
+      "query": "Relay job 2",
+      "mode": "semantic3",
+      "expected": "resolved",
+      "actual": "resolved",
+      "correct": true
+    },
+    {
+      "query": "Relay job 2",
+      "mode": "hybrid3",
+      "expected": "resolved",
+      "actual": "resolved",
+      "correct": true
+    },
+    {
+      "query": "absent queue",
+      "mode": "semantic3",
+      "expected": "missing",
+      "actual": "missing",
+      "correct": true
+    },
+    {
+      "query": "absent queue",
+      "mode": "hybrid3",
+      "expected": "missing",
+      "actual": "missing",
+      "correct": true
+    },
+    {
+      "query": "package bridge in org/team0",
+      "mode": "semantic3",
+      "expected": "resolved",
+      "actual": "resolved",
+      "correct": true
+    },
+    {
+      "query": "package bridge in org/team0",
+      "mode": "hybrid3",
+      "expected": "resolved",
+      "actual": "resolved",
+      "correct": true
+    }
+  ]
+}

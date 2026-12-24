@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "vector",
+    "page": 1,
+    "label": "software_architecture",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 17
+  },
+  {
+    "kind": "vector",
+    "page": 2,
+    "label": "uml_component",
+    "status": "incomplete locator mapping",
+    "edges": 0,
+    "primitives": 13
+  },
+  {
+    "kind": "vector",
+    "page": 3,
+    "label": "flowchart",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 12
+  },
+  {
+    "kind": "vector",
+    "page": 4,
+    "label": "er_diagram",
+    "status": "incomplete locator mapping",
+    "edges": 0,
+    "primitives": 15
+  },
+  {
+    "kind": "vector",
+    "page": 5,
+    "label": "network",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 15
+  },
+  {
+    "kind": "vector",
+    "page": 6,
+    "label": "complex_curves",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 8
+  },
+  {
+    "kind": "vector",
+    "page": 7,
+    "label": "overlap_translucency_layers",
+    "status": "incomplete locator mapping",
+    "edges": 0,
+    "primitives": 10
+  },
+  {
+    "kind": "vector",
+    "page": 8,
+    "label": "clipped_paths",
+    "status": "incomplete locator mapping",
+    "edges": 0,
+    "primitives": 4
+  },
+  {
+    "kind": "vector",
+    "page": 9,
+    "label": "rotated_90_cropped",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 4
+  },
+  {
+    "kind": "vector",
+    "page": 10,
+    "label": "cropped",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 6
+  },
+  {
+    "kind": "raster",
+    "page": 1,
+    "label": "raster_architecture",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 0
+  },
+  {
+    "kind": "raster",
+    "page": 2,
+    "label": "raster_flowchart",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 0
+  },
+  {
+    "kind": "mixed",
+    "page": 1,
+    "label": "mixed_annotated_raster",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 4
+  },
+  {
+    "kind": "mixed",
+    "page": 2,
+    "label": "mixed_overlay_connectors",
+    "status": "uncertain",
+    "edges": 0,
+    "primitives": 5
+  }
+]

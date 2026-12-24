@@ -1,0 +1,1492 @@
+{
+  "maintenance": [
+    {
+      "leaves": 16,
+      "changes": 1,
+      "steps": 12,
+      "peak_bytes": 21328,
+      "reverse_links": 28,
+      "updates": [
+        {
+          "event": "correction",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 0.3486,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.3215,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "withdraw",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 0.3078,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.2459,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "restore",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 0.3283,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.2601,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "publication",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 0.3316,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.241,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "operator",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 0.3195,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.2794,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "revision",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 0.5077,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.244,
+            "cpu_ms": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "leaves": 16,
+      "changes": 8,
+      "steps": 12,
+      "peak_bytes": 16192,
+      "reverse_links": 28,
+      "updates": [
+        {
+          "event": "correction",
+          "dirty": 8,
+          "output_changes": 8,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 1.0,
+          "full": {
+            "ms": 0.3204,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.413,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "withdraw",
+          "dirty": 8,
+          "output_changes": 4,
+          "unchanged_rechecked": 4,
+          "missed": 0,
+          "amplification": 1.0,
+          "full": {
+            "ms": 0.2462,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.2292,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "restore",
+          "dirty": 8,
+          "output_changes": 4,
+          "unchanged_rechecked": 4,
+          "missed": 0,
+          "amplification": 1.0,
+          "full": {
+            "ms": 0.3667,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.2928,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "publication",
+          "dirty": 8,
+          "output_changes": 0,
+          "unchanged_rechecked": 8,
+          "missed": 0,
+          "amplification": 1.0,
+          "full": {
+            "ms": 0.3973,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.5142,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "operator",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 0.3946,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.3399,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "revision",
+          "dirty": 8,
+          "output_changes": 0,
+          "unchanged_rechecked": 8,
+          "missed": 0,
+          "amplification": 1.0,
+          "full": {
+            "ms": 0.4399,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.5463,
+            "cpu_ms": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "leaves": 64,
+      "changes": 1,
+      "steps": 48,
+      "peak_bytes": 60328,
+      "reverse_links": 112,
+      "updates": [
+        {
+          "event": "correction",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 1.2266,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.8476,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "withdraw",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 1.2473,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.6979,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "restore",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 1.2352,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.7346,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "publication",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 1.2082,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.7365,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "operator",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 1.2215,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.688,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "revision",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 1.2967,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.6932,
+            "cpu_ms": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "leaves": 64,
+      "changes": 8,
+      "steps": 48,
+      "peak_bytes": 58736,
+      "reverse_links": 112,
+      "updates": [
+        {
+          "event": "correction",
+          "dirty": 20,
+          "output_changes": 20,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 2.5,
+          "full": {
+            "ms": 1.0957,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 1.1998,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "withdraw",
+          "dirty": 20,
+          "output_changes": 16,
+          "unchanged_rechecked": 4,
+          "missed": 0,
+          "amplification": 2.5,
+          "full": {
+            "ms": 0.9788,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.7032,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "restore",
+          "dirty": 20,
+          "output_changes": 16,
+          "unchanged_rechecked": 4,
+          "missed": 0,
+          "amplification": 2.5,
+          "full": {
+            "ms": 0.924,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.7379,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "publication",
+          "dirty": 20,
+          "output_changes": 0,
+          "unchanged_rechecked": 20,
+          "missed": 0,
+          "amplification": 2.5,
+          "full": {
+            "ms": 1.2185,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 1.0295,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "operator",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 1.1869,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 0.7146,
+            "cpu_ms": 15.625
+          }
+        },
+        {
+          "event": "revision",
+          "dirty": 20,
+          "output_changes": 0,
+          "unchanged_rechecked": 20,
+          "missed": 0,
+          "amplification": 2.5,
+          "full": {
+            "ms": 1.3018,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 1.0424,
+            "cpu_ms": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "leaves": 160,
+      "changes": 1,
+      "steps": 120,
+      "peak_bytes": 137776,
+      "reverse_links": 280,
+      "updates": [
+        {
+          "event": "correction",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 4.0168,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 2.5104,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "withdraw",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 3.8896,
+            "cpu_ms": 15.625
+          },
+          "selective": {
+            "ms": 1.4852,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "restore",
+          "dirty": 3,
+          "output_changes": 3,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 4.0073,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 1.6032,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "publication",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 3.6785,
+            "cpu_ms": 15.625
+          },
+          "selective": {
+            "ms": 2.0388,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "operator",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 4.6132,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 1.7517,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "revision",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 3.5932,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 2.0406,
+            "cpu_ms": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "leaves": 160,
+      "changes": 8,
+      "steps": 120,
+      "peak_bytes": 137776,
+      "reverse_links": 280,
+      "updates": [
+        {
+          "event": "correction",
+          "dirty": 44,
+          "output_changes": 44,
+          "unchanged_rechecked": 0,
+          "missed": 0,
+          "amplification": 5.5,
+          "full": {
+            "ms": 3.5085,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 2.8379,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "withdraw",
+          "dirty": 44,
+          "output_changes": 40,
+          "unchanged_rechecked": 4,
+          "missed": 0,
+          "amplification": 5.5,
+          "full": {
+            "ms": 2.9752,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 1.6547,
+            "cpu_ms": 15.625
+          }
+        },
+        {
+          "event": "restore",
+          "dirty": 44,
+          "output_changes": 40,
+          "unchanged_rechecked": 4,
+          "missed": 0,
+          "amplification": 5.5,
+          "full": {
+            "ms": 3.3621,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 2.5547,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "publication",
+          "dirty": 44,
+          "output_changes": 0,
+          "unchanged_rechecked": 44,
+          "missed": 0,
+          "amplification": 5.5,
+          "full": {
+            "ms": 3.3333,
+            "cpu_ms": 15.625
+          },
+          "selective": {
+            "ms": 2.4365,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "operator",
+          "dirty": 3,
+          "output_changes": 0,
+          "unchanged_rechecked": 3,
+          "missed": 0,
+          "amplification": 3.0,
+          "full": {
+            "ms": 3.1856,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 1.6855,
+            "cpu_ms": 0.0
+          }
+        },
+        {
+          "event": "revision",
+          "dirty": 44,
+          "output_changes": 0,
+          "unchanged_rechecked": 44,
+          "missed": 0,
+          "amplification": 5.5,
+          "full": {
+            "ms": 3.6066,
+            "cpu_ms": 0.0
+          },
+          "selective": {
+            "ms": 2.357,
+            "cpu_ms": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "acquisition": [
+    {
+      "n": 100,
+      "build": {
+        "ms": 21.8516,
+        "cpu_ms": 31.25
+      },
+      "peak_bytes": 131968,
+      "update_rebuild": {
+        "ms": 5.1253,
+        "cpu_ms": 0.0
+      },
+      "results": [
+        {
+          "mode": "full",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 100,
+          "correct": true,
+          "ms": 1.5141,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": false,
+          "ms": 0.7798,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.1703,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.1344,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 100,
+          "correct": true,
+          "ms": 1.4806,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 0.9944,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.1804,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.0694,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 100,
+          "correct": true,
+          "ms": 1.8189,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 1.3195,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.1869,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.1091,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 100,
+          "correct": true,
+          "ms": 2.238,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 3,
+          "correct": true,
+          "ms": 0.8268,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0396,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0202,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 100,
+          "correct": true,
+          "ms": 0.3233,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 1.2589,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.1251,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.0848,
+          "cpu_ms": 0.0
+        }
+      ]
+    },
+    {
+      "n": 1000,
+      "build": {
+        "ms": 217.5061,
+        "cpu_ms": 218.75
+      },
+      "peak_bytes": 1200915,
+      "update_rebuild": {
+        "ms": 54.6844,
+        "cpu_ms": 46.875
+      },
+      "results": [
+        {
+          "mode": "full",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 1000,
+          "correct": true,
+          "ms": 12.7154,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": false,
+          "ms": 6.674,
+          "cpu_ms": 15.625
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.1821,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.143,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1000,
+          "correct": true,
+          "ms": 12.1835,
+          "cpu_ms": 15.625
+        },
+        {
+          "mode": "lexical3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 6.4746,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.1387,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.075,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1000,
+          "correct": true,
+          "ms": 15.6342,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 7.8202,
+          "cpu_ms": 15.625
+        },
+        {
+          "mode": "indexed3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.1573,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.0874,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 1000,
+          "correct": true,
+          "ms": 11.7981,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 3,
+          "correct": true,
+          "ms": 8.5448,
+          "cpu_ms": 15.625
+        },
+        {
+          "mode": "indexed3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0414,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0202,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1000,
+          "correct": true,
+          "ms": 3.2868,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 7.8422,
+          "cpu_ms": 15.625
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.2,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.1287,
+          "cpu_ms": 0.0
+        }
+      ]
+    },
+    {
+      "n": 10000,
+      "build": {
+        "ms": 2594.2213,
+        "cpu_ms": 2468.75
+      },
+      "peak_bytes": 11593922,
+      "update_rebuild": {
+        "ms": 754.7917,
+        "cpu_ms": 687.5
+      },
+      "results": [
+        {
+          "mode": "full",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 10000,
+          "correct": true,
+          "ms": 141.61,
+          "cpu_ms": 140.625
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": false,
+          "ms": 73.7075,
+          "cpu_ms": 78.125
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.187,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.119,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 10000,
+          "correct": true,
+          "ms": 171.0185,
+          "cpu_ms": 156.25
+        },
+        {
+          "mode": "lexical3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 89.3564,
+          "cpu_ms": 93.75
+        },
+        {
+          "mode": "indexed3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.2441,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.0816,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 10000,
+          "correct": true,
+          "ms": 259.1995,
+          "cpu_ms": 156.25
+        },
+        {
+          "mode": "lexical3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 113.7775,
+          "cpu_ms": 125.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.2015,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.0886,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 10000,
+          "correct": true,
+          "ms": 201.9229,
+          "cpu_ms": 140.625
+        },
+        {
+          "mode": "lexical3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 3,
+          "correct": true,
+          "ms": 103.6676,
+          "cpu_ms": 62.5
+        },
+        {
+          "mode": "indexed3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0771,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0399,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 10000,
+          "correct": true,
+          "ms": 39.5934,
+          "cpu_ms": 46.875
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 88.9968,
+          "cpu_ms": 93.75
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.1674,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.0947,
+          "cpu_ms": 0.0
+        }
+      ]
+    },
+    {
+      "n": 100000,
+      "build": {
+        "ms": 25758.549,
+        "cpu_ms": 24875.0
+      },
+      "peak_bytes": 121837761,
+      "update_rebuild": {
+        "ms": 6462.4068,
+        "cpu_ms": 6406.25
+      },
+      "results": [
+        {
+          "mode": "full",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 100000,
+          "correct": true,
+          "ms": 1176.652,
+          "cpu_ms": 1140.625
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": false,
+          "ms": 627.1828,
+          "cpu_ms": 640.625
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.2048,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.1245,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 100000,
+          "correct": true,
+          "ms": 1207.6804,
+          "cpu_ms": 1203.125
+        },
+        {
+          "mode": "lexical3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 623.9993,
+          "cpu_ms": 625.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.1417,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "task 1",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.0774,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 100000,
+          "correct": true,
+          "ms": 1280.1876,
+          "cpu_ms": 1281.25
+        },
+        {
+          "mode": "lexical3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 637.808,
+          "cpu_ms": 640.625
+        },
+        {
+          "mode": "indexed3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.157,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "Relay job 2",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 1,
+          "correct": true,
+          "ms": 0.0823,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 100000,
+          "correct": true,
+          "ms": 1181.4607,
+          "cpu_ms": 1171.875
+        },
+        {
+          "mode": "lexical3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 3,
+          "correct": true,
+          "ms": 622.658,
+          "cpu_ms": 625.0
+        },
+        {
+          "mode": "indexed3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0447,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "absent queue",
+          "expected": "missing",
+          "actual": "missing",
+          "examined": 0,
+          "correct": true,
+          "ms": 0.0229,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "full",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 100000,
+          "correct": true,
+          "ms": 239.2406,
+          "cpu_ms": 234.375
+        },
+        {
+          "mode": "lexical3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 3,
+          "correct": true,
+          "ms": 643.7239,
+          "cpu_ms": 656.25
+        },
+        {
+          "mode": "indexed3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.193,
+          "cpu_ms": 0.0
+        },
+        {
+          "mode": "progressive1to3",
+          "query": "package bridge in org/team0",
+          "expected": "resolved",
+          "actual": "resolved",
+          "examined": 2,
+          "correct": true,
+          "ms": 0.0919,
+          "cpu_ms": 0.0
+        }
+      ]
+    }
+  ]
+}
