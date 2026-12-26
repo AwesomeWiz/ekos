@@ -1,7 +1,10 @@
 .venv/
+.venv-ocr/
 .env
 __pycache__/
 *.pyc
+.pytest_cache/
+.pytest-tmp*/
 data/
 chroma_db/
 .runtime/
