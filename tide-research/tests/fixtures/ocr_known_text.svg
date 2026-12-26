@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="60" font-size="48">Known OCR text</text>
+<text x="30" y="130" font-size="18" transform="rotate(-8 30 130)">Rotated small text</text>
+<text x="30" y="210" font-size="30" opacity="0.35">Low quality sample</text>
+</svg>

@@ -1,0 +1,14 @@
+@@ page northstar-cover
+@@ region title
+Northstar Deployment Guide
+@@ endregion
+@@ region owner
+Owner: Alpine Team
+@@ endregion
+@@ page northstar-checklist
+@@ region readiness
+Check amber indicator before opening valve.
+@@ endregion
+@@ region procedure
+Record the pressure reading after activation.
+@@ endregion
