@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="192" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Median partition construction (ms)</text>
+<text x="20" y="58" font-size="13">Synthetic eligible entities | item capture separate</text>
+<text x="20" y="91" font-size="14">1000</text>
+<rect x="240" y="77" width="3.662142992685021" height="17" fill="#14766d"/>
+<text x="705" y="91">130.78</text>
+<text x="20" y="121" font-size="14">10000</text>
+<rect x="240" y="107" width="45.02693355475102" height="17" fill="#14766d"/>
+<text x="705" y="121">1608</text>
+<text x="20" y="151" font-size="14">100000</text>
+<rect x="240" y="137" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="151">16070</text>
+</svg>

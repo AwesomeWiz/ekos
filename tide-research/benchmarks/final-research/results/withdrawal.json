@@ -1,0 +1,1 @@
+[["changed-content","PermissionError"],["revoked-cell","PermissionError"],["missing-cell","PermissionError"],["duplicate","ValueError"],["repeated","ValueError"],["mixed","ValueError"],["empty","ValueError"],["illegible","ValueError"],["zero","ValueError"],["different-units","ValueError"],["replacement","PermissionError"]]

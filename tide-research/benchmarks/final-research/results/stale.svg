@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="312" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">AT01 wrong exact results per 94 requests</text>
+<text x="20" y="58" font-size="13">Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets</text>
+<text x="20" y="91" font-size="14">B7</text>
+<rect x="240" y="77" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="91">0</text>
+<text x="20" y="121" font-size="14">TIDE-joint</text>
+<rect x="240" y="107" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="121">0</text>
+<text x="20" y="151" font-size="14">TIDE-policy</text>
+<rect x="240" y="137" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="151">0</text>
+<text x="20" y="181" font-size="14">TIDE-store</text>
+<rect x="240" y="167" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="181">0</text>
+<text x="20" y="211" font-size="14">head-only</text>
+<rect x="240" y="197" width="275.51020408163265" height="17" fill="#14766d"/>
+<text x="705" y="211">30</text>
+<text x="20" y="241" font-size="14">refreshed</text>
+<rect x="240" y="227" width="119.38775510204081" height="17" fill="#14766d"/>
+<text x="705" y="241">13</text>
+<text x="20" y="271" font-size="14">static</text>
+<rect x="240" y="257" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="271">49</text>
+</svg>

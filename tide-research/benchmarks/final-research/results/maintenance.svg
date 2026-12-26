@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="222" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Held-out refresh total (ms)</text>
+<text x="20" y="58" font-size="13">120 synthetic updates | 8 topologies | includes strategy dispatch, excludes initial construction</text>
+<text x="20" y="91" font-size="14">full</text>
+<rect x="240" y="77" width="380.30077620105067" height="17" fill="#14766d"/>
+<text x="705" y="91">185.76</text>
+<text x="20" y="121" font-size="14">selective</text>
+<rect x="240" y="107" width="386.18124642574907" height="17" fill="#14766d"/>
+<text x="705" y="121">188.63</text>
+<text x="20" y="151" font-size="14">heuristic</text>
+<rect x="240" y="137" width="449.99999999999994" height="17" fill="#14766d"/>
+<text x="705" y="151">219.8</text>
+<text x="20" y="181" font-size="14">fit</text>
+<rect x="240" y="167" width="350.1685613324398" height="17" fill="#14766d"/>
+<text x="705" y="181">171.04</text>
+</svg>

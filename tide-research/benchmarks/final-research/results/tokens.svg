@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="312" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Reported input + output tokens</text>
+<text x="20" y="58" font-size="13">20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead</text>
+<text x="20" y="91" font-size="14">P1</text>
+<rect x="240" y="77" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="91">0</text>
+<text x="20" y="121" font-size="14">Qwen</text>
+<rect x="240" y="107" width="274.1182730313165" height="17" fill="#14766d"/>
+<text x="705" y="121">4007</text>
+<text x="20" y="151" font-size="14">Qwen schema</text>
+<rect x="240" y="137" width="271.929157798723" height="17" fill="#14766d"/>
+<text x="705" y="151">3975</text>
+<text x="20" y="181" font-size="14">BGE schema</text>
+<rect x="240" y="167" width="288.14229249011856" height="17" fill="#14766d"/>
+<text x="705" y="181">4212</text>
+<text x="20" y="211" font-size="14">Full schema</text>
+<rect x="240" y="197" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="211">6578</text>
+<text x="20" y="241" font-size="14">Typed top BM25</text>
+<rect x="240" y="227" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="241">0</text>
+<text x="20" y="271" font-size="14">Typed top BGE</text>
+<rect x="240" y="257" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="271">0</text>
+</svg>

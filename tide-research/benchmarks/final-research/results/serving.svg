@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="222" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Compile, resolve and answer at 10,000 entities (ms)</text>
+<text x="20" y="58" font-size="13">Task 3 synthetic serving paths | median of three | single-record correction in incremental</text>
+<text x="20" y="91" font-size="14">scan</text>
+<rect x="240" y="77" width="40.01039263677268" height="17" fill="#14766d"/>
+<text x="705" y="91">107.7</text>
+<text x="20" y="121" font-size="14">rebuild</text>
+<rect x="240" y="107" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="121">1211.3</text>
+<text x="20" y="151" font-size="14">reuse</text>
+<rect x="240" y="137" width="0.39938880828016343" height="17" fill="#14766d"/>
+<text x="705" y="151">1.0751</text>
+<text x="20" y="181" font-size="14">incremental</text>
+<rect x="240" y="167" width="12.752282929361437" height="17" fill="#14766d"/>
+<text x="705" y="181">34.327</text>
+</svg>

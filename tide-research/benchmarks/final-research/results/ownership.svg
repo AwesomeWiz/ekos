@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="222" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Ownership retrieval with different clocks</text>
+<text x="20" y="58" font-size="13">Exploratory | 11 AT01 ownership cases | BM25 top 3 | owner sets and status only</text>
+<text x="20" y="91" font-size="14">both</text>
+<rect x="240" y="77" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="91">11</text>
+<text x="20" y="121" font-size="14">observed</text>
+<rect x="240" y="107" width="327.27272727272725" height="17" fill="#14766d"/>
+<text x="705" y="121">8</text>
+<text x="20" y="151" font-size="14">refresh</text>
+<rect x="240" y="137" width="204.54545454545453" height="17" fill="#14766d"/>
+<text x="705" y="151">5</text>
+<text x="20" y="181" font-size="14">static</text>
+<rect x="240" y="167" width="245.45454545454547" height="17" fill="#14766d"/>
+<text x="705" y="181">6</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="342" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Mean candidate recall on 50 positives</text>
+<text x="20" y="58" font-size="13">V3 | ranked cuts vs traced typed reads | different acquisition budgets</text>
+<text x="20" y="91" font-size="14">ABL-CONT</text>
+<rect x="240" y="77" width="360.0" height="17" fill="#14766d"/>
+<text x="705" y="91">0.8</text>
+<text x="20" y="121" font-size="14">B1</text>
+<rect x="240" y="107" width="270.0" height="17" fill="#14766d"/>
+<text x="705" y="121">0.6</text>
+<text x="20" y="151" font-size="14">B2</text>
+<rect x="240" y="137" width="276.0" height="17" fill="#14766d"/>
+<text x="705" y="151">0.61333</text>
+<text x="20" y="181" font-size="14">B3</text>
+<rect x="240" y="167" width="270.0" height="17" fill="#14766d"/>
+<text x="705" y="181">0.6</text>
+<text x="20" y="211" font-size="14">B4</text>
+<rect x="240" y="197" width="283.5" height="17" fill="#14766d"/>
+<text x="705" y="211">0.63</text>
+<text x="20" y="241" font-size="14">B5</text>
+<rect x="240" y="227" width="297.0" height="17" fill="#14766d"/>
+<text x="705" y="241">0.66</text>
+<text x="20" y="271" font-size="14">B6</text>
+<rect x="240" y="257" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="271">1</text>
+<text x="20" y="301" font-size="14">P1</text>
+<rect x="240" y="287" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="301">1</text>
+</svg>

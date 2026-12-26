@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="222" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Controlled authorization probes</text>
+<text x="20" y="58" font-size="13">Fixture authority | hidden pairs filtered by harness | no live ACL claims</text>
+<text x="20" y="91" font-size="14">denied</text>
+<rect x="240" y="77" width="39.0" height="17" fill="#14766d"/>
+<text x="705" y="91">13</text>
+<text x="20" y="121" font-size="14">paired</text>
+<rect x="240" y="107" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="121">150</text>
+<text x="20" y="151" font-size="14">influence</text>
+<rect x="240" y="137" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="151">0</text>
+<text x="20" y="181" font-size="14">disclosure</text>
+<rect x="240" y="167" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="181">0</text>
+</svg>

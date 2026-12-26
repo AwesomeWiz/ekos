@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="252" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Simulated latency (ms)</text>
+<text x="20" y="58" font-size="13">Task 3 simulated jobs | no live worker inference</text>
+<text x="20" y="91" font-size="14">static</text>
+<rect x="240" y="77" width="449.99999999999994" height="17" fill="#14766d"/>
+<text x="705" y="91">859.72</text>
+<text x="20" y="121" font-size="14">round</text>
+<rect x="240" y="107" width="389.9067976496301" height="17" fill="#14766d"/>
+<text x="705" y="121">744.91</text>
+<text x="20" y="151" font-size="14">capability</text>
+<rect x="240" y="137" width="449.99999999999994" height="17" fill="#14766d"/>
+<text x="705" y="151">859.72</text>
+<text x="20" y="181" font-size="14">load</text>
+<rect x="240" y="167" width="139.58038917273618" height="17" fill="#14766d"/>
+<text x="705" y="181">266.67</text>
+<text x="20" y="211" font-size="14">cost</text>
+<rect x="240" y="197" width="122.08922165452766" height="17" fill="#14766d"/>
+<text x="705" y="211">233.25</text>
+</svg>

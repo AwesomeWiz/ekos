@@ -1,0 +1,145 @@
+figure,metric,category,value,scope
+calls,Generation calls,P1,0,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+calls,Generation calls,Qwen,20,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+calls,Generation calls,Qwen schema,20,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+calls,Generation calls,BGE schema,20,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+calls,Generation calls,Full schema,20,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+calls,Generation calls,Typed top BM25,0,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+calls,Generation calls,Typed top BGE,0,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+tokens,Reported input + output tokens,P1,0,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+tokens,Reported input + output tokens,Qwen,4007,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+tokens,Reported input + output tokens,Qwen schema,3975,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+tokens,Reported input + output tokens,BGE schema,4212,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+tokens,Reported input + output tokens,Full schema,6578,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+tokens,Reported input + output tokens,Typed top BM25,0,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+tokens,Reported input + output tokens,Typed top BGE,0,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+p50,Local path median wall time (ms),P1,1.5983999999999998,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+p50,Local path median wall time (ms),Qwen,612.5016,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+p50,Local path median wall time (ms),Qwen schema,496.91025,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+p50,Local path median wall time (ms),BGE schema,591.7561499999999,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+p50,Local path median wall time (ms),Full schema,945.72965,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+p50,Local path median wall time (ms),Typed top BM25,0.64995,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+p50,Local path median wall time (ms),Typed top BGE,0.7615000000000001,20 synthetic prompts | client to Ollama vs in-process typed execution | no HTTP application overhead
+quality,"Correct outcomes, including non-answers",ABL-CONT,140,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+quality,"Correct outcomes, including non-answers",B1,120,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+quality,"Correct outcomes, including non-answers",B2,114,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+quality,"Correct outcomes, including non-answers",B3,115,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+quality,"Correct outcomes, including non-answers",B4,118,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+quality,"Correct outcomes, including non-answers",B5,121,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+quality,"Correct outcomes, including non-answers",B6,150,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+quality,"Correct outcomes, including non-answers",P1,150,150 reused V3 questions | B1–B5 diagnostic three-record cuts | same typed operator
+retrieval,Mean candidate recall on 50 positives,ABL-CONT,0.8,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+retrieval,Mean candidate recall on 50 positives,B1,0.6,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+retrieval,Mean candidate recall on 50 positives,B2,0.6133333333333333,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+retrieval,Mean candidate recall on 50 positives,B3,0.6,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+retrieval,Mean candidate recall on 50 positives,B4,0.63,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+retrieval,Mean candidate recall on 50 positives,B5,0.66,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+retrieval,Mean candidate recall on 50 positives,B6,1.0,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+retrieval,Mean candidate recall on 50 positives,P1,1.0,V3 | ranked cuts vs traced typed reads | different acquisition budgets
+ablation,Correct answers on answerable cases,P1,50,"V3 | 50 positives | P1 progressive, B6 eager, ABL-CONT removes prior question"
+ablation,Correct answers on answerable cases,B6,50,"V3 | 50 positives | P1 progressive, B6 eager, ABL-CONT removes prior question"
+ablation,Correct answers on answerable cases,ABL-CONT,40,"V3 | 50 positives | P1 progressive, B6 eager, ABL-CONT removes prior question"
+failures,False abstentions on 50 answerable cases,ABL-CONT,10,V3 | one observation per question
+failures,False abstentions on 50 answerable cases,B1,20,V3 | one observation per question
+failures,False abstentions on 50 answerable cases,B2,22,V3 | one observation per question
+failures,False abstentions on 50 answerable cases,B3,20,V3 | one observation per question
+failures,False abstentions on 50 answerable cases,B4,18,V3 | one observation per question
+failures,False abstentions on 50 answerable cases,B5,15,V3 | one observation per question
+failures,False abstentions on 50 answerable cases,B6,0,V3 | one observation per question
+failures,False abstentions on 50 answerable cases,P1,0,V3 | one observation per question
+typo,Exact or appropriate withholding by perturbation,abbreviation literal,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,absent literal,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,alias literal,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,clean literal,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,delete literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,follow literal,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,identifier literal,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,insert literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,join literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,multi literal,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,paraphrase literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,prefix literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,split literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,substitution literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,synonym literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,transpose literal,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,abbreviation normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,absent normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,alias normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,clean normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,delete normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,follow normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,identifier normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,insert normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,join normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,multi normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,paraphrase normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,prefix normalized,0,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,split normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,substitution normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,synonym normalized,15,15 generated prompts per variant | previously seen names
+typo,Exact or appropriate withholding by perturbation,transpose normalized,15,15 generated prompts per variant | previously seen names
+external,TAT-QA dev parent context hit@3,BM25,183,External questions | self-scored | 192 queries on 32 contexts | no answer generation
+external,TAT-QA dev parent context hit@3,BGE,171,External questions | self-scored | 192 queries on 32 contexts | no answer generation
+external,TAT-QA dev parent context hit@3,RRF,180,External questions | self-scored | 192 queries on 32 contexts | no answer generation
+correct,AT01 complete matches,B7,94,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+correct,AT01 complete matches,TIDE-joint,94,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+correct,AT01 complete matches,TIDE-policy,94,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+correct,AT01 complete matches,TIDE-store,94,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+correct,AT01 complete matches,head-only,64,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+correct,AT01 complete matches,refreshed,81,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+correct,AT01 complete matches,static,45,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+stale,AT01 wrong exact results per 94 requests,B7,0,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+stale,AT01 wrong exact results per 94 requests,TIDE-joint,0,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+stale,AT01 wrong exact results per 94 requests,TIDE-policy,0,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+stale,AT01 wrong exact results per 94 requests,TIDE-store,0,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+stale,AT01 wrong exact results per 94 requests,head-only,30,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+stale,AT01 wrong exact results per 94 requests,refreshed,13,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+stale,AT01 wrong exact results per 94 requests,static,49,Independent Oracle targets | controlled replay | stale proxy includes wrong time and witness sets
+maintenance,Held-out refresh total (ms),full,185.7569,"120 synthetic updates | 8 topologies | includes strategy dispatch, excludes initial construction"
+maintenance,Held-out refresh total (ms),selective,188.6292,"120 synthetic updates | 8 topologies | includes strategy dispatch, excludes initial construction"
+maintenance,Held-out refresh total (ms),heuristic,219.8013,"120 synthetic updates | 8 topologies | includes strategy dispatch, excludes initial construction"
+maintenance,Held-out refresh total (ms),fit,171.0389,"120 synthetic updates | 8 topologies | includes strategy dispatch, excludes initial construction"
+build,Median partition construction (ms),1000,130.7823,Synthetic eligible entities | item capture separate
+build,Median partition construction (ms),10000,1608.0,Synthetic eligible entities | item capture separate
+build,Median partition construction (ms),100000,16070.3815,Synthetic eligible entities | item capture separate
+scan,Median full resolution (ms),1000,14.2093,Unique alias query | one full scan per trial
+scan,Median full resolution (ms),10000,145.7432,Unique alias query | one full scan per trial
+scan,Median full resolution (ms),100000,1231.4227,Unique alias query | one full scan per trial
+lookup,Median warm lookup (ms),1000,0.07231499999999999,100 reads per trial | excludes capture and publication
+lookup,Median warm lookup (ms),10000,0.071464,100 reads per trial | excludes capture and publication
+lookup,Median warm lookup (ms),100000,0.073781,100 reads per trial | excludes capture and publication
+updates,Median update processing (ms),1000 / 1,4.711600000000001,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),1000 / 10,6.9919,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),1000 / 25%,68.871,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),10000 / 1,43.8324,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),10000 / 10,41.9228,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),10000 / 25%,653.2763,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),100000 / 1,457.1422,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),100000 / 10,475.5324,"Changed capture plus incremental publish | synthetic, single eligible partition"
+updates,Median update processing (ms),100000 / 25%,6587.798400000001,"Changed capture plus incremental publish | synthetic, single eligible partition"
+authorization,Controlled authorization probes,denied,13,Fixture authority | hidden pairs filtered by harness | no live ACL claims
+authorization,Controlled authorization probes,paired,150,Fixture authority | hidden pairs filtered by harness | no live ACL claims
+authorization,Controlled authorization probes,influence,0,Fixture authority | hidden pairs filtered by harness | no live ACL claims
+authorization,Controlled authorization probes,disclosure,0,Fixture authority | hidden pairs filtered by harness | no live ACL claims
+simulation,Simulated latency (ms),static,859.7196261682243,Task 3 simulated jobs | no live worker inference
+simulation,Simulated latency (ms),round,744.9122807017544,Task 3 simulated jobs | no live worker inference
+simulation,Simulated latency (ms),capability,859.7196261682243,Task 3 simulated jobs | no live worker inference
+simulation,Simulated latency (ms),load,266.6666666666667,Task 3 simulated jobs | no live worker inference
+simulation,Simulated latency (ms),cost,233.25,Task 3 simulated jobs | no live worker inference
+application,Authenticated FastAPI TestClient response (ms),p50,35.5612,120 requests | six prompts rotated | in-memory SQLite | no browser or network time
+application,Authenticated FastAPI TestClient response (ms),p95,69.3219,120 requests | six prompts rotated | in-memory SQLite | no browser or network time
+application,Authenticated FastAPI TestClient response (ms),p99,123.225,120 requests | six prompts rotated | in-memory SQLite | no browser or network time
+ownership,Ownership retrieval with different clocks,both,11,Exploratory | 11 AT01 ownership cases | BM25 top 3 | owner sets and status only
+ownership,Ownership retrieval with different clocks,observed,8,Exploratory | 11 AT01 ownership cases | BM25 top 3 | owner sets and status only
+ownership,Ownership retrieval with different clocks,refresh,5,Exploratory | 11 AT01 ownership cases | BM25 top 3 | owner sets and status only
+ownership,Ownership retrieval with different clocks,static,6,Exploratory | 11 AT01 ownership cases | BM25 top 3 | owner sets and status only
+serving,"Compile, resolve and answer at 10,000 entities (ms)",scan,107.7025,Task 3 synthetic serving paths | median of three | single-record correction in incremental
+serving,"Compile, resolve and answer at 10,000 entities (ms)",rebuild,1211.3384,Task 3 synthetic serving paths | median of three | single-record correction in incremental
+serving,"Compile, resolve and answer at 10,000 entities (ms)",reuse,1.0751,Task 3 synthetic serving paths | median of three | single-record correction in incremental
+serving,"Compile, resolve and answer at 10,000 entities (ms)",incremental,34.3274,Task 3 synthetic serving paths | median of three | single-record correction in incremental
+support,Unsupported outputs in the evidence fixture suite,slot drafts,17,Offline draft heuristic and verified path differ | 30 cases | no unverified drafts released
+support,Unsupported outputs in the evidence fixture suite,verified claims,0,Offline draft heuristic and verified path differ | 30 cases | no unverified drafts released
+modality,Document verification outcomes,typed operators / 8,8,Controlled cases | transfer has no connected candidates | different denominators
+modality,Document verification outcomes,native prompts / 9,9,Controlled cases | transfer has no connected candidates | different denominators
+modality,Document verification outcomes,transfer answers / 14,0,Controlled cases | transfer has no connected candidates | different denominators

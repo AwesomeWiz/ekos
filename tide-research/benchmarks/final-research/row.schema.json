@@ -1,0 +1,254 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "FR1 paired question or checkpoint observation",
+ "type": "object",
+ "required": [
+  "experiment",
+  "protocol",
+  "seed",
+  "dataset",
+  "case",
+  "query",
+  "prior",
+  "principal",
+  "architecture",
+  "repeat",
+  "track",
+  "corpus",
+  "eligible",
+  "answer",
+  "status",
+  "citations",
+  "candidates",
+  "entity",
+  "intent",
+  "correct",
+  "expected",
+  "completeness",
+  "unsupported",
+  "abstention",
+  "valid_at",
+  "known_epoch",
+  "calls",
+  "input_tokens",
+  "output_tokens",
+  "ms",
+  "cpu_ms",
+  "components",
+  "index_ms",
+  "update_ms",
+  "peak_bytes",
+  "failure",
+  "configuration"
+ ],
+ "properties": {
+  "experiment": {
+   "type": [
+    "string"
+   ],
+   "const": "FR1"
+  },
+  "protocol": {
+   "type": [
+    "string"
+   ],
+   "pattern": "^[a-f0-9]{64}$"
+  },
+  "seed": {
+   "type": [
+    "integer"
+   ]
+  },
+  "dataset": {
+   "type": [
+    "string"
+   ]
+  },
+  "case": {
+   "type": [
+    "string"
+   ]
+  },
+  "query": {
+   "type": [
+    "string",
+    "object"
+   ]
+  },
+  "prior": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "principal": {
+   "type": [
+    "string",
+    "array"
+   ]
+  },
+  "architecture": {
+   "type": [
+    "string"
+   ]
+  },
+  "repeat": {
+   "type": [
+    "integer"
+   ]
+  },
+  "track": {
+   "type": [
+    "string"
+   ],
+   "enum": [
+    "A",
+    "B"
+   ]
+  },
+  "corpus": {
+   "type": [
+    "integer"
+   ]
+  },
+  "eligible": {
+   "type": [
+    "array"
+   ]
+  },
+  "answer": {
+   "type": [
+    "string",
+    "object"
+   ]
+  },
+  "status": {
+   "type": [
+    "string"
+   ]
+  },
+  "citations": {
+   "type": [
+    "array"
+   ]
+  },
+  "candidates": {
+   "type": [
+    "array"
+   ]
+  },
+  "entity": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "intent": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "correct": {
+   "type": [
+    "boolean"
+   ]
+  },
+  "expected": {
+   "type": [
+    "object"
+   ]
+  },
+  "completeness": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "unsupported": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "abstention": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "valid_at": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "known_epoch": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "calls": {
+   "type": [
+    "integer"
+   ]
+  },
+  "input_tokens": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "output_tokens": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "ms": {
+   "type": [
+    "number"
+   ]
+  },
+  "cpu_ms": {
+   "type": [
+    "number"
+   ]
+  },
+  "components": {
+   "type": [
+    "object"
+   ]
+  },
+  "index_ms": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "update_ms": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "peak_bytes": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "failure": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "configuration": {
+   "type": [
+    "string"
+   ]
+  }
+ }
+}

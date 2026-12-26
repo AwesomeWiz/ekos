@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="162" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Unsupported outputs in the evidence fixture suite</text>
+<text x="20" y="58" font-size="13">Offline draft heuristic and verified path differ | 30 cases | no unverified drafts released</text>
+<text x="20" y="91" font-size="14">slot drafts</text>
+<rect x="240" y="77" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="91">17</text>
+<text x="20" y="121" font-size="14">verified claims</text>
+<rect x="240" y="107" width="0.0" height="17" fill="#14766d"/>
+<text x="705" y="121">0</text>
+</svg>

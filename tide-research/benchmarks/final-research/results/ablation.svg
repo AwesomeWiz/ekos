@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="192" font-family="sans-serif" fill="#17354a">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="20" y="32" font-size="20">Correct answers on answerable cases</text>
+<text x="20" y="58" font-size="13">V3 | 50 positives | P1 progressive, B6 eager, ABL-CONT removes prior question</text>
+<text x="20" y="91" font-size="14">P1</text>
+<rect x="240" y="77" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="91">50</text>
+<text x="20" y="121" font-size="14">B6</text>
+<rect x="240" y="107" width="450.0" height="17" fill="#14766d"/>
+<text x="705" y="121">50</text>
+<text x="20" y="151" font-size="14">ABL-CONT</text>
+<rect x="240" y="137" width="360.0" height="17" fill="#14766d"/>
+<text x="705" y="151">40</text>
+</svg>
