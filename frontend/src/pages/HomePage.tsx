@@ -18,13 +18,13 @@ export function HomePage() {
   const [leaving, setLeaving] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const submit = (question: string) => {
+  const submit:typeof startChat = (question,files,mention) => {
     if (leaving) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { startChat(question); return; }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { startChat(question,files,mention); return; }
     setLeaving(true);
-    timer.current = setTimeout(() => startChat(question), 140);
+    timer.current = setTimeout(() => startChat(question,files,mention), 140);
   };
-  return <AppShell className="home-page" rightPanel={<RightPanel label="Your connected knowledge"><ConnectedSources /><SuggestedQuestions onSelect={submit} /><PanelCard><h2 className="card-heading">Knowledge context</h2><p className="state-message">Answers use your available indexed sources and related knowledge. Source details appear with each response.</p></PanelCard></RightPanel>}>
-    <div key={location.key} className={`welcome-area ${leaving ? 'is-leaving' : ''}`}><div className="welcome-heading"><BrandMark /><h1>{greeting(profile?.full_name, hour)}</h1></div><ChatInput key={location.key} disabled={loading || leaving} onSubmit={submit} /><p className="demo-caption">{profile ? 'Ask your connected knowledge' : 'Sign in to ask a question'} · Conversations stay in this browser tab</p></div>
+  return <AppShell className="home-page" rightPanel={<RightPanel label="Your connected knowledge"><ConnectedSources /><SuggestedQuestions onSelect={submit} /><PanelCard><h2 className="card-heading">Knowledge context</h2><p className="state-message">{import.meta.env.VITE_LOCAL_V3_REVIEW==='true'?'Chat and graph use the controlled Relay snapshot. Attachments are inspected only for the current question.':'Answers use your available indexed sources and related knowledge. Source details appear with each response.'}</p></PanelCard></RightPanel>}>
+    <div key={location.key} className={`welcome-area ${leaving ? 'is-leaving' : ''}`}><div className="welcome-heading"><BrandMark /><h1>{greeting(profile?.full_name, hour)}</h1></div><ChatInput key={location.key} disabled={loading || leaving} onSubmit={submit} /><p className="demo-caption">{profile ? 'Type @ to find accessible sources' : 'Sign in to ask a question'} · Conversations stay in this browser tab</p></div>
   </AppShell>;
 }

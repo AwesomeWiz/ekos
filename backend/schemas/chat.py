@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
 
+    review_entity: str | None = Field(default=None, max_length=128)
     previous_message: str | None = Field(default=None, max_length=2000)
     detail: Literal["concise", "standard", "detailed"] = "standard"
 
@@ -26,6 +27,11 @@ class ChatSource(BaseModel):
     url: str | None = None
     repository: str | None = None
     snippet: str
+    locator: str | None = None
+    author: str | None = None
+    authored_at: str | None = None
+    committed_at: str | None = None
+    state: str | None = None
 
 
 class GraphRelationship(BaseModel):

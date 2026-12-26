@@ -20,6 +20,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState('');
   const generation = useRef(0);
   const clearSession = useCallback(() => {
+    try { Object.keys(sessionStorage).filter(key=>key.startsWith('ekos.chats.')).forEach(key=>sessionStorage.removeItem(key)); } catch { /* Memory only. */ }
     generation.current += 1; tokenRef.current = null; persistToken(null);
     setToken(null); setProfile(null); setLoading(false);
   }, []);

@@ -1,7 +1,7 @@
 import logging
 import re
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -89,16 +89,25 @@ def retrieve_knowledge(query: str, top_k: int, db: Session, user: User, *, githu
 
 
 @router.post("", response_model=SearchResponse)
-def semantic_search(request: SearchRequest, db: Session = Depends(get_db),
+def semantic_search(request: SearchRequest, http: Request, db: Session = Depends(get_db),
                     user: User = Depends(require_knowledge_read)):
     query = request.query.strip()
     if not query:
         raise HTTPException(status_code=422, detail="Enter a non-empty search query.")
+    if getattr(http.app.state, "local_review", False):
+        from services.local_review import acquire, search
+        return search(acquire(http, user), query, request.top_k)
     return retrieve_knowledge(query, request.top_k, db, user)
 
 
 @router.get("/status", response_model=SearchStatus)
-def search_status(db: Session = Depends(get_db), user: User = Depends(require_knowledge_read)):
+def search_status(http: Request, db: Session = Depends(get_db), user: User = Depends(require_knowledge_read)):
+    if getattr(http.app.state, "local_review", False):
+        from services.local_review import acquire, metadata
+        snapshot = acquire(http, user)
+        count = len(metadata(snapshot))
+        snapshot.check()
+        return {"collection":"controlled review", "document_count":count, "embedding_model":"lexical fixture search"}
     github_scopes = authorized_github_scopes(db, user)
     scope = knowledge_scope(db, user, github_scopes=github_scopes)
     try:

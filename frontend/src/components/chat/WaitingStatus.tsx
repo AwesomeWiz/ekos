@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const waitingCopy = ['Thinking it through', 'Working on your answer', 'Putting it together'];
+const waitingCopy = ['Thinking it through', 'Working on your answer', 'Waiting for a response'];
 export function WaitingStatus() {
   const [step, setStep] = useState(0);
   useEffect(() => {

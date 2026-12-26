@@ -10,7 +10,7 @@ export function LoginPage() {
   const [password, setPassword] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
-  return <AppShell><div className="login-page"><h1>Sign in to EKOS</h1><p className="text-muted">Access your organization's connected sources.</p>
+  return <AppShell><div className="login-page"><h1>Sign in to EKOS</h1>
     {profile ? <Link className="primary-button" to="/connectors">View connected sources</Link> : <form className="login-form" onSubmit={async event => {
       event.preventDefault(); if (pending) return; setPending(true); setError('');
       try { await signIn(email.trim(), password); setPassword(''); navigate('/connectors', { replace: true }); }

@@ -37,10 +37,10 @@ describe('connector availability and health', () => {
     await group.findByText('Connection verified.');
     // The refresh temporarily unmounts the connector row. Wait for the
     // refreshed persisted status before interacting with the replacement.
-    await screen.findByText('connected', { exact: true });
+    await screen.findByText(/ ? Connection verified$/);
     group = within(screen.getByRole('group', { name: `Team ${type}` }));
     fireEvent.click(group.getByRole('button', { name: 'Sync' }));
-    await screen.findByText('synced', { exact: true });
+    await screen.findByText(/Previously synchronized/);
     group = within(screen.getByRole('group', { name: `Team ${type}` }));
     expect(group.getByText(`Synced Team ${type}.`)).toBeTruthy();
     expect(group.getByText(/Processed 7 records/).textContent).toContain('Indexed 0 documents');
@@ -51,13 +51,13 @@ describe('connector availability and health', () => {
   it('renders real records, distinguishes health, and shows missing supported types', async () => {
     setup(async () => Response.json([connector('GitHub', 'connected'), connector('Jira', 'unhealthy'), connector('Confluence', 'configured')]));
     const github = within(await screen.findByRole('group', { name: 'Team GitHub' }));
-    expect(github.getByText('GitHub · Configured · Working')).toBeTruthy();
+    expect(github.getByText('GitHub · Connection verified')).toBeTruthy();
     expect(github.getByRole('button', { name: 'Test connection' })).toHaveProperty('disabled', false);
     const jira = within(screen.getByRole('group', { name: 'Team Jira' }));
-    expect(jira.getByText('Jira · Configured · Unhealthy')).toBeTruthy();
+    expect(jira.getByText('Jira · Unhealthy')).toBeTruthy();
     expect(jira.getByRole('button', { name: 'Test connection' })).toHaveProperty('disabled', false);
     expect(jira.getByRole('button', { name: 'Sync' })).toHaveProperty('disabled', false);
-    expect(screen.getByText('Confluence · Configured · Not yet verified')).toBeTruthy();
+    expect(screen.getByText('Confluence · Configured')).toBeTruthy();
     const slack = within(screen.getByRole('group', { name: 'Slack' }));
     expect(slack.getByText('Supported · Not configured')).toBeTruthy();
     expect(slack.queryByRole('button')).toBeNull();
@@ -86,7 +86,7 @@ describe('connector availability and health', () => {
     await screen.findByRole('group', { name: 'Team GitHub' });
     fireEvent.click(screen.getByRole('button', { name: 'Test connection' }));
     expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'Connection test did not confirm a working connection (status: error).');
-    await screen.findByText('GitHub · Configured · Unhealthy');
+    await screen.findByText('GitHub · Unhealthy');
     expect(screen.queryByText(/Connected as/)).toBeNull();
     await waitFor(() => expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/connectors'))).toHaveLength(2));
   });

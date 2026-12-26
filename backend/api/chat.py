@@ -76,7 +76,8 @@ def chat(request: ChatRequest, http: Request, db: Session = Depends(get_db),
             return ChatResponse(answer=NOT_FOUND)
         from services.knowledge_chat import respond
 
-        return respond(request, current_user, getattr(http.app.state, "knowledge_snapshot", None))
+        return respond(request, current_user, getattr(http.app.state, "knowledge_snapshot", None),
+                       review=getattr(http.app.state, "local_review", False) is True)
     if settings.AEKOS_CONTROLLED_CONVERSATION and settings.AEKOS_ENVIRONMENT == "development" and settings.AEKOS_DEMO_MODE:
         from services.controlled_conversation import controlled_chat
 

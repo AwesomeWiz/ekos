@@ -11,6 +11,22 @@ class Settings(BaseSettings):
     API_PREFIX: str = "/api"
     CORS_ORIGINS: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
 
+    # Request-local attachment budgets. Durable publication is separately gated.
+    ATTACHMENT_PDF_MB: int = Field(25, ge=1, le=100)
+    ATTACHMENT_IMAGE_MB: int = Field(20, ge=1, le=100)
+    ATTACHMENT_TEXT_MB: int = Field(10, ge=1, le=100)
+    ATTACHMENT_CSV_MB: int = Field(25, ge=1, le=100)
+    ATTACHMENT_TOTAL_MB: int = Field(100, ge=1, le=256)
+    ATTACHMENT_COUNT: int = Field(10, ge=1, le=20)
+    ATTACHMENT_PAGES: int = Field(100, ge=1, le=500)
+    ATTACHMENT_PIXELS: int = Field(24000000, ge=1, le=32000000)
+    ATTACHMENT_ITEMS: int = Field(5000, ge=10, le=20000)
+    ATTACHMENT_ROWS: int = Field(500000, ge=1, le=1000000)
+    ATTACHMENT_UPLOAD_SECONDS: int = Field(120, ge=1, le=600)
+    ATTACHMENT_WORK_SECONDS: int = Field(60, ge=1, le=300)
+    ATTACHMENT_WORK_MB: int = Field(512, ge=128, le=1024)
+    ATTACHMENT_CONCURRENCY: int = Field(2, ge=1, le=4)
+
     # JWT Settings
     AEKOS_DEMO_MODE: bool = False
     AEKOS_CONTROLLED_CONVERSATION: bool = False

@@ -17,6 +17,7 @@ from auth.security import hash_password
 from api.auth import router as auth_router
 from api.profile import router as profile_router
 from api.connectors import router as connectors_router
+from api.workspace import router as workspace_router
 from api.chat import router as chat_router
 from services.demo_seed import seed_demo
 
@@ -91,7 +92,8 @@ def init_db(target_engine=None):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup logic
-    init_db()
+    if not getattr(app.state, 'local_review', False):
+        init_db()
     yield
     # Shutdown logic
 
@@ -122,12 +124,18 @@ async def invalid_request(request, error):
 
 @app.middleware("http")
 async def private_responses(request, call_next):
+    if getattr(request.app.state, "local_review", False) and request.method not in ("GET", "HEAD", "OPTIONS"):
+        allowed = {"/login", "/logout", "/chat", "/search", "/workspace/suggest", "/workspace/attachments"}
+        if request.url.path not in {settings.API_PREFIX + path for path in allowed}:
+            return JSONResponse(status_code=403, content={"detail":"Local review permits read-only account and source access."},
+                                headers={"Cache-Control": "no-store"})
     response = await call_next(request)
     if request.url.path.startswith(settings.API_PREFIX + "/"):
         response.headers["Cache-Control"] = "no-store"
     return response
 
 # Register API Routers
+app.include_router(workspace_router, prefix=settings.API_PREFIX)
 app.include_router(auth_router, prefix=settings.API_PREFIX)
 app.include_router(profile_router, prefix=settings.API_PREFIX)
 app.include_router(connectors_router, prefix=settings.API_PREFIX)

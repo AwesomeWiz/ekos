@@ -11,3 +11,4 @@ chroma_db/
 
 # Local SQLite database
 aekos.db
+/backend/.local-workspace/

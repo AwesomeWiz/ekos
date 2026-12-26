@@ -15,6 +15,7 @@ export function UsersPage() {
 }
 
 function UserManagement({ token, currentUserId }: { token: string; currentUserId: string }) {
+  const readOnly=import.meta.env.VITE_LOCAL_V3_REVIEW==='true';
   const [users, setUsers] = useState<ManagedUser[]>([]);
   const [roles, setRoles] = useState<UserRole[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,7 +55,7 @@ function UserManagement({ token, currentUserId }: { token: string; currentUserId
     {error && <p className="inline-error" role="alert">{error}</p>}
     {notice && <p className="state-message" role="status">{notice}</p>}
     {!roles.length ? <button className="text-link" onClick={() => setRevision(value => value + 1)}>Try again</button> : <>
-      <div className="panel-card account-card"><h2>Add User</h2><form className="login-form" onSubmit={async event => {
+      {readOnly ? <p className="state-message">User management is read-only during this review.</p> : <div className="panel-card account-card"><h2>Add User</h2><form className="login-form" onSubmit={async event => {
         event.preventDefault(); if (pending) return;
         const signal = active.current?.signal;
         setPending(true); setError(''); setNotice('');
@@ -69,15 +70,15 @@ function UserManagement({ token, currentUserId }: { token: string; currentUserId
         <label>Initial password<input type="password" required minLength={8} maxLength={72} autoComplete="new-password" value={form.password} disabled={pending} onChange={event => setForm(value => ({ ...value, password: event.target.value }))} /></label>
         <label>Role<select value={form.role_id} required disabled={pending} onChange={event => setForm(value => ({ ...value, role_id: event.target.value }))}>{roles.map(role => <option key={role.id} value={role.id}>{role.role_name}</option>)}</select></label>
         <button className="primary-button" disabled={pending} type="submit">{pending ? 'Saving…' : 'Add User'}</button>
-      </form></div>
+      </form></div>}
       <h2>Users</h2>
       {users.map(user => <article className="panel-card account-card" key={user.id} aria-label={user.full_name}>
         <h3>{user.full_name}</h3><p className="item-meta">{user.email}</p>
-        <div className="login-form"><label>Role for {user.full_name}<select value={user.role_id || ''} disabled={pending || user.id === currentUserId} onChange={event => void update(user, { role_id: event.target.value })}>
+        <div className="login-form"><label>Role for {user.full_name}<select value={user.role_id || ''} disabled={readOnly || pending || user.id === currentUserId} onChange={event => void update(user, { role_id: event.target.value })}>
           {!user.role_id && <option value="" disabled>Not assigned</option>}{roles.map(role => <option key={role.id} value={role.id}>{role.role_name}</option>)}
         </select></label></div>
         <p className="item-meta">{user.status ? 'Enabled' : 'Disabled'}</p>
-        <button className="text-link" disabled={pending || user.id === currentUserId} onClick={() => void update(user, { status: !user.status })}>{user.status ? 'Disable' : 'Enable'}</button>
+        <button className="text-link" disabled={readOnly || pending || user.id === currentUserId} onClick={() => void update(user, { status: !user.status })}>{user.status ? 'Disable' : 'Enable'}</button>
       </article>)}
     </>}
   </>;

@@ -8,6 +8,7 @@ class UserProfileResponse(BaseModel):
     email: EmailStr
     role: Optional[str] = None
     organization: Optional[str] = None
+    organization_id: Optional[str] = None
     permissions: list["PermissionRead"] = []
 
     model_config = ConfigDict(from_attributes=True)

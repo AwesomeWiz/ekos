@@ -96,7 +96,7 @@ describe('complete demo flows', () => {
     const fetchMock = mockApi(); vi.stubGlobal('fetch', fetchMock);
     openRoute('/login');
     await signIn();
-    expect(screen.getByText('paused')).toBeTruthy();
+    expect(screen.getByText('GitHub · Paused')).toBeTruthy();
     expect(screen.getByText('No sync recorded')).toBeTruthy();
     expect(screen.getByText('Test Developer')).toBeTruthy();
     expect(screen.getByText('Administrator permission is required to test or sync.')).toBeTruthy();
@@ -144,7 +144,7 @@ describe('complete demo flows', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Connectors' }));
     fireEvent.click(screen.getByRole('button', { name: 'Test connection' }));
     await screen.findByText('Connected as demo-member.');
-    await screen.findByText('connected');
+    await screen.findByText('GitHub · Connection verified');
     fireEvent.click(screen.getByRole('button', { name: 'Sync' }));
     expect(screen.getByRole('button', { name: 'Syncing…' })).toHaveProperty('disabled', true);
     completeSync(Response.json({ status: 'success', connector: 'GitHub', repository: 'team/demo', default_branch: 'main', branches: 2, commits: 3, issues: 1, synced_at: '2026-01-01T10:00:00Z' }));

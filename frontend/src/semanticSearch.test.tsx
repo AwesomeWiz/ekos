@@ -13,6 +13,7 @@ function setup(search: () => Promise<Response>) {
   const fetchMock = vi.fn(async (url: string, options?: RequestInit) => {
     if (url.endsWith('/logout')) return Response.json({ message: 'ok' });
     expect((options?.headers as Record<string, string>).Authorization).toBe('Bearer search-token');
+    if(url.endsWith('/attachment-limits'))return Response.json({types:{csv:26214400},count:10,total:104857600});
     if (url.endsWith('/profile')) return Response.json(profile);
     if (url.endsWith('/connectors')) return Response.json([]);
     if (url.endsWith('/chat')) return search();
@@ -44,7 +45,7 @@ describe('backend chat', () => {
     expect(context().getByRole('img', { name: 'github source' })).toBeTruthy();
     submit('What Jira issue mentions explainability?', 'Ask a follow-up...');
     expect(context().queryByText(source.title)).toBeNull();
-    expect(context().getByText('Retrieving context…')).toBeTruthy();
+    expect(context().getByText('Waiting for context…')).toBeTruthy();
     const jira = { title: 'Add explainability to chatbot responses', source: 'jira', entity_type: 'Issue', snippet: 'Explainability issue' };
     await waitFor(() => expect(calls).toBe(2));
     finish(Response.json({ answer: jira.title, sources: [jira], graph_context: [] }));
@@ -90,7 +91,7 @@ describe('backend chat', () => {
     await openRoute(); submit('Redis'); await screen.findByText(response.answer);
     submit('Repository branches', 'Ask a follow-up...');
     await waitFor(() => expect(screen.getAllByText(response.answer)).toHaveLength(2));
-    const saved = JSON.parse(sessionStorage.getItem('ekos.chats.search-user')!);
+    const saved = JSON.parse(sessionStorage.getItem('ekos.chats.["Team","search-user"]')!);
     expect(saved[0].turns[0].graphContext).toEqual(response.graph_context);
     cleanup(); await openRoute(`/chat/${saved[0].id}`);
     expect(screen.getAllByText(response.answer)).toHaveLength(2);
@@ -117,7 +118,7 @@ describe('backend chat', () => {
   });
   it('disables legacy sample histories', async () => {
     setup(async () => { throw new Error('No request expected'); });
-    sessionStorage.setItem('ekos.chats.search-user', JSON.stringify([{ id: 'legacy', title: 'Old sample', turns: [{ id: 'old', question: 'Old question', answer: 'Fake answer', sourceIds: ['issue'], relatedIds: [] }] }]));
+    sessionStorage.setItem('ekos.chats.["Team","search-user"]', JSON.stringify([{ id: 'legacy', title: 'Old sample', turns: [{ id: 'old', question: 'Old question', answer: 'Fake answer', sourceIds: ['issue'], relatedIds: [] }] }]));
     await openRoute('/chat/legacy');
     expect(screen.getByRole('heading', { name: 'Conversation not found' })).toBeTruthy();
     expect(screen.queryByText('Fake answer')).toBeNull();
@@ -147,4 +148,92 @@ describe('backend chat', () => {
     await screen.findByText('Your session has expired. Please sign in again.');
     expect(sessionStorage.getItem('ekos.session-token')).toBeNull();
   });
+});
+
+describe('workspace interactions',()=>{
+  it('copies the chosen response',async()=>{
+    const writeText=vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator,'clipboard',{value:{writeText},configurable:true});
+    let counter=0;
+    setup(async()=>Response.json({...response,answer:counter++?'Second reply':'First reply'}));
+    await openRoute(); submit('First');
+    await screen.findByText('First reply');
+    submit('Next','Ask a follow-up...');
+    await screen.findByText('Second reply');
+    fireEvent.click(screen.getAllByRole('button',{name:'Copy'})[0]);
+    await screen.findByText('Copied');
+    expect(writeText).toHaveBeenCalledWith('First reply');
+    fireEvent.click(screen.getAllByRole('button',{name:'Inspect sources'})[0]);
+    expect(screen.getByRole('complementary',{name:'Conversation context'})).toBeTruthy();
+  });
+
+  it('renames and confirms deletion of this tab’s conversation',async()=>{
+    setup(async()=>Response.json(response));
+    await openRoute(); submit('Initial');
+    await screen.findByText(response.answer);
+    vi.spyOn(window,'prompt').mockReturnValue('Renamed');
+    fireEvent.click(screen.getByLabelText('Rename conversation'));
+    expect(screen.getByRole('link',{name:'Renamed'})).toBeTruthy();
+    expect(screen.queryByLabelText('Search chats')).toBeNull();
+    vi.spyOn(window,'confirm').mockReturnValue(true);
+    fireEvent.click(screen.getByLabelText('Delete conversation'));
+    expect(screen.queryByLabelText('Search chats')).toBeNull();
+  });
+  it('blocks remote images and active content in a response',async()=>{
+    setup(async()=>Response.json({...response,answer:'**Answer** ![pixel](https://example.test/pixel) <script>alert(1)</script>'}));
+    await openRoute(); submit('Render');
+    await screen.findByText('Answer');
+    expect(document.querySelector('.answer-copy img,.answer-copy script')).toBeNull();
+  });
+});
+
+it('does not offer retry for cleared private files',async()=>{
+  setup(async()=>Response.json(response));
+  sessionStorage.setItem('ekos.chats.["Team","search-user"]',JSON.stringify([{
+    id:'closed',title:'Private attachment',turns:[{id:'cleared',question:'Private attachment',cleared:true,mode:'error',
+      answer:'Files are cleared on reload. Attach them again.',sources:[],graphContext:[]}]
+  }]));
+  await openRoute('/chat/closed');
+  expect(screen.getByRole('alert').textContent).toContain('Attach them again');
+  expect(screen.queryByRole('button',{name:'Retry'})).toBeNull();
+});
+
+it('focuses the cited turn after a newer answer and keeps the scroll owner outside the reading column',async()=>{
+  let i=0;
+  setup(async()=>Response.json({answer:++i===1?'Dana authored Relay. [S1]':'Kay committed Console. [S1]',
+    cited_evidence:true,sources:[{title:i===1?'Relay':'Console',snippet:'Controlled excerpt',locator:i===1?'a':'b'}]}));
+  await openRoute();
+  submit('Who authored Relay?');
+  await screen.findByText(/Dana authored Relay/);
+  submit('Who committed Console?','Ask a follow-up...');
+  await screen.findByText(/Kay committed Console/);
+  const first=screen.getAllByRole('button',{name:'[S1]'})[0];
+  expect(first.closest('.reading-column')?.parentElement?.className).toBe('conversation');
+  fireEvent.click(first);
+  const context=within(screen.getByRole('complementary',{name:'Conversation context'}));
+  expect(context.getByText('Relay')).toBeTruthy();
+  expect(context.queryByText('Console')).toBeNull();
+  expect(context.getByText('Technical details')).toBeTruthy();
+});
+
+it('keeps attachment previews local, exposes the size, and removes the selected file',async()=>{
+  const fetch=setup(async()=>Response.json(response));
+  await openRoute();
+  const file=new File(['Relay,42'],'metrics.csv',{type:'text/csv'});
+  const bytes=new TextEncoder().encode('Relay,42');
+  Object.defineProperty(file,'arrayBuffer',{value:async()=>bytes.buffer});
+  Object.defineProperty(file,'slice',{value:()=>({text:async()=>'<script>danger()</script> Relay,42'})});
+  await waitFor(()=>expect(screen.getByLabelText('Attach files')).toHaveProperty('disabled',false));
+  fireEvent.change(document.querySelector('input[type=file]')!,{target:{files:[file]}});
+  const button=await screen.findByLabelText('Preview metrics.csv');
+  expect(button.closest('.composer')).toBeTruthy();
+  expect(button.textContent).toContain('1 KiB');
+  const dialog=document.querySelector('dialog')!;
+  dialog.showModal=()=>dialog.setAttribute('open','');
+  fireEvent.click(button);
+  expect(await within(dialog).findByText(/danger/)).toBeTruthy();
+  expect(dialog.querySelector('script')).toBeNull();
+  fireEvent.click(screen.getByLabelText('Remove metrics.csv'));
+  expect(screen.queryByLabelText('Preview metrics.csv')).toBeNull();
+  expect(fetch.mock.calls.some(([url])=>url.endsWith('/attachments'))).toBe(false);
 });

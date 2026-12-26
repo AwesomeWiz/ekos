@@ -13,9 +13,9 @@ WITHHELD = {
 }
 
 
-def controlled_chat(request, db, user):
+def controlled_catalog(db, user):
     # Lazy imports keep the unflagged application entry point unchanged.
-    from intelligence.entity_conversation import MAX_RECORDS, Record, answer_turn
+    from intelligence.entity_conversation import MAX_RECORDS, Record
     from tide.model import AuthorizationContext, Principal
 
     scopes = authorized_github_scopes(db, user)
@@ -60,6 +60,19 @@ def controlled_chat(request, db, user):
                             meta["repository"], meta["entity_type"], meta["title"], text, fields)
             records.append(record)
             by_id[identifier] = record
+        return records, by_id, auth, policy
+    except (AttributeError, KeyError, RuntimeError, TypeError, ValueError):
+        return ChatResponse(answer=WITHHELD["unavailable"])
+
+
+def controlled_chat(request, db, user):
+    from intelligence.entity_conversation import answer_turn
+
+    catalog = controlled_catalog(db, user)
+    if isinstance(catalog, ChatResponse):
+        return catalog
+    records, by_id, auth, policy = catalog
+    try:
         answer = answer_turn(request.message, records, auth, policy, previous=request.previous_message, size=request.detail)
         if not policy(auth, frozenset(), frozenset()):
             return ChatResponse(answer=WITHHELD["missing"])
@@ -71,5 +84,7 @@ def controlled_chat(request, db, user):
     for identifier in answer.documents:
         record = by_id[identifier]
         sources.append(ChatSource(title=record.title, source="github", entity_type=record.kind,
+                                  author=record.metadata.get("author"), authored_at=record.metadata.get("authored_at"),
+                                  committed_at=record.metadata.get("committed_at"), state=record.metadata.get("state"),
                                   repository=record.repository, url=record.metadata.get("url"), snippet=record.text[:500]))
     return ChatResponse(answer=answer.text, sources=sources, cited_evidence=True)

@@ -1,6 +1,6 @@
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from auth.dependencies import require_knowledge_read
@@ -16,7 +16,10 @@ logger = logging.getLogger(__name__)
 
 
 @router.get("", response_model=GraphResponse)
-def read_graph(db: Session = Depends(get_db), user: User = Depends(require_knowledge_read)):
+def read_graph(http: Request, db: Session = Depends(get_db), user: User = Depends(require_knowledge_read)):
+    if getattr(http.app.state, "local_review", False):
+        from services.local_review import acquire, graph
+        return GraphResponse(**graph(acquire(http, user)))
     scopes = authorized_github_scopes(db, user)
     if not scopes:
         return GraphResponse()

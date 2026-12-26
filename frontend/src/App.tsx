@@ -1,3 +1,4 @@
+import {Operations} from './pages/Operations';
 import { Route, Routes } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { ChatPage } from './pages/ChatPage';
@@ -19,6 +20,8 @@ export function App() {
     <Route path="/chat/:conversationId" element={<ChatPage />} />
     <Route path="/login" element={<LoginPage />} />
     <Route path="/account" element={<AccountPage />} />
+    <Route path="/admin" element={<Operations/>}/>
+    <Route path="/library" element={<Operations library/>}/>
     <Route path="/admin/users" element={<UsersPage />} />
     <Route path="/knowledge-graph" element={<KnowledgeGraphPage />} />
     <Route path="/connectors" element={<ConnectorsPage />} />

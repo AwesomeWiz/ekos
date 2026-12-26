@@ -4,5 +4,5 @@ export function RightPanel({ children, label }: { children: ReactNode; label: st
   return <aside className="right-panel" aria-label={label}>{children}</aside>;
 }
 export function PanelCard({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`panel-card ${className}`}>{children}</section>;
+  return <section tabIndex={-1} className={`panel-card ${className}`}>{children}</section>;
 }

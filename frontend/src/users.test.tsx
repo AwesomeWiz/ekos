@@ -67,3 +67,33 @@ describe('admin user management', () => {
     expect(screen.getByRole('button', { name: 'Add User' })).toHaveProperty('disabled', false);
   });
 });
+
+it('separates recorded connection state, sync date and unverified health in the admin overview',async()=>{
+  vi.stubGlobal('fetch',vi.fn(async(url:string)=>{
+    if(url.endsWith('/profile'))return Response.json(admin);
+    if(url.endsWith('/connectors'))return Response.json([
+      {id:'a',name:'Repository',type:'GitHub',status:'synced',configuration:{last_sync:'2026-12-02T17:08:00Z'}},
+      {id:'b',name:'Messages',type:'Slack',status:'active',configuration:{last_sync:null}},
+    ]);
+    if(url.endsWith('/operations'))return Response.json({database:'reachable',backend:'reachable',controlled:false,pdf_package:true});
+    throw Error('Unexpected request');
+  }));
+  render(<MemoryRouter initialEntries={['/admin']}><App /></MemoryRouter>);
+  const table=within(await screen.findByRole('table',{name:'Synchronization'}));
+  expect(table.getAllByRole('columnheader')).toHaveLength(3);
+  expect(table.getByText('Previously synchronized')).toBeTruthy();
+  expect(table.getByText('Not yet verified')).toBeTruthy();
+  expect(table.getByTitle('2026-12-02T17:08:00Z').textContent).toMatch(/2026/);
+  expect(table.getByText('No sync recorded')).toBeTruthy();
+  expect(await screen.findByText(/readiness are unverified/)).toBeTruthy();
+});
+
+it('does not offer publication or preflight when library admission is closed',async()=>{
+  vi.stubGlobal('fetch',vi.fn(async(url:string)=>Response.json(
+    url.endsWith('/profile')?admin:url.endsWith('/connectors')?[]:{controlled:false}
+  )));
+  render(<MemoryRouter initialEntries={['/library']}><App /></MemoryRouter>);
+  await screen.findByText(/Controlled inspection is unavailable/);
+  expect(document.querySelector('input[type=file]')).toBeNull();
+  expect(screen.queryByRole('button',{name:/publish/i})).toBeNull();
+});
