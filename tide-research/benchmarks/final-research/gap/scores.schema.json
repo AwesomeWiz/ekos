@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "method": {
+        "enum": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "input"
+        ]
+      },
+      "k": {
+        "enum": [
+          1,
+          3,
+          5,
+          10,
+          20,
+          "all"
+        ]
+      },
+      "context": {
+        "enum": [
+          512,
+          1024,
+          "all"
+        ]
+      },
+      "reader": {
+        "enum": [
+          "v2",
+          "eager",
+          "progressive"
+        ]
+      },
+      "correct": {
+        "type": "number",
+        "minimum": 0
+      },
+      "n": {
+        "type": "number",
+        "minimum": 0
+      },
+      "positive": {
+        "type": "number",
+        "minimum": 0
+      },
+      "good_positive": {
+        "type": "number",
+        "minimum": 0
+      },
+      "correct_negative": {
+        "type": "number",
+        "minimum": 0
+      },
+      "clarify_n": {
+        "type": "number",
+        "minimum": 0
+      },
+      "clarified": {
+        "type": "number",
+        "minimum": 0
+      },
+      "wrong_commitment": {
+        "type": "number",
+        "minimum": 0
+      },
+      "all_visible": {
+        "type": "number",
+        "minimum": 0
+      },
+      "predicted_citations": {
+        "type": "number",
+        "minimum": 0
+      },
+      "matched_citations": {
+        "type": "number",
+        "minimum": 0
+      },
+      "required_citations": {
+        "type": "number",
+        "minimum": 0
+      },
+      "wrong_cited": {
+        "type": "number",
+        "minimum": 0
+      },
+      "mean_bytes": {
+        "type": "number",
+        "minimum": 0
+      },
+      "median_cached_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "cached_total_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "cached_cpu_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "build_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "query_batch_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "estimated_total_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "recall": {
+        "type": [
+          "null",
+          "number"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      },
+      "cite_precision": {
+        "type": [
+          "null",
+          "number"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      },
+      "cite_recall": {
+        "type": [
+          "null",
+          "number"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "method",
+      "k",
+      "context",
+      "reader",
+      "correct",
+      "n",
+      "positive",
+      "good_positive",
+      "correct_negative",
+      "clarify_n",
+      "clarified",
+      "wrong_commitment",
+      "all_visible",
+      "predicted_citations",
+      "matched_citations",
+      "required_citations",
+      "wrong_cited",
+      "mean_bytes",
+      "median_cached_ms",
+      "cached_total_ms",
+      "cached_cpu_ms",
+      "build_ms",
+      "query_batch_ms",
+      "estimated_total_ms",
+      "recall",
+      "cite_precision",
+      "cite_recall"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 324,
+  "maxItems": 324
+}

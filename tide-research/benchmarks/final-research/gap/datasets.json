@@ -1,0 +1,65 @@
+[
+  {
+    "path": "fr-tatqa-dev.json",
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/master/dataset_raw/tatqa_dataset_dev.json",
+    "bytes": 1637431,
+    "sha256": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5",
+    "required_for_external_py": true
+  },
+  {
+    "path": "fr-gap-inputs/graph.toml",
+    "url": "https://raw.githubusercontent.com/microsoft/graphrag/v3.3.0/packages/graphrag/pyproject.toml",
+    "bytes": 2902,
+    "sha256": "ce215f2f0452030f12a1e7e561911e624663f843332c39b20d7fedbfcd003a76",
+    "required_for_external_py": false
+  },
+  {
+    "path": "fr-gap-inputs/hotpot.json",
+    "url": "https://datasets-server.huggingface.co/first-rows?dataset=hotpotqa%2Fhotpot_qa&config=distractor&split=validation",
+    "bytes": 199241,
+    "sha256": "9d86c147ed20fa940d54556323cb38a976541535fbad48aa081f58ec0817d078",
+    "required_for_external_py": true
+  },
+  {
+    "path": "fr-gap-inputs/LICENSE",
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/LICENSE",
+    "bytes": 1068,
+    "sha256": "46e27ffbc49c3fd44a9595c2213f8a5f4319a81b53238e49ce1eec39e7e25662",
+    "required_for_external_py": false
+  },
+  {
+    "path": "fr-gap-inputs/requirements.txt",
+    "url": "https://raw.githubusercontent.com/starsuzi/Adaptive-RAG/0c88670af8707667eb5c1163151bb5ce61b14acb/requirements.txt",
+    "bytes": 475,
+    "sha256": "4937f3b5a0bd5c0d9eda2f2767c1b3bc87fcf7968877d7b25fdcc95ce406f927",
+    "required_for_external_py": false
+  },
+  {
+    "path": "fr-gap-inputs/tatqa_eval.py",
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/tatqa_eval.py",
+    "bytes": 2236,
+    "sha256": "a4110626c477e7ed88f42b5edeb8449eaa9a4370740a627631b4a462bcf43762",
+    "required_for_external_py": false
+  },
+  {
+    "path": "fr-gap-inputs/tatqa_metric.py",
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/tatqa_metric.py",
+    "bytes": 14129,
+    "sha256": "2aeeac479f89f8c76300af1cc0e8d098eb86af84bc386b38b6ab4af484a6dea8",
+    "required_for_external_py": true
+  },
+  {
+    "path": "fr-gap-inputs/tatqa_utils.py",
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/tatqa_utils.py",
+    "bytes": 3807,
+    "sha256": "a84bb2f960737cf0a53733637a674cc4b20ef030a2be6a4b21dc2c4356f415ec",
+    "required_for_external_py": true
+  },
+  {
+    "path": "fr-gap-inputs/timequestions.json",
+    "url": "https://exaqt.mpi-inf.mpg.de/data/dev.json",
+    "bytes": 2684449,
+    "sha256": "d074316aeeb629ead6f7cb7ebed36ab7aff95a081de567e6ede4db3a56892d34",
+    "required_for_external_py": true
+  }
+]

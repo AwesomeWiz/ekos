@@ -1,0 +1,267 @@
+<!doctype html><meta charset="utf-8"><title>AEKOS FR1 G1</title><style>body{font:16px system-ui;color:#132b44;margin:4%}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.35em;text-align:right;border-bottom:1px solid #ccdbe0}th{background:#e2f4f1}tr{break-inside:avoid}svg{max-width:100%;height:auto}small{color:#345}</style><h1>AEKOS · Evidence tables</h1><p>FR1 and G1 · See gap/README.md for denominators, assumptions and limitations. Matched totals are cost estimates. All outputs are exploratory.</p>
+<h2>Architecture and continuity ablation</h2><small>Controlled · ../results/comparison.json</small><table>
+<tr><th>Mode</th><th>Score</th><th>N</th><th>Positives</th><th>Negatives</th><th>p50_ms</th></tr>
+<tr><td>ABL-CONT</td><td>140</td><td>150</td><td>40</td><td>100</td><td>1.0712</td></tr>
+<tr><td>B1</td><td>120</td><td>150</td><td>30</td><td>90</td><td>0.6537</td></tr>
+<tr><td>B2</td><td>114</td><td>150</td><td>24</td><td>90</td><td>0.5888</td></tr>
+<tr><td>B3</td><td>115</td><td>150</td><td>30</td><td>85</td><td>0.6319</td></tr>
+<tr><td>B4</td><td>118</td><td>150</td><td>28</td><td>90</td><td>0.6159</td></tr>
+<tr><td>B5</td><td>121</td><td>150</td><td>31</td><td>90</td><td>0.6229</td></tr>
+<tr><td>B6</td><td>150</td><td>150</td><td>50</td><td>100</td><td>1.1724</td></tr>
+<tr><td>P1</td><td>150</td><td>150</td><td>50</td><td>100</td><td>1.1248</td></tr>
+</table>
+<h2>Earlier reader ablations</h2><small>Controlled · ../results/v2.json</small><table>
+<tr><th>Mode</th><th>Score</th><th>N</th></tr>
+<tr><td>adaptive</td><td>180</td><td>180</td></tr>
+<tr><td>adaptive-no-continuity</td><td>165</td><td>180</td></tr>
+<tr><td>adaptive-single-clause</td><td>165</td><td>180</td></tr>
+<tr><td>lexical-slice</td><td>76</td><td>180</td></tr>
+</table>
+<h2>Matched acquisition, unrestricted bytes, N=150</h2><small>Controlled · results/matched.json</small><table>
+<tr><th>Rank</th><th>k</th><th>V2</th><th>Eager</th><th>Progressive</th><th>Recall</th><th>Clarified</th><th>WrongCommit</th><th>CPrec</th><th>CRec</th><th>V2_ms</th><th>Eager_ms</th><th>Prog_ms</th></tr>
+<tr><td>B1</td><td>1</td><td>80</td><td>95</td><td>95</td><td>0.3833</td><td>10.0</td><td>0.0</td><td>1.0</td><td>0.1765</td><td>36.7667</td><td>83.57</td><td>79.9459</td></tr>
+<tr><td>B1</td><td>3</td><td>85</td><td>120</td><td>120</td><td>0.6</td><td>15.0</td><td>0.0</td><td>1.0</td><td>0.6471</td><td>37.0955</td><td>127.908</td><td>124.7373</td></tr>
+<tr><td>B1</td><td>5</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>43.9795</td><td>183.77</td><td>177.4808</td></tr>
+<tr><td>B1</td><td>10</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>44.4196</td><td>201.8032</td><td>193.5657</td></tr>
+<tr><td>B1</td><td>20</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>44.3518</td><td>201.7354</td><td>193.4979</td></tr>
+<tr><td>B1</td><td>all</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>44.3342</td><td>201.7178</td><td>193.4803</td></tr>
+<tr><td>B2</td><td>1</td><td>75</td><td>90</td><td>90</td><td>0.2833</td><td>10.0</td><td>0.0</td><td>1.0</td><td>0.1529</td><td>35682.3255</td><td>35727.8376</td><td>35725.72</td></tr>
+<tr><td>B2</td><td>3</td><td>87</td><td>114</td><td>114</td><td>0.6133</td><td>15.0</td><td>1.0</td><td>0.9535</td><td>0.4824</td><td>35688.3808</td><td>35779.0792</td><td>35774.6766</td></tr>
+<tr><td>B2</td><td>5</td><td>105</td><td>149</td><td>149</td><td>0.99</td><td>20.0</td><td>0.0</td><td>1.0</td><td>0.9882</td><td>35692.6763</td><td>35837.1433</td><td>35830.4655</td></tr>
+<tr><td>B2</td><td>10</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>35692.6059</td><td>35855.8974</td><td>35849.1059</td></tr>
+<tr><td>B2</td><td>20</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>35692.5382</td><td>35855.8297</td><td>35849.0382</td></tr>
+<tr><td>B2</td><td>all</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>35692.5252</td><td>35855.8167</td><td>35849.0252</td></tr>
+<tr><td>B3</td><td>1</td><td>80</td><td>95</td><td>95</td><td>0.3833</td><td>10.0</td><td>0.0</td><td>1.0</td><td>0.1765</td><td>39.497</td><td>86.3003</td><td>82.6762</td></tr>
+<tr><td>B3</td><td>3</td><td>85</td><td>115</td><td>115</td><td>0.6</td><td>10.0</td><td>5.0</td><td>0.8462</td><td>0.6471</td><td>39.8599</td><td>132.967</td><td>130.8154</td></tr>
+<tr><td>B3</td><td>5</td><td>95</td><td>140</td><td>140</td><td>1.0</td><td>15.0</td><td>5.0</td><td>0.8947</td><td>1.0</td><td>50.827</td><td>197.7611</td><td>190.669</td></tr>
+<tr><td>B3</td><td>10</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>47.1824</td><td>206.8577</td><td>199.3864</td></tr>
+<tr><td>B3</td><td>20</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>47.1558</td><td>206.8311</td><td>199.3598</td></tr>
+<tr><td>B3</td><td>all</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>47.1473</td><td>206.8226</td><td>199.3513</td></tr>
+<tr><td>B4</td><td>1</td><td>77</td><td>92</td><td>92</td><td>0.3233</td><td>10.0</td><td>0.0</td><td>1.0</td><td>0.1529</td><td>35707.9029</td><td>35753.8673</td><td>35751.2888</td></tr>
+<tr><td>B4</td><td>3</td><td>86</td><td>118</td><td>118</td><td>0.63</td><td>15.0</td><td>0.0</td><td>1.0</td><td>0.6353</td><td>35710.8235</td><td>35806.0913</td><td>35802.4657</td></tr>
+<tr><td>B4</td><td>5</td><td>105</td><td>148</td><td>148</td><td>0.98</td><td>20.0</td><td>0.0</td><td>1.0</td><td>0.9765</td><td>35716.4647</td><td>35858.1318</td><td>35851.8427</td></tr>
+<tr><td>B4</td><td>10</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>35716.9225</td><td>35879.4137</td><td>35873.6937</td></tr>
+<tr><td>B4</td><td>20</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>35716.859</td><td>35879.3502</td><td>35873.6302</td></tr>
+<tr><td>B4</td><td>all</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>35716.8397</td><td>35879.3309</td><td>35873.6109</td></tr>
+<tr><td>B5</td><td>1</td><td>80</td><td>95</td><td>95</td><td>0.4133</td><td>10.0</td><td>0.0</td><td>1.0</td><td>0.2118</td><td>29420.5943</td><td>29467.21</td><td>29463.8908</td></tr>
+<tr><td>B5</td><td>3</td><td>85</td><td>121</td><td>121</td><td>0.66</td><td>15.0</td><td>0.0</td><td>1.0</td><td>0.7176</td><td>29421.0032</td><td>29512.7907</td><td>29509.9946</td></tr>
+<tr><td>B5</td><td>5</td><td>105</td><td>149</td><td>149</td><td>0.99</td><td>20.0</td><td>0.0</td><td>1.0</td><td>0.9882</td><td>29427.8224</td><td>29567.7126</td><td>29561.5308</td></tr>
+<tr><td>B5</td><td>10</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>29428.3156</td><td>29586.5785</td><td>29577.6638</td></tr>
+<tr><td>B5</td><td>20</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>29428.3172</td><td>29586.5801</td><td>29577.6654</td></tr>
+<tr><td>B5</td><td>all</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>29428.3062</td><td>29586.5691</td><td>29577.6544</td></tr>
+<tr><td>input</td><td>1</td><td>90</td><td>105</td><td>105</td><td>0.5833</td><td>10.0</td><td>5.0</td><td>0.6667</td><td>0.2353</td><td>22.8118</td><td>78.8881</td><td>75.5419</td></tr>
+<tr><td>input</td><td>3</td><td>90</td><td>125</td><td>125</td><td>0.8</td><td>10.0</td><td>10.0</td><td>0.7647</td><td>0.7647</td><td>23.008</td><td>129.1518</td><td>126.3445</td></tr>
+<tr><td>input</td><td>5</td><td>95</td><td>135</td><td>135</td><td>1.0</td><td>10.0</td><td>10.0</td><td>0.8095</td><td>1.0</td><td>24.4764</td><td>172.6031</td><td>164.381</td></tr>
+<tr><td>input</td><td>10</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>21.3425</td><td>182.1496</td><td>175.352</td></tr>
+<tr><td>input</td><td>20</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>21.2805</td><td>182.0876</td><td>175.29</td></tr>
+<tr><td>input</td><td>all</td><td>105</td><td>150</td><td>150</td><td>1.0</td><td>20.0</td><td>0.0</td><td>1.0</td><td>1.0</td><td>21.2726</td><td>182.0797</td><td>175.2821</td></tr>
+</table>
+<h2>BM25 full k, context sensitivity</h2><small>Controlled · results/matched.json</small><table>
+<tr><th>Reader</th><th>Bytes</th><th>Score</th><th>N</th><th>Clarified</th><th>WrongCommit</th><th>MeanBytes</th></tr>
+<tr><td>v2</td><td>512</td><td>85</td><td>150</td><td>5</td><td>0</td><td>375.14</td></tr>
+<tr><td>eager</td><td>512</td><td>114</td><td>150</td><td>10</td><td>5</td><td>375.14</td></tr>
+<tr><td>progressive</td><td>512</td><td>114</td><td>150</td><td>10</td><td>5</td><td>375.14</td></tr>
+<tr><td>v2</td><td>1024</td><td>105</td><td>150</td><td>10</td><td>0</td><td>782.0333</td></tr>
+<tr><td>eager</td><td>1024</td><td>150</td><td>150</td><td>20</td><td>0</td><td>782.0333</td></tr>
+<tr><td>progressive</td><td>1024</td><td>150</td><td>150</td><td>20</td><td>0</td><td>782.0333</td></tr>
+<tr><td>v2</td><td>all</td><td>105</td><td>150</td><td>10</td><td>0</td><td>792.7933</td></tr>
+<tr><td>eager</td><td>all</td><td>150</td><td>150</td><td>20</td><td>0</td><td>792.7933</td></tr>
+<tr><td>progressive</td><td>all</td><td>150</td><td>150</td><td>20</td><td>0</td><td>792.7933</td></tr>
+</table>
+<h2>Bitemporal comparisons</h2><small>Controlled · ../results/temporal.json</small><table>
+<tr><th>Method</th><th>Correct</th><th>N</th><th>Stale</th><th>p50_ms</th><th>p95_ms</th></tr>
+<tr><td>B7</td><td>94</td><td>94</td><td>0</td><td>2.1322</td><td>3.7102</td></tr>
+<tr><td>TIDE-joint</td><td>94</td><td>94</td><td>0</td><td>98.3188</td><td>169.8178</td></tr>
+<tr><td>TIDE-policy</td><td>94</td><td>94</td><td>0</td><td>2.771</td><td>4.2867</td></tr>
+<tr><td>TIDE-store</td><td>94</td><td>94</td><td>0</td><td>99.5522</td><td>169.115</td></tr>
+<tr><td>head-only</td><td>64</td><td>94</td><td>30</td><td>2.2035</td><td>3.6277</td></tr>
+<tr><td>refreshed</td><td>81</td><td>94</td><td>13</td><td>2.2182</td><td>3.7738</td></tr>
+<tr><td>static</td><td>45</td><td>94</td><td>49</td><td>2.0922</td><td>3.826</td></tr>
+</table>
+<h2>Maintenance excluding training</h2><small>Controlled · ../results/calibration.json</small><table>
+<tr><th>Regime</th><th>Full_ms</th><th>Selective_ms</th><th>Original_ms</th><th>Fit_ms</th></tr>
+<tr><td>all</td><td>185.7569</td><td>188.6292</td><td>219.8013</td><td>171.0389</td></tr>
+<tr><td>sparse</td><td>72.0291</td><td>60.5785</td><td>76.1072</td><td>58.6387</td></tr>
+<tr><td>dense</td><td>78.3178</td><td>97.6563</td><td>103.5533</td><td>80.6518</td></tr>
+</table>
+<h2>Repeated maintenance, medians per 24 updates</h2><small>Controlled · results/cycles.json</small><table>
+<tr><th>Traffic</th><th>Q</th><th>Fan</th><th>Full_ms</th><th>Selective_ms</th><th>Original_ms</th><th>Fit_ms</th><th>Min</th><th>BreakEven</th></tr>
+<tr><td>sparse</td><td>1</td><td>0</td><td>41.0273</td><td>22.9144</td><td>28.485</td><td>23.6736</td><td>selective</td><td>never</td></tr>
+<tr><td>sparse</td><td>1</td><td>1</td><td>59.846</td><td>37.2366</td><td>46.0612</td><td>38.8992</td><td>selective</td><td>never</td></tr>
+<tr><td>sparse</td><td>10</td><td>0</td><td>48.406</td><td>27.891</td><td>35.0911</td><td>28.6451</td><td>selective</td><td>never</td></tr>
+<tr><td>sparse</td><td>10</td><td>1</td><td>56.2955</td><td>37.9551</td><td>44.391</td><td>37.8213</td><td>fit</td><td>455</td></tr>
+<tr><td>sparse</td><td>100</td><td>0</td><td>50.9478</td><td>29.9728</td><td>35.017</td><td>28.9306</td><td>fit</td><td>47</td></tr>
+<tr><td>sparse</td><td>100</td><td>1</td><td>55.3773</td><td>37.5908</td><td>43.687</td><td>37.5557</td><td>fit</td><td>1734</td></tr>
+<tr><td>dense</td><td>1</td><td>0</td><td>98.1034</td><td>100.7488</td><td>103.7743</td><td>97.2937</td><td>fit</td><td>60</td></tr>
+<tr><td>dense</td><td>1</td><td>1</td><td>111.9341</td><td>102.332</td><td>109.3598</td><td>100.3507</td><td>fit</td><td>31</td></tr>
+<tr><td>dense</td><td>10</td><td>0</td><td>96.8761</td><td>101.3348</td><td>108.5042</td><td>99.5684</td><td>full</td><td>never</td></tr>
+<tr><td>dense</td><td>10</td><td>1</td><td>99.9982</td><td>101.9929</td><td>113.7324</td><td>99.311</td><td>fit</td><td>89</td></tr>
+<tr><td>dense</td><td>100</td><td>0</td><td>106.3721</td><td>117.3442</td><td>122.1958</td><td>111.7862</td><td>full</td><td>never</td></tr>
+<tr><td>dense</td><td>100</td><td>1</td><td>129.2907</td><td>120.1727</td><td>130.3415</td><td>114.9816</td><td>fit</td><td>12</td></tr>
+<tr><td>mixed</td><td>1</td><td>0</td><td>64.7772</td><td>52.0832</td><td>58.5111</td><td>51.8612</td><td>fit</td><td>219</td></tr>
+<tr><td>mixed</td><td>1</td><td>1</td><td>71.6045</td><td>63.1995</td><td>67.458</td><td>59.8518</td><td>fit</td><td>19</td></tr>
+<tr><td>mixed</td><td>10</td><td>0</td><td>68.322</td><td>54.1037</td><td>63.99</td><td>54.1772</td><td>selective</td><td>never</td></tr>
+<tr><td>mixed</td><td>10</td><td>1</td><td>92.4873</td><td>69.0849</td><td>76.3918</td><td>66.49</td><td>fit</td><td>24</td></tr>
+<tr><td>mixed</td><td>100</td><td>0</td><td>74.2831</td><td>61.1237</td><td>68.255</td><td>57.9734</td><td>fit</td><td>16</td></tr>
+<tr><td>mixed</td><td>100</td><td>1</td><td>77.8459</td><td>63.8939</td><td>73.0051</td><td>63.6736</td><td>fit</td><td>277</td></tr>
+<tr><td>shift</td><td>1</td><td>0</td><td>70.2614</td><td>60.7745</td><td>67.1037</td><td>60.4863</td><td>fit</td><td>168</td></tr>
+<tr><td>shift</td><td>1</td><td>1</td><td>93.7379</td><td>82.7716</td><td>90.9363</td><td>81.2183</td><td>fit</td><td>40</td></tr>
+<tr><td>shift</td><td>10</td><td>0</td><td>71.8586</td><td>63.9196</td><td>75.2107</td><td>64.283</td><td>selective</td><td>never</td></tr>
+<tr><td>shift</td><td>10</td><td>1</td><td>81.6263</td><td>74.6952</td><td>81.4589</td><td>72.2946</td><td>fit</td><td>26</td></tr>
+<tr><td>shift</td><td>100</td><td>0</td><td>66.1475</td><td>58.7907</td><td>66.2206</td><td>57.7822</td><td>fit</td><td>49</td></tr>
+<tr><td>shift</td><td>100</td><td>1</td><td>87.1534</td><td>67.5836</td><td>81.2061</td><td>63.3715</td><td>fit</td><td>15</td></tr>
+</table>
+<h2>Lifecycle wins across 24 cells</h2><small>Projection · results/amortization.csv</small><table>
+<tr><th>Cycles</th><th>FitPeriod</th><th>RebuildPeriod</th><th>Full</th><th>Selective</th><th>Original</th><th>Fit</th></tr>
+<tr><td>1</td><td>once</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>once</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>10</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>10</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>10</td><td>once</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>10</td><td>once</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>10</td><td>10</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>10</td><td>10</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>10</td><td>1</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>10</td><td>1</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>100</td><td>once</td><td>0</td><td>2</td><td>10</td><td>0</td><td>12</td></tr>
+<tr><td>100</td><td>once</td><td>10</td><td>2</td><td>10</td><td>0</td><td>12</td></tr>
+<tr><td>100</td><td>10</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>100</td><td>10</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>100</td><td>1</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>100</td><td>1</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1000</td><td>once</td><td>0</td><td>2</td><td>6</td><td>0</td><td>16</td></tr>
+<tr><td>1000</td><td>once</td><td>10</td><td>2</td><td>6</td><td>0</td><td>16</td></tr>
+<tr><td>1000</td><td>10</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1000</td><td>10</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1000</td><td>1</td><td>0</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>1000</td><td>1</td><td>10</td><td>4</td><td>20</td><td>0</td><td>0</td></tr>
+</table>
+<h2>Index lifecycle</h2><small>Controlled · ../results/scale{1000,10000,100000}.json</small><table>
+<tr><th>Rows</th><th>Ingest_ms</th><th>Capture_ms</th><th>Build_ms</th><th>Recovery_ms</th><th>Replace_ms</th><th>Scan_ms</th><th>Warm_ms</th><th>ReadsToPay</th></tr>
+<tr><td>1000</td><td>11.2944</td><td>56.6368</td><td>130.7823</td><td>138.591</td><td>154.8017</td><td>14.2093</td><td>0.0723</td><td>14</td></tr>
+<tr><td>10000</td><td>118.3042</td><td>757.6499</td><td>1608.0</td><td>1489.2826</td><td>1710.6672</td><td>145.7432</td><td>0.0715</td><td>17</td></tr>
+<tr><td>100000</td><td>1877.7794</td><td>7381.8112</td><td>16070.3815</td><td>15616.0361</td><td>18421.5005</td><td>1231.4227</td><td>0.0738</td><td>20</td></tr>
+</table>
+<h2>Local generation and matched deterministic reader, N=20</h2><small>Controlled · results/model-audit.json</small><table>
+<tr><th>Rank</th><th>Pass</th><th>Malformed</th><th>Unresolved</th><th>Retrieval</th><th>Citation</th><th>Value</th><th>MissingAny</th><th>Progressive</th><th>Median_ms</th></tr>
+<tr><td>BM25-1</td><td>5</td><td>13</td><td>0</td><td>0</td><td>2</td><td>0</td><td>10</td><td>10</td><td>337.3961</td></tr>
+<tr><td>BM25-5</td><td>7</td><td>0</td><td>0</td><td>0</td><td>11</td><td>2</td><td>0</td><td>20</td><td>834.1499</td></tr>
+<tr><td>BM25-3</td><td>5</td><td>1</td><td>0</td><td>9</td><td>5</td><td>0</td><td>10</td><td>10</td><td>496.9103</td></tr>
+<tr><td>BM25-all</td><td>7</td><td>0</td><td>0</td><td>0</td><td>11</td><td>2</td><td>0</td><td>20</td><td>945.7296</td></tr>
+<tr><td>BGE-3</td><td>5</td><td>1</td><td>0</td><td>5</td><td>5</td><td>4</td><td>6</td><td>14</td><td>591.7561</td></tr>
+<tr><td>legacy-3</td><td>0</td><td>1</td><td>16</td><td>0</td><td>3</td><td>0</td><td>10</td><td>10</td><td>612.5016</td></tr>
+</table>
+<h2>TAT-QA parent retrieval</h2><small>External subset · ../results/external.json</small><table>
+<tr><th>Rank</th><th>Hit3</th><th>N</th><th>MRR</th></tr>
+<tr><td>BM25</td><td>183</td><td>192</td><td>0.872</td></tr>
+<tr><td>BGE</td><td>171</td><td>192</td><td>0.8077</td></tr>
+<tr><td>RRF</td><td>180</td><td>192</td><td>0.878</td></tr>
+</table>
+<h2>TAT-QA with supplied parent table</h2><small>External subset · results/tat-scores.json</small><table>
+<tr><th>Type</th><th>N</th><th>Exact</th><th>MeanF1</th><th>Empty</th></tr>
+<tr><td>arithmetic</td><td>60</td><td>0.0</td><td>0.0</td><td>1</td></tr>
+<tr><td>count</td><td>2</td><td>0.0</td><td>0.0</td><td>0</td></tr>
+<tr><td>span</td><td>24</td><td>0.0</td><td>0.0946</td><td>0</td></tr>
+<tr><td>multi-span</td><td>12</td><td>3.0</td><td>0.5758</td><td>0</td></tr>
+<tr><td>all</td><td>98</td><td>3.0</td><td>0.0937</td><td>1</td></tr>
+</table>
+<h2>HotpotQA complete support-title retrieval</h2><small>External adaptation · results/public.json</small><table>
+<tr><th>k</th><th>Hits</th><th>N</th></tr>
+<tr><td>1</td><td>0</td><td>30</td></tr>
+<tr><td>3</td><td>14</td><td>30</td></tr>
+<tr><td>5</td><td>17</td><td>30</td></tr>
+<tr><td>10</td><td>30</td><td>30</td></tr>
+</table>
+<h2>Natural language, original scoring</h2><small>Controlled · ../results/robust.json</small><table>
+<tr><th>Method</th><th>Correct</th><th>N</th><th>PrefixCorrect</th></tr>
+<tr><td>literal</td><td>105</td><td>240</td><td>0</td></tr>
+<tr><td>normalized</td><td>225</td><td>240</td><td>0</td></tr>
+</table>
+<h2>Authorization controls</h2><small>Controlled · ../results/denial.json and ../results/pairs.json</small><table>
+<tr><th>Test</th><th>Failures</th><th>N</th></tr>
+<tr><td>denials</td><td>0</td><td>13</td></tr>
+<tr><td>hidden-pairs</td><td>0</td><td>150</td></tr>
+</table>
+<h2>Transfer limitations</h2><small>Controlled · ../results/documents.json</small><table>
+<tr><th>Outcome</th><th>Pages</th></tr>
+<tr><td>uncertain</td><td>10</td></tr>
+<tr><td>incomplete locator mapping</td><td>4</td></tr>
+</table>
+<h2>Placement</h2><small>Simulation · ../results/simulation.json</small><table>
+<tr><th>Policy</th><th>Accepted</th></tr>
+<tr><td>static</td><td>107</td></tr>
+<tr><td>round</td><td>114</td></tr>
+<tr><td>capability</td><td>107</td></tr>
+<tr><td>load</td><td>120</td></tr>
+<tr><td>cost</td><td>120</td></tr>
+</table>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="684" font-family="Arial" fill="#143550"><rect width="100%" height="100%" fill="white"/><text x="12" y="29" font-size="20" font-weight="bold">BM25 · correct of 150 · unlimited bytes</text>
+<text x="12" y="60">k=1 V2</text><rect x="230" y="45" height="18" width="470" fill="#e7eff2"/><rect x="230" y="45" height="18" width="250.66666666666666" fill="#14776f"/><text x="710" y="60">80</text>
+<text x="12" y="92">k=1 Eager</text><rect x="230" y="77" height="18" width="470" fill="#e7eff2"/><rect x="230" y="77" height="18" width="297.6666666666667" fill="#14776f"/><text x="710" y="92">95</text>
+<text x="12" y="124">k=1 Progressive</text><rect x="230" y="109" height="18" width="470" fill="#e7eff2"/><rect x="230" y="109" height="18" width="297.6666666666667" fill="#14776f"/><text x="710" y="124">95</text>
+<text x="12" y="156">k=3 V2</text><rect x="230" y="141" height="18" width="470" fill="#e7eff2"/><rect x="230" y="141" height="18" width="266.3333333333333" fill="#14776f"/><text x="710" y="156">85</text>
+<text x="12" y="188">k=3 Eager</text><rect x="230" y="173" height="18" width="470" fill="#e7eff2"/><rect x="230" y="173" height="18" width="376.0" fill="#14776f"/><text x="710" y="188">120</text>
+<text x="12" y="220">k=3 Progressive</text><rect x="230" y="205" height="18" width="470" fill="#e7eff2"/><rect x="230" y="205" height="18" width="376.0" fill="#14776f"/><text x="710" y="220">120</text>
+<text x="12" y="252">k=5 V2</text><rect x="230" y="237" height="18" width="470" fill="#e7eff2"/><rect x="230" y="237" height="18" width="329.0" fill="#14776f"/><text x="710" y="252">105</text>
+<text x="12" y="284">k=5 Eager</text><rect x="230" y="269" height="18" width="470" fill="#e7eff2"/><rect x="230" y="269" height="18" width="470.0" fill="#14776f"/><text x="710" y="284">150</text>
+<text x="12" y="316">k=5 Progressive</text><rect x="230" y="301" height="18" width="470" fill="#e7eff2"/><rect x="230" y="301" height="18" width="470.0" fill="#14776f"/><text x="710" y="316">150</text>
+<text x="12" y="348">k=10 V2</text><rect x="230" y="333" height="18" width="470" fill="#e7eff2"/><rect x="230" y="333" height="18" width="329.0" fill="#14776f"/><text x="710" y="348">105</text>
+<text x="12" y="380">k=10 Eager</text><rect x="230" y="365" height="18" width="470" fill="#e7eff2"/><rect x="230" y="365" height="18" width="470.0" fill="#14776f"/><text x="710" y="380">150</text>
+<text x="12" y="412">k=10 Progressive</text><rect x="230" y="397" height="18" width="470" fill="#e7eff2"/><rect x="230" y="397" height="18" width="470.0" fill="#14776f"/><text x="710" y="412">150</text>
+<text x="12" y="444">k=20 V2</text><rect x="230" y="429" height="18" width="470" fill="#e7eff2"/><rect x="230" y="429" height="18" width="329.0" fill="#14776f"/><text x="710" y="444">105</text>
+<text x="12" y="476">k=20 Eager</text><rect x="230" y="461" height="18" width="470" fill="#e7eff2"/><rect x="230" y="461" height="18" width="470.0" fill="#14776f"/><text x="710" y="476">150</text>
+<text x="12" y="508">k=20 Progressive</text><rect x="230" y="493" height="18" width="470" fill="#e7eff2"/><rect x="230" y="493" height="18" width="470.0" fill="#14776f"/><text x="710" y="508">150</text>
+<text x="12" y="540">k=all V2</text><rect x="230" y="525" height="18" width="470" fill="#e7eff2"/><rect x="230" y="525" height="18" width="329.0" fill="#14776f"/><text x="710" y="540">105</text>
+<text x="12" y="572">k=all Eager</text><rect x="230" y="557" height="18" width="470" fill="#e7eff2"/><rect x="230" y="557" height="18" width="470.0" fill="#14776f"/><text x="710" y="572">150</text>
+<text x="12" y="604">k=all Progressive</text><rect x="230" y="589" height="18" width="470" fill="#e7eff2"/><rect x="230" y="589" height="18" width="470.0" fill="#14776f"/><text x="710" y="604">150</text>
+<text x="12" y="664" font-size="14">Controlled · matched.json · k above seven repeats full acquisition</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="396" font-family="Arial" fill="#143550"><rect width="100%" height="100%" fill="white"/><text x="12" y="29" font-size="20" font-weight="bold">BM25 · correct of 150 · full candidate list</text>
+<text x="12" y="60">v2 / 512 bytes</text><rect x="230" y="45" height="18" width="470" fill="#e7eff2"/><rect x="230" y="45" height="18" width="266.3333333333333" fill="#14776f"/><text x="710" y="60">85</text>
+<text x="12" y="92">eager / 512 bytes</text><rect x="230" y="77" height="18" width="470" fill="#e7eff2"/><rect x="230" y="77" height="18" width="357.2" fill="#14776f"/><text x="710" y="92">114</text>
+<text x="12" y="124">progressive / 512 bytes</text><rect x="230" y="109" height="18" width="470" fill="#e7eff2"/><rect x="230" y="109" height="18" width="357.2" fill="#14776f"/><text x="710" y="124">114</text>
+<text x="12" y="156">v2 / 1024 bytes</text><rect x="230" y="141" height="18" width="470" fill="#e7eff2"/><rect x="230" y="141" height="18" width="329.0" fill="#14776f"/><text x="710" y="156">105</text>
+<text x="12" y="188">eager / 1024 bytes</text><rect x="230" y="173" height="18" width="470" fill="#e7eff2"/><rect x="230" y="173" height="18" width="470.0" fill="#14776f"/><text x="710" y="188">150</text>
+<text x="12" y="220">progressive / 1024 bytes</text><rect x="230" y="205" height="18" width="470" fill="#e7eff2"/><rect x="230" y="205" height="18" width="470.0" fill="#14776f"/><text x="710" y="220">150</text>
+<text x="12" y="252">v2 / all bytes</text><rect x="230" y="237" height="18" width="470" fill="#e7eff2"/><rect x="230" y="237" height="18" width="329.0" fill="#14776f"/><text x="710" y="252">105</text>
+<text x="12" y="284">eager / all bytes</text><rect x="230" y="269" height="18" width="470" fill="#e7eff2"/><rect x="230" y="269" height="18" width="470.0" fill="#14776f"/><text x="710" y="284">150</text>
+<text x="12" y="316">progressive / all bytes</text><rect x="230" y="301" height="18" width="470" fill="#e7eff2"/><rect x="230" y="301" height="18" width="470.0" fill="#14776f"/><text x="710" y="316">150</text>
+<text x="12" y="376" font-size="14">Controlled · matched.json</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="620" font-family="Arial" fill="#143550"><rect width="100%" height="100%" fill="white"/><text x="12" y="29" font-size="20" font-weight="bold">Lowest cost in 24 settings · one fit, no rebuilds</text>
+<text x="12" y="60">1 cycles / full</text><rect x="230" y="45" height="18" width="470" fill="#e7eff2"/><rect x="230" y="45" height="18" width="78.33333333333333" fill="#14776f"/><text x="710" y="60">4</text>
+<text x="12" y="92">1 cycles / selective</text><rect x="230" y="77" height="18" width="470" fill="#e7eff2"/><rect x="230" y="77" height="18" width="391.6666666666667" fill="#14776f"/><text x="710" y="92">20</text>
+<text x="12" y="124">1 cycles / heuristic</text><rect x="230" y="109" height="18" width="470" fill="#e7eff2"/><rect x="230" y="109" height="18" width="0.0" fill="#14776f"/><text x="710" y="124">0</text>
+<text x="12" y="156">1 cycles / fit</text><rect x="230" y="141" height="18" width="470" fill="#e7eff2"/><rect x="230" y="141" height="18" width="0.0" fill="#14776f"/><text x="710" y="156">0</text>
+<text x="12" y="188">10 cycles / full</text><rect x="230" y="173" height="18" width="470" fill="#e7eff2"/><rect x="230" y="173" height="18" width="78.33333333333333" fill="#14776f"/><text x="710" y="188">4</text>
+<text x="12" y="220">10 cycles / selective</text><rect x="230" y="205" height="18" width="470" fill="#e7eff2"/><rect x="230" y="205" height="18" width="391.6666666666667" fill="#14776f"/><text x="710" y="220">20</text>
+<text x="12" y="252">10 cycles / heuristic</text><rect x="230" y="237" height="18" width="470" fill="#e7eff2"/><rect x="230" y="237" height="18" width="0.0" fill="#14776f"/><text x="710" y="252">0</text>
+<text x="12" y="284">10 cycles / fit</text><rect x="230" y="269" height="18" width="470" fill="#e7eff2"/><rect x="230" y="269" height="18" width="0.0" fill="#14776f"/><text x="710" y="284">0</text>
+<text x="12" y="316">100 cycles / full</text><rect x="230" y="301" height="18" width="470" fill="#e7eff2"/><rect x="230" y="301" height="18" width="39.166666666666664" fill="#14776f"/><text x="710" y="316">2</text>
+<text x="12" y="348">100 cycles / selective</text><rect x="230" y="333" height="18" width="470" fill="#e7eff2"/><rect x="230" y="333" height="18" width="195.83333333333334" fill="#14776f"/><text x="710" y="348">10</text>
+<text x="12" y="380">100 cycles / heuristic</text><rect x="230" y="365" height="18" width="470" fill="#e7eff2"/><rect x="230" y="365" height="18" width="0.0" fill="#14776f"/><text x="710" y="380">0</text>
+<text x="12" y="412">100 cycles / fit</text><rect x="230" y="397" height="18" width="470" fill="#e7eff2"/><rect x="230" y="397" height="18" width="235.0" fill="#14776f"/><text x="710" y="412">12</text>
+<text x="12" y="444">1000 cycles / full</text><rect x="230" y="429" height="18" width="470" fill="#e7eff2"/><rect x="230" y="429" height="18" width="39.166666666666664" fill="#14776f"/><text x="710" y="444">2</text>
+<text x="12" y="476">1000 cycles / selective</text><rect x="230" y="461" height="18" width="470" fill="#e7eff2"/><rect x="230" y="461" height="18" width="117.5" fill="#14776f"/><text x="710" y="476">6</text>
+<text x="12" y="508">1000 cycles / heuristic</text><rect x="230" y="493" height="18" width="470" fill="#e7eff2"/><rect x="230" y="493" height="18" width="0.0" fill="#14776f"/><text x="710" y="508">0</text>
+<text x="12" y="540">1000 cycles / fit</text><rect x="230" y="525" height="18" width="470" fill="#e7eff2"/><rect x="230" y="525" height="18" width="313.3333333333333" fill="#14776f"/><text x="710" y="540">16</text>
+<text x="12" y="600" font-size="14">Projected · amortization.csv from cycles.json plus development measurements</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="428" font-family="Arial" fill="#143550"><rect width="100%" height="100%" fill="white"/><text x="12" y="29" font-size="20" font-weight="bold">Matched answers of 20 · local model and typed execution</text>
+<text x="12" y="60">BM25-1 / Qwen</text><rect x="230" y="45" height="18" width="470" fill="#e7eff2"/><rect x="230" y="45" height="18" width="117.5" fill="#14776f"/><text x="710" y="60">5</text>
+<text x="12" y="92">BM25-1 / Progressive</text><rect x="230" y="77" height="18" width="470" fill="#e7eff2"/><rect x="230" y="77" height="18" width="235.0" fill="#14776f"/><text x="710" y="92">10</text>
+<text x="12" y="124">BM25-5 / Qwen</text><rect x="230" y="109" height="18" width="470" fill="#e7eff2"/><rect x="230" y="109" height="18" width="164.5" fill="#14776f"/><text x="710" y="124">7</text>
+<text x="12" y="156">BM25-5 / Progressive</text><rect x="230" y="141" height="18" width="470" fill="#e7eff2"/><rect x="230" y="141" height="18" width="470.0" fill="#14776f"/><text x="710" y="156">20</text>
+<text x="12" y="188">BM25-3 / Qwen</text><rect x="230" y="173" height="18" width="470" fill="#e7eff2"/><rect x="230" y="173" height="18" width="117.5" fill="#14776f"/><text x="710" y="188">5</text>
+<text x="12" y="220">BM25-3 / Progressive</text><rect x="230" y="205" height="18" width="470" fill="#e7eff2"/><rect x="230" y="205" height="18" width="235.0" fill="#14776f"/><text x="710" y="220">10</text>
+<text x="12" y="252">BM25-all / Qwen</text><rect x="230" y="237" height="18" width="470" fill="#e7eff2"/><rect x="230" y="237" height="18" width="164.5" fill="#14776f"/><text x="710" y="252">7</text>
+<text x="12" y="284">BM25-all / Progressive</text><rect x="230" y="269" height="18" width="470" fill="#e7eff2"/><rect x="230" y="269" height="18" width="470.0" fill="#14776f"/><text x="710" y="284">20</text>
+<text x="12" y="316">BGE-3 / Qwen</text><rect x="230" y="301" height="18" width="470" fill="#e7eff2"/><rect x="230" y="301" height="18" width="117.5" fill="#14776f"/><text x="710" y="316">5</text>
+<text x="12" y="348">BGE-3 / Progressive</text><rect x="230" y="333" height="18" width="470" fill="#e7eff2"/><rect x="230" y="333" height="18" width="329.0" fill="#14776f"/><text x="710" y="348">14</text>
+<text x="12" y="408" font-size="14">Controlled · model-audit.json · schema prompt</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="268" font-family="Arial" fill="#143550"><rect width="100%" height="100%" fill="white"/><text x="12" y="29" font-size="20" font-weight="bold">TAT-QA · supplied table · exact match (%)</text>
+<text x="12" y="60">arithmetic (n=60)</text><rect x="230" y="45" height="18" width="470" fill="#e7eff2"/><rect x="230" y="45" height="18" width="0.0" fill="#14776f"/><text x="710" y="60">0.0</text>
+<text x="12" y="92">count (n=2)</text><rect x="230" y="77" height="18" width="470" fill="#e7eff2"/><rect x="230" y="77" height="18" width="0.0" fill="#14776f"/><text x="710" y="92">0.0</text>
+<text x="12" y="124">span (n=24)</text><rect x="230" y="109" height="18" width="470" fill="#e7eff2"/><rect x="230" y="109" height="18" width="0.0" fill="#14776f"/><text x="710" y="124">0.0</text>
+<text x="12" y="156">multi-span (n=12)</text><rect x="230" y="141" height="18" width="470" fill="#e7eff2"/><rect x="230" y="141" height="18" width="117.5" fill="#14776f"/><text x="710" y="156">25.0</text>
+<text x="12" y="188">all (n=98)</text><rect x="230" y="173" height="18" width="470" fill="#e7eff2"/><rect x="230" y="173" height="18" width="14.382" fill="#14776f"/><text x="710" y="188">3.06</text>
+<text x="12" y="248" font-size="14">External development subset · tat-scores.json · different denominators</text></svg>

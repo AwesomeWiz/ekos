@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "encoding": {
+      "type": "object"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "case": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_./-]+$"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "previous": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "question"
+            ],
+            "additionalProperties": false
+          },
+          "scene": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_./-]+$"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_./-]+$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "serialize": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "cpu_ms": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ms",
+                "cpu_ms"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "ranks": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 0
+                },
+                "cost": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ms": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "cpu_ms": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "ms",
+                      "cpu_ms"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "order",
+                "cost"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "plans": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ms": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "cpu_ms": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "ms",
+                      "cpu_ms"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "reads": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "v2": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "answer": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "citations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_./-]+$"
+                          },
+                          "minItems": 0
+                        }
+                      },
+                      "required": [
+                        "answer",
+                        "status",
+                        "citations"
+                      ],
+                      "additionalProperties": true
+                    },
+                    "cost": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ms": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cpu_ms": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "ms",
+                          "cpu_ms"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "output",
+                    "cost"
+                  ],
+                  "additionalProperties": false
+                },
+                "eager": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "answer": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "citations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_./-]+$"
+                          },
+                          "minItems": 0
+                        }
+                      },
+                      "required": [
+                        "answer",
+                        "status",
+                        "citations"
+                      ],
+                      "additionalProperties": true
+                    },
+                    "cost": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ms": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cpu_ms": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "ms",
+                          "cpu_ms"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "output",
+                    "cost"
+                  ],
+                  "additionalProperties": false
+                },
+                "progressive": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "answer": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "citations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_./-]+$"
+                          },
+                          "minItems": 0
+                        }
+                      },
+                      "required": [
+                        "answer",
+                        "status",
+                        "citations"
+                      ],
+                      "additionalProperties": true
+                    },
+                    "cost": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ms": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cpu_ms": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "ms",
+                          "cpu_ms"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "output",
+                    "cost"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "v2",
+                "eager",
+                "progressive"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "case",
+          "scene",
+          "ids",
+          "serialize",
+          "ranks",
+          "plans",
+          "reads"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "encoding",
+    "observations"
+  ],
+  "additionalProperties": false
+}
