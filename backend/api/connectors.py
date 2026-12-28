@@ -1,5 +1,5 @@
 from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import Request, APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from models.base import get_db
 from models.user import User
@@ -13,12 +13,14 @@ router = APIRouter(prefix="/connectors", tags=["Connectors"])
 
 @router.get("", response_model=List[ConnectorRead])
 def list_connectors(
+    request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_permission("connectors", "read"))
 ):
     """Retrieve list of registered connectors."""
     connectors = connector_service.get_connectors(db, organization_id=current_user.organization_id)
-    return connectors
+    from services.github_readiness import describe
+    return describe(db, current_user, connectors, request.app.state)
 
 @router.post("", response_model=ConnectorRead, status_code=status.HTTP_201_CREATED)
 def create_connector(

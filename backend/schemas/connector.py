@@ -27,7 +27,14 @@ class ConnectorUpdate(BaseModel):
     status: Optional[str] = None
     configuration: Optional[ConnectorConfigCreate] = None
 
+class GitHubReadiness(BaseModel):
+    publication: str
+    access: str
+    v3: str
+
+
 class ConnectorRead(BaseModel):
+    github_readiness: GitHubReadiness | None = None
     id: str
     name: str
     type: str

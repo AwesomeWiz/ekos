@@ -1,0 +1,99 @@
+{
+  "profile": "controlled synthetic only",
+  "samples_ms": {
+    "begin_publication": [
+      4.345,
+      4.82,
+      4.199
+    ],
+    "index_github_data": [
+      240.778,
+      53.524,
+      216.131
+    ],
+    "verify_indexed_documents": [
+      2.09,
+      2.222,
+      2.241
+    ],
+    "finish_publication": [
+      3.764,
+      2.419,
+      3.699
+    ],
+    "http_sync_fixture": [
+      268.981,
+      76.425,
+      250.974
+    ],
+    "http_search": [
+      16.823,
+      10.346,
+      23.847,
+      15.305,
+      11.653
+    ],
+    "http_chat_withheld": [
+      11.557,
+      8.224,
+      13.518,
+      25.894,
+      7.048,
+      6.95,
+      6.952,
+      7.923,
+      7.363,
+      7.538,
+      12.552,
+      14.706,
+      11.49
+    ],
+    "http_graph": [
+      16.973,
+      14.245
+    ],
+    "fixture_acquire": [
+      5.808,
+      5.254,
+      5.429,
+      5.817
+    ],
+    "compile_clause": [
+      1.73,
+      0.165,
+      0.069,
+      0.157
+    ],
+    "http_chat_cited": [
+      73.299,
+      67.673,
+      79.676
+    ],
+    "inventory_preflight": [
+      8.285,
+      6.744
+    ],
+    "_prepare_fresh": [
+      12.889,
+      5.821
+    ],
+    "_evaluate_fresh": [
+      0.095,
+      0.082
+    ],
+    "_seal_fresh": [
+      5.652,
+      5.172
+    ],
+    "authorized_claim": [
+      4.425,
+      11.829
+    ]
+  },
+  "process_cpu_ms": 9218.75,
+  "elapsed_ms": 10015.875,
+  "process_peak_working_set_bytes": 196562944,
+  "provider_network_ms": null,
+  "llm_calls": 0,
+  "llm_tokens": 0
+}

@@ -7,6 +7,21 @@ import { useAuth } from '../../hooks/useAuth';
 import { useConnectors } from '../../hooks/useConnectors';
 import { api, type ConnectorSyncResult } from '../../services/api';
 
+export function GitHubStatus({ value }: { value: unknown }) {
+  if (!value || typeof value !== 'object') return null;
+  const { publication, access, v3 } = value as Record<string, unknown>;
+  if (v3 === 'fixture') return <p className="item-meta">Controlled fixtures only. No live GitHub answers.</p>;
+  return (
+    <p className="item-meta" role="status">
+      {publication === 'published' ? 'Projection published.' :
+        publication === 'pending' ? 'Projection unavailable. Check synchronization and indexing.' :
+        'Publication unverified.'}{' '}
+      {access === 'controlled' ? 'Controlled access for this account.' : 'No verified access for this account.'}{' '}
+      {v3 === 'off' ? 'V3 disabled.' : 'Genuine V3 answers unavailable.'}
+    </p>
+  );
+}
+
 export function syncLabel(value: string | null | undefined) {
   if (!value) return 'No sync recorded';
   const normalized = /Z$|[+-]\d\d:\d\d$/.test(value) ? value : `${value}Z`;
@@ -189,6 +204,9 @@ export function ConnectedSources({ full = false }: { full?: boolean }) {
                     <p className="item-meta">{syncLabel(source.configuration?.last_sync)}</p>
                   </div>
                 </div>
+                {full && type === 'github' && 'github_readiness' in source && (
+                  <GitHubStatus value={source.github_readiness} />
+                )}
                 {full && supported[type] && <p className="item-meta action-result">{supported[type]}</p>}
                 {full &&
                   import.meta.env.VITE_LOCAL_V3_REVIEW !== 'true' &&
@@ -269,7 +287,7 @@ export function ConnectedSources({ full = false }: { full?: boolean }) {
                   >
                     {action.result.indexing.status === 'error'
                       ? action.result.indexing.error
-                      : `Indexed ${action.result.indexing.documents_indexed} documents · ${action.result.indexing.chroma_total} in your knowledge index`}
+                      : `Indexed ${action.result.indexing.documents_indexed} documents · ${action.result.indexing.chroma_total} in this projection`}
                   </p>
                 )}
               </div>

@@ -23,6 +23,16 @@ def test_v3_authenticated_snapshot(client, db, monkeypatch):
             raise PermissionError
         return auth, items
     monkeypatch.setattr(client.app.state, "knowledge_snapshot", snapshot, raising=False)
+    # An arbitrary callable can no longer act as a provider.
+    assert not ask(question)["sources"]
+    from intelligence.eligible_snapshot import FixtureProvider, Observation, manifest
+    resources = frozenset(item.source for item in items)
+    obs = Observation(auth, "pub", "grant", 100, True, resources,
+                      tuple((r, ()) for r in resources), frozenset(i.locator for i in items),
+                      "rev", item_digests=manifest(items))
+    provider = FixtureProvider(obs, items, lambda p: obs if p == auth.principal else None,
+                               lambda: 1, lambda: True)
+    monkeypatch.setattr(client.app.state, "knowledge_snapshot", provider)
     result = ask(question)
     assert "11 ms" in result["answer"] and len(result["sources"]) == 2
     assert "grant" not in str(result)
@@ -34,8 +44,8 @@ def test_v3_authenticated_snapshot(client, db, monkeypatch):
     calls = []
     def withdraw(principal):
         calls.append(principal)
-        return snapshot(principal) if len(calls) < 4 else (auth, ())
-    monkeypatch.setattr(client.app.state,"knowledge_snapshot",withdraw)
+        return obs if len(calls) < 4 else None
+    provider.authority = withdraw
     assert not ask(question)["sources"]
     monkeypatch.setattr(settings, "AEKOS_ENVIRONMENT", "production")
     assert client.post("/api/chat", headers=headers, json=dict(message=question)).status_code == 503

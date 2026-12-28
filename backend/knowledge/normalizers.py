@@ -4,6 +4,10 @@ from .schemas import EntityRecord, RelationshipRecord
 from .source_identity import SourceIdentity, canonical_digest, native_id, storage_id, issue_identity
 
 
+def github_relationship_key(start, kind, end):
+    return "github-source-v1:edge:" + canonical_digest([start, kind, end])
+
+
 def normalize_github_data(data: dict, identity: SourceIdentity, projection: str):
     if SourceIdentity.from_repository(identity.tenant, identity.connector_id, data["repository"]) != identity:
         raise ValueError("Source data does not match repository binding")
@@ -22,8 +26,7 @@ def normalize_github_data(data: dict, identity: SourceIdentity, projection: str)
         return item
 
     def relationship(source, kind, target):
-        key = "github-source-v1:edge:" + canonical_digest(
-            [source.properties["resource_key"], kind, target.properties["resource_key"]])
+        key = github_relationship_key(source.properties["resource_key"], kind, target.properties["resource_key"])
         relationships[key] = RelationshipRecord(source.id, source.type, kind, target.id, target.type,
                                                  {**common, "resource_key": key, "kind": kind})
 

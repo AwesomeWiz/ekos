@@ -127,6 +127,7 @@ def sync_github_connector(db: Session, connector: Connector) -> dict:
         finally:
             graph.close()
         indexing = index_github_data(result, tenant, connector_id, connector_name)
+        verify_indexed_documents(documents, projection, indexing)
         resources = {doc.metadata["resource_key"] for doc in documents}
         resources.update(node.properties["resource_key"] for node in records["entities"])
         resources.update(edge.properties["resource_key"] for edge in records["relationships"])
@@ -143,3 +144,25 @@ def sync_github_connector(db: Session, connector: Connector) -> dict:
         "commits": commit_count, "issues": issue_count, "synced_at": synced_at, "indexing": indexing,
         "graph_nodes_updated": graph_nodes,
     }
+
+
+def verify_indexed_documents(documents, projection, indexing):
+    """Verify the exact staged vector manifest before publishing any read scope."""
+    from services.knowledge_runtime import get_chroma_service
+
+    expected = {doc.id: doc for doc in documents}
+    if (not expected or len(expected) != len(documents)
+            or indexing["status"] != "indexed" or indexing["documents_indexed"] != len(expected)
+            or indexing["chroma_total"] != len(expected)):
+        raise ValueError("Incomplete GitHub index")
+    collection = get_chroma_service().collection
+    for offset in range(0, len(documents), 32):
+        pending = {doc.id for doc in documents[offset:offset + 32]}
+        result = collection.get(ids=sorted(pending), where={"projection_id": projection},
+                                include=["documents", "metadatas"])
+        for key, text, fields in zip(result["ids"], result["documents"], result["metadatas"], strict=True):
+            if key not in pending or text != expected[key].text or fields != expected[key].metadata:
+                raise ValueError("GitHub document mismatch")
+            pending.remove(key)
+        if pending:
+            raise ValueError("Missing GitHub document")
