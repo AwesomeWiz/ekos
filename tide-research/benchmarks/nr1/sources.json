@@ -1,0 +1,358 @@
+{
+  "date": "2026-12-28",
+  "scope": "Public copies obtained for targeted review. Page counts indicate extraction scope only. PCA slides have no text layer. Use PCApaper for the article.",
+  "artifacts": [
+    {
+      "key": "Zep",
+      "url": "https://arxiv.org/pdf/2501.13956",
+      "bytes": 148771,
+      "sha256": "d26f7eb599540e8b14d75e7efda58a07661abbb1b864e58323b5768475a15d42",
+      "pages": 12,
+      "arxiv_tag": "arXiv:2501.13956v1"
+    },
+    {
+      "key": "PAGR",
+      "url": "https://arxiv.org/pdf/2609.06127",
+      "bytes": 533328,
+      "sha256": "daa35b3f732fc4ae5c317097404508a273ab1963626d17b6751621e2f46d6ee4",
+      "pages": 42,
+      "arxiv_tag": "arXiv:2609.06127v1"
+    },
+    {
+      "key": "DBSP",
+      "url": "https://arxiv.org/pdf/2203.16684",
+      "bytes": 426710,
+      "sha256": "ceb677b7e611ea774106554aaa66a1d69dd39e061897f5a6e1cefe4bda2de7ce",
+      "pages": 16,
+      "arxiv_tag": "arXiv:2203.16684v1"
+    },
+    {
+      "key": "LFTJ",
+      "url": "https://arxiv.org/pdf/1303.5313",
+      "bytes": 248225,
+      "sha256": "8040ae3b1412f00e7ce4fbdf01faf8c2295add4940a152a2e7edf2d04fcb8c04",
+      "pages": 19,
+      "arxiv_tag": "arXiv:1303.5313v1"
+    },
+    {
+      "key": "Minesweeper",
+      "url": "https://arxiv.org/pdf/1302.0914",
+      "bytes": 1634478,
+      "sha256": "d2ec1df34cc02b9d0cba8f9aed324cce8c53ec0b338ca0c8f5fd192e46abe2af",
+      "pages": 68,
+      "arxiv_tag": "arXiv:1302.0914v5"
+    },
+    {
+      "key": "OpenWorld",
+      "url": "https://arxiv.org/pdf/2305.05403",
+      "bytes": 2014799,
+      "sha256": "280bfaefa02b48eebbce34debbe52803f5d5819a9a561eac0cbf99c35326c100",
+      "pages": 42,
+      "arxiv_tag": "arXiv:2305.05403v2"
+    },
+    {
+      "key": "IVMe",
+      "url": "https://arxiv.org/pdf/2004.03716",
+      "bytes": 663589,
+      "sha256": "47e75c0902be8eecf4dc7430ee5809855224b9cd71d7efe819f721c1f2fed695",
+      "pages": 47,
+      "arxiv_tag": "arXiv:2004.03716v1"
+    },
+    {
+      "key": "Hier",
+      "url": "https://arxiv.org/pdf/1907.01988",
+      "bytes": 771201,
+      "sha256": "136ef5ac7064f4c2c687dd31e13e6603ffc6e59d3088d7f9872fd2f39e853ec4",
+      "pages": 50,
+      "arxiv_tag": null
+    },
+    {
+      "key": "PCA",
+      "url": "https://www.acsac.org/2025/workshops/waiti/proceedings/Shivani%20Shukla-Proof-Carrying%20Answers-_2025-12-08_.pdf",
+      "bytes": 4429070,
+      "sha256": "3bb7fce0aa63585174d53eb1064e4f9f7a515c7c6dbed96139db18be33759037",
+      "pages": 13,
+      "arxiv_tag": null
+    },
+    {
+      "key": "DRed",
+      "url": "https://www.kirusa.com/inderpal/papers/sigmod93PubViewMaint930322.pdf",
+      "bytes": 239733,
+      "sha256": "6eb49fb15cb5a39a9d6e407bedbfe64f115f1ca43cbcc84505904fbab339a005",
+      "pages": 92,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Semiring",
+      "url": "https://web.cs.ucdavis.edu/~green/papers/pods07.pdf",
+      "bytes": 262241,
+      "sha256": "74e092702db58518afeaf909e1d3380848165b2cb9ae75dc6822b04f66aa5be0",
+      "pages": 10,
+      "arxiv_tag": null
+    },
+    {
+      "key": "SAC",
+      "url": "https://www.cs.cmu.edu/~guyb/papers/ABBT06.pdf",
+      "bytes": 361066,
+      "sha256": "986e6c3be2fc83f731c61adc275af0c09da38c1ddbfb729097e7572ec5dd4f3a",
+      "pages": 12,
+      "arxiv_tag": null
+    },
+    {
+      "key": "DD",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2013/01/differentialdataflow.pdf",
+      "bytes": 1815957,
+      "sha256": "611ac8e9cf0eb8a1c83a28e7e9c0d4b26de2a50f10446da205cb8b49ada92055",
+      "pages": 12,
+      "arxiv_tag": null
+    },
+    {
+      "key": "ProvSQL",
+      "url": "https://pierre.senellart.com/publications/widiaatmaja2025demonstration.pdf",
+      "bytes": 485695,
+      "sha256": "e2837ee449f15e273cc7258acc4b4d8742118873e25195308f2dc2d1561d8b0a",
+      "pages": 5,
+      "arxiv_tag": null
+    },
+    {
+      "key": "CQ",
+      "url": "https://www.vldb.org/pvldb/vol4/p749-razniewski.pdf",
+      "bytes": 358278,
+      "sha256": "bf766c22c90915ac6dd151d711eb728306b7d7767adf48bd231aa3841d9bee42",
+      "pages": 12,
+      "arxiv_tag": null
+    },
+    {
+      "key": "RDF",
+      "url": "https://www.inf.unibz.it/~nutt/Publications/18-compl-tweb.pdf",
+      "bytes": 5170984,
+      "sha256": "cebc69bc830df70b52951d0332b6d66eafb04f2289337ccd73fa07a4ca373f8c",
+      "pages": 65,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Certain",
+      "url": "https://homepages.inf.ed.ac.uk/libkin/papers/ijcai15.pdf",
+      "bytes": 236864,
+      "sha256": "3bdd5ffcf4a21149ee1e2b6333ae3c9c68f6e4e92ff42c1b72342b5dd971b5c9",
+      "pages": 11,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Auth",
+      "url": "https://dl.ifip.org/db/conf/sec/sec2012/BahloulCH12.pdf",
+      "bytes": 1540945,
+      "sha256": "59077ee5cc74cd80c61e786c7e1fda4aa9b19622e98c4198ee5063d632681de7",
+      "pages": 6,
+      "arxiv_tag": null
+    },
+    {
+      "key": "ATMS",
+      "url": "https://www.dekleer.org/Publications/An%20Assumption-Based%20TMS.pdf",
+      "bytes": 3498123,
+      "sha256": "8536ada90472579a4ec0d0d1d604d358223e1acdca875625676c6b7c700b8535",
+      "pages": 36,
+      "arxiv_tag": null
+    },
+    {
+      "key": "SBFE",
+      "url": "https://www.cs.umd.edu/projects/reucaar/approx.pdf",
+      "bytes": 225800,
+      "sha256": "d16244346e5f22090c0321ae45711415ff8be8ec08a38e00431d069ff23fa3eb",
+      "pages": 15,
+      "arxiv_tag": null
+    },
+    {
+      "key": "ASC",
+      "url": "https://arxiv.org/pdf/2208.08351",
+      "bytes": 307754,
+      "sha256": "e1e72944cd239aeaffbd9cfafb9480ac5440adc287e2f0a670d66b6c51cd7660",
+      "pages": 28,
+      "arxiv_tag": "arXiv:2208.08351v2"
+    },
+    {
+      "key": "Cover",
+      "url": "https://www.sci.brooklyn.cuny.edu/~kletenik/publications/JAIR2021.pdf",
+      "bytes": 1200824,
+      "sha256": "a6c1bafc00d43ccf4102435e1de576de50b94d848f099c4fad1eba65c057b7c4",
+      "pages": 24,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Access",
+      "url": "https://lmcs.episciences.org/9643/pdf",
+      "bytes": 801416,
+      "sha256": "464873d59bbcc3d9407b5d4db2cbbed9ecc1c0175f824b1160d900a3b9f622a3",
+      "pages": 81,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Zanzibar",
+      "url": "https://www.usenix.org/system/files/atc19-pang.pdf",
+      "bytes": 522256,
+      "sha256": "c57af6886593e778916b7ca60dcf049d90f75aee3eb07cf7e78f8565f93e0b0a",
+      "pages": 15,
+      "arxiv_tag": null
+    },
+    {
+      "key": "DRedC",
+      "url": "https://www.cs.ox.ac.uk/boris.motik/pubs/hmh18optimised-maintenance.pdf",
+      "bytes": 336936,
+      "sha256": "3efff44b6aa50c52eed5801320eb9ba6d571bc0f36d8f04820e874113b9d8ea1",
+      "pages": 15,
+      "arxiv_tag": null
+    },
+    {
+      "key": "UA",
+      "url": "https://arxiv.org/pdf/1904.00234",
+      "bytes": 1341980,
+      "sha256": "ea70e66ffbeb7d05083d1a590299080beca15255658addaa812b521c7093be55",
+      "pages": 25,
+      "arxiv_tag": "arXiv:1904.00234v1"
+    },
+    {
+      "key": "AU",
+      "url": "https://arxiv.org/pdf/2102.11796",
+      "bytes": 1319250,
+      "sha256": "c139d62b8f0adf42d98d57c4f9ab29e5524d8504fb920c5d72e214dc33ea023f",
+      "pages": 38,
+      "arxiv_tag": "arXiv:2102.11796v1"
+    },
+    {
+      "key": "SecMV",
+      "url": "https://liris.cnrs.fr/Documents/Liris-6842.pdf",
+      "bytes": 805278,
+      "sha256": "1f4a712e415233d3aa709996962fb6c38f87b200a564c7ccc6bb394bcaae751b",
+      "pages": 25,
+      "arxiv_tag": null
+    },
+    {
+      "key": "PCApaper",
+      "url": "https://raw.githubusercontent.com/HimJoe/proof-carrying-answers/08392bf92183b8c2bf7f61712f84e2834d8171e2/PAC%20for%20RAG%20CyrptographyWAITI%20Shukla%20Joshi.pdf",
+      "bytes": 1226216,
+      "sha256": "57e8499b1f424f4d262b56c116c391f79710f2321ca450a8c9ca24b427aec92e",
+      "pages": 7,
+      "arxiv_tag": null
+    },
+    {
+      "key": "YangAlt",
+      "url": "https://citeseerx.ist.psu.edu/document?doi=867df8004b27f326ea5a2ce3b537d4fdfa7d5f62&repid=rep1&type=pdf",
+      "bytes": 358108,
+      "sha256": "21edb36b8a78e206a7f8d0c1fd279331366898a91d54f507975acddfb61df176",
+      "pages": 22,
+      "arxiv_tag": null
+    },
+    {
+      "key": "DDrs",
+      "url": "https://raw.githubusercontent.com/TimelyDataflow/differential-dataflow/f9ccd506f45f0802bebee17c806bcbba19c221d5/differential-dataflow/src/operators/threshold.rs",
+      "bytes": 9085,
+      "sha256": "129402c0c772d30d5bc9ad4c8925eaaa082715d02345966d768de80f8edf195a",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Felrs",
+      "url": "https://raw.githubusercontent.com/feldera/feldera/2f72d2e25cf7095ffce0b54ab1d78bee7ea58b67/crates/dbsp/src/operator/dynamic/distinct.rs",
+      "bytes": 75871,
+      "sha256": "e3655d6b7ac1075ad5e84b5de9977d862246725d7e16f90cc6e9f299955df1a9",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "ATMSlisp",
+      "url": "https://raw.githubusercontent.com/jphmrst/bps/9beee6cb49a630a8f1e2ee665c0919b4d1b092ba/src/main/lisp/atms/atms.lisp",
+      "bytes": 25516,
+      "sha256": "36918193df7c488dccfddd75188e9d5153c3da1d3585f74478f9813b74331d34",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "FIVMcode",
+      "url": "https://raw.githubusercontent.com/fdbresearch/FIVM/e55304d97ae06e1ee4aea3dd7b8d4c422d361667/compiler/src/main/scala/fdbresearch/codegen/CodeGen.scala",
+      "bytes": 2852,
+      "sha256": "ea0e24db44097f32902d6b4f931b0763abb480fd3147fdf2090f701d4e724198",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "DynCQ",
+      "url": "https://arxiv.org/pdf/1702.06370",
+      "bytes": 696120,
+      "sha256": "2f08b37b42b5fe4ae05a69a2ee391c2fc63532a97ef2755a7efba53434d435cb",
+      "pages": 129,
+      "arxiv_tag": "arXiv:1702.06370v1"
+    },
+    {
+      "key": "ImplementQC",
+      "url": "https://www.inf.unibz.it/~nutt/Teaching/FDBs1718/FDBsPapers/nuttEtAl-CIKM-15.pdf",
+      "bytes": 359289,
+      "sha256": "6c7c0c16c9a16ad4c397fc94cb7f1020cca2adba143025a1bbd181b6689117e5",
+      "pages": 10,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Extent",
+      "url": "https://www.inf.unibz.it/~nutt/Teaching/FDBs1415/FDBsPapers/identifying-extent-completeness.pdf",
+      "bytes": 562924,
+      "sha256": "9029ccae72c3826a8d1bea77237a575cac4ca14fb03183368d96af816d0b9b83",
+      "pages": 16,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Sequential",
+      "url": "https://arxiv.org/pdf/2511.15742",
+      "bytes": 403638,
+      "sha256": "8e35a264e0cf4a92924cb1cdc855e8c429c399814eb00db3173b95e625afa25f",
+      "pages": 45,
+      "arxiv_tag": "arXiv:2511.15742v1"
+    },
+    {
+      "key": "Stoch",
+      "url": "https://arxiv.org/pdf/2010.03517",
+      "bytes": 388860,
+      "sha256": "cf55354bf8ef61fcd52969861680b5a476aa5425fb1da54b479bf67ab6693734",
+      "pages": 26,
+      "arxiv_tag": "arXiv:2010.03517v3"
+    },
+    {
+      "key": "ABAC",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9732837.1/PMC9732837.1.xml",
+      "bytes": 185221,
+      "sha256": "7a7d0b7cf269b6402eae1b4e7fac313e689e3c9aeb2007eac4a6764af859d551",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "Prov",
+      "url": "https://raw.githubusercontent.com/PierreSenellart/provsql/782572561bad00772af4e33be84c0b8d13c60c67/test/sql/maintained_temporal_mapping.sql",
+      "bytes": 2831,
+      "sha256": "b2d7d7f19e221cbaadbaf4bd304307424aa337c7bfd78e86182de1a41a1df840",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "US11113279B2",
+      "url": "https://patents.google.com/patent/US11113279B2/en",
+      "bytes": 753993,
+      "sha256": "d6997dadde2541f93a8c25322f86038af693b7db1dc2b696d4859a330341db5a",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "US20060271510A1",
+      "url": "https://patents.google.com/patent/US20060271510A1/en",
+      "bytes": 1042446,
+      "sha256": "c4fd176df21ad5c1020fc0c2e267f6e34654d35d07812a41732a87c49a256602",
+      "pages": null,
+      "arxiv_tag": null
+    },
+    {
+      "key": "US12216654B2",
+      "url": "https://patents.google.com/patent/US12216654B2/en",
+      "bytes": 781251,
+      "sha256": "6d019c4e95196adfd7c7034e0db5df6adfb1ec5ed635d8da1bb3e470d828e014",
+      "pages": null,
+      "arxiv_tag": null
+    }
+  ]
+}
