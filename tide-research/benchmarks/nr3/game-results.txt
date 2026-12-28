@@ -1,0 +1,7 @@
+24 explicit games matched all conditional minima
+2 2 4 16 min 3 floor 3 target 4
+2 2 16 64 min 15/4 floor 15/4 target 4
+2 2 64 256 min 63/16 floor 63/16 target 4
+2 3 32 192 min 183/32 floor 183/32 target 6
+3 2 4 96 min 17/4 floor 7/2 target 6
+3 2 8 384 min 81/16 floor 37/8 target 6

@@ -1,0 +1,73 @@
+{
+  "full": [
+    {
+      "id": "bases",
+      "sha256": "b2c9b975219d9992c8f3dfbf0c277e2674ba342c56c46efaddb16f249c73c16f",
+      "url": "https://arxiv.org/pdf/1404.3768"
+    },
+    {
+      "id": "gop",
+      "sha256": "bd19c8d9a20c1142ee085a187c2761c863062161ba9adacfd4c35328c8587f27",
+      "url": "https://www.internetmathematicsjournal.com/article/1397-caching-with-expiration-times-for-internet-applications.pdf"
+    },
+    {
+      "id": "land",
+      "sha256": "f6669db6a6313f180f3585e04e7c45eb0d662496b508270ad0aabbbb05d20421",
+      "url": "https://arxiv.org/pdf/cs/0205033"
+    },
+    {
+      "id": "parking",
+      "sha256": "b9301a49103ba4784d873482b0f57d33758a39ec8f66e8a1c458603f813de734",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.81/LIPIcs.ESA.2026.81.pdf"
+    },
+    {
+      "id": "rental",
+      "sha256": "d8670cfe4d2a9a38f331c1ad8f88736eb6d170bf6a195ee131df9bc6f58f396e",
+      "url": "https://arxiv.org/pdf/1208.2724"
+    },
+    {
+      "id": "set",
+      "sha256": "13b13c2df5338cffb1af5d9eeefb5db26bfcb285c63fa13658f4d910bca163bf",
+      "url": "https://arxiv.org/pdf/1611.05646"
+    },
+    {
+      "id": "thesis",
+      "sha256": "1dd2b805e7d239d355d1fb4469e1d5336e1046da5d636b1263f033a104d1bc26",
+      "url": "https://digital.ub.uni-paderborn.de/hsx/download/pdf/1742693"
+    }
+  ],
+  "queries": [
+    "\"Online paging and file caching with expiration times\" pdf arbitrary IBM",
+    "\"Price fluctuation in online leasing\" pdf thesis",
+    "\"Towards the price of leasing online\" pdf Markarian thesis online multicover",
+    "\"Caching with expiration times for internet applications\" pdf Gopalan Vishnoi expiration assumption",
+    "\"online\" \"leasing\" competitive price fluctuation time varying leasing intervals online set cover length variants",
+    "site:docs.github.com github installation token expiration download archive redirect expiration",
+    "site:api.slack.com token rotation expiration access tokens 12 hours",
+    "site:developer.atlassian.com access token expires_in Jira OAuth expires",
+    "interval graph neighborhood independence disjoint induced star packing intervals claw number online interval scheduling",
+    "Tracy Kimbrel expiration times paging file ps pdf \"expiration\" Landlord 1999 online algorithm monotonicity",
+    "\"Kimbrel\" \"expiration times\" download Kimbrel 2001 DOI Online paging IBM research report ACM pdf",
+    "\"Online paging\" \"Kimbrel\" pdf expiration arbitrary time prefetching lower bound TTL pages expiration monotonicity",
+    "\"price of leasing online\" Abshoff Markarian set multicover pdf online thesis \"leasing\"",
+    "site:docs.slack.dev token rotation expires 12 hours",
+    "site:docs.github.com github apps installation access token expire after one hour",
+    "online interval covering hitting set shortest interval packing online competitive buy contracts interval expiry non-monotone leasing online covering variable duration",
+    "\"price fluctuation in online leasing\" Feldkord thesis competitive ratio price factor f \"Parking Permit Problem\" pdf",
+    "\"price fluctuation in online leasing\" site:ndl.ethernet.edu.et \"Theorem\" leasing f factor",
+    "\"price fluctuation\" \"Parking Permit Problem\" competitive algorithms Feldkord price upper bound online leasing thesis pdf",
+    "\"online paging and file caching\" site:sciencedirect.com Kimbrel monotonicity \"expiration time\" pages",
+    "\"online paging and file caching\" site:ibm.com Kimbrel file caching expiration times research report ps file pdf",
+    "\"Towards the price of leasing online\" Markarian filetype:pdf springer Abshoff christine leasing pdf author manuscripts",
+    "\"parking permit\" \"time-varying\" \"duration\" arbitrary changing lease durations online algorithm competitive ratio lease lengths validity window time dependent length scheduling",
+    "\"parking permit\" \"varying durations\" time dependent duration lease online arbitrary expirations competitive ratio Markarian",
+    "online set cover heterogeneous lease duration \"variable\" permits time dependent duration nonmonotone parking permit adversarial TTL interval covering online covering duration dependent on purchase time competitive",
+    "\"Price Fluctuation in Online Leasing\" price fluctuation lease competitive duration Feldkord thesis site:digital.ub.uni-paderborn.de",
+    "\"Price Fluctuation in Online Leasing\" \"leasing\" pdf björn Feldkord website online leasing file pdf full text",
+    "\"online paging and file caching\" Kimbrel site:core.ac.uk OR site:semanticscholar.org OR site:citeseerx.ist.psu.edu pdf",
+    "\"Towards the price of leasing online\" Springer Abshoff published site:link.springer.com set multicover",
+    "site:arxiv.org \"interval stabbing\" piercing packing independent intervals Gallai theorem disjoint",
+    "site:arxiv.org \"Online and Dynamic Algorithms for Set Cover\" Gupta",
+    "\"online paging and file caching\" Kimbrel doi 10.1016 S0304 file"
+  ]
+}
