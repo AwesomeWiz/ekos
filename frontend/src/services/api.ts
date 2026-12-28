@@ -87,7 +87,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const api = {
-  operations: (token:string, signal:AbortSignal)=>request<{database:string;backend:string;model:string;embeddings:string;environment:string;pdf_package:boolean;controlled:boolean}>('/workspace/operations',{token,signal}),
+  operations: (token:string, signal:AbortSignal)=>request<{database:string;backend:string;model:string;embeddings:string;environment:string;pdf_package:boolean;controlled:boolean;github_scope?:string;chat_path?:string}>('/workspace/operations',{token,signal}),
   suggest: (token:string, query:string, signal:AbortSignal)=>request<Mention[]>('/workspace/suggest',{token,signal,method:'POST',body:{query}}),
   attachmentLimits:(token:string,signal?:AbortSignal)=>request<UploadLimits>('/workspace/attachment-limits',{token,signal}),
   inspect: async (token:string, conversation:string, question:string, files:Attachment[], signal:AbortSignal, library=false, progress?:(percent:number)=>void)=>{

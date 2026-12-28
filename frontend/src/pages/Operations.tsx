@@ -186,6 +186,8 @@ export function Operations({ library = false }: { library?: boolean }) {
                         Backend: status.backend,
                         Database: status.database,
                         Environment: status.environment,
+                        'GitHub access for this account': status.github_scope ?? 'Unverified',
+                        'Chat route': status.chat_path ?? 'Unverified',
                         'Configured language model': status.model,
                         'Configured embeddings': status.embeddings,
                         'PDF package': status.pdf_package ? 'Detected' : 'Unavailable',
@@ -196,7 +198,7 @@ export function Operations({ library = false }: { library?: boolean }) {
                         </div>
                       ))}
                     </dl>
-                    <p>Model, graph and vector readiness are unverified. Remote workers are unavailable.</p>
+                    <p>A source grant does not verify indexing. Model, graph and vector readiness are unverified. Remote workers are unavailable.</p>
                   </>
                 )}
               </>

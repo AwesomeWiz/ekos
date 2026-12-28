@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from starlette.concurrency import run_in_threadpool
 
-from auth.dependencies import require_admin, require_knowledge_read
+from auth.dependencies import require_admin, require_knowledge_read, require_permission
 from config.settings import settings
 from models.base import get_db
 from schemas.chat import ChatResponse
@@ -81,13 +81,44 @@ def suggest(body: Lookup, request:Request, user=Depends(require_knowledge_read),
 
 
 @router.get("/operations")
-def operations(admin=Depends(require_admin), db=Depends(get_db)):
+def operations(request: Request, admin=Depends(require_admin), db=Depends(get_db)):
     db.execute(text("SELECT 1"))
-    return dict(database="reachable", backend="reachable", model=settings.LLM_MODEL,
+    # Report only the current principal's admissible route, never a global grant count.
+    # This advisory result cannot be used as an authorization token or evidence of indexing.
+    from services.source_access import authorized_github_scopes
+
+    review = getattr(request.app.state, "local_review", False)
+    try:
+        require_knowledge_read(require_permission("connectors", "read")(admin, db))
+    except HTTPException as exc:
+        if exc.status_code not in (403, 503):
+            raise
+        admitted = False
+    else:
+        admitted = True
+    github, chat = "closed", "closed"
+    if admitted:
+        snapshot = getattr(request.app.state, "knowledge_snapshot", None)
+        if review:
+            github = "fixture-only"
+        else:
+            github = "scope-present" if authorized_github_scopes(db, admin) else "no-current-scope"
+        if settings.AEKOS_KNOWLEDGE_V3:
+            from intelligence.eligible_snapshot import FixtureProvider
+
+            if isinstance(snapshot, FixtureProvider):
+                chat = "v3-fixture"
+            elif snapshot is None:
+                chat = "v3-unbound"
+            else:
+                chat = "v3-provider-unverified"
+        elif not review:
+            chat = "controlled" if settings.AEKOS_CONTROLLED_CONVERSATION else "legacy"
+    return dict(github_scope=github, chat_path=chat,
+                database="reachable", backend="reachable", model=settings.LLM_MODEL,
                 embeddings=settings.EMBEDDING_MODEL, environment=settings.AEKOS_ENVIRONMENT,
                 pdf_package=find_spec("document_extraction") is not None,
-                controlled=settings.AEKOS_DEMO_MODE and settings.AEKOS_CONTROLLED_CONVERSATION
-                and not settings.AEKOS_KNOWLEDGE_V3)
+                controlled=chat == "controlled")
 
 
 @router.get("/attachment-limits")

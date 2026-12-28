@@ -10,6 +10,9 @@ import sys
 # Ensure backend directory is on sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+# Generated task2 PDFs use the in-tree research test corpus only in tests.
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "tide-research", "tests")))
+
 from models.base import Base, get_db
 from models.role import Role
 from models.organization import Organization
