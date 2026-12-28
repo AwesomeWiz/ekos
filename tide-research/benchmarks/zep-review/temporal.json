@@ -1,0 +1,312 @@
+{
+  "rows": [
+    {
+      "case": "ownership/before-late-arrival/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": []
+      },
+      "adapter_ms": 245.99269998725504,
+      "known": 1,
+      "effective": "2026-01-01T00:00:00Z",
+      "filter_ms": [
+        2902.0458000013605,
+        6.736599956639111,
+        7.559399993624538
+      ],
+      "graph_filter": []
+    },
+    {
+      "case": "ownership/before-correction/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": [
+          {
+            "owner_id": "synthetic:alice",
+            "witnesses": [
+              [
+                "synthetic:alpha",
+                "synthetic:assignment-a",
+                "1",
+                "synthetic:registry-a",
+                "1"
+              ]
+            ]
+          }
+        ]
+      },
+      "adapter_ms": 207.48769998317584,
+      "known": 4,
+      "effective": "2026-01-10T00:00:00Z",
+      "filter_ms": [
+        18.48909998079762,
+        11.11490000039339,
+        8.631200005766004
+      ],
+      "graph_filter": [
+        [
+          "synthetic:alice",
+          [
+            "synthetic:alpha",
+            "synthetic:assignment-a",
+            "1",
+            "synthetic:registry-a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "ownership/effective-instant-before-split/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": [
+          {
+            "owner_id": "synthetic:alice",
+            "witnesses": [
+              [
+                "synthetic:alpha",
+                "synthetic:assignment-a",
+                "2",
+                "synthetic:registry-a",
+                "2"
+              ]
+            ]
+          }
+        ]
+      },
+      "adapter_ms": 192.04569997964427,
+      "known": 5,
+      "effective": "2026-01-09T23:59:59.999999Z",
+      "filter_ms": [
+        9.263499989174306,
+        8.538200054317713,
+        10.057999985292554
+      ],
+      "graph_filter": [
+        [
+          "synthetic:alice",
+          [
+            "synthetic:alpha",
+            "synthetic:assignment-a",
+            "2",
+            "synthetic:registry-a",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "ownership/at-both-boundaries/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": [
+          {
+            "owner_id": "synthetic:bob",
+            "witnesses": [
+              [
+                "synthetic:alpha",
+                "synthetic:assignment-a",
+                "3",
+                "synthetic:registry-a",
+                "2"
+              ]
+            ]
+          }
+        ]
+      },
+      "adapter_ms": 217.13499998440966,
+      "known": 5,
+      "effective": "2026-01-10T00:00:00Z",
+      "filter_ms": [
+        6.765800004359335,
+        61.87340000178665,
+        10.351100005209446
+      ],
+      "graph_filter": [
+        [
+          "synthetic:bob",
+          [
+            "synthetic:alpha",
+            "synthetic:assignment-a",
+            "3",
+            "synthetic:registry-a",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "ownership/two-witnesses/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": [
+          {
+            "owner_id": "synthetic:bob",
+            "witnesses": [
+              [
+                "synthetic:alpha",
+                "synthetic:assignment-a",
+                "3",
+                "synthetic:registry-a",
+                "2"
+              ],
+              [
+                "synthetic:alpha",
+                "synthetic:assignment-b",
+                "1",
+                "synthetic:registry-b",
+                "1"
+              ]
+            ]
+          }
+        ]
+      },
+      "adapter_ms": 262.85569998435676,
+      "known": 6,
+      "effective": "2026-01-10T00:00:00Z",
+      "filter_ms": [
+        9.747000003699213,
+        11.890400026459247,
+        11.681600008159876
+      ],
+      "graph_filter": [
+        [
+          "synthetic:bob",
+          [
+            "synthetic:alpha",
+            "synthetic:assignment-a",
+            "3",
+            "synthetic:registry-a",
+            "2"
+          ]
+        ],
+        [
+          "synthetic:bob",
+          [
+            "synthetic:alpha",
+            "synthetic:assignment-b",
+            "1",
+            "synthetic:registry-b",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "ownership/provenance-revoked-on-one-witness/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": [
+          {
+            "owner_id": "synthetic:bob",
+            "witnesses": [
+              [
+                "synthetic:alpha",
+                "synthetic:assignment-b",
+                "1",
+                "synthetic:registry-b",
+                "1"
+              ]
+            ]
+          }
+        ]
+      },
+      "adapter_ms": 297.1006999723613
+    },
+    {
+      "case": "ownership/historical-provenance-revoked/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": []
+      },
+      "adapter_ms": 400.6246999488212
+    },
+    {
+      "case": "ownership/all-witnesses-revoked/service_owners",
+      "tide": {
+        "status": "exact",
+        "rows": []
+      },
+      "adapter_ms": 249.5214000227861
+    },
+    {
+      "case": "ownership/uncommitted-epoch/service_owners",
+      "tide": {
+        "status": "unavailable"
+      },
+      "adapter_ms": 322.15560000622645
+    },
+    {
+      "case": "ownership/incomplete-coverage/service_owners",
+      "tide": {
+        "status": "insufficient_data"
+      },
+      "adapter_ms": 198.12230003299192
+    },
+    {
+      "case": "ownership/pinned-policy-unavailable/service_owners",
+      "tide": {
+        "status": "unavailable"
+      },
+      "adapter_ms": 0.2297000028192997
+    }
+  ],
+  "insert_ms": [
+    13474.069499992765,
+    486.60299996845424,
+    267.0317000010982,
+    20.9675999940373
+  ],
+  "explicit_contradiction": [
+    {
+      "starts": [
+        1,
+        10
+      ],
+      "ends": [
+        10,
+        null
+      ],
+      "expired": [
+        true,
+        false
+      ],
+      "updated": 1,
+      "ms": 0.11150003410875797
+    },
+    {
+      "starts": [
+        10,
+        1
+      ],
+      "ends": [
+        null,
+        10
+      ],
+      "expired": [
+        false,
+        true
+      ],
+      "updated": 0,
+      "ms": 0.012899981811642647
+    },
+    {
+      "starts": [
+        1,
+        1
+      ],
+      "ends": [
+        null,
+        null
+      ],
+      "expired": [
+        false,
+        false
+      ],
+      "updated": 0,
+      "ms": 0.007599999662488699
+    }
+  ],
+  "startup_ms": 44969.2967000301
+}

@@ -1,0 +1,306 @@
+{
+  "counts": {
+    "temporal-reasoning": 133,
+    "multi-session": 133,
+    "knowledge-update": 78,
+    "single-session-preference": 30,
+    "single-session-assistant": 56,
+    "single-session-user": 70
+  },
+  "ids": [
+    "answer_1c6b85ea_1",
+    "answer_1c6b85ea_2",
+    "answer_280352e9",
+    "answer_3f9693b7_1",
+    "answer_3f9693b7_2",
+    "answer_40a90d51",
+    "answer_4be1b6b4_1",
+    "answer_4be1b6b4_2",
+    "answer_4be1b6b4_3",
+    "answer_555dfb94",
+    "answer_a25d4a91_1",
+    "answer_a25d4a91_2",
+    "answer_afa9873b_1",
+    "answer_afa9873b_2",
+    "answer_afa9873b_3",
+    "answer_ec904b3c_1",
+    "answer_ec904b3c_2",
+    "answer_ec904b3c_3",
+    "answer_ec904b3c_4",
+    "answer_edb03329",
+    "answer_sharegpt_5Lzox6N_0",
+    "answer_ultrachat_234453"
+  ],
+  "load_ms": 3087.6401000423357,
+  "batch_ms": 62792.455700051505,
+  "rows": [
+    {
+      "id": "6a1eabeb",
+      "kind": "knowledge-update",
+      "required": 2,
+      "ranks": {
+        "bm25": [
+          1,
+          2
+        ],
+        "bge": [
+          1,
+          2
+        ],
+        "graphiti_rrf_default": [
+          1,
+          2
+        ],
+        "fr1_rrf": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "6aeb4375",
+      "kind": "knowledge-update",
+      "required": 2,
+      "ranks": {
+        "bm25": [
+          1,
+          2
+        ],
+        "bge": [
+          1,
+          2
+        ],
+        "graphiti_rrf_default": [
+          1,
+          2
+        ],
+        "fr1_rrf": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "0a995998",
+      "kind": "multi-session",
+      "required": 3,
+      "ranks": {
+        "bm25": [
+          1,
+          2,
+          3
+        ],
+        "bge": [
+          1,
+          2,
+          3
+        ],
+        "graphiti_rrf_default": [
+          1,
+          2,
+          3
+        ],
+        "fr1_rrf": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "6d550036",
+      "kind": "multi-session",
+      "required": 4,
+      "ranks": {
+        "bm25": [
+          1,
+          5,
+          11,
+          19
+        ],
+        "bge": [
+          6,
+          8,
+          13,
+          16
+        ],
+        "graphiti_rrf_default": [
+          2,
+          8,
+          10,
+          17
+        ],
+        "fr1_rrf": [
+          4,
+          7,
+          8,
+          17
+        ]
+      }
+    },
+    {
+      "id": "7161e7e2",
+      "kind": "single-session-assistant",
+      "required": 1,
+      "ranks": {
+        "bm25": [
+          1
+        ],
+        "bge": [
+          1
+        ],
+        "graphiti_rrf_default": [
+          1
+        ],
+        "fr1_rrf": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "c4f10528",
+      "kind": "single-session-assistant",
+      "required": 1,
+      "ranks": {
+        "bm25": [
+          1
+        ],
+        "bge": [
+          1
+        ],
+        "graphiti_rrf_default": [
+          1
+        ],
+        "fr1_rrf": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "8a2466db",
+      "kind": "single-session-preference",
+      "required": 1,
+      "ranks": {
+        "bm25": [
+          1
+        ],
+        "bge": [
+          1
+        ],
+        "graphiti_rrf_default": [
+          1
+        ],
+        "fr1_rrf": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "06878be2",
+      "kind": "single-session-preference",
+      "required": 1,
+      "ranks": {
+        "bm25": [
+          3
+        ],
+        "bge": [
+          1
+        ],
+        "graphiti_rrf_default": [
+          1
+        ],
+        "fr1_rrf": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "e47becba",
+      "kind": "single-session-user",
+      "required": 1,
+      "ranks": {
+        "bm25": [
+          2
+        ],
+        "bge": [
+          17
+        ],
+        "graphiti_rrf_default": [
+          3
+        ],
+        "fr1_rrf": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "118b2229",
+      "kind": "single-session-user",
+      "required": 1,
+      "ranks": {
+        "bm25": [
+          1
+        ],
+        "bge": [
+          12
+        ],
+        "graphiti_rrf_default": [
+          2
+        ],
+        "fr1_rrf": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "gpt4_2655b836",
+      "kind": "temporal-reasoning",
+      "required": 3,
+      "ranks": {
+        "bm25": [
+          1,
+          2,
+          3
+        ],
+        "bge": [
+          1,
+          2,
+          3
+        ],
+        "graphiti_rrf_default": [
+          1,
+          2,
+          3
+        ],
+        "fr1_rrf": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "gpt4_2487a7cb",
+      "kind": "temporal-reasoning",
+      "required": 2,
+      "ranks": {
+        "bm25": [
+          1,
+          4
+        ],
+        "bge": [
+          1,
+          2
+        ],
+        "graphiti_rrf_default": [
+          1,
+          2
+        ],
+        "fr1_rrf": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}
