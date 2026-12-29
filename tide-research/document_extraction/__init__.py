@@ -6,9 +6,10 @@ Optional dependency: requirements-extraction.txt. Interface: docs/document-evide
 from .model import (COORDINATES, INTERFACE_VERSION, AuthorizationBinding, ContentFailure, DocumentRef,
                     DocumentState, EvidenceItem, EvidenceKind, EvidenceView, ExtractionStatus, ExtractorIdentity,
                     Region, RevisionState)
-from .store import DocumentStore, DocumentUnavailable, DocumentWithdrawn, EvidenceRequest, IngestResult
+from .store import (DocumentStore, DocumentUnavailable, DocumentWithdrawn, EvidenceRequest, IngestResult,
+                    PublicationReceipt, PublicationRefused)
 
 __all__ = ["COORDINATES", "INTERFACE_VERSION", "AuthorizationBinding", "ContentFailure", "DocumentRef",
            "DocumentState", "DocumentStore", "DocumentUnavailable", "DocumentWithdrawn", "EvidenceItem",
            "EvidenceKind", "EvidenceRequest", "EvidenceView", "ExtractionStatus", "ExtractorIdentity",
-           "IngestResult", "Region", "RevisionState"]
+           "IngestResult", "PublicationReceipt", "PublicationRefused", "Region", "RevisionState"]

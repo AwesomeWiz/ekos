@@ -260,3 +260,43 @@ drawing regions are not projected, because that would need rendering or interpre
      located by its `Page` box.
 3. **Both.** The ACL resource naming for derivatives (`#<locator>`). It must stay distinct from the A1 evidence
    bundle keys.
+
+## 9. Durable publication (additive, FI-1, 30 December 2026)
+
+`DocumentStore.publish` and `DocumentStore.withdraw_revision` add compare-and-swap publication. They change no identity, locator or record field of §2–§4. The legacy `ingest` stays available for pipelines that don't need compare-and-swap. Both paths produce identical revision ids, extraction ids and locators (tested).
+
+```python
+receipt = store.publish(ref, data, prior_revision=None | "rev-…", prior_sha256=None | "<hex>",
+                        expected_sha256=None | "<hex>", media_type="application/pdf", require_complete=True)
+epoch = store.withdraw_revision(ref, expected_revision="rev-…")
+store.epoch()   # monotonic store epoch
+```
+
+### Behaviour
+
+| Case | Result |
+|---|---|
+| `prior_revision=None` and no current revision | Create (sequence 1) |
+| `prior_revision=None` and a current revision exists | `PublicationRefused("exists")` |
+| `prior_revision` equals the current revision, and `prior_sha256` (if given) equals its SHA-256 | Replace. The old revision becomes `superseded`. |
+| `prior_revision` (or `prior_sha256`) not current | `PublicationRefused("stale_prior")` |
+| Bytes equal the current revision, and `prior_revision` is the current revision or its immediate predecessor (or `None` for sequence 1) | Idempotent replay, `created=False`, same receipt |
+| `expected_sha256` differs from the bytes | `PublicationRefused("digest_mismatch")` |
+| More than `Limits.max_bytes` | `PublicationRefused("too_large")`, before extraction |
+| Extraction `partial` or `failed` with `require_complete=True` | `PublicationRefused("incomplete")`. The whole unit is rolled back: no revision, blob, extraction or epoch. |
+| Withdrawn document | `PublicationRefused("withdrawn")` |
+| `withdraw_revision` with a revision that is no longer current | `PublicationRefused("stale_prior")` |
+
+### Receipt
+
+`PublicationReceipt` fields: `tenant`, `source_instance`, `document_id`, `revision_id`, `revision_sequence`, `sha256`, `previous_revision`, `extraction_id`, `status`, `page_count`, `locators`, `observed_epoch`, `created`.
+
+- `locators` is a list of `(kind, count)` pairs.
+- `observed_epoch` is the store epoch at which the revision became current. It is 0 for revisions written by legacy `ingest`.
+
+Tenants are independent: the same bytes in another tenant are a separate create.
+
+### Not decided here
+
+- **Permissions** (who may publish, preview, withdraw or delete for retention) belong to Antony's document authorization service. `publish` is a privileged pipeline operation, like `ingest`.
+- **Mapping:** the application must map its authenticated source instance and document id to `DocumentRef`. It must never accept a caller-supplied tenant.

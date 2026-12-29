@@ -46,6 +46,11 @@ CREATE TABLE IF NOT EXISTS items (
     locator TEXT PRIMARY KEY, extraction_id TEXT NOT NULL REFERENCES extractions, ordinal INTEGER NOT NULL,
     kind TEXT NOT NULL, page INTEGER, path TEXT NOT NULL, parent TEXT, region TEXT, content TEXT NOT NULL,
     derivative_sha256 TEXT NOT NULL, blob_sha256 TEXT, UNIQUE (extraction_id, ordinal));
+CREATE TABLE IF NOT EXISTS store_epoch (
+    singleton INTEGER PRIMARY KEY CHECK (singleton = 1), epoch INTEGER NOT NULL);
+INSERT OR IGNORE INTO store_epoch VALUES (1, 0);
+CREATE TABLE IF NOT EXISTS revision_epochs (
+    revision_id TEXT PRIMARY KEY REFERENCES revisions, epoch INTEGER NOT NULL);
 CREATE TRIGGER IF NOT EXISTS blobs_immutable BEFORE UPDATE ON blobs BEGIN SELECT RAISE(ABORT, 'immutable'); END;
 CREATE TRIGGER IF NOT EXISTS items_immutable BEFORE UPDATE ON items BEGIN SELECT RAISE(ABORT, 'immutable'); END;
 CREATE TRIGGER IF NOT EXISTS revision_bytes_immutable BEFORE UPDATE OF sha256, byte_length, sequence, revision_id
@@ -63,6 +68,36 @@ class DocumentUnavailable(Exception):
 
 class DocumentWithdrawn(Exception):
     """Ingestion refused: the document was withdrawn (ingestion is a privileged pipeline operation)."""
+
+
+class PublicationRefused(Exception):
+    """``publish`` refused the request; nothing was written. ``reason`` is one of: ``exists`` (create of a
+    document that has a current revision), ``stale_prior`` (the prior revision or digest is not current),
+    ``digest_mismatch`` (the bytes do not match the declared SHA-256), ``too_large`` (over the byte budget),
+    ``incomplete`` (extraction was partial or failed and completeness was required), ``withdrawn``."""
+
+    def __init__(self, reason: str, detail: str = ""):
+        super().__init__(f"Publication refused: {reason}.")
+        self.reason, self.detail = reason, detail
+
+
+@dataclass(frozen=True, slots=True)
+class PublicationReceipt:
+    """The canonical result of a durable publication (create, replace or idempotent replay)."""
+
+    tenant: str
+    source_instance: str
+    document_id: str
+    revision_id: str
+    revision_sequence: int
+    sha256: str
+    previous_revision: str | None    # the revision this publication superseded (None for a create or a replay)
+    extraction_id: str
+    status: ExtractionStatus
+    page_count: int
+    locators: tuple[tuple[str, int], ...]   # (evidence kind, count), sorted
+    observed_epoch: int              # store epoch at which this revision became (or was found) current
+    created: bool                    # False: idempotent replay of the current revision
 
 
 @dataclass(frozen=True, slots=True)
@@ -148,6 +183,106 @@ class DocumentStore:
                 "ORDER BY revision_id", (ref.tenant, sha, revision)))
         return IngestResult(revision, sequence, sha, extraction, status, created_revision, created_extraction,
                             duplicates, failures)
+
+    # ----------------------------------------------------------------- durable publication (compare-and-swap)
+    @staticmethod
+    def _bump_epoch(c) -> int:
+        c.execute("UPDATE store_epoch SET epoch = epoch + 1 WHERE singleton = 1")
+        return c.execute("SELECT epoch FROM store_epoch WHERE singleton = 1").fetchone()[0]
+
+    def epoch(self) -> int:
+        return self.connection.execute("SELECT epoch FROM store_epoch WHERE singleton = 1").fetchone()[0]
+
+    def publish(self, ref: DocumentRef, data: bytes, *, prior_revision: str | None, prior_sha256: str | None = None,
+                expected_sha256: str | None = None, media_type: str = "application/pdf",
+                require_complete: bool = True) -> PublicationReceipt:
+        """Create (``prior_revision=None``) or replace the current revision of ``ref`` in one transaction.
+
+        Compare-and-swap: a replace must name the current revision (and, if given, its SHA-256), otherwise
+        ``stale_prior``. ``expected_sha256`` verifies the transferred bytes. Input over the byte budget, and
+        (with ``require_complete``) a partial or failed extraction, are refused and NOTHING is written: no
+        revision, blob, extraction or epoch. Re-sending the bytes of the current revision with the prior that
+        produced it (or the current revision itself) is an idempotent replay with ``created=False``.
+        """
+        if type(data) is not bytes:
+            raise TypeError("Document content must be bytes.")
+        sha = hashlib.sha256(data).hexdigest()
+        if expected_sha256 is not None and expected_sha256 != sha:
+            raise PublicationRefused("digest_mismatch")
+        if len(data) > self.limits.max_bytes:
+            raise PublicationRefused("too_large", str(len(data)))
+        extractor = pdf.extractor_identity(self.limits)
+        with self._write() as c:
+            doc = c.execute("SELECT state, canonical_key FROM documents WHERE tenant=? AND source_instance=? "
+                            "AND document_id=?", (ref.tenant, ref.source_instance, ref.document_id)).fetchone()
+            if doc is not None and doc[0] == DocumentState.WITHDRAWN:
+                raise PublicationRefused("withdrawn")
+            if doc is not None and doc[1] != ref.canonical_key:
+                raise ValueError("The canonical key of a document cannot change.")
+            current = c.execute("SELECT revision_id, sequence, sha256 FROM revisions WHERE tenant=? AND "
+                                "source_instance=? AND document_id=? AND state='current'",
+                                (ref.tenant, ref.source_instance, ref.document_id)).fetchone()
+            if current is not None and current[2] == sha:
+                predecessor = c.execute("SELECT revision_id FROM revisions WHERE tenant=? AND source_instance=? AND "
+                                        "document_id=? AND sequence=?", (ref.tenant, ref.source_instance,
+                                                                         ref.document_id, current[1] - 1)).fetchone()
+                if prior_revision in (current[0], predecessor[0] if predecessor else None):
+                    created, extraction, status, _ = self._extract(c, ref.tenant, current[0], data, extractor)
+                    if require_complete and status is not ExtractionStatus.COMPLETE:
+                        raise PublicationRefused("incomplete", status.value)
+                    return self._receipt(c, ref, current[0], current[1], sha, None, extraction, status, False,
+                                         self.epoch_of(c, current[0]))
+                raise PublicationRefused("stale_prior")
+            if prior_revision is None and current is not None:
+                raise PublicationRefused("exists")
+            if prior_revision is not None and (current is None or current[0] != prior_revision
+                                               or (prior_sha256 is not None and current[2] != prior_sha256)):
+                raise PublicationRefused("stale_prior")
+            if doc is None:
+                c.execute("INSERT INTO documents VALUES (?,?,?,?,?)", (ref.tenant, ref.source_instance,
+                                                                      ref.document_id, ref.canonical_key, "active"))
+            sequence = 1 if current is None else current[1] + 1
+            revision = ref.revision_id(sequence, sha)
+            if current is not None:
+                c.execute("UPDATE revisions SET state='superseded' WHERE revision_id=?", (current[0],))
+            c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?,?)", (ref.tenant, sha, data))
+            c.execute("INSERT INTO revisions VALUES (?,?,?,?,?,?,?,?,?)",
+                      (revision, ref.tenant, ref.source_instance, ref.document_id, sequence, sha, len(data),
+                       media_type, "current"))
+            _, extraction, status, _ = self._extract(c, ref.tenant, revision, data, extractor)
+            if require_complete and status is not ExtractionStatus.COMPLETE:
+                raise PublicationRefused("incomplete", status.value)        # rolls the whole unit back
+            epoch = self._bump_epoch(c)
+            c.execute("INSERT INTO revision_epochs VALUES (?, ?)", (revision, epoch))
+            return self._receipt(c, ref, revision, sequence, sha, None if current is None else current[0],
+                                 extraction, status, True, epoch)
+
+    @staticmethod
+    def epoch_of(c, revision: str) -> int:
+        row = c.execute("SELECT epoch FROM revision_epochs WHERE revision_id = ?", (revision,)).fetchone()
+        return 0 if row is None else row[0]       # 0: published by the legacy ``ingest`` path
+
+    @staticmethod
+    def _receipt(c, ref, revision, sequence, sha, previous, extraction, status, created, epoch) -> PublicationReceipt:
+        pages = c.execute("SELECT page_count FROM extractions WHERE extraction_id=?", (extraction,)).fetchone()[0]
+        kinds = tuple(sorted((k, n) for k, n in c.execute(
+            "SELECT kind, COUNT(*) FROM items WHERE extraction_id=? GROUP BY kind", (extraction,))))
+        return PublicationReceipt(ref.tenant, ref.source_instance, ref.document_id, revision, sequence, sha, previous,
+                                  extraction, status, pages, kinds, epoch, created)
+
+    def withdraw_revision(self, ref: DocumentRef, *, expected_revision: str) -> int:
+        """Withdraw the document only if ``expected_revision`` is still current (compare-and-swap); returns the
+        store epoch of the withdrawal. A concurrent replacement makes this ``stale_prior``."""
+        with self._write() as c:
+            current = c.execute("SELECT revision_id FROM revisions WHERE tenant=? AND source_instance=? AND "
+                                "document_id=? AND state='current'",
+                                (ref.tenant, ref.source_instance, ref.document_id)).fetchone()
+            if current is None or current[0] != expected_revision:
+                raise PublicationRefused("stale_prior")
+            c.execute("UPDATE documents SET state='withdrawn' WHERE tenant=? AND source_instance=? AND document_id=?",
+                      (ref.tenant, ref.source_instance, ref.document_id))
+            c.execute("UPDATE revisions SET state='withdrawn' WHERE revision_id=?", (expected_revision,))
+            return self._bump_epoch(c)
 
     def reprocess(self, ref: DocumentRef, revision_id: str) -> IngestResult:
         """Run the current extractor on a stored revision; idempotent for an extractor that already ran."""

@@ -359,6 +359,17 @@ class Maintenance:
         self._check_membership(conn, tenant, instance, scope_id,
                                list(encoded.values()) if encoded else [dict(r) for r in open_rows],
                                departing=departing)
+        # 0010: record this scope's assertion. A scope that stops asserting a fact another scope of the same
+        # instance still asserts (a shared author account) only withdraws its own assertion.
+        if drafts:
+            conn.execute("INSERT OR IGNORE INTO fact_assertions (tenant, fact_id, source_instance, scope_id, "
+                         "since_epoch) VALUES (?, ?, ?, ?, ?)", (tenant, fact_id, instance, scope_id, epoch))
+        else:
+            conn.execute("DELETE FROM fact_assertions WHERE tenant = ? AND fact_id = ? AND source_instance = ? "
+                         "AND scope_id = ?", (tenant, fact_id, instance, scope_id))
+            if conn.execute("SELECT 1 FROM fact_assertions WHERE tenant = ? AND fact_id = ?",
+                            (tenant, fact_id)).fetchone():
+                return [], {"fact_id": fact_id, "closed": [], "inserted": []}
 
         def outside(row) -> bool:
             if window is None or row["time_basis"] != "effective":
@@ -801,8 +812,14 @@ class Maintenance:
             # claimed yet); a '*' partition never reaches another instance's facts of the same relation.
             others = {r["fact_id"] for r in conn.execute(
                 "SELECT fact_id FROM fact_owners WHERE tenant = ? AND source_instance <> ?", (tenant, source_instance))}
+            # 0010: and only facts this scope asserted (or that no scope has asserted yet): another scope's
+            # facts in a shared '*' partition are not missing from this scope's snapshot.
+            asserted: dict[str, set] = {}
+            for r in conn.execute("SELECT fact_id, source_instance, scope_id FROM fact_assertions WHERE tenant = ?",
+                                  (tenant,)):
+                asserted.setdefault(r["fact_id"], set()).add((r["source_instance"], r["scope_id"]))
             for fact_id, rows in by_fact.items():
-                if fact_id in others:
+                if fact_id in others or (fact_id in asserted and (source_instance, scope_id) not in asserted[fact_id]):
                     continue
                 row = self._current(rows)
                 if any(rel == row["relation"] and partition_matches(rel, row["k1"], row["k2"], key)

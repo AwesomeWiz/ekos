@@ -93,3 +93,31 @@ A Windows `core.autocrlf=true` checkout, or a `git archive` made under it, rewri
 | C-02 migration of pre-0009 facts with no observation (no `fact_owners` row) | Arnold. They behave as before until a connector writes them. A one-off ownership attestation is needed for live ledgers. |
 | Q-C2 to Q-C5: certificate identity carrying mapping, generation and authority lineage | Proposed in `tide/coverage_registry.py`; not yet in the ledger certificate. |
 | K-1 shared codec, S-1 fact-carried dependencies, N-1 publisher lineage, R-6 compiler fences | Unchanged here. Coordination items with Antony and Abhishikth (see the FI-1 response). |
+
+## 7. Follow-up: migration 0010, per-scope fact assertions
+
+0009 lets several scopes of one instance own the same `*` partition, for example two repositories of one GitHub instance. A reconciliation by repository 2 would then have treated repository 1's commits as missing from its snapshot, and closed them.
+
+`0010_fact_assertions` adds the `fact_assertions` table and two independent protections:
+
+- **Assertion tracking:** each scope records the facts it asserts. Reconciliation and `_held` reach only facts asserted by this scope, or by no scope yet.
+- **Deletion guard:** a scope that stops asserting a shared fact (such as an author account seen by both repositories) only withdraws its own assertion. The fact closes when no scope asserts it.
+- **Ordering:** the scope membership check runs before either step, so a scope can't delete a fact it doesn't hold.
+
+**Tests:** `test_qc1_source_qualified::test_sibling_scope_reconciliation_never_closes_the_other_scopes_facts` and `::test_a_fact_shared_by_sibling_scopes_closes_only_when_no_scope_asserts_it`.
+
+**Mutation:**
+
+| Mutation | Failures |
+|---|---|
+| Deletion guard removed | 1 failed |
+| Guard and filter removed | 2 failed |
+| Filter alone removed | Covered by the guard, which is defense in depth |
+
+## 8. Live provider leg: `benchmarks/live_ingestion/github_tide.py`
+
+The pilot uses genuine GitHub REST ingestion through the existing `GitHubRepositoryAdapter` and `SyncRunner` into a new private ledger.
+
+- **Safety:** public repositories only. The token comes from the environment, or `--anonymous` is passed explicitly.
+- **Manifest:** counts, ids, digests and timings only.
+- **Checks:** reconcile, replay, incremental sync, Q-C1 certification report, fresh B0 evaluation, and one attempt of the V3 `run_fresh` gate. No ACL certificate is minted, so the gate must fail closed.

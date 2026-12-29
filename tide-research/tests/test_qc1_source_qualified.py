@@ -236,9 +236,37 @@ def test_0009_rebuild_is_lossless_on_a_pre_0009_ledger(tmp_path):
                      "registered_epoch) VALUES ('t', 'jira:x', 's', 'issue', 'p1', 3), ('t', 'jira:x', 's', 'issue', "
                      "'<unscoped>', NULL)")
         before = sorted(conn.execute("SELECT * FROM scope_partitions").fetchall())
-        assert apply_migrations(conn) == ["0009_source_qualified_partitions"]
+        assert apply_migrations(conn) == ["0009_source_qualified_partitions", "0010_fact_assertions"]
         after = sorted(conn.execute("SELECT * FROM scope_partitions").fetchall())
         assert after == before
         conn.execute("INSERT INTO scope_partitions VALUES ('t', 'jira:y', 's', 'issue', 'p1', 4)")   # now allowed
         with pytest.raises(sqlite3.IntegrityError):
             conn.execute("INSERT INTO scope_partitions VALUES ('t', 'jira:y', 's', 'issue', 'p1', 5)")
+
+
+# ---------------------------------------------------------------- 0010: sibling scopes sharing '*'
+
+def _open(L):
+    with L.ledger.read_view(T) as view:
+        return {r[0] for r in view.conn.execute("SELECT fact_id FROM fact_versions WHERE tenant = ? AND tx_to IS NULL",
+                                                (T,))}
+
+
+def test_sibling_scope_reconciliation_never_closes_the_other_scopes_facts(L):
+    """Two repositories of one instance both own ownership/*. Before 0010 the second repository's empty
+    reconciliation closed the first repository's facts (they matched its '*' partition)."""
+    L.scope("gh:acme", "repo-1", [("ownership", WHOLE)], snapshot={"gh:r1:f": (owner_draft("svc-1", "alice"),)})
+    L.scope("gh:acme", "repo-2", [("ownership", WHOLE)], snapshot={"gh:r2:f": (owner_draft("svc-2", "bob"),)})
+    assert _open(L) == {"gh:r1:f", "gh:r2:f"}
+    L.reconcile("gh:acme", "repo-2", {})
+    assert _open(L) == {"gh:r1:f"}
+
+
+def test_a_fact_shared_by_sibling_scopes_closes_only_when_no_scope_asserts_it(L):
+    shared = {"gh:account:7": (owner_draft("svc-7", "carol"),)}
+    L.scope("gh:acme", "repo-1", [("ownership", WHOLE)], snapshot=dict(shared))
+    L.scope("gh:acme", "repo-2", [("ownership", WHOLE)], snapshot=dict(shared))
+    L.reconcile("gh:acme", "repo-1", {})                  # repo-1 no longer asserts it; repo-2 still does
+    assert _open(L) == {"gh:account:7"}
+    L.reconcile("gh:acme", "repo-2", {})
+    assert _open(L) == set()

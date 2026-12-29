@@ -452,6 +452,13 @@ class SyncRunner:
             # C-02: facts another source instance published are never this scope's, whatever their keys.
             others = {r[0] for r in conn.execute("SELECT fact_id FROM fact_owners WHERE tenant = ? AND "
                                                  "source_instance <> ?", (self.tenant, self.adapter.source_instance))}
+            # 0010: facts asserted only by other scopes (a sibling repository sharing '*') are not held here.
+            mine = (self.adapter.source_instance, self.adapter.scope_id)
+            asserted: dict[str, set] = {}
+            for r in conn.execute("SELECT fact_id, source_instance, scope_id FROM fact_assertions WHERE tenant = ?",
+                                  (self.tenant,)):
+                asserted.setdefault(r[0], set()).add((r[1], r[2]))
+            others |= {f for f, scopes in asserted.items() if mine not in scopes}
         finally:
             conn.close()
         held = set()
