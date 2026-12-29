@@ -5,8 +5,10 @@ Run from the repository root:
 
 Models here are synthetic: tiny untrained Paddle graphs generated in a temporary
 directory and labelled with official model names. This verifies constructor
-arguments, model-name resolution and detector sizing. It downloads nothing, never
-calls predict(), and says nothing about OCR quality or real model weights.
+arguments, model-name resolution, detector sizing and verified staging. Synthetic
+artifacts are approved in this process only. It downloads nothing, never calls
+predict(), and says nothing about OCR quality or real model weights. One toy graph
+is executed on zeros to show it still works after its staged files are deleted.
 Outbound socket connections are refused inside this process.
 """
 from __future__ import annotations
@@ -17,6 +19,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import subprocess
 import sys
 import tempfile
 import warnings
@@ -44,7 +47,8 @@ import paddleocr  # noqa: E402
 from paddleocr import PaddleOCR  # noqa: E402
 
 from tide.document_pilot.paddleocr_engine import (  # noqa: E402
-    PADDLEX_MAX_SIDE_LIMIT, LocalModelManifest, PaddleOCRConfig, PaddleOCREngine, PaddleOCREngineError,
+    APPROVED_MODELS, PADDLEX_MAX_SIDE_LIMIT, RUNTIME_FILES, LocalModelManifest, PaddleOCRConfig, PaddleOCREngine,
+    model_fingerprint,
 )
 
 NORMALIZE = {"NormalizeImage": {"mean": [0.5, 0.5, 0.5], "std": [0.5, 0.5, 0.5], "scale": "1./255.", "order": "hwc"}}
@@ -56,7 +60,7 @@ CONFIGS = {
     "ori": ([{"ResizeImage": {"size": [160, 80]}}, {"ToCHWImage": None}],
             {"Topk": {"topk": 1, "label_list": ["0_degree", "180_degree"]}}),
 }
-FILES = ("inference.json", "inference.pdiparams", "inference.yml")
+ROLES = {"det": "detection", "rec": "recognition", "ori": "textline_orientation"}
 RESULTS: list[bool] = []
 
 
@@ -79,9 +83,19 @@ def make_model(kind, model_name):
     return path
 
 
-def manifest(path, model_name):
-    return LocalModelManifest(model_name, "synthetic", path, FILES,
-                              tuple((f, sha256((path / f).read_bytes()).hexdigest()) for f in FILES))
+def manifest_for(path, model_name):
+    return LocalModelManifest(model_name, "synthetic", path, RUNTIME_FILES, tuple(
+        (name, sha256((path / name).read_bytes()).hexdigest()) for name in RUNTIME_FILES))
+
+
+def config_for(names, **options):
+    """Create, approve and configure one synthetic model per kind."""
+    for kind, name in names.items():
+        path, role = make_model(kind, name), ROLES[kind]
+        manifest = manifest_for(path, name)
+        APPROVED_MODELS[role][name][model_fingerprint(manifest)] = manifest.model_version
+        options.update({f"{role}_model_dir": path, f"{role}_model_manifest": manifest})
+    return PaddleOCRConfig(**options)
 
 
 def error_of(call):
@@ -103,7 +117,6 @@ def main():
     check("constructor accepts every named argument used", passed <= accepted, sorted(passed - accepted))
 
     v5_det, v5_rec = make_model("det", "PP-OCRv5_server_det"), make_model("rec", "en_PP-OCRv5_mobile_rec")
-    ori = make_model("ori", "PP-LCNet_x1_0_textline_ori")
 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -117,10 +130,7 @@ def main():
     for det_name, rec_name in (("PP-OCRv5_server_det", "en_PP-OCRv5_mobile_rec"),
                                ("PP-OCRv5_mobile_det", "PP-OCRv5_mobile_rec"),
                                ("PP-OCRv6_medium_det", "PP-OCRv6_medium_rec")):
-        det, rec = make_model("det", det_name), make_model("rec", rec_name)
-        config = PaddleOCRConfig(detection_model_dir=det, recognition_model_dir=rec,
-                                 detection_model_manifest=manifest(det, det_name),
-                                 recognition_model_manifest=manifest(rec, rec_name))
+        config = config_for({"det": det_name, "rec": rec_name})
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             engine = PaddleOCREngine(config)
@@ -132,17 +142,57 @@ def main():
               and engine.model_version == "detection=synthetic;recognition=synthetic", engine.model_name)
         engines[det_name] = pipeline
 
-    engine = PaddleOCREngine(PaddleOCRConfig(detection_model_dir=v5_det, recognition_model_dir=v5_rec,
-                                             use_textline_orientation=True, textline_orientation_model_dir=ori))
+    engine = PaddleOCREngine(config_for({"det": "PP-OCRv5_server_det", "rec": "en_PP-OCRv5_mobile_rec",
+                                         "ori": "PP-LCNet_x1_0_textline_ori"}, use_textline_orientation=True))
     pipeline = engine._backend.paddlex_pipeline._pipeline
     check("adapter initializes textline orientation",
           pipeline.textline_orientation_model.model_name == "PP-LCNet_x1_0_textline_ori")
 
-    unknown = make_model("det", "not-a-paddlex-model")
-    error = error_of(lambda: PaddleOCREngine(
-        PaddleOCRConfig(detection_model_dir=unknown, recognition_model_dir=v5_rec)))
-    check("unsupported model name is an actionable adapter error",
-          isinstance(error, PaddleOCREngineError) and "does not support" in str(error), error)
+    staged_dir = Path(pipeline.text_det_model.model_dir)
+    check("PaddleX loaded from staging, which is now deleted",
+          staged_dir.parent.name.startswith("ekos-ocr-models-") and not staged_dir.parent.exists())
+    output = pipeline.text_det_model.runner([np.zeros((1, 3, 32, 32), "float32")])
+    check("toy graph still executes after staged files are deleted", output[0].shape == (1, 1, 32, 32))
+
+    config = config_for({"det": "PP-OCRv5_server_det", "rec": "en_PP-OCRv5_mobile_rec"})
+    attempts, real_init = [], PaddleOCR.__init__
+
+    def attacked(self, **kwargs):
+        real_init(self, **kwargs)
+        target = str(Path(kwargs["text_detection_model_dir"]) / "inference.json")
+        attempts.append(subprocess.run([sys.executable, "-I", "-c", "import sys; open(sys.argv[1], 'r+b')", target],
+                                       capture_output=True, text=True, timeout=60))
+
+    PaddleOCR.__init__ = attacked
+    try:
+        PaddleOCREngine(config)
+    finally:
+        PaddleOCR.__init__ = real_init
+    check("staged graph is write-locked against another process during a real load",
+          len(attempts) == 1 and "PermissionError" in attempts[0].stderr)
+
+    det = config.detection_model_dir
+    (det / "inference.pdmodel").write_bytes(b"unlisted graph")
+    error = error_of(lambda: PaddleOCREngine(config))
+    check("unlisted inference.pdmodel is rejected", "unlisted files" in str(error), error)
+    (det / "inference.pdmodel").unlink()
+    (det / "inference.json").write_bytes((det / "inference.json").read_bytes() + b" ")
+    error = error_of(lambda: PaddleOCREngine(config))
+    check("altered inference.json is rejected", "checksum mismatch" in str(error), error)
+
+    seal = make_model("det", "PP-OCRv4_server_seal_det")
+    error = error_of(lambda: PaddleOCRConfig(
+        detection_model_dir=seal, detection_model_manifest=manifest_for(seal, "PP-OCRv4_server_seal_det"),
+        recognition_model_dir=config.recognition_model_dir,
+        recognition_model_manifest=config.recognition_model_manifest))
+    check("model outside the role allowlist is rejected", "not an approved detection model name" in str(error), error)
+
+    from paddlex.modules.image_classification.model_list import MODELS as CLASSIFIERS
+    from paddlex.modules.text_detection.model_list import MODELS as DETECTORS
+    from paddlex.modules.text_recognition.model_list import MODELS as RECOGNIZERS
+    supported = {"detection": DETECTORS, "recognition": RECOGNIZERS, "textline_orientation": CLASSIFIERS}
+    unsupported = [name for role, names in APPROVED_MODELS.items() for name in names if name not in supported[role]]
+    check("every allowlisted name exists in the installed PaddleX for its role", not unsupported, unsupported)
 
     pipeline = engines["PP-OCRv5_server_det"]
     check("resolved detector sizing is explicit",

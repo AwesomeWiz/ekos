@@ -6,8 +6,8 @@ bounding rectangles and normalized to image width/height for OCRAdapter.
 
 Provisioning vs. offline execution:
 - ``model_loading_policy="explicit_local_paths"`` enforces explicit local model
-  directories, required file checks, optional SHA-256 manifest verification, and
-  disabling of unconfigured document-level models before calling ``PaddleOCR``.
+  directories, a mandatory SHA-256 manifest and approved artifact for every enabled
+  model, an exact file inventory, and loading only from a locked private copy.
 - It does **not** guarantee air-gapped or offline execution by itself.
   ``PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK`` only bypasses PaddleX's startup
   host-connectivity probe; it does not disable model downloads or block network
@@ -19,7 +19,9 @@ Model identity and image sizing (verified against paddleocr/paddlex 3.8.0):
 - PaddleX compares the requested model name with ``Global.model_name`` in the
   model directory's ``inference.yml``. A directory given without a name is
   compared with the pipeline default (a PP-OCRv6 name), so the adapter always
-  passes both, with the name read from the validated config.
+  passes both.
+- PaddleX prefers ``inference.json`` over ``inference.pdmodel`` when both exist, so
+  only ``inference.json`` is supported and any other graph file is rejected.
 - ``lang`` is ignored by PaddleOCR when model names or directories are given,
   so it is not passed. ``PaddleOCRConfig.language`` only labels evaluations.
 - Detector sizing is always passed explicitly; see ``PaddleOCRConfig``.
@@ -28,65 +30,72 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from hashlib import sha256
-import hmac
 from importlib.metadata import PackageNotFoundError, version
 from importlib.util import find_spec
 from math import isfinite
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import sys
 from typing import Any
 
+from .model_staging import ModelStagingError, is_link, staged_models, verify_directory
 from .ocr import OCRLine, OCRPageResult, OCRRequest, OCRTextBlock
 
 LOCAL_MODEL_POLICY = "explicit_local_paths"
-_REQUIRED_GRAPH_FILES = ("inference.json", "inference.pdmodel")
-_REQUIRED_WEIGHT_FILES = ("inference.pdiparams",)
-_REQUIRED_CONFIG_FILES = ("inference.yml",)  # PaddleX does not read inference.yaml
+_CONFIG_FILE = "inference.yml"
+RUNTIME_FILES = ("inference.json", "inference.pdiparams", _CONFIG_FILE)
+# Repository files that may accompany a model. They must be listed and hashed like
+# any other file, but PaddleX does not need them, so they are never staged.
+METADATA_FILES = (".gitattributes", "README.md", "config.json")
 _DET_LIMIT_TYPES = ("min", "max")
 # PaddleX OCR pipeline `max_side_limit`; PaddleOCR exposes no argument for it.
 PADDLEX_MAX_SIDE_LIMIT = 4000
 _TRUTHY_ENV_VALUES = ("1", "true", "yes")
 _HEX_DIGITS = frozenset("0123456789abcdef")
-_SHA256_CHUNK_SIZE = 1024 * 1024
+
+# Role -> approved PaddleX model name -> {artifact fingerprint: model version}.
+# A name alone approves nothing: each real artifact needs a reviewed fingerprint
+# (see model_fingerprint). None has been approved yet, so every model is refused.
+# Approval procedure: docs/m1-9-5d1-model-integrity-hardening.md, section 5.
+APPROVED_MODELS: dict[str, dict[str, dict[str, str]]] = {
+    "detection": {
+        "PP-OCRv5_mobile_det": {},
+        "PP-OCRv5_server_det": {},
+        "PP-OCRv6_medium_det": {},
+        "PP-OCRv6_small_det": {},
+        "PP-OCRv6_tiny_det": {},
+    },
+    "recognition": {
+        "PP-OCRv5_mobile_rec": {},
+        "PP-OCRv5_server_rec": {},
+        "arabic_PP-OCRv5_mobile_rec": {},
+        "cyrillic_PP-OCRv5_mobile_rec": {},
+        "devanagari_PP-OCRv5_mobile_rec": {},
+        "el_PP-OCRv5_mobile_rec": {},
+        "en_PP-OCRv5_mobile_rec": {},
+        "eslav_PP-OCRv5_mobile_rec": {},
+        "korean_PP-OCRv5_mobile_rec": {},
+        "latin_PP-OCRv5_mobile_rec": {},
+        "ta_PP-OCRv5_mobile_rec": {},
+        "te_PP-OCRv5_mobile_rec": {},
+        "th_PP-OCRv5_mobile_rec": {},
+        "PP-OCRv6_medium_rec": {},
+        "PP-OCRv6_small_rec": {},
+        "PP-OCRv6_tiny_rec": {},
+    },
+    "textline_orientation": {
+        "PP-LCNet_x0_25_textline_ori": {},
+        "PP-LCNet_x1_0_textline_ori": {},
+    },
+}
 
 
 class PaddleOCREngineError(ValueError):
     """Text-free initialization or inference failure."""
 
 
-def _is_relative_safe_filename(name: object) -> bool:
-    if not isinstance(name, str) or not name or name != name.strip():
-        return False
-    if "\\" in name or "://" in name or "\x00" in name:
-        return False
-    pure = PurePosixPath(name)
-    if pure.is_absolute() or ".." in pure.parts or "." in pure.parts or not pure.parts:
-        return False
-    return str(pure) == name
-
-
 def _is_sha256_hex(value: object) -> bool:
     return isinstance(value, str) and len(value) == 64 and all(ch in _HEX_DIGITS for ch in value)
-
-
-def _sha256_file(path: Path) -> str:
-    digest = sha256()
-    with path.open("rb") as handle:
-        while chunk := handle.read(_SHA256_CHUNK_SIZE):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def _resolve_within_directory(base_dir: Path, filename: str) -> Path:
-    if not _is_relative_safe_filename(filename):
-        raise ValueError("invalid model manifest file path")
-    resolved = (base_dir / filename).resolve()
-    try:
-        resolved.relative_to(base_dir)
-    except ValueError:
-        raise ValueError("model file path escapes model directory") from None
-    return resolved
 
 
 def _validate_model_config_file(config_path: Path, *, role: str) -> str:
@@ -138,12 +147,19 @@ def _validate_model_config_file(config_path: Path, *, role: str) -> str:
     return model_name
 
 
+def _absolute(value: str | Path) -> Path:
+    """Absolute path without following a link in the final component."""
+    path = Path(os.path.abspath(Path(value).expanduser()))
+    return path.parent.resolve() / path.name
+
+
 @dataclass(frozen=True, slots=True)
 class LocalModelManifest:
-    """Caller-supplied integrity manifest for one locally provisioned model.
+    """Integrity manifest for one locally provisioned model.
 
-    ``model_id`` must be the exact PaddleX model name declared by the model's
-    ``inference.yml`` (for example ``PP-OCRv5_server_det``).
+    It must cover every file in the model directory. ``model_id`` is the exact
+    PaddleX model name. The manifest is a claim by the caller: the model is trusted
+    only if its fingerprint is also in ``APPROVED_MODELS``.
     """
     model_id: str
     model_version: str
@@ -162,15 +178,18 @@ class LocalModelManifest:
             stripped = self.model_dir.strip()
             if not stripped or "://" in stripped:
                 raise ValueError("model manifest directory must be an explicit local path")
-        resolved_dir = Path(self.model_dir).expanduser().resolve()
-        object.__setattr__(self, "model_dir", resolved_dir)
+        object.__setattr__(self, "model_dir", _absolute(self.model_dir))
         if type(self.required_files) is not tuple or not self.required_files:
             raise ValueError("model manifest required_files must be a non-empty tuple")
         seen_files: set[str] = set()
         for entry in self.required_files:
-            if not _is_relative_safe_filename(entry) or entry in seen_files:
+            if not isinstance(entry, str) or entry in seen_files:
                 raise ValueError("invalid or duplicate model manifest file entry")
+            if entry not in RUNTIME_FILES and entry not in METADATA_FILES:
+                raise ValueError(f"unsupported model manifest file entry: {entry!r}")
             seen_files.add(entry)
+        if not seen_files.issuperset(RUNTIME_FILES):
+            raise ValueError(f"model manifest must list all of {', '.join(RUNTIME_FILES)}")
         if type(self.sha256_checksums) is not tuple or not self.sha256_checksums:
             raise ValueError("model manifest sha256_checksums must be a non-empty tuple")
         checksum_map: dict[str, str] = {}
@@ -178,7 +197,7 @@ class LocalModelManifest:
             if type(item) is not tuple or len(item) != 2:
                 raise ValueError("invalid model manifest checksum entry")
             filename, digest = item
-            if not _is_relative_safe_filename(filename) or not _is_sha256_hex(digest):
+            if not isinstance(filename, str) or not _is_sha256_hex(digest):
                 raise ValueError("invalid model manifest checksum entry")
             if filename in checksum_map:
                 raise ValueError("duplicate model manifest checksum entry")
@@ -187,62 +206,70 @@ class LocalModelManifest:
             raise ValueError("model manifest checksums must match required_files exactly")
 
 
+def model_fingerprint(manifest: LocalModelManifest) -> str:
+    """SHA-256 over the names and digests of the three files PaddleX loads."""
+    checksums = dict(manifest.sha256_checksums)
+    return sha256("".join(f"{name}\0{checksums[name]}\n" for name in RUNTIME_FILES).encode()).hexdigest()
+
+
 @dataclass(frozen=True, slots=True)
 class _LocalModel:
-    """Validated directory and identity; version is None without a manifest."""
+    """A source directory verified against its manifest and the approved artifacts."""
     directory: Path
     name: str
-    version: str | None
+    version: str
+    runtime_checksums: dict[str, str]
 
 
 def _validate_model_directory(value: str | Path) -> Path:
-    """Validate and resolve an explicit local PaddleOCR/PaddleX model directory."""
+    """Return an explicit local model directory as an absolute, non-link path."""
     if not isinstance(value, (str, Path)):
         raise ValueError("model directories must be explicit local paths")
     if isinstance(value, str):
         stripped = value.strip()
         if not stripped or "://" in stripped:
             raise ValueError("model directories must be explicit local paths")
-    path = Path(value).expanduser().resolve()
+    path = _absolute(value)
     if not path.is_dir():
         raise ValueError("required local PaddleOCR model directory is missing")
-    for group in (_REQUIRED_GRAPH_FILES, _REQUIRED_WEIGHT_FILES, _REQUIRED_CONFIG_FILES):
-        candidates = (_resolve_within_directory(path, filename) for filename in group)
-        if not any(item.is_file() and item.stat().st_size > 0 for item in candidates):
-            raise ValueError(f"local PaddleOCR model files are incomplete (need {' or '.join(group)})")
+    if is_link(os.lstat(path)):
+        raise ValueError("model directory is a link or reparse point")
     return path
 
 
-def _verify_model_manifest(manifest: LocalModelManifest, *, expected_dir: Path) -> None:
-    if not isinstance(manifest, LocalModelManifest):
-        raise ValueError("invalid model manifest")
-    if manifest.model_dir.resolve() != expected_dir.resolve():
-        raise ValueError("model manifest directory does not match configured model directory")
-    required_set = set(manifest.required_files)
-    for group in (_REQUIRED_GRAPH_FILES, _REQUIRED_WEIGHT_FILES, _REQUIRED_CONFIG_FILES):
-        if not (required_set & set(group)):
-            raise ValueError("model manifest missing required PaddleOCR file group")
-    checksums = dict(manifest.sha256_checksums)
-    for filename in manifest.required_files:
-        file_path = _resolve_within_directory(expected_dir, filename)
-        if not file_path.is_file() or file_path.stat().st_size <= 0:
-            raise ValueError("model manifest file is missing or empty")
-        actual = _sha256_file(file_path)
-        if not hmac.compare_digest(actual, checksums[filename]):
-            raise ValueError("model manifest checksum mismatch")
+def _check_approved(manifest: LocalModelManifest, *, role: str) -> None:
+    approved = APPROVED_MODELS[role].get(manifest.model_id)
+    if approved is None:
+        raise ValueError(f"{manifest.model_id!r} is not an approved {role} model name")
+    fingerprint = model_fingerprint(manifest)
+    if fingerprint not in approved:
+        raise ValueError(f"{role} model {manifest.model_id!r} has no approved artifact "
+                         f"with fingerprint {fingerprint}")
+    if approved[fingerprint] != manifest.model_version:
+        raise ValueError(f"{role} model manifest version does not match the approved artifact version")
+
+
+def _check_config_identity(config_path: Path, name: str, *, role: str) -> None:
+    declared = _validate_model_config_file(config_path, role=role)
+    if declared != name:
+        raise ValueError(f"{role} model identity mismatch: manifest model_id {name!r} "
+                         f"but inference.yml declares {declared!r}")
 
 
 def _load_local_model(value: str | Path, manifest: LocalModelManifest | None, *, role: str) -> _LocalModel:
     directory = _validate_model_directory(value)
-    if manifest is not None:
-        _verify_model_manifest(manifest, expected_dir=directory)
-    name = _validate_model_config_file(directory / _REQUIRED_CONFIG_FILES[0], role=role)
-    if manifest is not None and manifest.model_id != name:
-        raise ValueError(
-            f"{role} model identity mismatch: manifest model_id {manifest.model_id!r} "
-            f"but inference.yml declares {name!r}"
-        )
-    return _LocalModel(directory, name, manifest.model_version if manifest is not None else None)
+    if manifest is None:
+        raise ValueError(f"a {role} model manifest is required")
+    if type(manifest) is not LocalModelManifest:
+        raise ValueError("invalid model manifest")
+    if manifest.model_dir != directory:
+        raise ValueError("model manifest directory does not match configured model directory")
+    _check_approved(manifest, role=role)
+    checksums = dict(manifest.sha256_checksums)
+    verify_directory(directory, checksums)
+    _check_config_identity(directory / _CONFIG_FILE, manifest.model_id, role=role)
+    return _LocalModel(directory, manifest.model_id, manifest.model_version,
+                       {name: checksums[name] for name in RUNTIME_FILES})
 
 
 def _load_enabled_models(config: PaddleOCRConfig) -> dict[str, _LocalModel]:
@@ -265,7 +292,7 @@ def _describe_names(models: dict[str, _LocalModel]) -> str:
 
 
 def _describe_versions(models: dict[str, _LocalModel]) -> str:
-    return ";".join(f"{role}={model.version or 'unspecified'}" for role, model in models.items())
+    return ";".join(f"{role}={model.version}" for role, model in models.items())
 
 
 def _initialization_failure(error: Exception, models: dict[str, _LocalModel]) -> str:
@@ -308,6 +335,8 @@ class PaddleOCRConfig:
     side is above it. PaddleX then caps the long side at PADDLEX_MAX_SIDE_LIMIT and
     rounds both sides to multiples of 32. The defaults equal the PaddleX 3.8.0 OCR
     pipeline's and keep normal page images at native resolution up to that cap.
+
+    Every enabled model needs a directory and a manifest for an approved artifact.
     """
     language: str = "en"
     device: str = "cpu"
@@ -363,8 +392,9 @@ class PaddleOCRConfig:
 class PaddleOCREngine:
     """Adapter for the PaddleOCR 3.x `PaddleOCR.predict(input=ndarray)` API.
 
-    This adapter enforces explicit local model directories and optional SHA-256
-    manifest checks; it cannot by itself enforce air-gapped offline execution.
+    Models are verified against mandatory manifests and approved artifacts, then
+    loaded from a locked private copy that is deleted once loading finishes. This
+    cannot by itself enforce air-gapped offline execution.
     ``model_name`` and ``model_version`` describe the validated local models, or
     stay unspecified when an injected backend may not use them.
     """
@@ -397,27 +427,39 @@ class PaddleOCREngine:
                 self.version = version("paddleocr")
                 if not self.version.startswith("3."):
                     raise PaddleOCREngineError("PaddleOCR 3.x is required.")
-                orientation = models.get("textline_orientation")
-                backend = PaddleOCR(
-                    device=self.config.device,
-                    text_detection_model_name=models["detection"].name,
-                    text_detection_model_dir=str(models["detection"].directory),
-                    text_recognition_model_name=models["recognition"].name,
-                    text_recognition_model_dir=str(models["recognition"].directory),
-                    textline_orientation_model_name=(orientation.name if orientation else None),
-                    textline_orientation_model_dir=(str(orientation.directory) if orientation else None),
-                    use_doc_orientation_classify=False,
-                    use_doc_unwarping=False,
-                    use_textline_orientation=self.config.use_textline_orientation,
-                    text_det_limit_side_len=self.config.text_det_limit_side_len,
-                    text_det_limit_type=self.config.text_det_limit_type,
-                )
+                sources = {role: (model.directory, model.runtime_checksums) for role, model in models.items()}
+                with staged_models(sources) as staged:
+                    for role, model in models.items():
+                        _check_config_identity(staged[role] / _CONFIG_FILE, model.name, role=role)
+                    orientation = models.get("textline_orientation")
+                    try:
+                        backend = PaddleOCR(
+                            device=self.config.device,
+                            text_detection_model_name=models["detection"].name,
+                            text_detection_model_dir=str(staged["detection"]),
+                            text_recognition_model_name=models["recognition"].name,
+                            text_recognition_model_dir=str(staged["recognition"]),
+                            textline_orientation_model_name=(orientation.name if orientation else None),
+                            textline_orientation_model_dir=(
+                                str(staged["textline_orientation"]) if orientation else None),
+                            use_doc_orientation_classify=False,
+                            use_doc_unwarping=False,
+                            use_textline_orientation=self.config.use_textline_orientation,
+                            text_det_limit_side_len=self.config.text_det_limit_side_len,
+                            text_det_limit_type=self.config.text_det_limit_type,
+                        )
+                    except ImportError:
+                        raise
+                    except Exception as error:
+                        raise PaddleOCREngineError(_initialization_failure(error, models)) from None
                 self.model_name = _describe_names(models)
                 self.model_version = _describe_versions(models)
             except (ImportError, PackageNotFoundError):
                 raise PaddleOCREngineError("PaddleOCR and PaddlePaddle are required.") from None
             except PaddleOCREngineError:
                 raise
+            except ModelStagingError as error:
+                raise PaddleOCREngineError(str(error)) from None
             except Exception as error:
                 raise PaddleOCREngineError(_initialization_failure(error, models)) from None
         else:
