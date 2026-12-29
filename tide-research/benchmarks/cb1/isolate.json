@@ -1,0 +1,3289 @@
+{
+ "sqlite": "3.53.1",
+ "indexes": {
+  "sqlite_autoindex_fact_versions_1": null,
+  "ix_fact_versions_k1": "CREATE INDEX ix_fact_versions_k1 ON fact_versions (tenant, relation, k1)",
+  "ix_fact_versions_k2": "CREATE INDEX ix_fact_versions_k2 ON fact_versions (tenant, relation, k2)",
+  "ix_fact_versions_known": "CREATE INDEX ix_fact_versions_known ON fact_versions (tenant, tx_from, tx_to)",
+  "ix_fact_versions_basis": "CREATE INDEX ix_fact_versions_basis ON fact_versions (tenant, relation, time_basis)"
+ },
+ "fresh": {
+  "maintenance_ns": 1500,
+  "same_start": {
+   "direct": {
+    "sql": "SELECT k2,fact_id,version,source_id,source_version FROM fact_versions\n                 WHERE tenant='gb1' AND relation='ownership' AND k1='payments' AND tx_from<=4\n                 AND (tx_to IS NULL OR tx_to>4) AND time_basis='effective'\n                 AND valid_from<=1768176000000000 AND (valid_to IS NULL OR valid_to>1768176000000000)",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_known (tenant=? AND tx_from<?)"
+    ],
+    "prepare_step_rows": [
+     [
+      825700,
+      8316200,
+      2
+     ],
+     [
+      101500,
+      6139500,
+      2
+     ],
+     [
+      105800,
+      7599200,
+      2
+     ],
+     [
+      131900,
+      6923400,
+      2
+     ],
+     [
+      98300,
+      7088100,
+      2
+     ],
+     [
+      142600,
+      5920700,
+      2
+     ],
+     [
+      88200,
+      5523300,
+      2
+     ],
+     [
+      79500,
+      6205000,
+      2
+     ],
+     [
+      97100,
+      5712900,
+      2
+     ],
+     [
+      90000,
+      6947700,
+      2
+     ],
+     [
+      94100,
+      8907800,
+      2
+     ],
+     [
+      124400,
+      8926700,
+      2
+     ],
+     [
+      149400,
+      7490900,
+      2
+     ],
+     [
+      104100,
+      6304500,
+      2
+     ],
+     [
+      144700,
+      8473700,
+      2
+     ],
+     [
+      97700,
+      6020100,
+      2
+     ],
+     [
+      90400,
+      7406600,
+      2
+     ],
+     [
+      128800,
+      6605300,
+      2
+     ],
+     [
+      92600,
+      6638700,
+      2
+     ],
+     [
+      92600,
+      6963900,
+      2
+     ],
+     [
+      95300,
+      6739500,
+      2
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 9824000,
+      "parts": {
+       "guard": 1000,
+       "bind": 18100,
+       "cert": 499700,
+       "sql": 7263600,
+       "proof": 3400,
+       "policy": 4300,
+       "serialize": 25800
+      }
+     },
+     {
+      "ns": 9599600,
+      "parts": {
+       "guard": 1000,
+       "bind": 26900,
+       "cert": 321000,
+       "sql": 7376700,
+       "proof": 4600,
+       "policy": 5600,
+       "serialize": 31500
+      }
+     },
+     {
+      "ns": 11191900,
+      "parts": {
+       "guard": 1400,
+       "bind": 28900,
+       "cert": 387300,
+       "sql": 8812800,
+       "proof": 4500,
+       "policy": 5500,
+       "serialize": 33700
+      }
+     },
+     {
+      "ns": 13368500,
+      "parts": {
+       "guard": 1200,
+       "bind": 24800,
+       "cert": 540800,
+       "sql": 10590900,
+       "proof": 3800,
+       "policy": 5500,
+       "serialize": 29600
+      }
+     },
+     {
+      "ns": 11410200,
+      "parts": {
+       "guard": 1400,
+       "bind": 21400,
+       "cert": 468200,
+       "sql": 8893300,
+       "proof": 5400,
+       "policy": 6600,
+       "serialize": 33400
+      }
+     },
+     {
+      "ns": 8929000,
+      "parts": {
+       "guard": 1300,
+       "bind": 22800,
+       "cert": 395000,
+       "sql": 6482400,
+       "proof": 3700,
+       "policy": 11000,
+       "serialize": 36900
+      }
+     },
+     {
+      "ns": 8512600,
+      "parts": {
+       "guard": 800,
+       "bind": 16000,
+       "cert": 350400,
+       "sql": 6463100,
+       "proof": 4500,
+       "policy": 4100,
+       "serialize": 26100
+      }
+     },
+     {
+      "ns": 8529800,
+      "parts": {
+       "guard": 700,
+       "bind": 18200,
+       "cert": 339800,
+       "sql": 6524500,
+       "proof": 4500,
+       "policy": 4800,
+       "serialize": 27700
+      }
+     },
+     {
+      "ns": 7682300,
+      "parts": {
+       "guard": 700,
+       "bind": 14000,
+       "cert": 320500,
+       "sql": 5882400,
+       "proof": 4700,
+       "policy": 3800,
+       "serialize": 22300
+      }
+     },
+     {
+      "ns": 11338600,
+      "parts": {
+       "guard": 700,
+       "bind": 15300,
+       "cert": 520400,
+       "sql": 9209800,
+       "proof": 4800,
+       "policy": 5000,
+       "serialize": 41600
+      }
+     },
+     {
+      "ns": 8928400,
+      "parts": {
+       "guard": 800,
+       "bind": 17000,
+       "cert": 369200,
+       "sql": 6885600,
+       "proof": 4700,
+       "policy": 3900,
+       "serialize": 28700
+      }
+     },
+     {
+      "ns": 11303400,
+      "parts": {
+       "guard": 1000,
+       "bind": 18500,
+       "cert": 391200,
+       "sql": 9054400,
+       "proof": 7200,
+       "policy": 5700,
+       "serialize": 37500
+      }
+     }
+    ]
+   },
+   "typed": {
+    "sql": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_known (tenant=? AND tx_from<?)",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "prepare_step_rows": [
+     [
+      1181300,
+      11002700,
+      2
+     ],
+     [
+      167800,
+      9413700,
+      2
+     ],
+     [
+      174400,
+      8265700,
+      2
+     ],
+     [
+      141000,
+      8407600,
+      2
+     ],
+     [
+      194500,
+      8869200,
+      2
+     ],
+     [
+      128200,
+      8431400,
+      2
+     ],
+     [
+      177400,
+      10168800,
+      2
+     ],
+     [
+      190500,
+      9285300,
+      2
+     ],
+     [
+      155000,
+      7956800,
+      2
+     ],
+     [
+      139200,
+      8444100,
+      2
+     ],
+     [
+      191000,
+      10704200,
+      2
+     ],
+     [
+      168200,
+      8900800,
+      2
+     ],
+     [
+      144500,
+      8450100,
+      2
+     ],
+     [
+      161200,
+      6842100,
+      2
+     ],
+     [
+      122700,
+      7995200,
+      2
+     ],
+     [
+      151700,
+      8972900,
+      2
+     ],
+     [
+      186900,
+      9070700,
+      2
+     ],
+     [
+      152100,
+      8063400,
+      2
+     ],
+     [
+      147800,
+      8363200,
+      2
+     ],
+     [
+      157400,
+      8271300,
+      2
+     ],
+     [
+      155400,
+      9546400,
+      2
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 12050300,
+      "parts": {
+       "guard": 2100,
+       "bind": 32900,
+       "sql": 9394700,
+       "decode": 198900,
+       "cert": 224200,
+       "policy": 4600,
+       "evaluate_inclusive": 83900,
+       "proof": 2000,
+       "serialize": 26900
+      }
+     },
+     {
+      "ns": 11009700,
+      "parts": {
+       "guard": 900,
+       "bind": 28200,
+       "sql": 8380700,
+       "decode": 266900,
+       "cert": 277000,
+       "policy": 4800,
+       "evaluate_inclusive": 82700,
+       "proof": 2000,
+       "serialize": 31600
+      }
+     },
+     {
+      "ns": 14637800,
+      "parts": {
+       "guard": 900,
+       "bind": 23400,
+       "sql": 11857300,
+       "decode": 223900,
+       "cert": 400300,
+       "policy": 4600,
+       "evaluate_inclusive": 83500,
+       "proof": 2300,
+       "serialize": 31400
+      }
+     },
+     {
+      "ns": 12729300,
+      "parts": {
+       "guard": 1000,
+       "bind": 28600,
+       "sql": 10058500,
+       "decode": 207000,
+       "cert": 282700,
+       "policy": 4200,
+       "evaluate_inclusive": 67100,
+       "proof": 1800,
+       "serialize": 25200
+      }
+     },
+     {
+      "ns": 14607200,
+      "parts": {
+       "guard": 900,
+       "bind": 17900,
+       "sql": 11912100,
+       "decode": 232500,
+       "cert": 330000,
+       "policy": 5000,
+       "evaluate_inclusive": 81400,
+       "proof": 2300,
+       "serialize": 28700
+      }
+     },
+     {
+      "ns": 11001100,
+      "parts": {
+       "guard": 1500,
+       "bind": 30800,
+       "sql": 8255700,
+       "decode": 168800,
+       "cert": 261000,
+       "policy": 4100,
+       "evaluate_inclusive": 64700,
+       "proof": 2000,
+       "serialize": 24300
+      }
+     },
+     {
+      "ns": 10246600,
+      "parts": {
+       "guard": 800,
+       "bind": 18900,
+       "sql": 8042200,
+       "decode": 172700,
+       "cert": 242900,
+       "policy": 3800,
+       "evaluate_inclusive": 64700,
+       "proof": 1700,
+       "serialize": 24400
+      }
+     },
+     {
+      "ns": 9613400,
+      "parts": {
+       "guard": 1000,
+       "bind": 32200,
+       "sql": 7314100,
+       "decode": 149100,
+       "cert": 224200,
+       "policy": 3300,
+       "evaluate_inclusive": 56100,
+       "proof": 1600,
+       "serialize": 19600
+      }
+     },
+     {
+      "ns": 9345200,
+      "parts": {
+       "guard": 700,
+       "bind": 15900,
+       "sql": 7279900,
+       "decode": 145500,
+       "cert": 258800,
+       "policy": 3600,
+       "evaluate_inclusive": 57800,
+       "proof": 1500,
+       "serialize": 20500
+      }
+     },
+     {
+      "ns": 14338000,
+      "parts": {
+       "guard": 1300,
+       "bind": 31300,
+       "sql": 11391200,
+       "decode": 199400,
+       "cert": 347600,
+       "policy": 4200,
+       "evaluate_inclusive": 72600,
+       "proof": 2000,
+       "serialize": 26800
+      }
+     },
+     {
+      "ns": 12810400,
+      "parts": {
+       "guard": 1000,
+       "bind": 21300,
+       "sql": 10277500,
+       "decode": 214300,
+       "cert": 274200,
+       "policy": 4600,
+       "evaluate_inclusive": 70900,
+       "proof": 2000,
+       "serialize": 25300
+      }
+     },
+     {
+      "ns": 15501100,
+      "parts": {
+       "guard": 1100,
+       "bind": 30900,
+       "sql": 12488800,
+       "decode": 241700,
+       "cert": 314000,
+       "policy": 5400,
+       "evaluate_inclusive": 92400,
+       "proof": 2200,
+       "serialize": 30100
+      }
+     }
+    ]
+   }
+  },
+  "fan": {
+   "direct": {
+    "sql": "SELECT k2,fact_id,version,source_id,source_version FROM fact_versions\n                 WHERE tenant='gb1' AND relation='ownership' AND k1='hot' AND tx_from<=8\n                 AND (tx_to IS NULL OR tx_to>8) AND time_basis='effective'\n                 AND valid_from<=1768176000000000 AND (valid_to IS NULL OR valid_to>1768176000000000)",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_known (tenant=? AND tx_from<?)"
+    ],
+    "prepare_step_rows": [
+     [
+      887300,
+      7263300,
+      100
+     ],
+     [
+      93100,
+      6874500,
+      100
+     ],
+     [
+      93400,
+      6814600,
+      100
+     ],
+     [
+      88300,
+      6226300,
+      100
+     ],
+     [
+      92500,
+      5919500,
+      100
+     ],
+     [
+      112300,
+      7116000,
+      100
+     ],
+     [
+      122400,
+      7418900,
+      100
+     ],
+     [
+      113200,
+      7346800,
+      100
+     ],
+     [
+      109600,
+      7128200,
+      100
+     ],
+     [
+      110400,
+      5620200,
+      100
+     ],
+     [
+      107200,
+      7084200,
+      100
+     ],
+     [
+      118900,
+      9399100,
+      100
+     ],
+     [
+      113800,
+      9824300,
+      100
+     ],
+     [
+      152200,
+      9966800,
+      100
+     ],
+     [
+      170400,
+      9717700,
+      100
+     ],
+     [
+      133100,
+      8475200,
+      100
+     ],
+     [
+      97500,
+      6829800,
+      100
+     ],
+     [
+      91900,
+      7284600,
+      100
+     ],
+     [
+      141800,
+      6673300,
+      100
+     ],
+     [
+      116900,
+      8701200,
+      100
+     ],
+     [
+      106300,
+      6503700,
+      100
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 12114600,
+      "parts": {
+       "guard": 1500,
+       "bind": 28800,
+       "cert": 423300,
+       "sql": 9015300,
+       "proof": 59100,
+       "policy": 44200,
+       "serialize": 129600
+      }
+     },
+     {
+      "ns": 12206400,
+      "parts": {
+       "guard": 1300,
+       "bind": 24000,
+       "cert": 428400,
+       "sql": 9436900,
+       "proof": 55500,
+       "policy": 38700,
+       "serialize": 163800
+      }
+     },
+     {
+      "ns": 12625300,
+      "parts": {
+       "guard": 900,
+       "bind": 18000,
+       "cert": 575500,
+       "sql": 9538700,
+       "proof": 48200,
+       "policy": 46300,
+       "serialize": 123800
+      }
+     },
+     {
+      "ns": 10860800,
+      "parts": {
+       "guard": 1000,
+       "bind": 20000,
+       "cert": 375700,
+       "sql": 8126700,
+       "proof": 59800,
+       "policy": 47500,
+       "serialize": 183600
+      }
+     },
+     {
+      "ns": 12564100,
+      "parts": {
+       "guard": 1100,
+       "bind": 21300,
+       "cert": 542300,
+       "sql": 9430300,
+       "proof": 77200,
+       "policy": 47000,
+       "serialize": 144000
+      }
+     },
+     {
+      "ns": 12630500,
+      "parts": {
+       "guard": 1500,
+       "bind": 25400,
+       "cert": 492300,
+       "sql": 9617700,
+       "proof": 61400,
+       "policy": 48400,
+       "serialize": 156700
+      }
+     },
+     {
+      "ns": 10562500,
+      "parts": {
+       "guard": 1000,
+       "bind": 17400,
+       "cert": 343000,
+       "sql": 7581900,
+       "proof": 50900,
+       "policy": 50500,
+       "serialize": 183400
+      }
+     },
+     {
+      "ns": 14253400,
+      "parts": {
+       "guard": 1400,
+       "bind": 26100,
+       "cert": 565100,
+       "sql": 10714300,
+       "proof": 62000,
+       "policy": 102000,
+       "serialize": 196700
+      }
+     },
+     {
+      "ns": 13441100,
+      "parts": {
+       "guard": 1500,
+       "bind": 27600,
+       "cert": 495500,
+       "sql": 10153400,
+       "proof": 59000,
+       "policy": 42700,
+       "serialize": 146400
+      }
+     },
+     {
+      "ns": 14317400,
+      "parts": {
+       "guard": 1100,
+       "bind": 22600,
+       "cert": 611900,
+       "sql": 10978400,
+       "proof": 85600,
+       "policy": 71600,
+       "serialize": 232600
+      }
+     },
+     {
+      "ns": 11986100,
+      "parts": {
+       "guard": 1000,
+       "bind": 18400,
+       "cert": 402700,
+       "sql": 9125100,
+       "proof": 65100,
+       "policy": 48700,
+       "serialize": 183700
+      }
+     },
+     {
+      "ns": 12486600,
+      "parts": {
+       "guard": 1900,
+       "bind": 27100,
+       "cert": 534600,
+       "sql": 9317100,
+       "proof": 70100,
+       "policy": 47800,
+       "serialize": 192300
+      }
+     }
+    ]
+   },
+   "typed": {
+    "sql": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 8 AND (tx_to IS NULL OR 8 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'hot' ORDER BY relation, fact_id, version",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_known (tenant=? AND tx_from<?)",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "prepare_step_rows": [
+     [
+      881600,
+      8417700,
+      100
+     ],
+     [
+      135100,
+      7576000,
+      100
+     ],
+     [
+      126300,
+      9579400,
+      100
+     ],
+     [
+      163500,
+      9962200,
+      100
+     ],
+     [
+      169100,
+      10097000,
+      100
+     ],
+     [
+      157200,
+      8862200,
+      100
+     ],
+     [
+      146900,
+      9342600,
+      100
+     ],
+     [
+      156900,
+      8724200,
+      100
+     ],
+     [
+      152900,
+      9828000,
+      100
+     ],
+     [
+      169800,
+      10148100,
+      100
+     ],
+     [
+      174300,
+      10280300,
+      100
+     ],
+     [
+      168500,
+      9311900,
+      100
+     ],
+     [
+      143500,
+      9246100,
+      100
+     ],
+     [
+      163600,
+      9181800,
+      100
+     ],
+     [
+      137400,
+      9061200,
+      100
+     ],
+     [
+      160700,
+      10989400,
+      100
+     ],
+     [
+      157200,
+      9564000,
+      100
+     ],
+     [
+      146300,
+      8919700,
+      100
+     ],
+     [
+      141500,
+      9659300,
+      100
+     ],
+     [
+      164300,
+      11339100,
+      100
+     ],
+     [
+      201300,
+      10776200,
+      100
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 23022200,
+      "parts": {
+       "guard": 1900,
+       "bind": 30500,
+       "sql": 12356500,
+       "decode": 6634100,
+       "cert": 350800,
+       "policy": 85700,
+       "evaluate_inclusive": 1141000,
+       "proof": 36600,
+       "serialize": 257500
+      }
+     },
+     {
+      "ns": 22156000,
+      "parts": {
+       "guard": 1100,
+       "bind": 29300,
+       "sql": 11554300,
+       "decode": 6595600,
+       "cert": 340200,
+       "policy": 93000,
+       "evaluate_inclusive": 1084700,
+       "proof": 40700,
+       "serialize": 159000
+      }
+     },
+     {
+      "ns": 17105700,
+      "parts": {
+       "guard": 1300,
+       "bind": 25100,
+       "sql": 9052700,
+       "decode": 4423800,
+       "cert": 300700,
+       "policy": 70200,
+       "evaluate_inclusive": 862000,
+       "proof": 26700,
+       "serialize": 122100
+      }
+     },
+     {
+      "ns": 22845800,
+      "parts": {
+       "guard": 1300,
+       "bind": 29500,
+       "sql": 11827800,
+       "decode": 6727400,
+       "cert": 449200,
+       "policy": 94700,
+       "evaluate_inclusive": 1142200,
+       "proof": 41000,
+       "serialize": 147700
+      }
+     },
+     {
+      "ns": 20463700,
+      "parts": {
+       "guard": 1300,
+       "bind": 28700,
+       "sql": 11490000,
+       "decode": 4840100,
+       "cert": 387500,
+       "policy": 86100,
+       "evaluate_inclusive": 1123500,
+       "proof": 43800,
+       "serialize": 162200
+      }
+     },
+     {
+      "ns": 24005400,
+      "parts": {
+       "guard": 900,
+       "bind": 28100,
+       "sql": 11505900,
+       "decode": 8461200,
+       "cert": 440800,
+       "policy": 85200,
+       "evaluate_inclusive": 1017700,
+       "proof": 36100,
+       "serialize": 153400
+      }
+     },
+     {
+      "ns": 16568600,
+      "parts": {
+       "guard": 1000,
+       "bind": 23000,
+       "sql": 8818500,
+       "decode": 4460000,
+       "cert": 270500,
+       "policy": 68000,
+       "evaluate_inclusive": 886400,
+       "proof": 26700,
+       "serialize": 112400
+      }
+     },
+     {
+      "ns": 25756200,
+      "parts": {
+       "guard": 1300,
+       "bind": 31900,
+       "sql": 13832500,
+       "decode": 7394500,
+       "cert": 362800,
+       "policy": 107600,
+       "evaluate_inclusive": 1254700,
+       "proof": 45200,
+       "serialize": 172900
+      }
+     },
+     {
+      "ns": 18698100,
+      "parts": {
+       "guard": 1300,
+       "bind": 25300,
+       "sql": 9358200,
+       "decode": 4807800,
+       "cert": 290300,
+       "policy": 109400,
+       "evaluate_inclusive": 1387800,
+       "proof": 40900,
+       "serialize": 157000
+      }
+     },
+     {
+      "ns": 22976700,
+      "parts": {
+       "guard": 3000,
+       "bind": 43100,
+       "sql": 11474800,
+       "decode": 5432400,
+       "cert": 376700,
+       "policy": 137500,
+       "evaluate_inclusive": 1687300,
+       "proof": 62700,
+       "serialize": 243900
+      }
+     },
+     {
+      "ns": 26226800,
+      "parts": {
+       "guard": 1900,
+       "bind": 36900,
+       "sql": 16550900,
+       "decode": 5244000,
+       "cert": 306500,
+       "policy": 82100,
+       "evaluate_inclusive": 1059400,
+       "proof": 33900,
+       "serialize": 132300
+      }
+     },
+     {
+      "ns": 19364500,
+      "parts": {
+       "guard": 1400,
+       "bind": 42700,
+       "sql": 11400900,
+       "decode": 4216800,
+       "cert": 291200,
+       "policy": 65900,
+       "evaluate_inclusive": 823600,
+       "proof": 29100,
+       "serialize": 109800
+      }
+     }
+    ]
+   }
+  }
+ },
+ "stats": {
+  "maintenance_ns": 16718000,
+  "same_start": {
+   "direct": {
+    "sql": "SELECT k2,fact_id,version,source_id,source_version FROM fact_versions\n                 WHERE tenant='gb1' AND relation='ownership' AND k1='payments' AND tx_from<=4\n                 AND (tx_to IS NULL OR tx_to>4) AND time_basis='effective'\n                 AND valid_from<=1768176000000000 AND (valid_to IS NULL OR valid_to>1768176000000000)",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)"
+    ],
+    "prepare_step_rows": [
+     [
+      849900,
+      69900,
+      2
+     ],
+     [
+      65600,
+      18300,
+      2
+     ],
+     [
+      54400,
+      16400,
+      2
+     ],
+     [
+      53100,
+      15900,
+      2
+     ],
+     [
+      51700,
+      15600,
+      2
+     ],
+     [
+      51300,
+      22300,
+      2
+     ],
+     [
+      51900,
+      15600,
+      2
+     ],
+     [
+      50800,
+      18000,
+      2
+     ],
+     [
+      65200,
+      20200,
+      2
+     ],
+     [
+      53200,
+      15800,
+      2
+     ],
+     [
+      50200,
+      15300,
+      2
+     ],
+     [
+      50000,
+      15400,
+      2
+     ],
+     [
+      50400,
+      15200,
+      2
+     ],
+     [
+      50000,
+      15200,
+      2
+     ],
+     [
+      49900,
+      15000,
+      2
+     ],
+     [
+      49800,
+      15200,
+      2
+     ],
+     [
+      49800,
+      15200,
+      2
+     ],
+     [
+      49600,
+      15500,
+      2
+     ],
+     [
+      49900,
+      15200,
+      2
+     ],
+     [
+      49300,
+      15400,
+      2
+     ],
+     [
+      49600,
+      15400,
+      2
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 2118300,
+      "parts": {
+       "guard": 1000,
+       "bind": 17600,
+       "cert": 381900,
+       "sql": 189500,
+       "proof": 3900,
+       "policy": 5500,
+       "serialize": 38700
+      }
+     },
+     {
+      "ns": 2239900,
+      "parts": {
+       "guard": 1400,
+       "bind": 24200,
+       "cert": 349000,
+       "sql": 157700,
+       "proof": 3300,
+       "policy": 3900,
+       "serialize": 29000
+      }
+     },
+     {
+      "ns": 1840900,
+      "parts": {
+       "guard": 1100,
+       "bind": 15200,
+       "cert": 364300,
+       "sql": 187400,
+       "proof": 4200,
+       "policy": 3500,
+       "serialize": 27100
+      }
+     },
+     {
+      "ns": 1649400,
+      "parts": {
+       "guard": 900,
+       "bind": 18500,
+       "cert": 290600,
+       "sql": 132000,
+       "proof": 2900,
+       "policy": 2800,
+       "serialize": 28100
+      }
+     },
+     {
+      "ns": 1659600,
+      "parts": {
+       "guard": 800,
+       "bind": 14300,
+       "cert": 291300,
+       "sql": 135300,
+       "proof": 2600,
+       "policy": 3300,
+       "serialize": 33300
+      }
+     },
+     {
+      "ns": 1803600,
+      "parts": {
+       "guard": 900,
+       "bind": 17500,
+       "cert": 306800,
+       "sql": 139000,
+       "proof": 3300,
+       "policy": 3000,
+       "serialize": 28900
+      }
+     },
+     {
+      "ns": 2128900,
+      "parts": {
+       "guard": 800,
+       "bind": 18500,
+       "cert": 444000,
+       "sql": 156200,
+       "proof": 3500,
+       "policy": 3000,
+       "serialize": 27800
+      }
+     },
+     {
+      "ns": 1969800,
+      "parts": {
+       "guard": 800,
+       "bind": 18900,
+       "cert": 311000,
+       "sql": 135800,
+       "proof": 2800,
+       "policy": 2700,
+       "serialize": 26900
+      }
+     },
+     {
+      "ns": 1448200,
+      "parts": {
+       "guard": 1000,
+       "bind": 20700,
+       "cert": 258800,
+       "sql": 113200,
+       "proof": 2300,
+       "policy": 2400,
+       "serialize": 24500
+      }
+     },
+     {
+      "ns": 1581500,
+      "parts": {
+       "guard": 800,
+       "bind": 14200,
+       "cert": 250800,
+       "sql": 110900,
+       "proof": 5500,
+       "policy": 4500,
+       "serialize": 34600
+      }
+     },
+     {
+      "ns": 1820800,
+      "parts": {
+       "guard": 900,
+       "bind": 12600,
+       "cert": 342400,
+       "sql": 143800,
+       "proof": 3900,
+       "policy": 3700,
+       "serialize": 26100
+      }
+     },
+     {
+      "ns": 1298700,
+      "parts": {
+       "guard": 800,
+       "bind": 15900,
+       "cert": 241400,
+       "sql": 98500,
+       "proof": 2000,
+       "policy": 2100,
+       "serialize": 19700
+      }
+     }
+    ]
+   },
+   "typed": {
+    "sql": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "prepare_step_rows": [
+     [
+      905700,
+      78500,
+      2
+     ],
+     [
+      107800,
+      28300,
+      2
+     ],
+     [
+      96200,
+      26600,
+      2
+     ],
+     [
+      93800,
+      25600,
+      2
+     ],
+     [
+      92700,
+      25100,
+      2
+     ],
+     [
+      248500,
+      59400,
+      2
+     ],
+     [
+      158600,
+      38900,
+      2
+     ],
+     [
+      145500,
+      40000,
+      2
+     ],
+     [
+      136500,
+      37900,
+      2
+     ],
+     [
+      133800,
+      35600,
+      2
+     ],
+     [
+      129300,
+      35200,
+      2
+     ],
+     [
+      128100,
+      34700,
+      2
+     ],
+     [
+      127600,
+      34700,
+      2
+     ],
+     [
+      126700,
+      35900,
+      2
+     ],
+     [
+      139900,
+      38800,
+      2
+     ],
+     [
+      131400,
+      37200,
+      2
+     ],
+     [
+      129500,
+      35200,
+      2
+     ],
+     [
+      125000,
+      35000,
+      2
+     ],
+     [
+      126800,
+      34600,
+      2
+     ],
+     [
+      126100,
+      34600,
+      2
+     ],
+     [
+      126800,
+      33500,
+      2
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 2720100,
+      "parts": {
+       "guard": 2300,
+       "bind": 37700,
+       "sql": 261700,
+       "decode": 221400,
+       "cert": 210400,
+       "policy": 4600,
+       "evaluate_inclusive": 79200,
+       "proof": 2000,
+       "serialize": 28500
+      }
+     },
+     {
+      "ns": 2102600,
+      "parts": {
+       "guard": 1300,
+       "bind": 26100,
+       "sql": 219700,
+       "decode": 186500,
+       "cert": 151400,
+       "policy": 4100,
+       "evaluate_inclusive": 65200,
+       "proof": 2000,
+       "serialize": 22600
+      }
+     },
+     {
+      "ns": 2092500,
+      "parts": {
+       "guard": 1000,
+       "bind": 16600,
+       "sql": 235500,
+       "decode": 177300,
+       "cert": 159100,
+       "policy": 4000,
+       "evaluate_inclusive": 64400,
+       "proof": 1900,
+       "serialize": 24000
+      }
+     },
+     {
+      "ns": 2042900,
+      "parts": {
+       "guard": 900,
+       "bind": 26700,
+       "sql": 208700,
+       "decode": 167400,
+       "cert": 144100,
+       "policy": 4400,
+       "evaluate_inclusive": 70000,
+       "proof": 1800,
+       "serialize": 24300
+      }
+     },
+     {
+      "ns": 2061100,
+      "parts": {
+       "guard": 900,
+       "bind": 19300,
+       "sql": 209900,
+       "decode": 162700,
+       "cert": 155900,
+       "policy": 4500,
+       "evaluate_inclusive": 66000,
+       "proof": 2100,
+       "serialize": 24500
+      }
+     },
+     {
+      "ns": 2311600,
+      "parts": {
+       "guard": 700,
+       "bind": 25400,
+       "sql": 227300,
+       "decode": 247100,
+       "cert": 210500,
+       "policy": 5400,
+       "evaluate_inclusive": 81200,
+       "proof": 2100,
+       "serialize": 27100
+      }
+     },
+     {
+      "ns": 2360100,
+      "parts": {
+       "guard": 900,
+       "bind": 21200,
+       "sql": 215300,
+       "decode": 241100,
+       "cert": 213400,
+       "policy": 4700,
+       "evaluate_inclusive": 88400,
+       "proof": 2200,
+       "serialize": 31700
+      }
+     },
+     {
+      "ns": 2028000,
+      "parts": {
+       "guard": 1200,
+       "bind": 24700,
+       "sql": 219400,
+       "decode": 169600,
+       "cert": 144700,
+       "policy": 4200,
+       "evaluate_inclusive": 63000,
+       "proof": 2000,
+       "serialize": 24600
+      }
+     },
+     {
+      "ns": 2334900,
+      "parts": {
+       "guard": 900,
+       "bind": 16700,
+       "sql": 222700,
+       "decode": 214400,
+       "cert": 212700,
+       "policy": 4700,
+       "evaluate_inclusive": 91500,
+       "proof": 2600,
+       "serialize": 31000
+      }
+     },
+     {
+      "ns": 2312500,
+      "parts": {
+       "guard": 1200,
+       "bind": 26700,
+       "sql": 223600,
+       "decode": 179700,
+       "cert": 170400,
+       "policy": 4700,
+       "evaluate_inclusive": 74600,
+       "proof": 1900,
+       "serialize": 24600
+      }
+     },
+     {
+      "ns": 2128100,
+      "parts": {
+       "guard": 900,
+       "bind": 20600,
+       "sql": 201100,
+       "decode": 186800,
+       "cert": 149000,
+       "policy": 4000,
+       "evaluate_inclusive": 65400,
+       "proof": 1800,
+       "serialize": 22600
+      }
+     },
+     {
+      "ns": 1507400,
+      "parts": {
+       "guard": 700,
+       "bind": 18600,
+       "sql": 152600,
+       "decode": 124800,
+       "cert": 108700,
+       "policy": 3400,
+       "evaluate_inclusive": 52500,
+       "proof": 1400,
+       "serialize": 22300
+      }
+     }
+    ]
+   }
+  },
+  "fan": {
+   "direct": {
+    "sql": "SELECT k2,fact_id,version,source_id,source_version FROM fact_versions\n                 WHERE tenant='gb1' AND relation='ownership' AND k1='hot' AND tx_from<=8\n                 AND (tx_to IS NULL OR tx_to>8) AND time_basis='effective'\n                 AND valid_from<=1768176000000000 AND (valid_to IS NULL OR valid_to>1768176000000000)",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)"
+    ],
+    "prepare_step_rows": [
+     [
+      628800,
+      149800,
+      100
+     ],
+     [
+      46700,
+      98300,
+      100
+     ],
+     [
+      38300,
+      96700,
+      100
+     ],
+     [
+      37400,
+      96400,
+      100
+     ],
+     [
+      36300,
+      96500,
+      100
+     ],
+     [
+      35800,
+      96100,
+      100
+     ],
+     [
+      35100,
+      96400,
+      100
+     ],
+     [
+      35000,
+      96000,
+      100
+     ],
+     [
+      35100,
+      96700,
+      100
+     ],
+     [
+      34500,
+      96600,
+      100
+     ],
+     [
+      34800,
+      101300,
+      100
+     ],
+     [
+      35200,
+      96900,
+      100
+     ],
+     [
+      35300,
+      96400,
+      100
+     ],
+     [
+      34900,
+      97400,
+      100
+     ],
+     [
+      34500,
+      97600,
+      100
+     ],
+     [
+      34200,
+      96200,
+      100
+     ],
+     [
+      34300,
+      126500,
+      100
+     ],
+     [
+      43100,
+      98300,
+      100
+     ],
+     [
+      34600,
+      96700,
+      100
+     ],
+     [
+      34700,
+      96100,
+      100
+     ],
+     [
+      34700,
+      96600,
+      100
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 1973100,
+      "parts": {
+       "guard": 900,
+       "bind": 15200,
+       "cert": 263400,
+       "sql": 338200,
+       "proof": 25200,
+       "policy": 18000,
+       "serialize": 100900
+      }
+     },
+     {
+      "ns": 1676200,
+      "parts": {
+       "guard": 900,
+       "bind": 27100,
+       "cert": 229500,
+       "sql": 271700,
+       "proof": 20400,
+       "policy": 14400,
+       "serialize": 81500
+      }
+     },
+     {
+      "ns": 1859500,
+      "parts": {
+       "guard": 900,
+       "bind": 17400,
+       "cert": 249400,
+       "sql": 313600,
+       "proof": 24400,
+       "policy": 15600,
+       "serialize": 93200
+      }
+     },
+     {
+      "ns": 1801600,
+      "parts": {
+       "guard": 700,
+       "bind": 17000,
+       "cert": 265600,
+       "sql": 308800,
+       "proof": 24800,
+       "policy": 16900,
+       "serialize": 94100
+      }
+     },
+     {
+      "ns": 2367000,
+      "parts": {
+       "guard": 1100,
+       "bind": 22800,
+       "cert": 330400,
+       "sql": 381100,
+       "proof": 31900,
+       "policy": 17500,
+       "serialize": 110500
+      }
+     },
+     {
+      "ns": 2039900,
+      "parts": {
+       "guard": 900,
+       "bind": 18100,
+       "cert": 279200,
+       "sql": 375600,
+       "proof": 29100,
+       "policy": 16300,
+       "serialize": 109200
+      }
+     },
+     {
+      "ns": 2160400,
+      "parts": {
+       "guard": 900,
+       "bind": 15600,
+       "cert": 287600,
+       "sql": 381900,
+       "proof": 28700,
+       "policy": 22100,
+       "serialize": 110700
+      }
+     },
+     {
+      "ns": 2040600,
+      "parts": {
+       "guard": 900,
+       "bind": 17500,
+       "cert": 280800,
+       "sql": 377800,
+       "proof": 27700,
+       "policy": 16200,
+       "serialize": 106700
+      }
+     },
+     {
+      "ns": 1969300,
+      "parts": {
+       "guard": 900,
+       "bind": 14900,
+       "cert": 267300,
+       "sql": 336400,
+       "proof": 27100,
+       "policy": 15400,
+       "serialize": 97000
+      }
+     },
+     {
+      "ns": 2753800,
+      "parts": {
+       "guard": 1200,
+       "bind": 16100,
+       "cert": 401300,
+       "sql": 361000,
+       "proof": 29800,
+       "policy": 35300,
+       "serialize": 149200
+      }
+     },
+     {
+      "ns": 2048700,
+      "parts": {
+       "guard": 900,
+       "bind": 19700,
+       "cert": 275700,
+       "sql": 340500,
+       "proof": 24000,
+       "policy": 19400,
+       "serialize": 98600
+      }
+     },
+     {
+      "ns": 2024800,
+      "parts": {
+       "guard": 900,
+       "bind": 17700,
+       "cert": 270000,
+       "sql": 340300,
+       "proof": 25500,
+       "policy": 15700,
+       "serialize": 97000
+      }
+     }
+    ]
+   },
+   "typed": {
+    "sql": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 8 AND (tx_to IS NULL OR 8 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'hot' ORDER BY relation, fact_id, version",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "prepare_step_rows": [
+     [
+      1156500,
+      525800,
+      100
+     ],
+     [
+      162300,
+      402600,
+      100
+     ],
+     [
+      131600,
+      390900,
+      100
+     ],
+     [
+      134300,
+      411700,
+      100
+     ],
+     [
+      126400,
+      385800,
+      100
+     ],
+     [
+      134100,
+      390900,
+      100
+     ],
+     [
+      124100,
+      384700,
+      100
+     ],
+     [
+      113400,
+      294900,
+      100
+     ],
+     [
+      91900,
+      264800,
+      100
+     ],
+     [
+      82500,
+      265900,
+      100
+     ],
+     [
+      80800,
+      268600,
+      100
+     ],
+     [
+      80700,
+      261800,
+      100
+     ],
+     [
+      79900,
+      262800,
+      100
+     ],
+     [
+      78500,
+      261900,
+      100
+     ],
+     [
+      78100,
+      262100,
+      100
+     ],
+     [
+      79100,
+      261300,
+      100
+     ],
+     [
+      78400,
+      267300,
+      100
+     ],
+     [
+      84600,
+      307600,
+      100
+     ],
+     [
+      125700,
+      311700,
+      100
+     ],
+     [
+      156700,
+      350300,
+      100
+     ],
+     [
+      176400,
+      429600,
+      100
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 7735200,
+      "parts": {
+       "guard": 2100,
+       "bind": 33800,
+       "sql": 701400,
+       "decode": 4438800,
+       "cert": 227000,
+       "policy": 69200,
+       "evaluate_inclusive": 847800,
+       "proof": 26200,
+       "serialize": 99400
+      }
+     },
+     {
+      "ns": 7323000,
+      "parts": {
+       "guard": 600,
+       "bind": 18700,
+       "sql": 719400,
+       "decode": 4146500,
+       "cert": 212600,
+       "policy": 102400,
+       "evaluate_inclusive": 852000,
+       "proof": 32100,
+       "serialize": 98400
+      }
+     },
+     {
+      "ns": 8081800,
+      "parts": {
+       "guard": 700,
+       "bind": 20200,
+       "sql": 948400,
+       "decode": 4306300,
+       "cert": 212500,
+       "policy": 62800,
+       "evaluate_inclusive": 970200,
+       "proof": 25800,
+       "serialize": 98100
+      }
+     },
+     {
+      "ns": 9588700,
+      "parts": {
+       "guard": 800,
+       "bind": 21900,
+       "sql": 1073000,
+       "decode": 5308300,
+       "cert": 224800,
+       "policy": 80800,
+       "evaluate_inclusive": 932900,
+       "proof": 34400,
+       "serialize": 114500
+      }
+     },
+     {
+      "ns": 9299800,
+      "parts": {
+       "guard": 1000,
+       "bind": 21200,
+       "sql": 994500,
+       "decode": 5011800,
+       "cert": 258800,
+       "policy": 82100,
+       "evaluate_inclusive": 1175300,
+       "proof": 36800,
+       "serialize": 123800
+      }
+     },
+     {
+      "ns": 8591200,
+      "parts": {
+       "guard": 900,
+       "bind": 22600,
+       "sql": 938800,
+       "decode": 4918800,
+       "cert": 215300,
+       "policy": 77900,
+       "evaluate_inclusive": 878700,
+       "proof": 33100,
+       "serialize": 110200
+      }
+     },
+     {
+      "ns": 9485100,
+      "parts": {
+       "guard": 900,
+       "bind": 19000,
+       "sql": 1176200,
+       "decode": 5391300,
+       "cert": 229400,
+       "policy": 79300,
+       "evaluate_inclusive": 953500,
+       "proof": 32600,
+       "serialize": 109600
+      }
+     },
+     {
+      "ns": 8993000,
+      "parts": {
+       "guard": 1000,
+       "bind": 21700,
+       "sql": 933800,
+       "decode": 5357800,
+       "cert": 214500,
+       "policy": 78000,
+       "evaluate_inclusive": 883800,
+       "proof": 30400,
+       "serialize": 109000
+      }
+     },
+     {
+      "ns": 8298700,
+      "parts": {
+       "guard": 900,
+       "bind": 18500,
+       "sql": 1027000,
+       "decode": 4457900,
+       "cert": 205700,
+       "policy": 67800,
+       "evaluate_inclusive": 827800,
+       "proof": 26300,
+       "serialize": 97800
+      }
+     },
+     {
+      "ns": 8227200,
+      "parts": {
+       "guard": 1300,
+       "bind": 28600,
+       "sql": 854800,
+       "decode": 4534300,
+       "cert": 224700,
+       "policy": 71100,
+       "evaluate_inclusive": 836100,
+       "proof": 32300,
+       "serialize": 99000
+      }
+     },
+     {
+      "ns": 8551200,
+      "parts": {
+       "guard": 1000,
+       "bind": 19300,
+       "sql": 872600,
+       "decode": 4716300,
+       "cert": 266300,
+       "policy": 80000,
+       "evaluate_inclusive": 1018500,
+       "proof": 30800,
+       "serialize": 121400
+      }
+     },
+     {
+      "ns": 8589600,
+      "parts": {
+       "guard": 1000,
+       "bind": 23300,
+       "sql": 837500,
+       "decode": 4603600,
+       "cert": 215900,
+       "policy": 84500,
+       "evaluate_inclusive": 1160100,
+       "proof": 56100,
+       "serialize": 190700
+      }
+     }
+    ]
+   }
+  }
+ },
+ "without_service_index": {
+  "maintenance_ns": 2553400,
+  "same_start": {
+   "direct": {
+    "sql": "SELECT k2,fact_id,version,source_id,source_version FROM fact_versions\n                 WHERE tenant='gb1' AND relation='ownership' AND k1='payments' AND tx_from<=4\n                 AND (tx_to IS NULL OR tx_to>4) AND time_basis='effective'\n                 AND valid_from<=1768176000000000 AND (valid_to IS NULL OR valid_to>1768176000000000)",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)"
+    ],
+    "prepare_step_rows": [
+     [
+      996500,
+      7070000,
+      2
+     ],
+     [
+      89900,
+      5493500,
+      2
+     ],
+     [
+      95900,
+      4882200,
+      2
+     ],
+     [
+      88800,
+      5011500,
+      2
+     ],
+     [
+      81200,
+      5001200,
+      2
+     ],
+     [
+      80800,
+      4836100,
+      2
+     ],
+     [
+      78400,
+      6134600,
+      2
+     ],
+     [
+      107100,
+      7846100,
+      2
+     ],
+     [
+      125700,
+      7393200,
+      2
+     ],
+     [
+      92100,
+      6200800,
+      2
+     ],
+     [
+      89600,
+      7567000,
+      2
+     ],
+     [
+      127300,
+      8961100,
+      2
+     ],
+     [
+      133100,
+      6630800,
+      2
+     ],
+     [
+      106700,
+      6477200,
+      2
+     ],
+     [
+      114300,
+      6941700,
+      2
+     ],
+     [
+      117500,
+      8262100,
+      2
+     ],
+     [
+      124300,
+      7623800,
+      2
+     ],
+     [
+      103900,
+      6790400,
+      2
+     ],
+     [
+      98800,
+      7457700,
+      2
+     ],
+     [
+      138400,
+      8307800,
+      2
+     ],
+     [
+      120100,
+      8299200,
+      2
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 11810800,
+      "parts": {
+       "guard": 900,
+       "bind": 24300,
+       "cert": 453100,
+       "sql": 8857500,
+       "proof": 7500,
+       "policy": 14500,
+       "serialize": 36700
+      }
+     },
+     {
+      "ns": 8874300,
+      "parts": {
+       "guard": 1100,
+       "bind": 22500,
+       "cert": 379400,
+       "sql": 6605400,
+       "proof": 6700,
+       "policy": 7700,
+       "serialize": 34400
+      }
+     },
+     {
+      "ns": 12283200,
+      "parts": {
+       "guard": 1300,
+       "bind": 20800,
+       "cert": 425300,
+       "sql": 9187300,
+       "proof": 9800,
+       "policy": 8400,
+       "serialize": 40700
+      }
+     },
+     {
+      "ns": 14495700,
+      "parts": {
+       "guard": 1300,
+       "bind": 29000,
+       "cert": 559400,
+       "sql": 10902200,
+       "proof": 7300,
+       "policy": 10700,
+       "serialize": 47300
+      }
+     },
+     {
+      "ns": 10602600,
+      "parts": {
+       "guard": 900,
+       "bind": 20400,
+       "cert": 402800,
+       "sql": 8182300,
+       "proof": 7500,
+       "policy": 6600,
+       "serialize": 36300
+      }
+     },
+     {
+      "ns": 12781300,
+      "parts": {
+       "guard": 1100,
+       "bind": 29900,
+       "cert": 566800,
+       "sql": 9620000,
+       "proof": 7000,
+       "policy": 6900,
+       "serialize": 35300
+      }
+     },
+     {
+      "ns": 10771200,
+      "parts": {
+       "guard": 1100,
+       "bind": 23200,
+       "cert": 446900,
+       "sql": 8065600,
+       "proof": 7700,
+       "policy": 9900,
+       "serialize": 40500
+      }
+     },
+     {
+      "ns": 10658600,
+      "parts": {
+       "guard": 2500,
+       "bind": 31900,
+       "cert": 440700,
+       "sql": 8013700,
+       "proof": 6300,
+       "policy": 6400,
+       "serialize": 33600
+      }
+     },
+     {
+      "ns": 11988600,
+      "parts": {
+       "guard": 1600,
+       "bind": 24000,
+       "cert": 463900,
+       "sql": 8952200,
+       "proof": 9600,
+       "policy": 7800,
+       "serialize": 46500
+      }
+     },
+     {
+      "ns": 10525600,
+      "parts": {
+       "guard": 1300,
+       "bind": 28300,
+       "cert": 482000,
+       "sql": 7742400,
+       "proof": 5800,
+       "policy": 4400,
+       "serialize": 30700
+      }
+     },
+     {
+      "ns": 9819700,
+      "parts": {
+       "guard": 800,
+       "bind": 16700,
+       "cert": 318400,
+       "sql": 7811700,
+       "proof": 6000,
+       "policy": 5900,
+       "serialize": 32300
+      }
+     },
+     {
+      "ns": 8787500,
+      "parts": {
+       "guard": 800,
+       "bind": 19500,
+       "cert": 399600,
+       "sql": 6701900,
+       "proof": 5600,
+       "policy": 4400,
+       "serialize": 31000
+      }
+     }
+    ]
+   },
+   "typed": {
+    "sql": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "prepare_step_rows": [
+     [
+      1443300,
+      15473500,
+      2
+     ],
+     [
+      207700,
+      10498600,
+      2
+     ],
+     [
+      204800,
+      13460400,
+      2
+     ],
+     [
+      208800,
+      11579600,
+      2
+     ],
+     [
+      162600,
+      9731700,
+      2
+     ],
+     [
+      161100,
+      9609000,
+      2
+     ],
+     [
+      149400,
+      11402900,
+      2
+     ],
+     [
+      200700,
+      11540500,
+      2
+     ],
+     [
+      181200,
+      12679600,
+      2
+     ],
+     [
+      177400,
+      13656600,
+      2
+     ],
+     [
+      204800,
+      10552700,
+      2
+     ],
+     [
+      176600,
+      9306000,
+      2
+     ],
+     [
+      125600,
+      8013200,
+      2
+     ],
+     [
+      153200,
+      7780700,
+      2
+     ],
+     [
+      123000,
+      10237500,
+      2
+     ],
+     [
+      166200,
+      11106800,
+      2
+     ],
+     [
+      228800,
+      10966600,
+      2
+     ],
+     [
+      137500,
+      9858700,
+      2
+     ],
+     [
+      204800,
+      13517100,
+      2
+     ],
+     [
+      245400,
+      12781300,
+      2
+     ],
+     [
+      167500,
+      9720600,
+      2
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 15289700,
+      "parts": {
+       "guard": 3200,
+       "bind": 33200,
+       "sql": 12287800,
+       "decode": 230100,
+       "cert": 374900,
+       "policy": 5400,
+       "evaluate_inclusive": 100000,
+       "proof": 2400,
+       "serialize": 31500
+      }
+     },
+     {
+      "ns": 13941000,
+      "parts": {
+       "guard": 1000,
+       "bind": 28800,
+       "sql": 11011000,
+       "decode": 222200,
+       "cert": 310500,
+       "policy": 7200,
+       "evaluate_inclusive": 127600,
+       "proof": 2800,
+       "serialize": 35800
+      }
+     },
+     {
+      "ns": 15307700,
+      "parts": {
+       "guard": 1300,
+       "bind": 41900,
+       "sql": 12149600,
+       "decode": 210000,
+       "cert": 339000,
+       "policy": 4700,
+       "evaluate_inclusive": 87300,
+       "proof": 2200,
+       "serialize": 29700
+      }
+     },
+     {
+      "ns": 17386000,
+      "parts": {
+       "guard": 1100,
+       "bind": 42200,
+       "sql": 13238400,
+       "decode": 263100,
+       "cert": 381200,
+       "policy": 5300,
+       "evaluate_inclusive": 95100,
+       "proof": 2100,
+       "serialize": 30300
+      }
+     },
+     {
+      "ns": 13915300,
+      "parts": {
+       "guard": 900,
+       "bind": 27200,
+       "sql": 11116100,
+       "decode": 197900,
+       "cert": 292000,
+       "policy": 5000,
+       "evaluate_inclusive": 88000,
+       "proof": 2200,
+       "serialize": 28400
+      }
+     },
+     {
+      "ns": 15863700,
+      "parts": {
+       "guard": 800,
+       "bind": 29100,
+       "sql": 12677800,
+       "decode": 286100,
+       "cert": 352500,
+       "policy": 8000,
+       "evaluate_inclusive": 116100,
+       "proof": 2200,
+       "serialize": 32500
+      }
+     },
+     {
+      "ns": 18558000,
+      "parts": {
+       "guard": 1300,
+       "bind": 30800,
+       "sql": 14858200,
+       "decode": 388500,
+       "cert": 350600,
+       "policy": 6800,
+       "evaluate_inclusive": 112000,
+       "proof": 2600,
+       "serialize": 38600
+      }
+     },
+     {
+      "ns": 13997300,
+      "parts": {
+       "guard": 1000,
+       "bind": 26700,
+       "sql": 11299700,
+       "decode": 206900,
+       "cert": 277200,
+       "policy": 4600,
+       "evaluate_inclusive": 84600,
+       "proof": 2200,
+       "serialize": 27900
+      }
+     },
+     {
+      "ns": 14375500,
+      "parts": {
+       "guard": 1000,
+       "bind": 21800,
+       "sql": 11336000,
+       "decode": 241200,
+       "cert": 337600,
+       "policy": 6300,
+       "evaluate_inclusive": 112500,
+       "proof": 2800,
+       "serialize": 39200
+      }
+     },
+     {
+      "ns": 16165600,
+      "parts": {
+       "guard": 800,
+       "bind": 24100,
+       "sql": 13318500,
+       "decode": 248100,
+       "cert": 379100,
+       "policy": 5400,
+       "evaluate_inclusive": 95700,
+       "proof": 2700,
+       "serialize": 30900
+      }
+     },
+     {
+      "ns": 13756800,
+      "parts": {
+       "guard": 1000,
+       "bind": 31600,
+       "sql": 10772500,
+       "decode": 180400,
+       "cert": 251200,
+       "policy": 5300,
+       "evaluate_inclusive": 91600,
+       "proof": 2500,
+       "serialize": 30600
+      }
+     },
+     {
+      "ns": 15151000,
+      "parts": {
+       "guard": 1000,
+       "bind": 27700,
+       "sql": 12432700,
+       "decode": 241500,
+       "cert": 320200,
+       "policy": 5200,
+       "evaluate_inclusive": 96200,
+       "proof": 3300,
+       "serialize": 32100
+      }
+     }
+    ]
+   }
+  },
+  "fan": {
+   "direct": {
+    "sql": "SELECT k2,fact_id,version,source_id,source_version FROM fact_versions\n                 WHERE tenant='gb1' AND relation='ownership' AND k1='hot' AND tx_from<=8\n                 AND (tx_to IS NULL OR tx_to>8) AND time_basis='effective'\n                 AND valid_from<=1768176000000000 AND (valid_to IS NULL OR valid_to>1768176000000000)",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)"
+    ],
+    "prepare_step_rows": [
+     [
+      896300,
+      7516400,
+      100
+     ],
+     [
+      98800,
+      6524600,
+      100
+     ],
+     [
+      89400,
+      5801000,
+      100
+     ],
+     [
+      149900,
+      7136000,
+      100
+     ],
+     [
+      133200,
+      8512400,
+      100
+     ],
+     [
+      128300,
+      7593400,
+      100
+     ],
+     [
+      124400,
+      8766700,
+      100
+     ],
+     [
+      126400,
+      8996500,
+      100
+     ],
+     [
+      128200,
+      8757800,
+      100
+     ],
+     [
+      120900,
+      8577100,
+      100
+     ],
+     [
+      110200,
+      7993900,
+      100
+     ],
+     [
+      116000,
+      7645100,
+      100
+     ],
+     [
+      105800,
+      7694300,
+      100
+     ],
+     [
+      104200,
+      7434100,
+      100
+     ],
+     [
+      111700,
+      7252700,
+      100
+     ],
+     [
+      113100,
+      8737500,
+      100
+     ],
+     [
+      152300,
+      7860800,
+      100
+     ],
+     [
+      100600,
+      6130000,
+      100
+     ],
+     [
+      98500,
+      6331800,
+      100
+     ],
+     [
+      94900,
+      8572100,
+      100
+     ],
+     [
+      143300,
+      7787800,
+      100
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 9700200,
+      "parts": {
+       "guard": 1400,
+       "bind": 24600,
+       "cert": 408900,
+       "sql": 7304100,
+       "proof": 49000,
+       "policy": 35000,
+       "serialize": 89400
+      }
+     },
+     {
+      "ns": 8392900,
+      "parts": {
+       "guard": 800,
+       "bind": 17600,
+       "cert": 385700,
+       "sql": 6281300,
+       "proof": 49200,
+       "policy": 39000,
+       "serialize": 95100
+      }
+     },
+     {
+      "ns": 9049900,
+      "parts": {
+       "guard": 1200,
+       "bind": 18000,
+       "cert": 402000,
+       "sql": 6614400,
+       "proof": 50600,
+       "policy": 42400,
+       "serialize": 104100
+      }
+     },
+     {
+      "ns": 10232400,
+      "parts": {
+       "guard": 1000,
+       "bind": 21400,
+       "cert": 450600,
+       "sql": 7766700,
+       "proof": 70600,
+       "policy": 40200,
+       "serialize": 99900
+      }
+     },
+     {
+      "ns": 11657900,
+      "parts": {
+       "guard": 1000,
+       "bind": 20900,
+       "cert": 425600,
+       "sql": 8713400,
+       "proof": 53200,
+       "policy": 47000,
+       "serialize": 166500
+      }
+     },
+     {
+      "ns": 12501800,
+      "parts": {
+       "guard": 1400,
+       "bind": 24400,
+       "cert": 450100,
+       "sql": 9642500,
+       "proof": 71700,
+       "policy": 44500,
+       "serialize": 168100
+      }
+     },
+     {
+      "ns": 15091300,
+      "parts": {
+       "guard": 1200,
+       "bind": 25700,
+       "cert": 509300,
+       "sql": 11779100,
+       "proof": 65600,
+       "policy": 52700,
+       "serialize": 190600
+      }
+     },
+     {
+      "ns": 12715200,
+      "parts": {
+       "guard": 1000,
+       "bind": 28100,
+       "cert": 502000,
+       "sql": 9607100,
+       "proof": 61900,
+       "policy": 55500,
+       "serialize": 173000
+      }
+     },
+     {
+      "ns": 11376300,
+      "parts": {
+       "guard": 1500,
+       "bind": 23400,
+       "cert": 493900,
+       "sql": 8543700,
+       "proof": 61200,
+       "policy": 30800,
+       "serialize": 126600
+      }
+     },
+     {
+      "ns": 11341400,
+      "parts": {
+       "guard": 1300,
+       "bind": 22600,
+       "cert": 545000,
+       "sql": 8730500,
+       "proof": 58800,
+       "policy": 42500,
+       "serialize": 118000
+      }
+     },
+     {
+      "ns": 12993900,
+      "parts": {
+       "guard": 1000,
+       "bind": 17300,
+       "cert": 547700,
+       "sql": 9451200,
+       "proof": 64400,
+       "policy": 41900,
+       "serialize": 131800
+      }
+     },
+     {
+      "ns": 13182900,
+      "parts": {
+       "guard": 1000,
+       "bind": 20800,
+       "cert": 400400,
+       "sql": 10227000,
+       "proof": 120700,
+       "policy": 50100,
+       "serialize": 158000
+      }
+     }
+    ]
+   },
+   "typed": {
+    "sql": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 8 AND (tx_to IS NULL OR 8 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'hot' ORDER BY relation, fact_id, version",
+    "plan": [
+     "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+     "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "prepare_step_rows": [
+     [
+      1265800,
+      11101900,
+      100
+     ],
+     [
+      156700,
+      9522000,
+      100
+     ],
+     [
+      153400,
+      10230500,
+      100
+     ],
+     [
+      185700,
+      11915000,
+      100
+     ],
+     [
+      192400,
+      13328000,
+      100
+     ],
+     [
+      179200,
+      12491000,
+      100
+     ],
+     [
+      198400,
+      12634500,
+      100
+     ],
+     [
+      188800,
+      12437300,
+      100
+     ],
+     [
+      190600,
+      11064900,
+      100
+     ],
+     [
+      156300,
+      9377400,
+      100
+     ],
+     [
+      194000,
+      9173300,
+      100
+     ],
+     [
+      145300,
+      8573100,
+      100
+     ],
+     [
+      137100,
+      9442800,
+      100
+     ],
+     [
+      142100,
+      10307200,
+      100
+     ],
+     [
+      182500,
+      10204800,
+      100
+     ],
+     [
+      147200,
+      12532700,
+      100
+     ],
+     [
+      173500,
+      12561900,
+      100
+     ],
+     [
+      146000,
+      9403000,
+      100
+     ],
+     [
+      151000,
+      9597200,
+      100
+     ],
+     [
+      146100,
+      8378700,
+      100
+     ],
+     [
+      168700,
+      9718300,
+      100
+     ]
+    ],
+    "paired": [
+     {
+      "ns": 24966600,
+      "parts": {
+       "guard": 3100,
+       "bind": 31900,
+       "sql": 13970600,
+       "decode": 7237200,
+       "cert": 380400,
+       "policy": 63500,
+       "evaluate_inclusive": 1002700,
+       "proof": 33900,
+       "serialize": 136100
+      }
+     },
+     {
+      "ns": 16089000,
+      "parts": {
+       "guard": 700,
+       "bind": 23200,
+       "sql": 8897700,
+       "decode": 4367200,
+       "cert": 258500,
+       "policy": 57600,
+       "evaluate_inclusive": 692400,
+       "proof": 25800,
+       "serialize": 83700
+      }
+     },
+     {
+      "ns": 17189600,
+      "parts": {
+       "guard": 800,
+       "bind": 18000,
+       "sql": 8674100,
+       "decode": 5243200,
+       "cert": 262600,
+       "policy": 78500,
+       "evaluate_inclusive": 997100,
+       "proof": 32900,
+       "serialize": 118900
+      }
+     },
+     {
+      "ns": 19023500,
+      "parts": {
+       "guard": 1100,
+       "bind": 28300,
+       "sql": 11121200,
+       "decode": 4618500,
+       "cert": 287800,
+       "policy": 72100,
+       "evaluate_inclusive": 818200,
+       "proof": 30200,
+       "serialize": 103700
+      }
+     },
+     {
+      "ns": 21012600,
+      "parts": {
+       "guard": 900,
+       "bind": 20600,
+       "sql": 12810200,
+       "decode": 4422500,
+       "cert": 405900,
+       "policy": 82000,
+       "evaluate_inclusive": 1074900,
+       "proof": 32600,
+       "serialize": 126700
+      }
+     },
+     {
+      "ns": 25921300,
+      "parts": {
+       "guard": 1300,
+       "bind": 32100,
+       "sql": 11941100,
+       "decode": 8567600,
+       "cert": 490800,
+       "policy": 125600,
+       "evaluate_inclusive": 1557000,
+       "proof": 65900,
+       "serialize": 191500
+      }
+     },
+     {
+      "ns": 30317300,
+      "parts": {
+       "guard": 4800,
+       "bind": 47500,
+       "sql": 16485300,
+       "decode": 7434100,
+       "cert": 397800,
+       "policy": 109000,
+       "evaluate_inclusive": 1458600,
+       "proof": 43400,
+       "serialize": 178900
+      }
+     },
+     {
+      "ns": 19724100,
+      "parts": {
+       "guard": 1300,
+       "bind": 34700,
+       "sql": 11015600,
+       "decode": 5153300,
+       "cert": 329000,
+       "policy": 78900,
+       "evaluate_inclusive": 918700,
+       "proof": 33300,
+       "serialize": 113700
+      }
+     },
+     {
+      "ns": 25563800,
+      "parts": {
+       "guard": 1100,
+       "bind": 23800,
+       "sql": 14053800,
+       "decode": 7069600,
+       "cert": 449100,
+       "policy": 100300,
+       "evaluate_inclusive": 1309200,
+       "proof": 43300,
+       "serialize": 164900
+      }
+     },
+     {
+      "ns": 18445400,
+      "parts": {
+       "guard": 900,
+       "bind": 28200,
+       "sql": 11220900,
+       "decode": 4077200,
+       "cert": 292500,
+       "policy": 64200,
+       "evaluate_inclusive": 747200,
+       "proof": 29100,
+       "serialize": 96700
+      }
+     },
+     {
+      "ns": 20056300,
+      "parts": {
+       "guard": 1000,
+       "bind": 19300,
+       "sql": 12648900,
+       "decode": 4252800,
+       "cert": 269600,
+       "policy": 64700,
+       "evaluate_inclusive": 834800,
+       "proof": 27200,
+       "serialize": 98300
+      }
+     },
+     {
+      "ns": 26996200,
+      "parts": {
+       "guard": 1300,
+       "bind": 32600,
+       "sql": 17008600,
+       "decode": 5577700,
+       "cert": 390900,
+       "policy": 90200,
+       "evaluate_inclusive": 999200,
+       "proof": 33100,
+       "serialize": 99500
+      }
+     }
+    ]
+   }
+  }
+ }
+}

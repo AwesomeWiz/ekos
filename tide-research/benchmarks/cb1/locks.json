@@ -1,0 +1,18 @@
+[
+  {
+    "competing_writer": "SQLITE_BUSY",
+    "seconds": 11.032725100056268
+  },
+  {
+    "denied_maintenance": "SQLITE_AUTH"
+  },
+  {
+    "pinned_head": 1,
+    "concurrent_refresh_and_following_commit": "ok"
+  },
+  {
+    "restart_head": 2,
+    "k1": "1000 1000 1000 1",
+    "versions": 1002
+  }
+]
