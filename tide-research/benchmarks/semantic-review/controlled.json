@@ -1,0 +1,182 @@
+{
+ "results": [
+  {
+   "question": "who authored Router",
+   "text": "The recorded author for Router is writer. [S1]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001"
+   ],
+   "ms": 4.7337
+  },
+  {
+   "question": "who committed Router",
+   "text": "The recorded committer for Router is builder. [S1]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001"
+   ],
+   "ms": 2.3759
+  },
+  {
+   "question": "when was Router authored",
+   "text": "The recorded authored at for Router is 2026-01-01T01:00:00Z. [S1]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001"
+   ],
+   "ms": 3.0329
+  },
+  {
+   "question": "when was Router committed",
+   "text": "The recorded committed at for Router is 2026-01-01T02:00:00Z. [S1]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001"
+   ],
+   "ms": 1.6537
+  },
+  {
+   "question": "sum values of Router and Worker",
+   "text": "The recorded total for the two named values is 15 ms. [S1] [S2]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001",
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002"
+   ],
+   "ms": 1.5808
+  },
+  {
+   "question": "compare values of Router and Worker",
+   "text": "The recorded values are Router 5 ms and Worker 10 ms. [S1] [S2]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001",
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002"
+   ],
+   "ms": 1.4962
+  },
+  {
+   "question": "count distinct commits Router and Worker",
+   "text": "The recorded number of distinct named commits is 2. [S1] [S2]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001",
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002"
+   ],
+   "ms": 1.5282
+  },
+  {
+   "question": "what does Router depend on",
+   "text": "The recorded dependency path is Router \u2192 Worker. [S1] [S2]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001",
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002"
+   ],
+   "ms": 1.4782
+  },
+  {
+   "question": "trace dependencies of Router",
+   "text": "The recorded dependency path is Router \u2192 Worker \u2192 Queue. [S1] [S2] [S3]",
+   "documents": [
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001",
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002",
+    "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000003"
+   ],
+   "ms": 1.5286
+  }
+ ],
+ "cost": {
+  "connector_graph": 0.001090700039640069,
+  "physical": 0.004063099971972406,
+  "validation": 0.0006358999526128173,
+  "capture": 0.0005648001097142696,
+  "nodes": 5,
+  "edges": 6
+ },
+ "records": [
+  {
+   "document_id": "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001",
+   "kind": "commit",
+   "metadata": {
+    "author": "writer",
+    "author_id": 1,
+    "authored_at": "2026-01-01T01:00:00Z",
+    "committed_at": "2026-01-01T02:00:00Z",
+    "committer": "builder",
+    "committer_id": 2,
+    "depends_on": [
+     "github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002"
+    ],
+    "digest": "647ea24602902c9e719e0e6dd9fb10ebab0f0a21ae9f7d409e35c6f54b6c754f",
+    "origin": "/commits/0",
+    "sha": "0000000000000000000000000000000000000001",
+    "span": [
+     16,
+     17
+    ],
+    "unit": "ms",
+    "value": 5
+   },
+   "projection": "69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0",
+   "repository": "demo/sample",
+   "resource": "github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000001",
+   "source_instance": "fixture",
+   "text": "Router\nLatency: 5 ms\nDepends-on: 0000000000000000000000000000000000000002",
+   "title": "Router"
+  },
+  {
+   "document_id": "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002",
+   "kind": "commit",
+   "metadata": {
+    "author": "writer",
+    "author_id": 1,
+    "authored_at": "2026-01-02T01:00:00Z",
+    "committed_at": "2026-01-02T02:00:00Z",
+    "committer": "builder",
+    "committer_id": 2,
+    "depends_on": [
+     "github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000003"
+    ],
+    "digest": "dc58cd4526c98a72d6994d9530f0ca8f7a57d7d55cfa8a6d3aaaec7c04f63fba",
+    "origin": "/commits/1",
+    "sha": "0000000000000000000000000000000000000002",
+    "span": [
+     16,
+     18
+    ],
+    "unit": "ms",
+    "value": 10
+   },
+   "projection": "69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0",
+   "repository": "demo/sample",
+   "resource": "github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000002",
+   "source_instance": "fixture",
+   "text": "Worker\nLatency: 10 ms\nDepends-on: 0000000000000000000000000000000000000003",
+   "title": "Worker"
+  },
+  {
+   "document_id": "github-source-v1:69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0:github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000003",
+   "kind": "commit",
+   "metadata": {
+    "author": "writer",
+    "author_id": 1,
+    "authored_at": "2026-01-03T01:00:00Z",
+    "committed_at": "2026-01-03T02:00:00Z",
+    "committer": "builder",
+    "committer_id": 2,
+    "digest": "a9623c904d0c56cbcdc6df63e80ad8ac371455ae4a5514f911e2dc1d7489fd71",
+    "origin": "/commits/2",
+    "sha": "0000000000000000000000000000000000000003",
+    "span": [
+     15,
+     17
+    ],
+    "unit": "ms",
+    "value": 15
+   },
+   "projection": "69ad1b118201c4ee27364cb4ac5905f69f1ea197e24a25c23ca6c62013d90bd0",
+   "repository": "demo/sample",
+   "resource": "github-source-v1:local:github.com:fixture:repository:17:commit:0000000000000000000000000000000000000003",
+   "source_instance": "fixture",
+   "text": "Queue\nLatency: 15 ms",
+   "title": "Queue"
+  }
+ ],
+ "elapsed": 1.6432023000670597,
+ "cpu": 1.140625,
+ "peak": 47108096
+}

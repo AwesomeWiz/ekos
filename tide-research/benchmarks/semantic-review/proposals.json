@@ -1,0 +1,356 @@
+{
+ "documents": [
+  {
+   "source": "SRC0",
+   "sha": "8fc1e02d21fc84fb48a5aa17f80b6a59c462b7f2167383c5ed05e66e1cb4f8ea",
+   "page": 0,
+   "physical": 0.012121099978685379,
+   "inference": 1.194042699993588,
+   "validation": 0.007421499933116138,
+   "prompt": 121,
+   "completion": 52,
+   "raw": "{\"claims\":[{\"kind\":\"owner\",\"quote\":\"On January 1, 2026, Ada owns Cobalt. The Cobalt project has 12 open tickets. Its review committee includes Kay and Sam, with no chair designated.\"}]}",
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "owner",
+     "fields": [
+      "January 1, 2026",
+      "Ada",
+      "Cobalt"
+     ],
+     "span": [
+      0,
+      33
+     ],
+     "quote": "January 1, 2026. Ada owns Cobalt."
+    },
+    {
+     "kind": "open",
+     "fields": [
+      "Cobalt",
+      12
+     ],
+     "span": [
+      34,
+      73
+     ],
+     "quote": "The Cobalt project has 12 open tickets."
+    },
+    {
+     "kind": "unresolved",
+     "fields": [
+      "Kay",
+      "Sam"
+     ],
+     "span": [
+      74,
+      142
+     ],
+     "quote": "Its review committee includes Kay and Sam, with no chair designated."
+    }
+   ]
+  },
+  {
+   "source": "SRC1",
+   "sha": "3565b6a3a532fdebc963d3ed7d850e2d1a0d02d043222cf58c6f21c6259870e7",
+   "page": 0,
+   "physical": 0.008479600073769689,
+   "inference": 1.1170939999865368,
+   "validation": 0.00037049991078674793,
+   "prompt": 135,
+   "completion": 66,
+   "raw": "{\"claims\":[{\"kind\":\"owner\",\"quote\":\"Omar replaced Ada as Cobalt owner effective January 10, 2026. Omar reports to Lena. 7 of the original Cobalt tickets were closed. No new tickets were added. January 15, 2026 correction.\"}]}",
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "correction",
+     "fields": [
+      "January 15, 2026",
+      "Omar",
+      "Ada",
+      "Cobalt",
+      "January 10, 2026"
+     ],
+     "span": [
+      0,
+      90
+     ],
+     "quote": "January 15, 2026 correction. Omar replaced Ada as Cobalt owner effective January 10, 2026."
+    },
+    {
+     "kind": "reports",
+     "fields": [
+      "Omar",
+      "Lena"
+     ],
+     "span": [
+      91,
+      112
+     ],
+     "quote": "Omar reports to Lena."
+    },
+    {
+     "kind": "closed",
+     "fields": [
+      7,
+      "Cobalt"
+     ],
+     "span": [
+      113,
+      158
+     ],
+     "quote": "7 of the original Cobalt tickets were closed."
+    },
+    {
+     "kind": "no_additions",
+     "fields": [],
+     "span": [
+      159,
+      185
+     ],
+     "quote": "No new tickets were added."
+    }
+   ]
+  },
+  {
+   "source": "SRC2",
+   "sha": "8a72278a7983dd9a70af5df4575cc967cd2cc9cb65a74472d3a53bcaff0a4891",
+   "page": 0,
+   "physical": 0.004184100078418851,
+   "inference": 0.868992600007914,
+   "validation": 0.0004135000053793192,
+   "prompt": 119,
+   "completion": 50,
+   "raw": "{\"claims\":[{\"kind\":\"owner\",\"quote\":\"On January 1, 2026, Bea owns Jasper. The Jasper project has 31 open tickets. Its review committee includes Kay and Sam, with no chair designated.\"}]}",
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "owner",
+     "fields": [
+      "January 1, 2026",
+      "Bea",
+      "Jasper"
+     ],
+     "span": [
+      0,
+      33
+     ],
+     "quote": "January 1, 2026. Bea owns Jasper."
+    },
+    {
+     "kind": "open",
+     "fields": [
+      "Jasper",
+      31
+     ],
+     "span": [
+      34,
+      73
+     ],
+     "quote": "The Jasper project has 31 open tickets."
+    },
+    {
+     "kind": "unresolved",
+     "fields": [
+      "Kay",
+      "Sam"
+     ],
+     "span": [
+      74,
+      142
+     ],
+     "quote": "Its review committee includes Kay and Sam, with no chair designated."
+    }
+   ]
+  },
+  {
+   "source": "SRC3",
+   "sha": "1e751e50e328ddd387580c787ed6b6154424fce8698b9aee5627aff57926d30d",
+   "page": 0,
+   "physical": 0.005479799932800233,
+   "inference": 1.2820000000065193,
+   "validation": 0.0004355000564828515,
+   "prompt": 135,
+   "completion": 79,
+   "raw": "{\n  \"claims\": [\n    {\n      \"kind\": \"owner\",\n      \"quote\": \"January 15, 2026 correction. Nico replaced Bea as Jasper owner effective January 10, 2026. Nico reports to Priya. 14 of the original Jasper tickets were closed. No new tickets were added.\"\n    }\n  ]\n}",
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "correction",
+     "fields": [
+      "January 15, 2026",
+      "Nico",
+      "Bea",
+      "Jasper",
+      "January 10, 2026"
+     ],
+     "span": [
+      0,
+      90
+     ],
+     "quote": "January 15, 2026 correction. Nico replaced Bea as Jasper owner effective January 10, 2026."
+    },
+    {
+     "kind": "reports",
+     "fields": [
+      "Nico",
+      "Priya"
+     ],
+     "span": [
+      91,
+      113
+     ],
+     "quote": "Nico reports to Priya."
+    },
+    {
+     "kind": "closed",
+     "fields": [
+      14,
+      "Jasper"
+     ],
+     "span": [
+      114,
+      160
+     ],
+     "quote": "14 of the original Jasper tickets were closed."
+    },
+    {
+     "kind": "no_additions",
+     "fields": [],
+     "span": [
+      161,
+      187
+     ],
+     "quote": "No new tickets were added."
+    }
+   ]
+  },
+  {
+   "source": "SRC4",
+   "sha": "fae644b60a425fd9d4976a7ea13ace459f85878a643e55d28fac9783ece35225",
+   "page": 0,
+   "physical": 0.003013300010934472,
+   "inference": 0.9240618000039831,
+   "validation": 0.0002079999540001154,
+   "prompt": 122,
+   "completion": 53,
+   "raw": "{\"claims\":[{\"kind\":\"owner\",\"quote\":\"On January 1, 2026, Mila owns Orchid. The Orchid project has 25 open tickets. Its review committee includes Kay and Sam, with no chair designated.\"}]}",
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "owner",
+     "fields": [
+      "January 1, 2026",
+      "Mila",
+      "Orchid"
+     ],
+     "span": [
+      0,
+      34
+     ],
+     "quote": "January 1, 2026. Mila owns Orchid."
+    },
+    {
+     "kind": "open",
+     "fields": [
+      "Orchid",
+      25
+     ],
+     "span": [
+      35,
+      74
+     ],
+     "quote": "The Orchid project has 25 open tickets."
+    },
+    {
+     "kind": "unresolved",
+     "fields": [
+      "Kay",
+      "Sam"
+     ],
+     "span": [
+      75,
+      143
+     ],
+     "quote": "Its review committee includes Kay and Sam, with no chair designated."
+    }
+   ]
+  },
+  {
+   "source": "SRC5",
+   "sha": "731c6f93b09e8422bf4617ff41cb308f338e712042b7e8a1136acc339a5141ee",
+   "page": 0,
+   "physical": 0.00896639993879944,
+   "inference": 1.1326748999999836,
+   "validation": 0.0003315999638289213,
+   "prompt": 136,
+   "completion": 66,
+   "raw": "{\"claims\":[{\"kind\":\"owner\",\"quote\":\"January 15, 2026 correction. Ivan replaced Mila as Orchid owner effective January 10, 2026. Ivan reports to June. 4 of the original Orchid tickets were closed. No new tickets were added.\"}]}",
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "correction",
+     "fields": [
+      "January 15, 2026",
+      "Ivan",
+      "Mila",
+      "Orchid",
+      "January 10, 2026"
+     ],
+     "span": [
+      0,
+      91
+     ],
+     "quote": "January 15, 2026 correction. Ivan replaced Mila as Orchid owner effective January 10, 2026."
+    },
+    {
+     "kind": "reports",
+     "fields": [
+      "Ivan",
+      "June"
+     ],
+     "span": [
+      92,
+      113
+     ],
+     "quote": "Ivan reports to June."
+    },
+    {
+     "kind": "closed",
+     "fields": [
+      4,
+      "Orchid"
+     ],
+     "span": [
+      114,
+      159
+     ],
+     "quote": "4 of the original Orchid tickets were closed."
+    },
+    {
+     "kind": "no_additions",
+     "fields": [],
+     "span": [
+      160,
+      186
+     ],
+     "quote": "No new tickets were added."
+    }
+   ]
+  }
+ ],
+ "runtime": {
+  "version": "0.40.25"
+ },
+ "model": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+ "elapsed": 7.291448200005107,
+ "cpu": 0.53125,
+ "peak": 35561472
+}

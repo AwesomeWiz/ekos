@@ -1,0 +1,203 @@
+{
+ "documents": [
+  {
+   "source": "SRC0",
+   "sha": "8fc1e02d21fc84fb48a5aa17f80b6a59c462b7f2167383c5ed05e66e1cb4f8ea",
+   "page": 0,
+   "physical": 0.0028455000137910247,
+   "inference": 9.331405300064944,
+   "validation": 0.007247400004416704,
+   "prompt": 117,
+   "completion": 51,
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "owner",
+     "fields": [
+      "January 1, 2026",
+      "Ada",
+      "Cobalt"
+     ],
+     "span": [
+      0,
+      33
+     ],
+     "quote": "January 1, 2026. Ada owns Cobalt."
+    },
+    {
+     "kind": "open",
+     "fields": [
+      "Cobalt",
+      12
+     ],
+     "span": [
+      34,
+      73
+     ],
+     "quote": "The Cobalt project has 12 open tickets."
+    },
+    {
+     "kind": "unresolved",
+     "fields": [
+      "Kay",
+      "Sam"
+     ],
+     "span": [
+      74,
+      142
+     ],
+     "quote": "Its review committee includes Kay and Sam, with no chair designated."
+    }
+   ]
+  },
+  {
+   "source": "SRC1",
+   "sha": "3565b6a3a532fdebc963d3ed7d850e2d1a0d02d043222cf58c6f21c6259870e7",
+   "page": 0,
+   "physical": 0.006174399983137846,
+   "inference": 0.7017506000120193,
+   "validation": 0.00022689998149871826,
+   "prompt": 131,
+   "completion": 37,
+   "proposed": 1,
+   "matched": [],
+   "assertions": []
+  },
+  {
+   "source": "SRC2",
+   "sha": "8a72278a7983dd9a70af5df4575cc967cd2cc9cb65a74472d3a53bcaff0a4891",
+   "page": 0,
+   "physical": 0.0031849000370129943,
+   "inference": 0.8331222999840975,
+   "validation": 0.00018850003834813833,
+   "prompt": 115,
+   "completion": 49,
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "owner",
+     "fields": [
+      "January 1, 2026",
+      "Bea",
+      "Jasper"
+     ],
+     "span": [
+      0,
+      33
+     ],
+     "quote": "January 1, 2026. Bea owns Jasper."
+    },
+    {
+     "kind": "open",
+     "fields": [
+      "Jasper",
+      31
+     ],
+     "span": [
+      34,
+      73
+     ],
+     "quote": "The Jasper project has 31 open tickets."
+    },
+    {
+     "kind": "unresolved",
+     "fields": [
+      "Kay",
+      "Sam"
+     ],
+     "span": [
+      74,
+      142
+     ],
+     "quote": "Its review committee includes Kay and Sam, with no chair designated."
+    }
+   ]
+  },
+  {
+   "source": "SRC3",
+   "sha": "1e751e50e328ddd387580c787ed6b6154424fce8698b9aee5627aff57926d30d",
+   "page": 0,
+   "physical": 0.003544999985024333,
+   "inference": 1.2490438000531867,
+   "validation": 0.00020969996694475412,
+   "prompt": 131,
+   "completion": 79,
+   "proposed": 1,
+   "matched": [],
+   "assertions": []
+  },
+  {
+   "source": "SRC4",
+   "sha": "fae644b60a425fd9d4976a7ea13ace459f85878a643e55d28fac9783ece35225",
+   "page": 0,
+   "physical": 0.0026157000102102757,
+   "inference": 0.8951446999562904,
+   "validation": 0.00016830000095069408,
+   "prompt": 118,
+   "completion": 52,
+   "proposed": 1,
+   "matched": [],
+   "assertions": [
+    {
+     "kind": "owner",
+     "fields": [
+      "January 1, 2026",
+      "Mila",
+      "Orchid"
+     ],
+     "span": [
+      0,
+      34
+     ],
+     "quote": "January 1, 2026. Mila owns Orchid."
+    },
+    {
+     "kind": "open",
+     "fields": [
+      "Orchid",
+      25
+     ],
+     "span": [
+      35,
+      74
+     ],
+     "quote": "The Orchid project has 25 open tickets."
+    },
+    {
+     "kind": "unresolved",
+     "fields": [
+      "Kay",
+      "Sam"
+     ],
+     "span": [
+      75,
+      143
+     ],
+     "quote": "Its review committee includes Kay and Sam, with no chair designated."
+    }
+   ]
+  },
+  {
+   "source": "SRC5",
+   "sha": "731c6f93b09e8422bf4617ff41cb308f338e712042b7e8a1136acc339a5141ee",
+   "page": 0,
+   "physical": 0.005952499923296273,
+   "inference": 0.8392277000239119,
+   "validation": 0.00014540005940943956,
+   "prompt": 132,
+   "completion": 49,
+   "proposed": 1,
+   "matched": [],
+   "assertions": []
+  }
+ ],
+ "runtime": {
+  "version": "0.40.25"
+ },
+ "model": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+ "elapsed": 14.577981199952774,
+ "cpu": 0.53125,
+ "peak": 35733504
+}
