@@ -249,11 +249,65 @@ All 28 Document Pilot test modules were imported in a subprocess simulating Linu
 blocked): **22 imported clean, 6 skipped at module level, 0 failed.** Permanently guarded by
 `tests/test_document_pilot_ci_linux_collection.py`.
 
-## 11. Repository preservation
+## 11. Published checkpoint and the CI incident
 
-HEAD, branch and the three pre-existing modified tracked files
-(`tests/paddleocr_runtime_check.py`, `tests/test_document_pilot_paddleocr.py`,
-`tide/document_pilot/paddleocr_engine.py`) were **not modified** — no defect in them was
-demonstrated. No reset, clean, stash or branch switch; no tracked or untracked file deleted or
-overwritten; `git stash list` empty. All eight audit fixes, the 61-criterion matrix, every
-historical report and every pre-existing test are intact.
+| | |
+| --- | --- |
+| Remote | `origin` = `https://github.com/AwesomeWiz/ekos.git` (**public**) |
+| Branch | `feature/alen-document-pilot` — **created** by this publish; it did not exist remotely |
+| First commit | `2dea44bb3af8dc0d1f47ca6f17ec1d90a2080235` — 57 files, 17,277 insertions |
+| Fix commit | `bc888dfe469fd9289db25ffb2e2151b917cbda3f` — 3 files |
+| Push type | fast-forward only; **no force-push**, no history rewrite, no other branch touched |
+
+### The incident, and what it exposed
+
+The first checkpoint **failed hosted CI**, and the cause was a mistake of mine worth recording
+rather than quietly fixing.
+
+I had treated the three already-modified tracked files
+(`paddleocr_engine.py`, `test_document_pilot_paddleocr.py`, `paddleocr_runtime_check.py`) as
+"pre-existing, unrelated" and deliberately excluded them from the commit, per the standing
+instruction to preserve and not modify them. But they are not unrelated: they are the
+M1.9.5D.1 model-integrity hardening that the committed code **imports**. `RUNTIME_FILES`,
+`METADATA_FILES` and `APPROVED_MODELS` exist only there, and ten committed files reference
+them. On the published tree, nine test modules failed collection with
+
+```
+ImportError: cannot import name 'RUNTIME_FILES' from 'tide.document_pilot.paddleocr_engine'
+```
+
+**Why my local verification missed it:** every local run used the working tree, where those
+modifications are present. The published tree is a different tree, and I never tested *it*.
+"The tests pass on my machine" was true and irrelevant.
+
+**How it was diagnosed:** `git archive <sha> | tar -x` into a scratch directory, then
+collection against that tree — reproducing CI's exact view without touching the repository.
+Result: 9 collection errors, matching CI precisely.
+
+**Fix:** commit the three files exactly as they already stood in the working tree (no edit to
+their contents). Collection on the resulting tree: **819 tests, 0 errors**, and all 28 Document
+Pilot modules import clean or skip at module level under the simulated-Linux import.
+`APPROVED_MODELS` ships with an **empty fingerprint map for every model**, so nothing is
+approved and every model is still refused — no unreviewed fingerprint was introduced.
+
+**The general lesson, for the next checkpoint:** verify the *committed* tree, not the working
+tree. A dependency held back for policy reasons is still a dependency.
+
+### Note on repository visibility
+
+`AwesomeWiz/ekos` is a **public** repository (confirmed by an unauthenticated API read). These
+engineering reports — including the defect analysis, the NO-GO determination and the
+architecture detail — are therefore publicly visible. Nothing secret is published (no
+credential, no fingerprint, no machine name; the collector's SID was redacted before publish),
+and the code described is unprovisioned and not deployed. Flagging it so the team can decide
+whether this level of security detail belongs in a public branch.
+
+## 12. Repository preservation
+
+The three previously-modified tracked files were **committed with their contents unchanged** —
+no line of them was edited at any point (see §11 for why they had to be included). Everything
+else is preserved: no reset, clean, stash or branch switch; no tracked or untracked file
+deleted or overwritten; `git stash list` empty; no other branch or worktree touched. All eight
+audit fixes, the 61-criterion matrix, every historical report and every pre-existing test are
+intact. The base commit `0a471858a76619783dbe658990379681cd4337d0` remains the parent of the
+published history.
