@@ -264,8 +264,9 @@ def test_additive_upgrade_from_baseline_ledger(tmp_path):
         assert ledger.policy_lineage_id.startswith("policy:")
         with ledger.read_view("tenant") as view:
             versions = {row[0] for row in view.conn.execute("SELECT version FROM schema_migrations")}
-            assert len(versions) == 8
-            assert {"0006_release_binding", "0006_vt_certificates_and_event_completeness"} <= versions
+            assert len(versions) == 10
+            assert {"0006_release_binding", "0006_vt_certificates_and_event_completeness",
+                    "0008_source_observation_and_freshness", "0009_source_qualified_partitions"} <= versions
 
 
 def test_old_receipt_withheld_after_policy_rotation_and_backup_restore(tmp_path):

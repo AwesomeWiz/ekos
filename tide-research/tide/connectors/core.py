@@ -449,10 +449,15 @@ class SyncRunner:
             for row in conn.execute("SELECT fact_id, version, relation, k1, k2, valid_from, valid_to FROM fact_versions "
                                     "WHERE tenant = ? AND tx_to IS NULL", (self.tenant,)):
                 by_fact.setdefault(row["fact_id"], []).append(row)
+            # C-02: facts another source instance published are never this scope's, whatever their keys.
+            others = {r[0] for r in conn.execute("SELECT fact_id FROM fact_owners WHERE tenant = ? AND "
+                                                 "source_instance <> ?", (self.tenant, self.adapter.source_instance))}
         finally:
             conn.close()
         held = set()
         for fact_id, rows in by_fact.items():
+            if fact_id in others:
+                continue
             row = Maintenance._current(rows)
             if any(relation == row["relation"] and partition_matches(relation, row["k1"], row["k2"], key)
                    for relation, key in partitions):

@@ -164,8 +164,8 @@ class Maintenance:
         partitions = self._partitions(conn, tenant, instance, scope_id)
         for relation, key in partitions:
             current = conn.execute("SELECT complete, valid_from, valid_to FROM coverage WHERE tenant = ? AND "
-                                   "relation = ? AND partition_key = ? AND tx_to IS NULL",
-                                   (tenant, relation, key)).fetchone()
+                                   "relation = ? AND partition_key = ? AND tx_to IS NULL AND source_instance = ? "
+                                   "AND scope_id = ?", (tenant, relation, key, instance, scope_id)).fetchone()
             if current is None or (current["complete"], current["valid_from"], current["valid_to"]) != (
                     int(complete), valid_from, valid_to):
                 changed = True
@@ -202,12 +202,25 @@ class Maintenance:
         return hits
 
     @staticmethod
-    def _owner(conn, tenant: str, relation: str, k1, k2):
-        """The scope partition that holds a row (an exact key before a whole-relation partition)."""
+    def _owners(conn, tenant: str, relation: str, k1, k2) -> list:
+        """Every scope partition that can hold a row, exact keys before whole-relation partitions (0009: several
+        instances, or several scopes of one instance, may hold the same key)."""
         rows = conn.execute("SELECT * FROM scope_partitions WHERE tenant = ? AND relation = ?",
                             (tenant, relation)).fetchall()
         matching = [r for r in rows if partition_matches(relation, k1, k2, r["partition_key"])]
-        matching.sort(key=lambda r: r["partition_key"] == WILDCARD)
+        matching.sort(key=lambda r: (r["partition_key"] == WILDCARD, r["source_instance"], r["scope_id"],
+                                     r["partition_key"]))
+        return matching
+
+    @classmethod
+    def _owner(cls, conn, tenant: str, relation: str, k1, k2, prefer: tuple[str, str] | None = None):
+        """The partition that holds a row: the preferred scope's own partition when it has one (the reporting
+        scope of a write), otherwise the first matching partition in a deterministic order."""
+        matching = cls._owners(conn, tenant, relation, k1, k2)
+        if prefer is not None:
+            own = [r for r in matching if (r["source_instance"], r["scope_id"]) == prefer]
+            if own:
+                return own[0]
         return matching[0] if matching else None
 
     def _apply_effects(self, conn, tenant: str, epoch: int, effects: _Effects) -> tuple[bool, list[Hit]]:
@@ -285,10 +298,11 @@ class Maintenance:
         """
         current = self._current(new_rows)
         destination = None if current is None else self._owner(conn, tenant, current["relation"], current["k1"],
-                                                                current["k2"])
-        for row in close:
-            owner = self._owner(conn, tenant, row["relation"], row["k1"], row["k2"])
-            if owner is None or (owner["source_instance"], owner["scope_id"]) == effects.reporting:
+                                                                current["k2"], prefer=effects.reporting)
+        for row, owner in ((row, owner) for row in close
+                           for owner in self._owners(conn, tenant, row["relation"], row["k1"], row["k2"])):
+            # 0009: every OTHER scope able to hold the closed version is checked, not only the first one.
+            if (owner["source_instance"], owner["scope_id"]) == effects.reporting:
                 continue
             same = [_interval(n) for n in new_rows if n["relation"] == row["relation"]
                     and partition_matches(row["relation"], n["k1"], n["k2"], owner["partition_key"])]
@@ -310,6 +324,20 @@ class Maintenance:
                 effects.audits.append({**base, "kind": "withdrawn", "to": None, "valid_from": _bound(a),
                                        "valid_to": _bound(b), "decertified": "/".join(target) if upsert else None})
 
+    @staticmethod
+    def _claim_fact(conn, tenant: str, fact_id: str, instance: str, epoch: int) -> None:
+        """C-02 cross-instance identity: a fact id belongs to the first source instance that wrote it. Another
+        instance writing the same id is refused (never coalesced, even with identical bytes). A fact that
+        only a restore or fixture load wrote has no owner and is claimed by its first connector write."""
+        owner = conn.execute("SELECT source_instance FROM fact_owners WHERE tenant = ? AND fact_id = ?",
+                             (tenant, fact_id)).fetchone()
+        if owner is None:
+            conn.execute("INSERT INTO fact_owners (tenant, fact_id, source_instance, first_epoch) VALUES (?, ?, ?, ?)",
+                         (tenant, fact_id, instance, epoch))
+        elif owner["source_instance"] != instance:
+            raise LedgerIntegrityError(f"Fact {fact_id} belongs to source instance {owner['source_instance']}, "
+                                       f"not {instance}: identical native ids of two instances are distinct facts.")
+
     def _replace_fact(self, conn, tenant: str, fact_id: str, drafts: tuple[VersionDraft, ...], epoch: int,
                       instance: str, scope_id: str, effects: _Effects | None = None, *,
                       window: tuple[int | None, int | None] | None = None,
@@ -320,6 +348,7 @@ class Maintenance:
         entirely outside it: the snapshot says nothing about them, so they are never silently closed.
         """
         effects = effects or _Effects((instance, scope_id))
+        self._claim_fact(conn, tenant, fact_id, instance, epoch)
         open_rows = conn.execute("SELECT * FROM fact_versions WHERE tenant = ? AND fact_id = ? AND tx_to IS NULL",
                                  (tenant, fact_id)).fetchall()
         open_by_version = {row["version"]: row for row in open_rows}
@@ -768,7 +797,13 @@ class Maintenance:
                                     "WHERE tenant = ? AND tx_to IS NULL", (tenant,)):
                 by_fact.setdefault(row["fact_id"], []).append(row)
             in_scope = set()
+            # C-02: a reconciliation speaks only for facts its own instance published (or no instance has
+            # claimed yet); a '*' partition never reaches another instance's facts of the same relation.
+            others = {r["fact_id"] for r in conn.execute(
+                "SELECT fact_id FROM fact_owners WHERE tenant = ? AND source_instance <> ?", (tenant, source_instance))}
             for fact_id, rows in by_fact.items():
+                if fact_id in others:
+                    continue
                 row = self._current(rows)
                 if any(rel == row["relation"] and partition_matches(rel, row["k1"], row["k2"], key)
                        for rel, key in partitions):
@@ -792,9 +827,12 @@ class Maintenance:
                     current = self._current([encode_version(_mint(tenant, fact_id, d, epoch)) for d in drafts])
                     destination = self._owner(conn, tenant, current["relation"], current["k1"], current["k2"])
                     target = None if destination is None else (destination["source_instance"], destination["scope_id"])
-                    if target is not None and target != effects.reporting:
-                        effects.decertify.setdefault(target, f"missed move: {fact_id} left "
-                                                             f"{source_instance}/{scope_id} unreported")
+                    # 0009: every other scope that can hold the destination is decertified, not only the first.
+                    for other in self._owners(conn, tenant, current["relation"], current["k1"], current["k2"]):
+                        candidate = (other["source_instance"], other["scope_id"])
+                        if candidate != effects.reporting:
+                            effects.decertify.setdefault(candidate, f"missed move: {fact_id} left "
+                                                                    f"{source_instance}/{scope_id} unreported")
                     effects.audits.append({"fact_id": fact_id, "kind": "moved_out", "relation": current["relation"],
                                            "from": None, "to": None if destination is None
                                            else destination["partition_key"], "valid_from": None, "valid_to": None,

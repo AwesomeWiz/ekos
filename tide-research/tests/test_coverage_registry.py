@@ -9,6 +9,7 @@ from datetime import timedelta
 
 import pytest
 
+from tide.model import SnapshotPoint
 from tide.coverage_registry import (DIMENSIONS, Assessment, Certificate, Finding, Partition, Registry, Requirement,
                                     Scope, Status, UNSCOPED, WHOLE, assess, eligible_for_guarded_reuse)
 
@@ -20,6 +21,8 @@ JIRA = Scope(T, "jira", "jira:cloud-1", "project-10000")
 JIRA_2 = Scope(T, "jira", "jira:server-2", "project-10000")                   # same native id, other instance
 DAY = 86_400_000_000
 NOW = 400 * DAY
+from test_maintenance_a2 import AT as AT_WORLD  # noqa: E402
+WT_OWN = "synthetic:tenant-owners"
 
 
 def part(scope, relation="issue", key=None):
@@ -221,7 +224,12 @@ def test_uncertified_coverage_never_satisfies_guarded_reuse(reg):
                                           current_generation=reg.generation)
 
 
-# ---------------------------------------------------------------- current ledger: characterization (Q-C1)
+# ---------------------------------------------------------------- ledger: Q-C1 corrective regressions (0009)
+#
+# These two tests were characterizations of the defect (FI-1 audit): the ledger could not register a second
+# instance's '<unscoped>' partition, and one instance's relation-wide certificate certified another instance's
+# key. Migration 0009 and ``store.required_partitions`` correct both; the tests are inverted and extended with
+# positive, stale, withdrawal and mixed-source controls.
 
 @pytest.fixture
 def world(tmp_path):
@@ -231,34 +239,92 @@ def world(tmp_path):
     w.ledger.close()
 
 
-def test_current_ledger_cannot_register_a_second_instances_unscoped_partition(world):
-    from tide.store import LedgerIntegrityError
+def test_ledger_registers_a_second_instances_unscoped_partition_independently(world):
     from test_maintenance_a2 import T as WT
-    with pytest.raises(LedgerIntegrityError):
-        world.m.register_scope(WT, "jira:other", "unscoped", [("issue", UNSCOPED)])
+    world.m.register_scope(WT, "jira:other", "unscoped", [("issue", UNSCOPED)])     # was LedgerIntegrityError
+    with world.ledger.read_view(WT) as view:
+        owners = view.conn.execute("SELECT source_instance FROM scope_partitions WHERE tenant = ? AND relation = "
+                                   "'issue' AND partition_key = ? ORDER BY source_instance", (WT, UNSCOPED)).fetchall()
+        assert [r[0] for r in owners] == ["jira:demo", "jira:other"]
+        point = SnapshotPoint(AT_WORLD, view.head)
+        # jira:demo's complete '<unscoped>' certificate does not speak for jira:other's uncertified one.
+        assert not view.certify("issue", UNSCOPED, point)
+        required = {(r.source_instance, r.role) for r in view.required("issue", UNSCOPED, view.head)}
+        assert ("jira:other", "covering") in required
+    world.m.reconcile(WT, "jira:other", "unscoped", through_sequence=0, snapshot={}, reconciliation_id="o1")
+    with world.ledger.read_view(WT) as view:                                   # positive control
+        assert view.certify("issue", UNSCOPED, SnapshotPoint(AT_WORLD, view.head))
 
 
-def test_current_ledger_lets_one_instances_relation_wide_certificate_certify_another_instances_partition(tmp_path):
-    """Q-C1 priority finding: under today's tenant-wide C-05 reading, a complete ``ownership/*`` certificate of
-    source B makes a service that source A never certified read as complete, and B0 answers exact empty.
-    Under the source-qualified proposal the same situation is MISSING (test above)."""
-    from tide.evaluator import ExactResult, evaluate
-    from tide.model import ServiceOwnersQuery
+def _owners_ledger(tmp_path):
     from tide.maintenance import Maintenance
-    from tide.model import AuthorizationContext, Principal, SnapshotPoint
-    from tide.store import Ledger, SqliteSnapshotReader
-    from test_maintenance_a2 import AT, T as WT
-    with Ledger(tmp_path / "o.db") as ledger:
-        m = Maintenance(ledger)
-        m.register_scope(WT, "sql:owners", "services", [("ownership", "registry:payments")])
-        m.reconcile(WT, "sql:owners", "services", through_sequence=0, snapshot={}, reconciliation_id="a")
-        query = ServiceOwnersQuery("registry:billing")
-        point = lambda: SnapshotPoint(AT, ledger.head())   # noqa: E731
-        assert not SqliteSnapshotReader(ledger)(tenant=WT, query=query, point=point()).complete
-        m.register_scope(WT, "csv:other-owners", "all", [("ownership", WHOLE)])
-        m.reconcile(WT, "csv:other-owners", "all", through_sequence=0, snapshot={}, reconciliation_id="b")
-        snapshot = SqliteSnapshotReader(ledger)(tenant=WT, query=query, point=point())
-        assert snapshot.complete
-        result = evaluate(query, snapshot, AuthorizationContext(Principal(WT, "u"), 0), lambda c, r: True,
-                          requested_point=snapshot.point)
-        assert isinstance(result, ExactResult) and result.rows == ()
+    from tide.store import Ledger
+    ledger = Ledger(tmp_path / "o.db")
+    m = Maintenance(ledger)
+    m.register_scope(WT_OWN, "sql:owners", "services", [("ownership", "registry:payments")])
+    m.reconcile(WT_OWN, "sql:owners", "services", through_sequence=0, snapshot={}, reconciliation_id="a")
+    m.register_scope(WT_OWN, "csv:other-owners", "all", [("ownership", WHOLE)])
+    m.reconcile(WT_OWN, "csv:other-owners", "all", through_sequence=0, snapshot={}, reconciliation_id="b")
+    return ledger, m
+
+
+def _owners(ledger, service):
+    from tide.evaluator import evaluate
+    from tide.model import AuthorizationContext, Principal, ServiceOwnersQuery
+    from tide.store import SqliteSnapshotReader
+    query = ServiceOwnersQuery(service)
+    snapshot = SqliteSnapshotReader(ledger)(tenant=WT_OWN, query=query, point=SnapshotPoint(AT_WORLD, ledger.head()))
+    result = evaluate(query, snapshot, AuthorizationContext(Principal(WT_OWN, "u"), 0), lambda c, r: True,
+                      requested_point=snapshot.point)
+    return snapshot, result
+
+
+def test_one_instances_relation_wide_certificate_no_longer_certifies_another_instances_key(tmp_path):
+    """Inverted Q-C1 priority finding: a complete ``ownership/*`` certificate of csv:other-owners used to make
+    ``registry:billing`` (never certified by sql:owners) read as complete, and B0 answered exact empty. Now
+    every publisher of the relation is required for an unqualified key, so the negative answer is withheld."""
+    from tide.evaluator import ExactResult
+    ledger, _ = _owners_ledger(tmp_path)
+    try:
+        snapshot, result = _owners(ledger, "registry:billing")
+        assert not snapshot.complete
+        assert not isinstance(result, ExactResult) and result.status == "insufficient_data"
+        with ledger.read_view(WT_OWN) as view:
+            report = view.certification("ownership", "registry:billing", SnapshotPoint(AT_WORLD, view.head))
+        assert not report.certified
+        assert {(r.source_instance, r.role) for r in report.unproven} == {("sql:owners", "unregistered")}
+        # Qualified to the instance that does hold the key, its own '*' certificate is enough (positive control).
+        with ledger.read_view(WT_OWN) as view:
+            point = SnapshotPoint(AT_WORLD, view.head)
+            assert view.certify("ownership", "registry:billing", point, sources=["csv:other-owners"])
+            assert not view.certify("ownership", "registry:billing", point, sources=["sql:owners"])
+    finally:
+        ledger.close()
+
+
+def test_a_key_both_publishers_hold_requires_both_and_a_stale_one_withholds(tmp_path):
+    """Mixed-source and stale controls: registry:payments is held by sql:owners (exact) and csv:other-owners
+    ('*'). Both complete: certified. One decertified (gap): withheld, whatever the other says."""
+    ledger, m = _owners_ledger(tmp_path)
+    try:
+        assert _owners(ledger, "registry:payments")[0].complete
+        m.mark_gap(WT_OWN, "csv:other-owners", "all", "feed interrupted")
+        assert not _owners(ledger, "registry:payments")[0].complete
+    finally:
+        ledger.close()
+
+
+def test_withdrawn_scope_never_certifies_absence(tmp_path):
+    """Withdrawal control: a scope whose certificate becomes incomplete stops certifying absence immediately."""
+    from tide.store import CoverageClaim
+    ledger, m = _owners_ledger(tmp_path)
+    try:
+        assert not _owners(ledger, "registry:billing")[0].complete
+        with ledger._write() as conn:     # direct incomplete claim on the whole relation dominates every publisher
+            epoch = conn.execute("SELECT MAX(epoch) FROM commits").fetchone()[0] + 1
+            ledger._write_coverage(conn, WT_OWN, CoverageClaim("ownership", WHOLE, False, "withdrawn"), epoch)
+            ledger._record_commit(conn, WT_OWN, epoch, "versions", "withdraw:test", "w")
+            ledger._bump(conn, WT_OWN, data=False, coverage=True, mapping=False, epoch=epoch)
+        assert not _owners(ledger, "registry:payments")[0].complete
+    finally:
+        ledger.close()

@@ -2,8 +2,9 @@
 tenant (``jira:demo`` from the shared World fixture and ``jira:other``), exercising sequences, replay,
 corrections, tombstones, withdrawal and transaction-time reproducibility.
 
-Two tests are CHARACTERIZATION of behaviour that depends on an open shared contract (C-02 native ownership
-identity / C-11 event identity). They pin today's behaviour as a distinguishing fixture; they are not approvals.
+One test is a CHARACTERIZATION of C-11 event identity (tenant-scoped ids fail closed). The former C-02
+characterization (cross-instance supersession under a colliding fact id) is inverted by the FI-1 corrective
+change (migration 0009, ``fact_owners``): it is now refused. Neither is a team approval of C-02 or C-11.
 """
 
 from datetime import timedelta
@@ -163,16 +164,20 @@ def test_characterization_identical_event_and_fact_ids_across_instances_fail_clo
         two.send2("issue-1", [other(1, 1)])                                # same fact id, same version id
 
 
-def test_characterization_a_new_version_under_a_colliding_fact_id_moves_the_fact_across_instances(two):
-    """C-02 distinguishing fixture (native ownership identity, agreement pending). Today a second instance can
-    supersede another instance's open version by reusing its fact id with a new version; the ledger records it
-    as a cross-scope move. Proposed rule for decision: fact identity is source-instance-qualified and a
-    cross-instance supersession is refused. Not implemented: it decides C-02."""
+def test_a_new_version_under_a_colliding_fact_id_is_refused_across_instances(two):
+    """C-02 corrective (FI-1, migration 0009), inverting the former characterization: a second instance can no
+    longer supersede another instance's open version by reusing its fact id. The first instance keeps its
+    history, the refused event leaves no fact version, and the owning instance can still update its own fact."""
     two.upsert(draft(1, 1, P))
-    receipt = two.send2("issue-1", [other(1, 7)])
-    assert receipt.disposition == "applied"
+    with pytest.raises(LedgerIntegrityError, match="belongs to source instance jira:demo"):
+        two.send2("issue-1", [other(1, 7)])
     with two.ledger.read_view(T) as view:
         rows = view.conn.execute("SELECT version, k2, tx_to IS NULL FROM fact_versions WHERE fact_id = 'issue-1' "
                                  "ORDER BY version").fetchall()
-    assert [tuple(r) for r in rows] == [("1", P, 0), ("7", P2, 1)]
-    assert visible(two.count(P)) == 0
+        owner = view.conn.execute("SELECT source_instance FROM fact_owners WHERE tenant = ? AND fact_id = 'issue-1'",
+                                  (T,)).fetchone()
+    assert [tuple(r) for r in rows] == [("1", P, 1)]
+    assert owner[0] == SRC
+    assert visible(two.count(P)) == 1
+    two.upsert(draft(1, 2, P))                                            # positive control: the owner updates
+    assert visible(two.count(P)) == 1

@@ -119,6 +119,107 @@ class Certification:
     # time through which every owning scope's feed is known complete, as known at the read's epoch.
     freshness_tracked: bool = False
     fresh_through: datetime | None = None
+    # Q-C1 (0009): the exact source-qualified partitions this answer required, and those not proven.
+    required: tuple["RequiredPartition", ...] = ()
+    unproven: tuple["RequiredPartition", ...] = ()
+
+
+# --------------------------------------------------------------------------- Q-C1 source-qualified coverage
+
+@dataclass(frozen=True, slots=True, order=True)
+class ScopePartition:
+    """One registered partition of one connector scope (0009 identity)."""
+
+    source_instance: str
+    scope_id: str
+    partition_key: str
+    registered_epoch: int
+
+
+@dataclass(frozen=True, slots=True, order=True)
+class RequiredPartition:
+    """A partition that must be proven before absence (or completeness) can be certified.
+
+    ``role``: ``covering`` (a partition of the instance that can hold the key), ``frontier`` (a sibling
+    partition of the same relation and instance, which reports moves out of the covering one), ``direct``
+    (direct claims: restore or fixture load, no owning scope), or ``unregistered`` (a publisher of the
+    relation with no partition that can hold the key: it cannot vouch, so the requirement is unprovable).
+    """
+
+    source_instance: str | None
+    scope_id: str | None
+    relation: str
+    partition_key: str
+    role: str
+
+
+def required_partitions(relation: str, key: str, known_epoch: int, partitions: Iterable[ScopePartition],
+                        direct_present: bool, sources: Iterable[str] | None = None) -> tuple[RequiredPartition, ...]:
+    """Q-C1: enumerate the exact source-qualified partitions an answer on ``(relation, key)`` requires.
+
+    * Publishers are the source instances with a partition of ``relation`` registered by ``known_epoch``.
+    * Unqualified (``sources`` None): EVERY publisher is required. A certificate of one instance never
+      speaks for another, so a publisher with no partition that can hold ``key`` makes absence unprovable.
+    * Qualified: the named instances plus every instance with a partition that can hold ``key`` (its facts
+      are read too). A named instance that cannot hold ``key`` is unprovable.
+    * A wildcard (``*``) partition expands only inside its own instance and scope.
+    * Each required instance brings its whole move frontier for ``relation`` (every partition of every scope
+      of that instance), each to be proven by its own scope's certificate.
+    * Direct claims are required when present, or when there is no publisher at all (legacy behaviour).
+    """
+    visible = [p for p in partitions if p.registered_epoch <= known_epoch]
+    by_instance: dict[str, list[ScopePartition]] = {}
+    for p in visible:
+        by_instance.setdefault(p.source_instance, []).append(p)
+    covering = {i for i, ps in by_instance.items() if any(p.partition_key in (key, WHOLE_RELATION) for p in ps)}
+    # A source-qualified key (an identity token ``<source instance>:<kind>:<native>``, e.g. a Jira project or a
+    # GitHub repository token) names the one instance authoritative for it: identical native ids of two
+    # instances are different keys. Any other key (an unqualified registry id, '*', '<unscoped>') may be held
+    # by any publisher, so every publisher is required.
+    named = sorted((i for i in by_instance if key.startswith(i + ":")), key=len, reverse=True)
+    if sources is not None:
+        instances = set(sources) | covering
+    elif named:
+        instances = {named[0]} | covering
+    else:
+        instances = set(by_instance)
+    required: list[RequiredPartition] = []
+    for instance in sorted(instances):
+        ps = sorted(set(by_instance.get(instance, ())))
+        if instance not in covering:
+            required.append(RequiredPartition(instance, None, relation, key, "unregistered"))
+            continue
+        for p in ps:
+            role = "covering" if p.partition_key in (key, WHOLE_RELATION) else "frontier"
+            required.append(RequiredPartition(instance, p.scope_id, relation, p.partition_key, role))
+    if direct_present or not by_instance:
+        required.append(RequiredPartition(None, None, relation, key, "direct"))
+    return tuple(required)
+
+
+def _covers_at(row, valid_at_us: int | None) -> bool:
+    if valid_at_us is None:
+        return True
+    return ((row["valid_from"] is None or row["valid_from"] <= valid_at_us)
+            and (row["valid_to"] is None or valid_at_us < row["valid_to"]))
+
+
+def certificates_for(requirement: RequiredPartition, key: str, certificates: Iterable) -> list:
+    """Visible certificates that speak for one requirement: the issuing scope's own certificate of that
+    partition, or, for direct claims, direct certificates on the key or the whole relation."""
+    if requirement.role == "unregistered":
+        return []
+    if requirement.source_instance is None:
+        return [c for c in certificates if c["source_instance"] is None
+                and c["partition_key"] in (key, WHOLE_RELATION)]
+    return [c for c in certificates if c["source_instance"] == requirement.source_instance
+            and c["scope_id"] == requirement.scope_id and c["partition_key"] == requirement.partition_key]
+
+
+def proven(requirement: RequiredPartition, key: str, certificates: Iterable, valid_at_us: int | None) -> bool:
+    """L6 per requirement: some visible certificate, all complete and covering the valid instant."""
+    rows = certificates_for(requirement, key, certificates)
+    return bool(rows) and all(row["complete"] == 1 and _covers_at(row, valid_at_us) for row in rows)
 
 
 @dataclass(frozen=True, slots=True)
@@ -238,63 +339,69 @@ class ReadView:
             (self.tenant, scope, point.known_epoch, point.known_epoch, valid_at, valid_at)).fetchall()
         return tuple(decode_version(row) for row in rows)
 
-    def _certificate_rows(self, relation: str, key: str, known_epoch: int) -> list:
+    def _scope_partitions(self, relation: str) -> list[ScopePartition]:
+        return [ScopePartition(r["source_instance"], r["scope_id"], r["partition_key"], r["registered_epoch"] or 0)
+                for r in self.conn.execute(
+                    "SELECT source_instance, scope_id, partition_key, registered_epoch FROM scope_partitions "
+                    "WHERE tenant = ? AND relation = ?", (self.tenant, relation))]
+
+    def _visible_certificates(self, relation: str, known_epoch: int) -> list:
         return self.conn.execute(
-            "SELECT * FROM coverage WHERE tenant = ? AND relation = ? AND partition_key IN (?, ?) "
-            "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) ORDER BY partition_key",
-            (self.tenant, relation, key, WHOLE_RELATION, known_epoch, known_epoch)).fetchall()
+            "SELECT * FROM coverage WHERE tenant = ? AND relation = ? AND tx_from <= ? "
+            "AND (tx_to IS NULL OR ? < tx_to) ORDER BY source_instance, scope_id, partition_key",
+            (self.tenant, relation, known_epoch, known_epoch)).fetchall()
 
     @staticmethod
     def _covers(row, valid_at_us: int | None) -> bool:
-        if valid_at_us is None:
-            return True
-        return ((row["valid_from"] is None or row["valid_from"] <= valid_at_us)
-                and (row["valid_to"] is None or valid_at_us < row["valid_to"]))
+        return _covers_at(row, valid_at_us)
 
-    def certified(self, relation: str, key: str, known_epoch: int, valid_at: datetime | None = None) -> bool:
-        """L6: complete only if some visible certificate is complete and none is incomplete. With
-        ``valid_at``, every visible certificate must also cover that valid instant: a certificate is
-        silent outside its interval, and silence never proves absence."""
-        rows = self._certificate_rows(relation, key, known_epoch)
+    def required(self, relation: str, key: str, known_epoch: int,
+                 sources: Iterable[str] | None = None) -> tuple[RequiredPartition, ...]:
+        """Q-C1: the exact source-qualified partitions an answer on ``(relation, key)`` requires."""
+        certificates = self._visible_certificates(relation, known_epoch)
+        direct = any(c["source_instance"] is None and c["partition_key"] in (key, WHOLE_RELATION)
+                     for c in certificates)
+        return required_partitions(relation, key, known_epoch, self._scope_partitions(relation), direct, sources)
+
+    def _assess(self, relation: str, key: str, known_epoch: int, valid_at: datetime | None,
+                sources: Iterable[str] | None, *, with_frontier: bool):
+        certificates = self._visible_certificates(relation, known_epoch)
+        direct = any(c["source_instance"] is None and c["partition_key"] in (key, WHOLE_RELATION)
+                     for c in certificates)
+        required = required_partitions(relation, key, known_epoch, self._scope_partitions(relation), direct, sources)
+        if not with_frontier:
+            required = tuple(r for r in required if r.role != "frontier")
         at = to_us(valid_at)
-        return bool(rows) and all(row["complete"] == 1 and self._covers(row, at) for row in rows)
+        unproven = tuple(r for r in required if not proven(r, key, certificates, at))
+        return required, unproven, certificates
+
+    def certified(self, relation: str, key: str, known_epoch: int, valid_at: datetime | None = None,
+                  sources: Iterable[str] | None = None) -> bool:
+        """L6 without the move frontier: every required covering and direct partition is proven by its own
+        issuer's certificates (some visible, all complete, all covering ``valid_at``). Silence never proves
+        absence, and one instance's certificate never proves another instance's partition (Q-C1)."""
+        return not self._assess(relation, key, known_epoch, valid_at, sources, with_frontier=False)[1]
 
     def frontier(self, relation: str, key: str, known_epoch: int) -> tuple[tuple[str, str], ...]:
-        """Partitions that must be certified together with ``(relation, key)``.
+        """``(relation, partition_key)`` pairs that must be certified together with ``(relation, key)``:
+        every partition of every required instance (moves out of one partition are reported by the
+        destination's feed), or the key itself for a direct claim or an unprovable requirement."""
+        keys = {r.partition_key for r in self.required(relation, key, known_epoch)}
+        return tuple((relation, k) for k in sorted(keys | {key}))
 
-        A partition owned by a connector scope depends on every partition of the same relation and
-        source instance registered by ``known_epoch``: a fact that leaves one partition is reported
-        by the feed of the partition it moves to, so a gap anywhere in that set can hide a departure.
-        A direct claim (no owning scope) is its own frontier.
-        """
-        owner = self.conn.execute("SELECT source_instance FROM scope_partitions WHERE tenant = ? AND relation = ? "
-                                  "AND partition_key = ?", (self.tenant, relation, key)).fetchone()
-        if owner is None:
-            return ((relation, key),)
-        rows = self.conn.execute(
-            "SELECT partition_key FROM scope_partitions WHERE tenant = ? AND relation = ? AND source_instance = ? "
-            "AND COALESCE(registered_epoch, 0) <= ? ORDER BY partition_key",
-            (self.tenant, relation, owner["source_instance"], known_epoch)).fetchall()
-        keys = {row["partition_key"] for row in rows} | {key}
-        return tuple((relation, k) for k in sorted(keys))
-
-    def certify(self, relation: str, key: str, point: SnapshotPoint) -> bool:
-        """``(relation, key)`` and its whole move frontier are certified at ``point``."""
-        return all(self.certified(r, k, point.known_epoch, point.valid_at)
-                   for r, k in self.frontier(relation, key, point.known_epoch))
+    def certify(self, relation: str, key: str, point: SnapshotPoint, sources: Iterable[str] | None = None) -> bool:
+        """``(relation, key)`` is certified at ``point``: every required source-qualified partition, including
+        each required instance's move frontier, is proven by its own scope's certificates."""
+        return not self._assess(relation, key, point.known_epoch, point.valid_at, sources, with_frontier=True)[1]
 
     def fresh_through(self, relation: str, key: str, known_epoch: int) -> tuple[bool, datetime | None]:
-        """``(tracked, through)`` for the move frontier of ``(relation, key)``.
+        """``(tracked, through)`` over the scopes owning the required partitions of ``(relation, key)``.
 
-        ``tracked`` is False when no connector scope owns any frontier partition (direct claims carry
+        ``tracked`` is False when no connector scope owns any required partition (direct claims carry
         no feed). Otherwise ``through`` is the minimum, over the owning scopes, of the freshness
         visible at ``known_epoch``; None if some owning scope has no freshness yet."""
-        owners = set()
-        for r, k in self.frontier(relation, key, known_epoch):
-            row = self.conn.execute("SELECT source_instance, scope_id FROM scope_partitions WHERE tenant = ? "
-                                    "AND relation = ? AND partition_key = ?", (self.tenant, r, k)).fetchone()
-            if row is not None:
-                owners.add((row["source_instance"], row["scope_id"]))
+        owners = {(r.source_instance, r.scope_id) for r in self.required(relation, key, known_epoch)
+                  if r.source_instance is not None and r.scope_id is not None}
         if not owners:
             return False, None
         through = []
@@ -317,22 +424,28 @@ class ReadView:
         tracked, through = self.fresh_through(relation, key, point.known_epoch)
         return not tracked or (through is not None and point.valid_at <= through)
 
-    def certification(self, relation: str, key: str, point: SnapshotPoint) -> Certification:
-        """Explain ``certify``: every frontier partition and the certificates visible for it."""
+    def certification(self, relation: str, key: str, point: SnapshotPoint,
+                      sources: Iterable[str] | None = None) -> Certification:
+        """Explain ``certify``: every required source-qualified partition and the certificates relied on."""
         at = to_us(point.valid_at)
-        frontier = self.frontier(relation, key, point.known_epoch)
-        certificates, missing = [], []
-        for r, k in frontier:
-            rows = self._certificate_rows(r, k, point.known_epoch)
-            certificates += [PartitionCertificate(
-                row["relation"], row["partition_key"], row["complete"] == 1, self._covers(row, at), row["reason"],
-                from_us(row["valid_from"]), from_us(row["valid_to"]), row["tx_from"], row["source_instance"],
-                row["scope_id"], row["generation"], row["watermark"]) for row in rows]
-            if not self.certified(r, k, point.known_epoch, point.valid_at):
-                missing.append((r, k))
+        required, unproven, visible = self._assess(relation, key, point.known_epoch, point.valid_at, sources,
+                                                   with_frontier=True)
+        seen, certificates = set(), []
+        for requirement in required:
+            for row in certificates_for(requirement, key, visible):
+                ident = (row["source_instance"], row["scope_id"], row["partition_key"], row["tx_from"])
+                if ident in seen:
+                    continue
+                seen.add(ident)
+                certificates.append(PartitionCertificate(
+                    row["relation"], row["partition_key"], row["complete"] == 1, self._covers(row, at), row["reason"],
+                    from_us(row["valid_from"]), from_us(row["valid_to"]), row["tx_from"], row["source_instance"],
+                    row["scope_id"], row["generation"], row["watermark"]))
+        frontier = tuple((relation, k) for k in sorted({r.partition_key for r in required} | {key}))
+        missing = tuple((relation, k) for k in sorted({r.partition_key for r in unproven}))
         tracked, through = self.fresh_through(relation, key, point.known_epoch)
-        return Certification(relation, key, not missing, frontier, tuple(certificates), tuple(missing),
-                             tracked, through)
+        return Certification(relation, key, not unproven, frontier, tuple(certificates), missing,
+                             tracked, through, required, unproven)
 
     def mapping(self, scope: EntityId, point: SnapshotPoint) -> WorkflowMapping | None:
         valid_at = to_us(point.valid_at)
@@ -627,10 +740,15 @@ class Ledger:
 
     @staticmethod
     def _write_coverage(conn: sqlite3.Connection, tenant: str, claim: CoverageClaim, epoch: int) -> None:
+        # Q-C1 (0009): a certificate supersedes only the previous certificate of the SAME issuer (scope, or
+        # direct claims); another instance's certificate of an identical key is a different partition.
+        issuer = ("AND source_instance IS ? AND scope_id IS ?", (claim.source_instance, claim.scope_id))
         conn.execute("UPDATE coverage SET tx_to = ? WHERE tenant = ? AND relation = ? AND partition_key = ? "
-                     "AND tx_to IS NULL AND tx_from < ?", (epoch, tenant, claim.relation, claim.partition_key, epoch))
+                     f"AND tx_to IS NULL AND tx_from < ? {issuer[0]}",
+                     (epoch, tenant, claim.relation, claim.partition_key, epoch, *issuer[1]))
         if conn.execute("SELECT 1 FROM coverage WHERE tenant = ? AND relation = ? AND partition_key = ? "
-                        "AND tx_to IS NULL", (tenant, claim.relation, claim.partition_key)).fetchone():
+                        f"AND tx_to IS NULL {issuer[0]}", (tenant, claim.relation, claim.partition_key,
+                                                           *issuer[1])).fetchone():
             raise LedgerIntegrityError("Two coverage certificates for one partition in the same unit.")
         conn.execute("INSERT INTO coverage (tenant, relation, partition_key, complete, reason, tx_from, tx_to, "
                      "valid_from, valid_to, source_instance, scope_id, generation, watermark) "

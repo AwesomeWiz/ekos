@@ -31,7 +31,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 from .model import AuthorizationContext, FactReference, SnapshotPoint, TemporalFact
-from .store import WHOLE_RELATION, Ledger, LedgerUnavailable, ReadView
+from .store import WHOLE_RELATION, Ledger, LedgerUnavailable, ReadView, ScopePartition, proven, required_partitions
 from .store_codec import decode_version, to_us
 from .visibility import ReadPolicy, ReadUnavailable, visible_versions
 
@@ -85,7 +85,7 @@ class TemporalGraph:
     edges: tuple[Edge, ...]
     coverage: dict[tuple[str, str], bool] = field(repr=False)
     relations: tuple[str, ...] = tuple(RELATIONS)
-    # (relation, partition) -> its move frontier; partitions without an owning scope are absent
+    # Unused since 0009 (frontiers are part of the shared required_partitions rule); kept for compatibility.
     frontiers: dict[tuple[str, str], tuple[tuple[str, str], ...]] = field(default_factory=dict, repr=False)
     out: dict[str, list[Edge]] = field(init=False, repr=False)
     into: dict[str, list[Edge]] = field(init=False, repr=False)
@@ -106,17 +106,23 @@ class TemporalGraph:
             if point.known_epoch > view.head:
                 raise LedgerUnavailable("The requested epoch is not committed.")
             facts = view.versions(relations, point)
-            rows = view.conn.execute(
-                f"SELECT relation, partition_key, complete, valid_from, valid_to FROM coverage WHERE tenant = ? "
-                f"AND relation IN ({','.join('?' * len(relations))}) AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to)",
-                (tenant, *relations, point.known_epoch, point.known_epoch)).fetchall()
-            frontiers = cls._frontiers(view, relations, point.known_epoch)
+            marks = ",".join("?" * len(relations))
+            certificates = view.conn.execute(
+                f"SELECT * FROM coverage WHERE tenant = ? AND relation IN ({marks}) AND tx_from <= ? "
+                f"AND (tx_to IS NULL OR ? < tx_to)", (tenant, *relations, point.known_epoch, point.known_epoch)).fetchall()
+            partitions = view.conn.execute(
+                f"SELECT relation, source_instance, scope_id, partition_key, registered_epoch FROM scope_partitions "
+                f"WHERE tenant = ? AND relation IN ({marks})", (tenant, *relations)).fetchall()
             snapshot_id, head = view.snapshot_id, view.head
-        coverage: dict[tuple[str, str], bool] = {}
-        at = to_us(point.valid_at)
-        for row in rows:  # incomplete wins, and a certificate is silent outside its valid interval (L6)
-            key = (row["relation"], row["partition_key"])
-            coverage[key] = coverage.get(key, True) and row["complete"] == 1 and ReadView._covers(row, at)
+        # Q-C1: the graph reads the same rows as ReadView and applies the same pure rule (store.required_partitions
+        # and store.proven), so graph and reader certification cannot diverge.
+        coverage: dict[str, tuple[list, list]] = {relation: ([], []) for relation in relations}
+        for row in partitions:
+            coverage[row["relation"]][0].append(ScopePartition(row["source_instance"], row["scope_id"],
+                                                               row["partition_key"], row["registered_epoch"] or 0))
+        for row in certificates:
+            coverage[row["relation"]][1].append(row)
+        frontiers: dict = {}
         try:
             visible = visible_versions(facts, point, head, authorization, can_read)
         except ReadUnavailable as error:
@@ -124,37 +130,16 @@ class TemporalGraph:
         edges = tuple(edge for fact in visible for edge in edges_of(fact))
         return cls(tenant, point, snapshot_id, head, edges, coverage, relations, frontiers)
 
-    @staticmethod
-    def _frontiers(view: ReadView, relations: tuple[str, ...], known_epoch: int) -> dict:
-        """Every scope-owned partition's move frontier, read in the graph's own view (same rule and
-        same queries as ``ReadView.frontier``: the owner lookup ignores the registration epoch, the
-        sibling set includes only partitions registered by ``known_epoch``)."""
-        rows = view.conn.execute(
-            f"SELECT relation, partition_key, source_instance, COALESCE(registered_epoch, 0) AS registered "
-            f"FROM scope_partitions WHERE tenant = ? AND relation IN ({','.join('?' * len(relations))})",
-            (view.tenant, *relations)).fetchall()
-        siblings: dict[tuple[str, str], set[str]] = defaultdict(set)
-        for row in rows:
-            if row["registered"] <= known_epoch:
-                siblings[(row["relation"], row["source_instance"])].add(row["partition_key"])
-        return {(row["relation"], row["partition_key"]): tuple(
-                    (row["relation"], k) for k in sorted(siblings[(row["relation"], row["source_instance"])]
-                                                         | {row["partition_key"]}))
-                for row in rows}
-
     # ------------------------------------------------------------ coverage
 
-    def _partition_certified(self, relation: str, key: str) -> bool:
-        whole = self.coverage.get((relation, WHOLE_RELATION))
-        own = self.coverage.get((relation, key))
-        if whole is False or own is False:
-            return False
-        return bool(whole or own)
-
     def certified(self, relation: str, node: str) -> bool:
-        """``(relation, node)`` and its whole move frontier are certified (``ReadView.certify``)."""
-        frontier = self.frontiers.get((relation, node), ((relation, node),))
-        return all(self._partition_certified(r, k) for r, k in frontier)
+        """``(relation, node)`` is certified at the graph's point (exactly ``ReadView.certify``): every required
+        source-qualified partition, including each required instance's move frontier, is proven."""
+        partitions, certificates = self.coverage.get(relation, ([], []))
+        direct = any(c["source_instance"] is None and c["partition_key"] in (node, WHOLE_RELATION) for c in certificates)
+        required = required_partitions(relation, node, self.point.known_epoch, partitions, direct)
+        at = to_us(self.point.valid_at)
+        return all(proven(r, node, certificates, at) for r in required)
 
     def _answer(self, value, uncovered: Iterable[tuple[str, str]]) -> GraphAnswer:
         uncovered = tuple(sorted(set(uncovered)))
