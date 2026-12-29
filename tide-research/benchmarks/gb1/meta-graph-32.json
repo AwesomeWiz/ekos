@@ -1,0 +1,1039 @@
+{
+ "n": 32,
+ "arm": "graph",
+ "source": "acf708b7bfa8408b0c69e07c501b14937c4b280009ba0f38cc0916f7c2836ca3",
+ "raw": [
+  {
+   "stage": "startup",
+   "ms": 42649.4873,
+   "cpu_ms": 50421.875,
+   "peak_bytes": 356884480
+  },
+  {
+   "stage": "capture",
+   "ms": 8275.2776,
+   "cpu_ms": 13562.5,
+   "peak_bytes": 424624128
+  },
+  {
+   "stage": "first",
+   "case": "author",
+   "trial": 0,
+   "ms": 692.4302,
+   "cpu_ms": 1921.875,
+   "peak_bytes": 448049152,
+   "answer": "Ada",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.1955,
+   "cpu_ms": 0.0,
+   "peak_bytes": 448049152
+  },
+  {
+   "stage": "first",
+   "case": "committer",
+   "trial": 0,
+   "ms": 9.0026,
+   "cpu_ms": 0.0,
+   "peak_bytes": 448049152,
+   "answer": "Kai",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0232,
+   "cpu_ms": 0.0,
+   "peak_bytes": 448049152
+  },
+  {
+   "stage": "first",
+   "case": "authored_at",
+   "trial": 0,
+   "ms": 161.6264,
+   "cpu_ms": 562.5,
+   "peak_bytes": 448049152,
+   "answer": "2026-01-01T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0261,
+   "cpu_ms": 0.0,
+   "peak_bytes": 448049152
+  },
+  {
+   "stage": "first",
+   "case": "committed_at",
+   "trial": 0,
+   "ms": 5.2649,
+   "cpu_ms": 46.875,
+   "peak_bytes": 448049152,
+   "answer": "2026-01-02T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0233,
+   "cpu_ms": 0.0,
+   "peak_bytes": 448049152
+  },
+  {
+   "stage": "first",
+   "case": "sha",
+   "trial": 0,
+   "ms": 4.4941,
+   "cpu_ms": 0.0,
+   "peak_bytes": 448049152,
+   "answer": "0000000000000000000000000000000000000001",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0415,
+   "cpu_ms": 0.0,
+   "peak_bytes": 448049152
+  },
+  {
+   "stage": "first",
+   "case": "count",
+   "trial": 0,
+   "ms": 896.7078,
+   "cpu_ms": 2484.375,
+   "peak_bytes": 457027584,
+   "answer": "2",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0264,
+   "cpu_ms": 0.0,
+   "peak_bytes": 457027584
+  },
+  {
+   "stage": "first",
+   "case": "trace",
+   "trial": 0,
+   "ms": 1118.4862,
+   "cpu_ms": 3562.5,
+   "peak_bytes": 462467072,
+   "answer": "Relay \u2192 Parser \u2192 Gateway",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.4994,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "first",
+   "case": "missing",
+   "trial": 0,
+   "ms": 5.4333,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0227,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 1,
+   "ms": 4.8158,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Ada",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0253,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 1,
+   "ms": 4.8077,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Kai",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0232,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 1,
+   "ms": 5.5779,
+   "cpu_ms": 31.25,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-01T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0302,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 1,
+   "ms": 4.1504,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-02T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0213,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 1,
+   "ms": 4.6019,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "0000000000000000000000000000000000000001",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0234,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 1,
+   "ms": 6.2753,
+   "cpu_ms": 31.25,
+   "peak_bytes": 462467072,
+   "answer": "2",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0282,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 1,
+   "ms": 6.6135,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Relay \u2192 Parser \u2192 Gateway",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0415,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 1,
+   "ms": 5.7013,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0555,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 2,
+   "ms": 7.2721,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "Ada",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0401,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 2,
+   "ms": 4.9979,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Kai",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0219,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 2,
+   "ms": 5.3602,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-01T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.029,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 2,
+   "ms": 4.5599,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-02T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.019,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 2,
+   "ms": 20.9861,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "0000000000000000000000000000000000000001",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0256,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 2,
+   "ms": 5.691,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "2",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0364,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 2,
+   "ms": 6.3385,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Relay \u2192 Parser \u2192 Gateway",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0279,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 2,
+   "ms": 4.4566,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0344,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 3,
+   "ms": 127.6605,
+   "cpu_ms": 375.0,
+   "peak_bytes": 462467072,
+   "answer": "Ada",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0239,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 3,
+   "ms": 4.264,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Kai",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0247,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 3,
+   "ms": 4.5251,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-01T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0335,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 3,
+   "ms": 5.2238,
+   "cpu_ms": 31.25,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-02T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0272,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 3,
+   "ms": 4.9263,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "0000000000000000000000000000000000000001",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0239,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 3,
+   "ms": 5.0677,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0243,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 3,
+   "ms": 6.8263,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "Relay \u2192 Parser \u2192 Gateway",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0266,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 3,
+   "ms": 4.4892,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0238,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 4,
+   "ms": 4.9828,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Ada",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0245,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 4,
+   "ms": 6.1245,
+   "cpu_ms": 31.25,
+   "peak_bytes": 462467072,
+   "answer": "Kai",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0234,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 4,
+   "ms": 5.1,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-01T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0233,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 4,
+   "ms": 5.7442,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-02T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0327,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 4,
+   "ms": 5.1567,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "0000000000000000000000000000000000000001",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0351,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 4,
+   "ms": 6.025,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0198,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 4,
+   "ms": 6.4309,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "Relay \u2192 Parser \u2192 Gateway",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0306,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 4,
+   "ms": 4.3895,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0233,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 5,
+   "ms": 4.6449,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Ada",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0253,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 5,
+   "ms": 4.8527,
+   "cpu_ms": 31.25,
+   "peak_bytes": 462467072,
+   "answer": "Kai",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0246,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 5,
+   "ms": 13.5762,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-01T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0363,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 5,
+   "ms": 5.3752,
+   "cpu_ms": 15.625,
+   "peak_bytes": 462467072,
+   "answer": "2026-01-02T10:00:00Z",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.034,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 5,
+   "ms": 4.83,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "0000000000000000000000000000000000000001",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0241,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 5,
+   "ms": 5.9914,
+   "cpu_ms": 46.875,
+   "peak_bytes": 462467072,
+   "answer": "2",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0304,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 5,
+   "ms": 8.1761,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "Relay \u2192 Parser \u2192 Gateway",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.045,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 5,
+   "ms": 4.8244,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.036,
+   "cpu_ms": 0.0,
+   "peak_bytes": 462467072
+  },
+  {
+   "stage": "lifecycle",
+   "ms": 55132.0953,
+   "cpu_ms": 74812.5,
+   "peak_bytes": 479444992
+  }
+ ]
+}

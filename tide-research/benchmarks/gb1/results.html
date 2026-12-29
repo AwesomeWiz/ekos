@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>GB-1 · Controlled replay</title><style>
+body{background:#f5f6fa;color:#162637;max-width:1000px;margin:4vh auto;padding:0 18px;font:16px/1.5 system-ui}
+h1{font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;margin:10px 0}
+h2{margin:0;font-size:19px}small,p{color:#506077}small{font-weight:700;letter-spacing:.1em}
+section{background:white;border:1px solid #dce2ed;border-radius:12px;padding:18px;margin:20px 0}
+select{font:inherit;border:1px solid #a3afc2;padding:6px;border-radius:6px;background:white}
+.row{display:grid;grid-template-columns:24% 50% 26%;align-items:center;min-height:32px}
+.track{background:#edf0f7;height:12px;position:relative;border-radius:6px}
+.dot{position:absolute;top:1px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%)}
+.value{text-align:right;font-variant-numeric:tabular-nums}.group{margin:1.5rem 0}
+@media(max-width:670px){.row{grid-template-columns:36% 25% 39%;font-size:12px}section{padding:10px}}
+</style><small>AEKOS / GB-1 · CONTROLLED FACTS</small><h1>Ownership replay across three sizes</h1>
+<p>Each dot represents a new database. The range covers the observed trials. The horizontal axis is logarithmic and shared across sizes.</p>
+<label>Measure <select id="metric"><option value="warm_median">Warm median</option><option value="warm_p95">Warm p95</option><option value="lifecycle">Lifecycle</option><option value="sparse">Sparse updates</option><option value="dense">Dense updates</option><option value="cpu">Process CPU</option></select></label>
+<section id="plot" aria-live="polite"></section>
+<p>Warm metrics use 65 eligible calls per trial. Lifecycle includes startup and verification. Statistics were collected after writes, so earlier update differences cannot be attributed to ANALYZE. Trials share synthetic cases and machine load varied.</p>
+<a href="summary.csv">Stage data</a> · <a href="distributions.csv">Query distributions</a> · <a href="README.md">Methods and limits</a>
+<script>
+const data=[{"arm": "graph", "n": 1000, "warm_median": 5.5203, "warm_p95": 16.3394, "lifecycle": 41313.2955, "sparse": 17.7856, "dense": 775.4183, "cpu": 84265.625}, {"arm": "tide", "n": 1000, "warm_median": 2.1374, "warm_p95": 5.5785, "lifecycle": 729.6239, "sparse": 9.7927, "dense": 29.0101, "cpu": 593.75}, {"arm": "stats", "n": 1000, "warm_median": 1.6389, "warm_p95": 4.3116, "lifecycle": 862.1683, "sparse": 10.6708, "dense": 25.9175, "cpu": 718.75}, {"arm": "graph", "n": 1000, "warm_median": 4.9216, "warm_p95": 14.102, "lifecycle": 36907.1732, "sparse": 10.8795, "dense": 491.0008, "cpu": 76640.625}, {"arm": "tide", "n": 1000, "warm_median": 4.6085, "warm_p95": 12.9482, "lifecycle": 968.7726, "sparse": 13.5502, "dense": 34.1622, "cpu": 828.125}, {"arm": "stats", "n": 1000, "warm_median": 2.763, "warm_p95": 6.2121, "lifecycle": 1048.0164, "sparse": 13.9684, "dense": 40.524, "cpu": 781.25}, {"arm": "graph", "n": 1000, "warm_median": 4.3504, "warm_p95": 12.3468, "lifecycle": 36864.557, "sparse": 8.8852, "dense": 468.7862, "cpu": 76015.625}, {"arm": "tide", "n": 1000, "warm_median": 2.1468, "warm_p95": 6.1575, "lifecycle": 617.1233, "sparse": 12.5007, "dense": 28.7672, "cpu": 562.5}, {"arm": "stats", "n": 1000, "warm_median": 1.6046, "warm_p95": 4.0377, "lifecycle": 621.1567, "sparse": 11.9381, "dense": 23.2561, "cpu": 515.625}, {"arm": "graph", "n": 10000, "warm_median": 8.551, "warm_p95": 37.3495, "lifecycle": 73244.7572, "sparse": 402.0552, "dense": 5796.6801, "cpu": 128250.0}, {"arm": "tide", "n": 10000, "warm_median": 12.3777, "warm_p95": 31.5333, "lifecycle": 3985.3437, "sparse": 35.4366, "dense": 246.683, "cpu": 3703.125}, {"arm": "stats", "n": 10000, "warm_median": 1.8824, "warm_p95": 4.9637, "lifecycle": 2203.4037, "sparse": 35.0459, "dense": 175.2548, "cpu": 2046.875}, {"arm": "graph", "n": 10000, "warm_median": 6.5046, "warm_p95": 18.1358, "lifecycle": 44510.4792, "sparse": 228.9458, "dense": 3615.5113, "cpu": 101296.875}, {"arm": "tide", "n": 10000, "warm_median": 9.6746, "warm_p95": 25.762, "lifecycle": 2762.6993, "sparse": 29.9836, "dense": 183.4057, "cpu": 2640.625}, {"arm": "stats", "n": 10000, "warm_median": 1.4115, "warm_p95": 3.8466, "lifecycle": 2403.2887, "sparse": 31.8548, "dense": 172.1893, "cpu": 2296.875}, {"arm": "graph", "n": 100000, "warm_median": 5.3409, "warm_p95": 13.5207, "lifecycle": 89656.8603, "sparse": 606.7105, "dense": 2737.2447, "cpu": 174890.625}, {"arm": "tide", "n": 100000, "warm_median": 107.5878, "warm_p95": 258.6046, "lifecycle": 48186.3949, "sparse": 48.1205, "dense": 9317.4197, "cpu": 43203.125}, {"arm": "stats", "n": 100000, "warm_median": 1.6875, "warm_p95": 4.5726, "lifecycle": 22155.0269, "sparse": 49.1251, "dense": 2392.5875, "cpu": 21578.125}, {"arm": "graph", "n": 100000, "warm_median": 4.2167, "warm_p95": 10.94, "lifecycle": 59076.9831, "sparse": 913.7651, "dense": 3358.3742, "cpu": 156671.875}, {"arm": "tide", "n": 100000, "warm_median": 71.6403, "warm_p95": 191.8115, "lifecycle": 28440.45, "sparse": 35.628, "dense": 1953.5898, "cpu": 27468.75}, {"arm": "stats", "n": 100000, "warm_median": 1.6894, "warm_p95": 4.3731, "lifecycle": 23300.7942, "sparse": 40.7583, "dense": 2177.8118, "cpu": 22437.5}], metric=document.querySelector('#metric');
+function render(){
+ const k=metric.value, vals=data.map(r=>Math.log10(r[k]));
+ const a=Math.floor(Math.min(...vals)),b=Math.ceil(Math.max(...vals)),pos=x=>100*(Math.log10(x)-a)/(b-a);
+ let s='<div class="row"><b>Arm</b><div style="display:flex;justify-content:space-between"><span>'+10**a+'</span><span>'+10**b+'</span></div><b class="value">Range (ms)</b></div>';
+ for(const n of [1000,10000,100000]){
+   s+='<div class="group"><h2>'+n.toLocaleString('en-US')+' initial records</h2>';
+   for(const [arm,name,c] of [['graph','Graphiti + Cypher','#3762b4'],['tide','TIDE default','#a55220'],['stats','TIDE + ANALYZE','#047463']]){
+     const v=data.filter(r=>r.arm===arm&&r.n===n).map(r=>r[k]);
+     s+='<div class="row"><span>'+name+'</span><div class="track">'+v.map(x=>'<i class="dot" title="'+x+' ms" style="background:'+c+';left:'+pos(x)+'%"></i>').join('')+'</div><span class="value">'+Math.min(...v).toFixed(2)+' – '+Math.max(...v).toFixed(2)+'</span></div>';
+   }
+   s+='</div>';
+ }
+ document.querySelector('#plot').innerHTML=s;
+}
+metric.onchange=render;render()</script></html>

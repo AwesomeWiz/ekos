@@ -1,0 +1,257 @@
+{
+  "synthetic": true,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "bge": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "calls": [
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 927,
+        "prompt_tokens_details": {
+          "cached_tokens": 537
+        },
+        "completion_tokens": 337,
+        "total_tokens": 1264
+      },
+      "ms": 10452.791
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1582,
+        "prompt_tokens_details": {
+          "cached_tokens": 1581
+        },
+        "completion_tokens": 544,
+        "total_tokens": 2126
+      },
+      "ms": 11888.182
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 934,
+        "prompt_tokens_details": {
+          "cached_tokens": 537
+        },
+        "completion_tokens": 510,
+        "total_tokens": 1444
+      },
+      "ms": 10189.498
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 782,
+        "prompt_tokens_details": {
+          "cached_tokens": 7
+        },
+        "completion_tokens": 710,
+        "total_tokens": 1492
+      },
+      "ms": 15363.335
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1654,
+        "prompt_tokens_details": {
+          "cached_tokens": 6
+        },
+        "completion_tokens": 586,
+        "total_tokens": 2240
+      },
+      "ms": 14541.858
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 839,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        },
+        "completion_tokens": 1074,
+        "total_tokens": 1913
+      },
+      "ms": 20095.144
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 262,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "completion_tokens": 256,
+        "total_tokens": 518
+      },
+      "ms": 4998.651
+    }
+  ],
+  "embedding_batches": [
+    [
+      2,
+      1561.897
+    ],
+    [
+      1,
+      262.406
+    ],
+    [
+      1,
+      263.72
+    ],
+    [
+      2,
+      171.158
+    ],
+    [
+      3,
+      521.601
+    ],
+    [
+      1,
+      360.909
+    ],
+    [
+      1,
+      927.685
+    ],
+    [
+      1,
+      340.509
+    ],
+    [
+      3,
+      290.97
+    ],
+    [
+      1,
+      493.151
+    ],
+    [
+      1,
+      448.245
+    ],
+    [
+      1,
+      390.869
+    ]
+  ],
+  "steps": [
+    {
+      "name": "indexes",
+      "first_call": 0,
+      "ok": true,
+      "ms": 4392.060199985281,
+      "calls": 0
+    },
+    {
+      "name": "add_episode",
+      "first_call": 0,
+      "ok": true,
+      "ms": 32744.639300042763,
+      "calls": 2,
+      "episode": "133831ce-a75f-48d9-8c4d-cf7ff7f1db4a",
+      "nodes": 2,
+      "edges": 1
+    },
+    {
+      "name": "add_episode",
+      "first_call": 2,
+      "ok": true,
+      "ms": 72120.80279999645,
+      "calls": 4,
+      "episode": "9ab31b49-4c00-4679-aa81-2a1ac66a484f",
+      "nodes": 3,
+      "edges": 2
+    },
+    {
+      "name": "hybrid_rrf",
+      "first_call": 6,
+      "ok": true,
+      "ms": 1068.5754000442103,
+      "calls": 0,
+      "facts": [
+        {
+          "fact": "Alice owns the Payments service effective January 1, 2026.",
+          "episodes": [
+            "133831ce-a75f-48d9-8c4d-cf7ff7f1db4a"
+          ],
+          "start": "2026-01-01 00:00:00+00:00",
+          "end": "2026-01-10 00:00:00+00:00"
+        },
+        {
+          "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+          "episodes": [
+            "9ab31b49-4c00-4679-aa81-2a1ac66a484f"
+          ],
+          "start": "2026-01-10 00:00:00+00:00",
+          "end": "None"
+        }
+      ]
+    },
+    {
+      "name": "application_reader",
+      "first_call": 6,
+      "ok": true,
+      "ms": 5004.276899970137,
+      "calls": 1,
+      "answer": ""
+    },
+    {
+      "name": "hybrid_rrf",
+      "first_call": 7,
+      "ok": true,
+      "ms": 513.1488000042737,
+      "calls": 0,
+      "facts": [
+        {
+          "fact": "Alice owns the Payments service effective January 1, 2026.",
+          "episodes": [
+            "133831ce-a75f-48d9-8c4d-cf7ff7f1db4a"
+          ],
+          "start": "2026-01-01 00:00:00+00:00",
+          "end": "2026-01-10 00:00:00+00:00"
+        },
+        {
+          "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+          "episodes": [
+            "9ab31b49-4c00-4679-aa81-2a1ac66a484f"
+          ],
+          "start": "2026-01-10 00:00:00+00:00",
+          "end": "None"
+        }
+      ]
+    },
+    {
+      "name": "hybrid_rrf",
+      "first_call": 7,
+      "ok": true,
+      "ms": 609.5219000126235,
+      "calls": 0,
+      "facts": [
+        {
+          "fact": "Alice owns the Payments service effective January 1, 2026.",
+          "episodes": [
+            "133831ce-a75f-48d9-8c4d-cf7ff7f1db4a"
+          ],
+          "start": "2026-01-01 00:00:00+00:00",
+          "end": "2026-01-10 00:00:00+00:00"
+        },
+        {
+          "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+          "episodes": [
+            "9ab31b49-4c00-4679-aa81-2a1ac66a484f"
+          ],
+          "start": "2026-01-10 00:00:00+00:00",
+          "end": "None"
+        }
+      ]
+    }
+  ],
+  "ollama": "0.40.25",
+  "embedding_load_ms": 1910.3474000003189,
+  "startup_ms": 32285.578800016083
+}

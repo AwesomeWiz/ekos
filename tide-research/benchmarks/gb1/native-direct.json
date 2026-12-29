@@ -1,0 +1,928 @@
+{
+  "synthetic": true,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "bge": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "calls": [
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 927,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 337,
+        "total_tokens": 1264
+      },
+      "ms": 22703.843
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1582,
+        "prompt_tokens_details": {
+          "cached_tokens": 6
+        },
+        "completion_tokens": 776,
+        "total_tokens": 2358
+      },
+      "ms": 18246.817
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 934,
+        "prompt_tokens_details": {
+          "cached_tokens": 537
+        },
+        "completion_tokens": 510,
+        "total_tokens": 1444
+      },
+      "ms": 10580.526000000002
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 782,
+        "prompt_tokens_details": {
+          "cached_tokens": 7
+        },
+        "completion_tokens": 710,
+        "total_tokens": 1492
+      },
+      "ms": 13355.535
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1654,
+        "prompt_tokens_details": {
+          "cached_tokens": 6
+        },
+        "completion_tokens": 586,
+        "total_tokens": 2240
+      },
+      "ms": 14995.895
+    },
+    {
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 839,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        },
+        "completion_tokens": 1074,
+        "total_tokens": 1913
+      },
+      "ms": 19863.987
+    }
+  ],
+  "embedding_batches": [
+    [
+      2,
+      3270.126
+    ],
+    [
+      1,
+      430.718
+    ],
+    [
+      1,
+      350.124
+    ],
+    [
+      2,
+      318.747
+    ],
+    [
+      3,
+      389.538
+    ],
+    [
+      1,
+      467.785
+    ],
+    [
+      1,
+      440.92
+    ],
+    [
+      1,
+      267.18
+    ],
+    [
+      3,
+      264.719
+    ]
+  ],
+  "steps": [
+    {
+      "name": "indexes",
+      "first_call": 0,
+      "ok": true,
+      "ms": 3600.6290999939665,
+      "calls": 0
+    },
+    {
+      "name": "add_episode",
+      "first_call": 0,
+      "ok": true,
+      "ms": 59582.94589997968,
+      "calls": 2,
+      "episode": "98581a91-939d-4c26-9261-e4c2673e3eef",
+      "nodes": 2,
+      "edges": 1
+    },
+    {
+      "name": "add_episode",
+      "first_call": 2,
+      "ok": true,
+      "ms": 64493.29160002526,
+      "calls": 4,
+      "episode": "016669ed-0aee-4d1b-87ab-4f24c5c39af1",
+      "nodes": 3,
+      "edges": 2
+    }
+  ],
+  "ollama": "0.40.25",
+  "embedding_load_ms": 3404.018300003372,
+  "startup_ms": 136842.78920001816,
+  "prefixes": [
+    {
+      "observed_day": 2,
+      "raw": [
+        {
+          "subject": "Alice",
+          "relation": "OWNS",
+          "object": "Payments service",
+          "fact": "Alice owns the Payments service effective January 1, 2026.",
+          "episodes": [
+            "98581a91-939d-4c26-9261-e4c2673e3eef"
+          ],
+          "starts": "2026-01-01T00:00:00Z",
+          "ends": null,
+          "created": "2026-12-29T05:06:30.422155Z",
+          "expired": null
+        }
+      ],
+      "queries": [
+        {
+          "day": 9,
+          "trial": 0,
+          "ms": 786.5109,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 1,
+          "ms": 30.1734,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 2,
+          "ms": 26.4191,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 3,
+          "ms": 24.7132,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 4,
+          "ms": 26.3843,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 5,
+          "ms": 129.597,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 0,
+          "ms": 57.4072,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 1,
+          "ms": 23.8337,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 2,
+          "ms": 24.5768,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 3,
+          "ms": 26.4635,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 4,
+          "ms": 102.378,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 5,
+          "ms": 35.9171,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 0,
+          "ms": 40.5592,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 1,
+          "ms": 29.4476,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 2,
+          "ms": 38.5869,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 3,
+          "ms": 29.256,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 4,
+          "ms": 34.5705,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 5,
+          "ms": 28.2324,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:06:30.422155Z",
+              "expired": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "observed_day": 15,
+      "raw": [
+        {
+          "subject": "Alice",
+          "relation": "OWNS",
+          "object": "Payments service",
+          "fact": "Alice owns the Payments service effective January 1, 2026.",
+          "episodes": [
+            "98581a91-939d-4c26-9261-e4c2673e3eef"
+          ],
+          "starts": "2026-01-01T00:00:00Z[UTC]",
+          "ends": "2026-01-10T00:00:00Z",
+          "created": "2026-12-29T05:06:30.422155Z[UTC]",
+          "expired": "2026-12-29T05:07:40.301105Z"
+        },
+        {
+          "subject": "Bob",
+          "relation": "OWNS",
+          "object": "Payments service",
+          "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+          "episodes": [
+            "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+          ],
+          "starts": "2026-01-10T00:00:00Z",
+          "ends": null,
+          "created": "2026-12-29T05:07:18.038211Z",
+          "expired": null
+        }
+      ],
+      "queries": [
+        {
+          "day": 9,
+          "trial": 0,
+          "ms": 312.8958,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z[UTC]",
+              "ends": "2026-01-10T00:00:00Z",
+              "created": "2026-12-29T05:06:30.422155Z[UTC]",
+              "expired": "2026-12-29T05:07:40.301105Z"
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 1,
+          "ms": 16.5117,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z[UTC]",
+              "ends": "2026-01-10T00:00:00Z",
+              "created": "2026-12-29T05:06:30.422155Z[UTC]",
+              "expired": "2026-12-29T05:07:40.301105Z"
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 2,
+          "ms": 14.8564,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z[UTC]",
+              "ends": "2026-01-10T00:00:00Z",
+              "created": "2026-12-29T05:06:30.422155Z[UTC]",
+              "expired": "2026-12-29T05:07:40.301105Z"
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 3,
+          "ms": 15.3964,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z[UTC]",
+              "ends": "2026-01-10T00:00:00Z",
+              "created": "2026-12-29T05:06:30.422155Z[UTC]",
+              "expired": "2026-12-29T05:07:40.301105Z"
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 4,
+          "ms": 16.9326,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z[UTC]",
+              "ends": "2026-01-10T00:00:00Z",
+              "created": "2026-12-29T05:06:30.422155Z[UTC]",
+              "expired": "2026-12-29T05:07:40.301105Z"
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "trial": 5,
+          "ms": 17.7784,
+          "rows": [
+            {
+              "subject": "Alice",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Alice owns the Payments service effective January 1, 2026.",
+              "episodes": [
+                "98581a91-939d-4c26-9261-e4c2673e3eef"
+              ],
+              "starts": "2026-01-01T00:00:00Z[UTC]",
+              "ends": "2026-01-10T00:00:00Z",
+              "created": "2026-12-29T05:06:30.422155Z[UTC]",
+              "expired": "2026-12-29T05:07:40.301105Z"
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 0,
+          "ms": 14.6985,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 1,
+          "ms": 14.1728,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 2,
+          "ms": 15.1655,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 3,
+          "ms": 15.3177,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 4,
+          "ms": 17.2573,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "trial": 5,
+          "ms": 15.0898,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 0,
+          "ms": 14.1749,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 1,
+          "ms": 12.6084,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 2,
+          "ms": 15.1734,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 3,
+          "ms": 12.8236,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 4,
+          "ms": 13.4167,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        },
+        {
+          "day": 16,
+          "trial": 5,
+          "ms": 13.1388,
+          "rows": [
+            {
+              "subject": "Bob",
+              "relation": "OWNS",
+              "object": "Payments service",
+              "fact": "Bob replaced Alice as owner of the Payments service effective January 10, 2026.",
+              "episodes": [
+                "016669ed-0aee-4d1b-87ab-4f24c5c39af1"
+              ],
+              "starts": "2026-01-10T00:00:00Z",
+              "ends": null,
+              "created": "2026-12-29T05:07:18.038211Z",
+              "expired": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cpu_ms": 178718.75,
+  "elapsed_ms": 354662.0821999968,
+  "peak_bytes": 1161555968
+}

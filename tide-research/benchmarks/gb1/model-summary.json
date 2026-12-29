@@ -1,0 +1,50 @@
+{
+  "official_episodes": 2,
+  "retrieval_trials": 3,
+  "retrieved_both": 3,
+  "search_ms": {
+    "n": 3,
+    "minimum": 513.1488,
+    "median": 609.5219,
+    "p95": 1068.5754,
+    "maximum": 1068.5754
+  },
+  "calls": 7,
+  "prompt": 6980,
+  "generated": 4017,
+  "primary_nonempty": false,
+  "followup_ms": {
+    "n": 3,
+    "minimum": 2278.1633,
+    "median": 2278.3852,
+    "p95": 2532.8844,
+    "maximum": 2532.8844
+  },
+  "followup_mentions_owner_and_both_ids": 3,
+  "followup_prompt": 804,
+  "followup_generated": 474,
+  "native_direct": [
+    {
+      "prefix": 2,
+      "value_and_episode_ok": 18,
+      "warm_ms": {
+        "n": 15,
+        "minimum": 23.8337,
+        "median": 29.256,
+        "p95": 129.597,
+        "maximum": 129.597
+      }
+    },
+    {
+      "prefix": 15,
+      "value_and_episode_ok": 18,
+      "warm_ms": {
+        "n": 15,
+        "minimum": 12.6084,
+        "median": 15.1655,
+        "p95": 17.7784,
+        "maximum": 17.7784
+      }
+    }
+  ]
+}

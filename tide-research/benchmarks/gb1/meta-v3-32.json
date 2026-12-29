@@ -1,0 +1,1033 @@
+{
+ "n": 32,
+ "arm": "v3",
+ "source": "acf708b7bfa8408b0c69e07c501b14937c4b280009ba0f38cc0916f7c2836ca3",
+ "raw": [
+  {
+   "stage": "capture",
+   "ms": 4.5751,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31563776
+  },
+  {
+   "stage": "first",
+   "case": "author",
+   "trial": 0,
+   "ms": 12.6748,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31584256,
+   "answer": "The recorded author for Relay is Ada. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.1623,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31584256
+  },
+  {
+   "stage": "first",
+   "case": "committer",
+   "trial": 0,
+   "ms": 6.646,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31584256,
+   "answer": "The recorded committer for Relay is Kai. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0202,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31584256
+  },
+  {
+   "stage": "first",
+   "case": "authored_at",
+   "trial": 0,
+   "ms": 6.6202,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31584256,
+   "answer": "The recorded authored at for Relay is 2026-01-01T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0182,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31584256
+  },
+  {
+   "stage": "first",
+   "case": "committed_at",
+   "trial": 0,
+   "ms": 6.4694,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31592448,
+   "answer": "The recorded committed at for Relay is 2026-01-02T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0165,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31592448
+  },
+  {
+   "stage": "first",
+   "case": "sha",
+   "trial": 0,
+   "ms": 6.4164,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31592448,
+   "answer": "The recorded sha for Relay is 0000000000000000000000000000000000000001. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0147,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31592448
+  },
+  {
+   "stage": "first",
+   "case": "count",
+   "trial": 0,
+   "ms": 6.2192,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31596544,
+   "answer": "The recorded number of distinct named commits is 2. [S1] [S2]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0222,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31596544
+  },
+  {
+   "stage": "first",
+   "case": "trace",
+   "trial": 0,
+   "ms": 5.5997,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31600640,
+   "answer": "The recorded dependency path is Relay \u2192 Parser \u2192 Gateway. [S1] [S2] [S3]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0405,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31612928
+  },
+  {
+   "stage": "first",
+   "case": "missing",
+   "trial": 0,
+   "ms": 4.1603,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31612928,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0121,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31612928
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 1,
+   "ms": 7.2443,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31621120,
+   "answer": "The recorded author for Relay is Ada. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0148,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31621120
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 1,
+   "ms": 6.5228,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31621120,
+   "answer": "The recorded committer for Relay is Kai. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0157,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31621120
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 1,
+   "ms": 6.2019,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31633408,
+   "answer": "The recorded authored at for Relay is 2026-01-01T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.024,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31633408
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 1,
+   "ms": 9.5066,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31637504,
+   "answer": "The recorded committed at for Relay is 2026-01-02T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.018,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31637504
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 1,
+   "ms": 6.2859,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31641600,
+   "answer": "The recorded sha for Relay is 0000000000000000000000000000000000000001. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0181,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31641600
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 1,
+   "ms": 5.4487,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31649792,
+   "answer": "The recorded number of distinct named commits is 2. [S1] [S2]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.019,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31649792
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 1,
+   "ms": 4.9037,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31649792,
+   "answer": "The recorded dependency path is Relay \u2192 Parser \u2192 Gateway. [S1] [S2] [S3]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0213,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31649792
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 1,
+   "ms": 4.6286,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31649792,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0117,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31649792
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 2,
+   "ms": 5.6552,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31653888,
+   "answer": "The recorded author for Relay is Ada. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0143,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31653888
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 2,
+   "ms": 5.729,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31657984,
+   "answer": "The recorded committer for Relay is Kai. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.016,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31657984
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 2,
+   "ms": 6.198,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31666176,
+   "answer": "The recorded authored at for Relay is 2026-01-01T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0162,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31666176
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 2,
+   "ms": 6.6191,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31670272,
+   "answer": "The recorded committed at for Relay is 2026-01-02T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0166,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31670272
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 2,
+   "ms": 6.8192,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31670272,
+   "answer": "The recorded sha for Relay is 0000000000000000000000000000000000000001. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0182,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31670272
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 2,
+   "ms": 5.8347,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31670272,
+   "answer": "The recorded number of distinct named commits is 2. [S1] [S2]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0201,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31670272
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 2,
+   "ms": 5.9674,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31670272,
+   "answer": "The recorded dependency path is Relay \u2192 Parser \u2192 Gateway. [S1] [S2] [S3]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0313,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31670272
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 2,
+   "ms": 5.0733,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31674368,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0137,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31674368
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 3,
+   "ms": 6.1652,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31686656,
+   "answer": "The recorded author for Relay is Ada. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0155,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31686656
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 3,
+   "ms": 5.7538,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31694848,
+   "answer": "The recorded committer for Relay is Kai. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0158,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31694848
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 3,
+   "ms": 6.2481,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31703040,
+   "answer": "The recorded authored at for Relay is 2026-01-01T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0213,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31703040
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 3,
+   "ms": 6.8251,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31707136,
+   "answer": "The recorded committed at for Relay is 2026-01-02T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0166,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31707136
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 3,
+   "ms": 6.3719,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31711232,
+   "answer": "The recorded sha for Relay is 0000000000000000000000000000000000000001. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0185,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31711232
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 3,
+   "ms": 5.6839,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31711232,
+   "answer": "The recorded number of distinct named commits is 2. [S1] [S2]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0186,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31711232
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 3,
+   "ms": 4.8967,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31715328,
+   "answer": "The recorded dependency path is Relay \u2192 Parser \u2192 Gateway. [S1] [S2] [S3]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0236,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31715328
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 3,
+   "ms": 4.1411,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31719424,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0104,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31719424
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 4,
+   "ms": 6.164,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31723520,
+   "answer": "The recorded author for Relay is Ada. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0218,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31723520
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 4,
+   "ms": 5.9241,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31731712,
+   "answer": "The recorded committer for Relay is Kai. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0149,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31731712
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 4,
+   "ms": 5.9162,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31739904,
+   "answer": "The recorded authored at for Relay is 2026-01-01T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.018,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31739904
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 4,
+   "ms": 10.1094,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31744000,
+   "answer": "The recorded committed at for Relay is 2026-01-02T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0266,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31744000
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 4,
+   "ms": 6.8321,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31744000,
+   "answer": "The recorded sha for Relay is 0000000000000000000000000000000000000001. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.029,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31744000
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 4,
+   "ms": 7.79,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31744000,
+   "answer": "The recorded number of distinct named commits is 2. [S1] [S2]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.022,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31744000
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 4,
+   "ms": 11.2168,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31748096,
+   "answer": "The recorded dependency path is Relay \u2192 Parser \u2192 Gateway. [S1] [S2] [S3]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0351,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31748096
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 4,
+   "ms": 6.6443,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31752192,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0189,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31752192
+  },
+  {
+   "stage": "warm",
+   "case": "author",
+   "trial": 5,
+   "ms": 9.9542,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31764480,
+   "answer": "The recorded author for Relay is Ada. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0186,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31764480
+  },
+  {
+   "stage": "warm",
+   "case": "committer",
+   "trial": 5,
+   "ms": 8.2433,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31772672,
+   "answer": "The recorded committer for Relay is Kai. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0338,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31772672
+  },
+  {
+   "stage": "warm",
+   "case": "authored_at",
+   "trial": 5,
+   "ms": 9.5956,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31776768,
+   "answer": "The recorded authored at for Relay is 2026-01-01T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0245,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31776768
+  },
+  {
+   "stage": "warm",
+   "case": "committed_at",
+   "trial": 5,
+   "ms": 7.4225,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31780864,
+   "answer": "The recorded committed at for Relay is 2026-01-02T10:00:00Z. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0302,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31780864
+  },
+  {
+   "stage": "warm",
+   "case": "sha",
+   "trial": 5,
+   "ms": 8.2761,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31780864,
+   "answer": "The recorded sha for Relay is 0000000000000000000000000000000000000001. [S1]",
+   "status": "answer",
+   "citations": [
+    "commit0"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0216,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31780864
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 5,
+   "ms": 5.9567,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31784960,
+   "answer": "The recorded number of distinct named commits is 2. [S1] [S2]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0249,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31784960
+  },
+  {
+   "stage": "warm",
+   "case": "trace",
+   "trial": 5,
+   "ms": 7.9572,
+   "cpu_ms": 15.625,
+   "peak_bytes": 31789056,
+   "answer": "The recorded dependency path is Relay \u2192 Parser \u2192 Gateway. [S1] [S2] [S3]",
+   "status": "answer",
+   "citations": [
+    "commit0",
+    "commit1",
+    "commit2"
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0298,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31789056
+  },
+  {
+   "stage": "warm",
+   "case": "missing",
+   "trial": 5,
+   "ms": 9.1582,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31789056,
+   "answer": "withhold",
+   "status": "missing",
+   "citations": [],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0166,
+   "cpu_ms": 0.0,
+   "peak_bytes": 31789056
+  },
+  {
+   "stage": "lifecycle",
+   "ms": 342.3594,
+   "cpu_ms": 281.25,
+   "peak_bytes": 31789056
+  }
+ ]
+}
