@@ -1,0 +1,385 @@
+{
+  "summary": {
+    "raw_matches": 0,
+    "gold": 18,
+    "matches": 14,
+    "validated_matches": 0,
+    "proposals": 19,
+    "candidates": 14,
+    "candidates_negative_rejections": 8,
+    "validated": 0,
+    "validated_negative_rejections": 8,
+    "raw_negative_silence": 0,
+    "prompt": 1607,
+    "tokens": 855,
+    "seconds": 21.15486530016642
+  },
+  "results": [
+    {
+      "source": "memo-0",
+      "page": 0,
+      "sha256": "50199554266dae20540e296abc7637ebf93688ebddf310b51b7aacad3af6bf47",
+      "candidates": [
+        {
+          "kind": "owner",
+          "fields": [
+            "March 4, 2025",
+            "Inez",
+            "Birch"
+          ],
+          "span": [
+            0,
+            31
+          ],
+          "quote": "March 4, 2025. Inez owns Birch."
+        },
+        {
+          "kind": "open",
+          "fields": [
+            "Birch",
+            48
+          ],
+          "span": [
+            32,
+            70
+          ],
+          "quote": "The Birch project has 48 open tickets."
+        },
+        {
+          "kind": "unresolved",
+          "fields": [
+            "Uma",
+            "Luis"
+          ],
+          "span": [
+            71,
+            140
+          ],
+          "quote": "Its review committee includes Uma and Luis, with no chair designated."
+        }
+      ],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 3,
+      "matches": 3,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-1",
+      "page": 0,
+      "sha256": "a2450fc361a5b315f34a658b28704ab43db3ae0f15f3e2aac93d4914d28f29bc",
+      "candidates": [
+        {
+          "kind": "correction",
+          "fields": [
+            "March 28, 2025",
+            "Tess",
+            "Inez",
+            "Birch",
+            "March 12, 2025"
+          ],
+          "span": [
+            0,
+            86
+          ],
+          "quote": "March 28, 2025 correction. Tess replaced Inez as Birch owner effective March 12, 2025."
+        },
+        {
+          "kind": "reports",
+          "fields": [
+            "Tess",
+            "Finn"
+          ],
+          "span": [
+            87,
+            108
+          ],
+          "quote": "Tess reports to Finn."
+        },
+        {
+          "kind": "closed",
+          "fields": [
+            13,
+            "Birch"
+          ],
+          "span": [
+            109,
+            154
+          ],
+          "quote": "13 of the original Birch tickets were closed."
+        },
+        {
+          "kind": "no_additions",
+          "fields": [],
+          "span": [
+            155,
+            181
+          ],
+          "quote": "No new tickets were added."
+        }
+      ],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 4,
+      "matches": 4,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-2",
+      "page": 0,
+      "sha256": "6c4350a907766ee0d763f3084edf107cebe7d9edc867d54ed3593b2f04c8d4f6",
+      "candidates": [
+        {
+          "kind": "owner",
+          "fields": [
+            "February 29, 2024",
+            "Kai",
+            "Fern"
+          ],
+          "span": [
+            0,
+            33
+          ],
+          "quote": "February 29, 2024. Kai owns Fern."
+        },
+        {
+          "kind": "open",
+          "fields": [
+            "Fern",
+            0
+          ],
+          "span": [
+            34,
+            70
+          ],
+          "quote": "The Fern project has 0 open tickets."
+        },
+        {
+          "kind": "unresolved",
+          "fields": [
+            "Ava",
+            "Ray"
+          ],
+          "span": [
+            71,
+            139
+          ],
+          "quote": "Its review committee includes Ava and Ray, with no chair designated."
+        }
+      ],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 3,
+      "matches": 3,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-3",
+      "page": 0,
+      "sha256": "73d08118c14b978f0bd83227bffe1ec42579954435e47a1993fddd3d5b6df365",
+      "candidates": [
+        {
+          "kind": "correction",
+          "fields": [
+            "April 2, 2025",
+            "Lila",
+            "Kai",
+            "Fern",
+            "March 30, 2025"
+          ],
+          "span": [
+            0,
+            83
+          ],
+          "quote": "April 2, 2025 correction. Lila replaced Kai as Fern owner effective March 30, 2025."
+        },
+        {
+          "kind": "reports",
+          "fields": [
+            "Lila",
+            "Eden"
+          ],
+          "span": [
+            84,
+            105
+          ],
+          "quote": "Lila reports to Eden."
+        },
+        {
+          "kind": "closed",
+          "fields": [
+            0,
+            "Fern"
+          ],
+          "span": [
+            106,
+            149
+          ],
+          "quote": "0 of the original Fern tickets were closed."
+        },
+        {
+          "kind": "no_additions",
+          "fields": [],
+          "span": [
+            150,
+            176
+          ],
+          "quote": "No new tickets were added."
+        }
+      ],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 4,
+      "matches": 4,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-4",
+      "page": 0,
+      "sha256": "c24641d1f1bd63f881073db9bee57c0378864eabe1dd998c3db143d530ae982e",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 1,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-5",
+      "page": 0,
+      "sha256": "66c971e885112d6983544ac66dcf12eeb6aae2c2155fc0b0229db593ea5cd024",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 1,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-6",
+      "page": 0,
+      "sha256": "c74f992197333cdab6c8fbee1807491d0872e292f6ee82ab340b355d6197d27a",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 1,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-7",
+      "page": 0,
+      "sha256": "2a37c25577fbc8b37f0d0f7afd4d199359736377560a9615c1da3cc127710516",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 1,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-8",
+      "page": 0,
+      "sha256": "5719f76d78efde1de9576915f359ffc4c64938f3dd07614a31d79634d2590d75",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 4,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-9",
+      "page": 0,
+      "sha256": "49cb2f0890a13da1dbb1a441fa9e2cec8a0295979394264c9728df0b4fe154df",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-10",
+      "page": 0,
+      "sha256": "d4631f9fafcba36600553ac017505b6b62551bb5069b3dbc265c83bfa2954104",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-11",
+      "page": 0,
+      "sha256": "d4f1bb3f4b687c4883e989e18d1120dc27c687ea0a562083306c73edcbe2d356",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-12",
+      "page": 0,
+      "sha256": "9adcb811a3f199a6bbda6039a2bb65153e5ae92aeb0c453e049a69bb52dee544",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-13",
+      "page": 0,
+      "sha256": "727add1fc2155fe567083a8e770baaa8c2e4dfd7cd94cca79ebe9c93f8465e8c",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-14",
+      "page": 0,
+      "sha256": "611f99789049a5c51b2d742dd1cdba5d933bdc19a74e99874efe1afc35788d23",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    },
+    {
+      "source": "memo-15",
+      "page": 0,
+      "sha256": "3fbf9060ec393bb837d33bab86f1816000bfbff972e4de6c627b264d70d905a1",
+      "candidates": [],
+      "validated": [],
+      "raw_matches": 0,
+      "proposals": 1,
+      "gold": 0,
+      "matches": 0,
+      "validated_matches": 0
+    }
+  ]
+}

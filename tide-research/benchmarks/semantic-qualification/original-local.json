@@ -1,0 +1,158 @@
+[
+  {
+    "id": "SRC0",
+    "request_hash": "2dd0efc1aa9ee149ba5f3f1acf2c654661e40a64b2487a08c08dd3710ca1cdd1",
+    "body": {
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 320,
+        "seed": 17
+      },
+      "think": false,
+      "stream": false,
+      "format": "json",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Extract explicit statements only. Return JSON {\"claims\":[{\"kind\":\"owner\",\"quote\":\"exact complete sentence including dates and punctuation\"}]}. Allowed kinds: owner, correction, reports, open, closed, no_additions, unresolved. Include the leading memo date and period with the first statement. Never resolve ambiguity."
+        },
+        {
+          "role": "user",
+          "content": "January 1, 2026. Ada owns Cobalt. The Cobalt project has 12 open tickets. Its review committee includes Kay and Sam, with no chair designated."
+        }
+      ],
+      "model": "qwen3:1.7b"
+    }
+  },
+  {
+    "id": "SRC1",
+    "request_hash": "ae8e3318ad61a70a30a6d005996841bd98a9dbdae2f84f31825454ae1369782f",
+    "body": {
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 320,
+        "seed": 17
+      },
+      "think": false,
+      "stream": false,
+      "format": "json",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Extract explicit statements only. Return JSON {\"claims\":[{\"kind\":\"owner\",\"quote\":\"exact complete sentence including dates and punctuation\"}]}. Allowed kinds: owner, correction, reports, open, closed, no_additions, unresolved. Include the leading memo date and period with the first statement. Never resolve ambiguity."
+        },
+        {
+          "role": "user",
+          "content": "January 15, 2026 correction. Omar replaced Ada as Cobalt owner effective January 10, 2026. Omar reports to Lena. 7 of the original Cobalt tickets were closed. No new tickets were added."
+        }
+      ],
+      "model": "qwen3:1.7b"
+    }
+  },
+  {
+    "id": "SRC2",
+    "request_hash": "3ec83d0c297a38ffcbbed17f9b8cd80b4d500f0d0d76ef8c90f251768797a5d3",
+    "body": {
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 320,
+        "seed": 17
+      },
+      "think": false,
+      "stream": false,
+      "format": "json",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Extract explicit statements only. Return JSON {\"claims\":[{\"kind\":\"owner\",\"quote\":\"exact complete sentence including dates and punctuation\"}]}. Allowed kinds: owner, correction, reports, open, closed, no_additions, unresolved. Include the leading memo date and period with the first statement. Never resolve ambiguity."
+        },
+        {
+          "role": "user",
+          "content": "January 1, 2026. Bea owns Jasper. The Jasper project has 31 open tickets. Its review committee includes Kay and Sam, with no chair designated."
+        }
+      ],
+      "model": "qwen3:1.7b"
+    }
+  },
+  {
+    "id": "SRC3",
+    "request_hash": "523d0d5f38a0b61b312dd18c3a45482b442e0f74d5c6d2c94412efb35d346f5f",
+    "body": {
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 320,
+        "seed": 17
+      },
+      "think": false,
+      "stream": false,
+      "format": "json",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Extract explicit statements only. Return JSON {\"claims\":[{\"kind\":\"owner\",\"quote\":\"exact complete sentence including dates and punctuation\"}]}. Allowed kinds: owner, correction, reports, open, closed, no_additions, unresolved. Include the leading memo date and period with the first statement. Never resolve ambiguity."
+        },
+        {
+          "role": "user",
+          "content": "January 15, 2026 correction. Nico replaced Bea as Jasper owner effective January 10, 2026. Nico reports to Priya. 14 of the original Jasper tickets were closed. No new tickets were added."
+        }
+      ],
+      "model": "qwen3:1.7b"
+    }
+  },
+  {
+    "id": "SRC4",
+    "request_hash": "0241a13ee48a7dc10f1229f683bf4a61cbe40b14b166c69c9589ec7e4bde2c03",
+    "body": {
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 320,
+        "seed": 17
+      },
+      "think": false,
+      "stream": false,
+      "format": "json",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Extract explicit statements only. Return JSON {\"claims\":[{\"kind\":\"owner\",\"quote\":\"exact complete sentence including dates and punctuation\"}]}. Allowed kinds: owner, correction, reports, open, closed, no_additions, unresolved. Include the leading memo date and period with the first statement. Never resolve ambiguity."
+        },
+        {
+          "role": "user",
+          "content": "January 1, 2026. Mila owns Orchid. The Orchid project has 25 open tickets. Its review committee includes Kay and Sam, with no chair designated."
+        }
+      ],
+      "model": "qwen3:1.7b"
+    }
+  },
+  {
+    "id": "SRC5",
+    "request_hash": "69549790d48867a4537dd6138113510617230cc1e57ce9696b32f2c52334af03",
+    "body": {
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 320,
+        "seed": 17
+      },
+      "think": false,
+      "stream": false,
+      "format": "json",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Extract explicit statements only. Return JSON {\"claims\":[{\"kind\":\"owner\",\"quote\":\"exact complete sentence including dates and punctuation\"}]}. Allowed kinds: owner, correction, reports, open, closed, no_additions, unresolved. Include the leading memo date and period with the first statement. Never resolve ambiguity."
+        },
+        {
+          "role": "user",
+          "content": "January 15, 2026 correction. Ivan replaced Mila as Orchid owner effective January 10, 2026. Ivan reports to June. 4 of the original Orchid tickets were closed. No new tickets were added."
+        }
+      ],
+      "model": "qwen3:1.7b"
+    }
+  }
+]

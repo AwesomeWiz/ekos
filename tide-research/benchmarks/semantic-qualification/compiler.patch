@@ -1,0 +1,57 @@
+--- a/tide-research/intelligence/knowledge_plan.py
++++ b/tide-research/intelligence/knowledge_plan.py
+@@ -88,7 +88,14 @@
+     if len(question) > 2000 or len(previous or "") > 2000:
+         return build(Op.STOP)
+     q = question.strip().rstrip(" ?.!").casefold()
+-    if TEMPORAL.search(q) or re.search(r"\b(before|after|since|previously|yesterday|at time)\b", q):
++    if TEMPORAL.search(q) or re.search(r"\b(before|since|previously|yesterday|at time)\b", q):
++        return build(Op.TEMPORAL)
++    # A bounded remainder question needs a balance operator we do not support.
++    # Never drop a qualifier and answer using current values.
++    if re.fullmatch(r"how many (?:[a-z]+ )?(?:tickets|requests|items|cases) remain "
++                    r"(?:open )?after (?:the )?(?:closures|cancellations|removals|deductions)", q):
++        return build(Op.STOP)
++    if re.search(r"\bafter\b", q):
+         return build(Op.TEMPORAL)
+     for op,pattern in (
+         (Op.TABLE,r"(?:sum|average|minimum|maximum|count|difference|percentage change|cell) .+ in .+ page [1-9]\d{0,2} table [1-9]\d{0,2}(?: row [1-9]\d{0,2})?"),
+--- /dev/null
++++ b/tide-research/integration-tests/test_remaining.py
+@@ -0,0 +1,36 @@
++import pytest
++from intelligence.knowledge_plan import compile_question,Op
++from intelligence.knowledge_execution import execute
++from intelligence.knowledge import Item
++from intelligence.entity_conversation import Record
++from tide.model import AuthorizationContext,Principal
++auth=AuthorizationContext(Principal("trial","reader"),1)
++
++@pytest.mark.parametrize("question",[
++    "How many Atlas tickets remain open after the closures?",
++    "How many requests remain after cancellations?",
++    "HOW MANY Nimbus items remain after the removals!",
++    "How many cases remain open after deductions?",
++])
++def test_unsupported_balance(question):
++    plan=compile_question(question,auth)
++    assert plan.intent==Op.STOP and not plan.targets
++    item=Item.capture(Record("d","r","p","s","demo/app","document","Atlas","12 tickets",{}),auth,"pub","g")
++    assert execute(question,[item],auth,lambda a,s,f:a==auth and s=={"r"} and not f).status=="missing"
++
++@pytest.mark.parametrize("question",[
++    "Who owned Birch after the correction?", "What changed after that event?",
++    "How many tickets remain open after 2025-03-04?", "How many requests remain after the deadline?",
++    "How many items remain after the removals as of yesterday?", "What happened after the closures?",
++    "Sum values of Birch and Oak after March 5", "Who committed Router before April?",
++    "How many cases remain after the correction?", "How many items remain after the removals on 2025-06-02?",
++])
++def test_temporal(question):
++    assert compile_question(question,auth).intent==Op.TEMPORAL
++
++@pytest.mark.parametrize("question,expected",[
++    ("Sum values of Birch and Oak",Op.SUM),("Compare values of Birch and Oak",Op.COMPARE),
++    ("Count distinct commits Boat and Raft",Op.COUNT),("Who authored it?",Op.CLARIFY),
++    ("What is the budget of Fern?",Op.STOP),("Who authored Birch?",Op.LOOKUP)])
++def test_preserve(question,expected):
++    assert compile_question(question,auth).intent==expected

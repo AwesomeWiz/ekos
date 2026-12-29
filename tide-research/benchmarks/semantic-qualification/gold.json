@@ -1,0 +1,242 @@
+[
+  [
+    {
+      "kind": "owner",
+      "fields": [
+        "March 4, 2025",
+        "Inez",
+        "Birch"
+      ],
+      "quote": "March 4, 2025. Inez owns Birch.",
+      "span": [
+        0,
+        31
+      ]
+    },
+    {
+      "kind": "open",
+      "fields": [
+        "Birch",
+        48
+      ],
+      "quote": "The Birch project has 48 open tickets.",
+      "span": [
+        32,
+        70
+      ]
+    },
+    {
+      "kind": "unresolved",
+      "fields": [
+        "Uma",
+        "Luis"
+      ],
+      "quote": "Its review committee includes Uma and Luis, with no chair designated.",
+      "span": [
+        71,
+        140
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "correction",
+      "fields": [
+        "March 28, 2025",
+        "Tess",
+        "Inez",
+        "Birch",
+        "March 12, 2025"
+      ],
+      "quote": "March 28, 2025 correction. Tess replaced Inez as Birch owner effective March 12, 2025.",
+      "span": [
+        0,
+        86
+      ]
+    },
+    {
+      "kind": "reports",
+      "fields": [
+        "Tess",
+        "Finn"
+      ],
+      "quote": "Tess reports to Finn.",
+      "span": [
+        87,
+        108
+      ]
+    },
+    {
+      "kind": "closed",
+      "fields": [
+        13,
+        "Birch"
+      ],
+      "quote": "13 of the original Birch tickets were closed.",
+      "span": [
+        109,
+        154
+      ]
+    },
+    {
+      "kind": "no_additions",
+      "fields": [],
+      "quote": "No new tickets were added.",
+      "span": [
+        155,
+        181
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "owner",
+      "fields": [
+        "February 29, 2024",
+        "Kai",
+        "Fern"
+      ],
+      "quote": "February 29, 2024. Kai owns Fern.",
+      "span": [
+        0,
+        33
+      ]
+    },
+    {
+      "kind": "open",
+      "fields": [
+        "Fern",
+        0
+      ],
+      "quote": "The Fern project has 0 open tickets.",
+      "span": [
+        34,
+        70
+      ]
+    },
+    {
+      "kind": "unresolved",
+      "fields": [
+        "Ava",
+        "Ray"
+      ],
+      "quote": "Its review committee includes Ava and Ray, with no chair designated.",
+      "span": [
+        71,
+        139
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "correction",
+      "fields": [
+        "April 2, 2025",
+        "Lila",
+        "Kai",
+        "Fern",
+        "March 30, 2025"
+      ],
+      "quote": "April 2, 2025 correction. Lila replaced Kai as Fern owner effective March 30, 2025.",
+      "span": [
+        0,
+        83
+      ]
+    },
+    {
+      "kind": "reports",
+      "fields": [
+        "Lila",
+        "Eden"
+      ],
+      "quote": "Lila reports to Eden.",
+      "span": [
+        84,
+        105
+      ]
+    },
+    {
+      "kind": "closed",
+      "fields": [
+        0,
+        "Fern"
+      ],
+      "quote": "0 of the original Fern tickets were closed.",
+      "span": [
+        106,
+        149
+      ]
+    },
+    {
+      "kind": "no_additions",
+      "fields": [],
+      "quote": "No new tickets were added.",
+      "span": [
+        150,
+        176
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "reports",
+      "fields": [
+        "Mira",
+        "Quin"
+      ],
+      "quote": "Mira reports to Quin.",
+      "span": [
+        0,
+        21
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "open",
+      "fields": [
+        "Lime",
+        26
+      ],
+      "quote": "The Lime project has 26 open tickets.",
+      "span": [
+        0,
+        37
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "no_additions",
+      "fields": [],
+      "quote": "No new tickets were added.",
+      "span": [
+        0,
+        26
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "owner",
+      "fields": [
+        "July 6, 2025",
+        "Mira",
+        "Lime"
+      ],
+      "quote": "July 6, 2025. Mira owns Lime.",
+      "span": [
+        0,
+        29
+      ]
+    }
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+]
