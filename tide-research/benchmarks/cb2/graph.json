@@ -1,0 +1,117 @@
+{
+ "bge": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+ "model": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+ "runtime": {
+  "version": "0.40.25"
+ },
+ "startup": 33.71422700001858,
+ "results": [
+  {
+   "stage": "write",
+   "seconds": 7.301118699950166,
+   "calls": 1,
+   "nodes": 1
+  },
+  {
+   "stage": "write",
+   "seconds": 8.269779299967922,
+   "calls": 2,
+   "nodes": 10
+  },
+  {
+   "stage": "query",
+   "seconds": 7.384249399998225,
+   "calls": 4,
+   "response": "According to the correction, Delta was owned by Ravi on January 16. However, the question asks about January 20, and there is no specific information provided in the context about the ownership of Delta on that date. Therefore, it is not possible to determine who owned Delta on January 20 based on the given information.\n\n### References\n\n- [1] history1\n- [2] history0"
+  },
+  {
+   "stage": "query",
+   "seconds": 3.9277836000546813,
+   "calls": 6,
+   "response": "Who manages the corrected January 20 owner of Delta?\n\nThe corrected owner of Delta is Ravi, as stated in the document \"history1\". Ravi reports to Marta, as indicated in the document \"history1\". Therefore, Ravi manages the corrected owner of Delta.\n\n### References\n\n- [1] history1\n- [2] history0"
+  },
+  {
+   "stage": "query",
+   "seconds": 3.2807479000184685,
+   "calls": 8,
+   "response": "According to the January 1 memo, Inez owned the Delta service. \n\n### References\n- [1] history0"
+  },
+  {
+   "stage": "query",
+   "seconds": 2.834378600004129,
+   "calls": 10,
+   "response": "The context provided does not include any information about Delta's budget. Therefore, I do not have enough information to answer this question."
+  },
+  {
+   "stage": "query",
+   "seconds": 3.9366074999561533,
+   "calls": 12,
+   "response": "Who was the sole primary reviewer of ticket 19? The sole primary reviewer of ticket 19 was Max. This is indicated by the knowledge graph data, which states that \"Delta_ticket_19_has_reviewers\" and \"Max_is_a_reviewer\" are related, implying that Max was a reviewer of ticket 19. \n\n### References\n\n- [1] history1"
+  }
+ ],
+ "seconds": 70.92130349995568,
+ "cpu": 36.625,
+ "peak": 1064517632,
+ "calls": [
+  [
+   6.431693800026551,
+   1788,
+   93
+  ],
+  [
+   5.8316745000192896,
+   1822,
+   335
+  ],
+  [
+   2.4665653000120074,
+   643,
+   34
+  ],
+  [
+   4.331266499939375,
+   1179,
+   86
+  ],
+  [
+   0.6708784999791533,
+   642,
+   25
+  ],
+  [
+   2.8385255999164656,
+   1178,
+   74
+  ],
+  [
+   0.7685698000714183,
+   641,
+   34
+  ],
+  [
+   2.059629400027916,
+   1177,
+   26
+  ],
+  [
+   0.4959446999710053,
+   636,
+   17
+  ],
+  [
+   1.9260076999198645,
+   1116,
+   27
+  ],
+  [
+   0.7667854999890551,
+   642,
+   35
+  ],
+  [
+   2.740548999980092,
+   1122,
+   80
+  ]
+ ]
+}

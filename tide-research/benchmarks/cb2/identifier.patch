@@ -1,0 +1,25 @@
+--- a/tide-research/tide/model.py
++++ b/tide-research/tide/model.py
+@@ -1,15 +1,22 @@
+ """Immutable temporal and authorization contracts for TIDE."""
+ 
++import re
+ from dataclasses import dataclass, field
+ from datetime import datetime, timezone
+ from enum import Enum
+ from typing import ClassVar, Generic, Literal, Protocol, TypedDict, TypeVar
+ 
+ 
++_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
++
++
+ def validate_identifier(value: str) -> None:
+     """Check an opaque identifier while preserving spelling and case."""
+     if not isinstance(value, str) or not value or value.strip() != value:
+         raise ValueError("Expected a non-empty identifier without surrounding whitespace.")
++    if type(value) is str:
++        if _CONTROL.search(value) is None:
++            return
+     if any(ord(character) < 32 or ord(character) == 127 for character in value):
+         raise ValueError("Identifiers cannot contain ASCII control characters.")
+ 
