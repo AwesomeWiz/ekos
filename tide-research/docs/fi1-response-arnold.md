@@ -22,7 +22,7 @@ Nothing here is a team approval. Production A1, guarded A3 and A4 stay disabled.
 | **C-02 immutable source namespaces and cross-instance identity** | **Implemented** (0009 `fact_owners`, 0010 `fact_assertions`) | Cross-instance fact-id reuse refused, even with identical bytes. Reconciliation never reaches another instance's or sibling scope's facts. Characterization inverted. Pre-0009 facts with no observation have no owner (§6). |
 | **Genuine source publication and native witness reconstruction** | **Provider leg LIVE; V3 admission BLOCKED** on the certified ACL issuer (Antony) | §4. Real GitHub API through the existing adapter: idempotent replay, source-qualified certification, fresh B0. The V3 `run_fresh` gate correctly returns `unavailable` without a certified ACL certificate. |
 | **Durable document identities and revision handling** | **Implemented** (`DocumentStore.publish`, `withdraw_revision`, store epoch) | [document-evidence-interface-v1.md §9](document-evidence-interface-v1.md). 10 tests: compare-and-swap create/replace/withdraw, stale prior, digest mismatch, over-budget, incomplete rollback, idempotent replay, locator parity with `ingest`, tenant independence. Mutation 2/2. |
-| **Production A1 ownership confirmation** | **Not confirmed. Request sent (§7).** Not treated as final. | The M3 record shows in-principle support only. No implementation started. |
+| **Production A1 ownership confirmation** | **Not confirmed. Request drafted (§7).** Not treated as final. | The M3 record shows in-principle support only. No implementation started. |
 
 ## 3. Regression results
 
@@ -108,7 +108,7 @@ Not yet run. The anonymous GitHub rate limit was exhausted at publication time. 
 | Document permissions, publication and release | Antony | `publish` is a privileged pipeline operation. A document authorization service binds recipient, revision and contributor chain. |
 | Geometry locators (four pages lacked complete mappings) and the earlier 0/14 diagram-transfer result | Arnold, Antony | Not reinvestigated in this pass. The 0/14 result stays historical evidence. No verified diagram reasoning is claimed. |
 
-## 7. Coordination requests sent with this publication
+## 7. Coordination requests (drafted; to be sent by Arnold)
 
 - **Alen (production A1 ownership):** please confirm or decline the M3 reassignment, with me as implementation lead for production A1 and the shared codec, and you keeping your approval seats. Also confirm independent Oracle maintenance and reviewer separation. I won't start production A1 until you, Abhishikth and Antony confirm. Separately: the Slack workspace and approved access scope for genuine ingestion.
 - **Antony:**
