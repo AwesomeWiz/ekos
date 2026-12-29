@@ -1,0 +1,2913 @@
+{
+ "arm": "stats",
+ "n": 100000,
+ "bytes_after_close": 42471424,
+ "raw": [
+  {
+   "stage": "startup_with_schema",
+   "ms": 228.1738,
+   "cpu_ms": 187.5,
+   "peak_bytes": 25526272
+  },
+  {
+   "stage": "load",
+   "added": 100000,
+   "closed": 0,
+   "sha256": "0382575afc10c0b24304a0a850eb0d0b68b793fc660efc0e95927a4775644c42",
+   "ms": 24752.7424,
+   "cpu_ms": 23390.625,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "correction",
+   "added": 2,
+   "closed": 1,
+   "sha256": "2c8006c7762c781dc6a03f33397c6e079adde98bb2defa353b07c2eb74b16d31",
+   "ms": 32.7961,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "alternative",
+   "added": 1,
+   "closed": 0,
+   "sha256": "65c7bc06d55a0a67434cfdbb471abc5bfeb3a12cebfe3751ac9fe70d1a4d5a70",
+   "ms": 15.0007,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "same_start",
+   "added": 1,
+   "closed": 1,
+   "sha256": "70abc08df65e0a5229a9e5368efb2366a3760a1863bf6bbf6fe30b8685d5fdc8",
+   "ms": 13.0843,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "sparse",
+   "added": 100,
+   "closed": 100,
+   "sha256": "be73493d67358e50d9f42252b89192cbb2322ee523f688c1f82cd4e526dc7e89",
+   "ms": 49.8207,
+   "cpu_ms": 46.875,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "dense",
+   "added": 10000,
+   "closed": 10000,
+   "sha256": "d7e794b6fd2cc2c6acc7691f119de956b97955cd27907e1f03879fd3c5f11747",
+   "ms": 3380.8253,
+   "cpu_ms": 3078.125,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "statistics",
+   "before": [
+    "SEARCH fact_versions USING INDEX ix_fact_versions_known (tenant=? AND tx_from<?)",
+    "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+   ],
+   "after": [
+    "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+    "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+   ],
+   "ms": 399.5853,
+   "cpu_ms": 359.375,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "initial",
+   "trial": 0,
+   "ms": 25.6612,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "1",
+      "registry:a",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0324,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "before_boundary",
+   "trial": 0,
+   "ms": 2.3024,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "2",
+      "registry:a",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0307,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "at_boundary",
+   "trial": 0,
+   "ms": 2.3501,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0379,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "alternative",
+   "trial": 0,
+   "ms": 2.4787,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0286,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "same_start",
+   "trial": 0,
+   "ms": 2.2615,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob",
+     "dana"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0285,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "revoked",
+   "trial": 0,
+   "ms": 2.2479,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "dana"
+    ],
+    [
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0291,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "exact_empty",
+   "trial": 0,
+   "ms": 1.9335,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [],
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0256,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "missing_coverage",
+   "trial": 0,
+   "ms": 0.0036,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0094,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "no_authority",
+   "trial": 0,
+   "ms": 0.0028,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.007,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "count",
+   "trial": 0,
+   "ms": 2.3077,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    2,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0254,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "threshold",
+   "trial": 0,
+   "ms": 2.274,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    true,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0268,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "threshold_false",
+   "trial": 0,
+   "ms": 2.7379,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    false,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0299,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "two_hop",
+   "trial": 0,
+   "ms": 6.7858,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "carol"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "carol",
+      "manager",
+      "1",
+      "registry:manager",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0319,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "sparse_update",
+   "trial": 0,
+   "ms": 2.1171,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team0-2"
+    ],
+    [
+     [
+      "team0-2",
+      "d0",
+      "2",
+      "registry:d0",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.029,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "first",
+   "case": "dense_update",
+   "trial": 0,
+   "ms": 2.222,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team71-2"
+    ],
+    [
+     [
+      "team71-2",
+      "d50000",
+      "2",
+      "registry:d50000",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0292,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "before_boundary",
+   "trial": 1,
+   "ms": 2.1635,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "2",
+      "registry:a",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0259,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "at_boundary",
+   "trial": 1,
+   "ms": 2.5374,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0277,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "alternative",
+   "trial": 1,
+   "ms": 2.5715,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0298,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "same_start",
+   "trial": 1,
+   "ms": 2.4794,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob",
+     "dana"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0306,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "revoked",
+   "trial": 1,
+   "ms": 2.2436,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "dana"
+    ],
+    [
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0276,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "exact_empty",
+   "trial": 1,
+   "ms": 1.9131,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [],
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0246,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "missing_coverage",
+   "trial": 1,
+   "ms": 0.0033,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0068,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "no_authority",
+   "trial": 1,
+   "ms": 0.0028,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0066,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 1,
+   "ms": 2.4103,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    2,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.026,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold",
+   "trial": 1,
+   "ms": 2.2717,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    true,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0315,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold_false",
+   "trial": 1,
+   "ms": 3.0051,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    false,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0313,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "two_hop",
+   "trial": 1,
+   "ms": 5.7108,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "carol"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "carol",
+      "manager",
+      "1",
+      "registry:manager",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0324,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "sparse_update",
+   "trial": 1,
+   "ms": 2.2455,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team0-2"
+    ],
+    [
+     [
+      "team0-2",
+      "d0",
+      "2",
+      "registry:d0",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0279,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "dense_update",
+   "trial": 1,
+   "ms": 2.2496,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team71-2"
+    ],
+    [
+     [
+      "team71-2",
+      "d50000",
+      "2",
+      "registry:d50000",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.027,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "initial",
+   "trial": 1,
+   "ms": 1.8341,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "1",
+      "registry:a",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0248,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "at_boundary",
+   "trial": 2,
+   "ms": 2.5621,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0323,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "alternative",
+   "trial": 2,
+   "ms": 3.1567,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0557,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "same_start",
+   "trial": 2,
+   "ms": 2.8394,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob",
+     "dana"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0348,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "revoked",
+   "trial": 2,
+   "ms": 2.4153,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "dana"
+    ],
+    [
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0327,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "exact_empty",
+   "trial": 2,
+   "ms": 1.997,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [],
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0259,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "missing_coverage",
+   "trial": 2,
+   "ms": 0.0031,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0067,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "no_authority",
+   "trial": 2,
+   "ms": 0.0027,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0062,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 2,
+   "ms": 2.2858,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    2,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0247,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold",
+   "trial": 2,
+   "ms": 2.3581,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    true,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0251,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold_false",
+   "trial": 2,
+   "ms": 2.1339,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    false,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0277,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "two_hop",
+   "trial": 2,
+   "ms": 7.6493,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "carol"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "carol",
+      "manager",
+      "1",
+      "registry:manager",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0348,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "sparse_update",
+   "trial": 2,
+   "ms": 2.2661,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team0-2"
+    ],
+    [
+     [
+      "team0-2",
+      "d0",
+      "2",
+      "registry:d0",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0282,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "dense_update",
+   "trial": 2,
+   "ms": 2.2272,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team71-2"
+    ],
+    [
+     [
+      "team71-2",
+      "d50000",
+      "2",
+      "registry:d50000",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0282,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "initial",
+   "trial": 2,
+   "ms": 2.5467,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "1",
+      "registry:a",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.031,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "before_boundary",
+   "trial": 2,
+   "ms": 2.2939,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "2",
+      "registry:a",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0283,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "alternative",
+   "trial": 3,
+   "ms": 2.2708,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.029,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "same_start",
+   "trial": 3,
+   "ms": 1.9753,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob",
+     "dana"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0253,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "revoked",
+   "trial": 3,
+   "ms": 1.8202,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "dana"
+    ],
+    [
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0233,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "exact_empty",
+   "trial": 3,
+   "ms": 1.4808,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [],
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0212,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "missing_coverage",
+   "trial": 3,
+   "ms": 0.0027,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0053,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "no_authority",
+   "trial": 3,
+   "ms": 0.0021,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0049,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 3,
+   "ms": 2.2104,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    2,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0262,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold",
+   "trial": 3,
+   "ms": 2.8117,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    true,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0298,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold_false",
+   "trial": 3,
+   "ms": 2.5237,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    false,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0266,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "two_hop",
+   "trial": 3,
+   "ms": 6.8784,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "carol"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "carol",
+      "manager",
+      "1",
+      "registry:manager",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0302,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "sparse_update",
+   "trial": 3,
+   "ms": 2.1296,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team0-2"
+    ],
+    [
+     [
+      "team0-2",
+      "d0",
+      "2",
+      "registry:d0",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0293,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "dense_update",
+   "trial": 3,
+   "ms": 2.2194,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team71-2"
+    ],
+    [
+     [
+      "team71-2",
+      "d50000",
+      "2",
+      "registry:d50000",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0244,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "initial",
+   "trial": 3,
+   "ms": 2.444,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "1",
+      "registry:a",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0312,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "before_boundary",
+   "trial": 3,
+   "ms": 2.2553,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "2",
+      "registry:a",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0279,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "at_boundary",
+   "trial": 3,
+   "ms": 2.7294,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0395,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "same_start",
+   "trial": 4,
+   "ms": 2.1346,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob",
+     "dana"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0251,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "revoked",
+   "trial": 4,
+   "ms": 1.724,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "dana"
+    ],
+    [
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.022,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "exact_empty",
+   "trial": 4,
+   "ms": 1.4801,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [],
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0206,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "missing_coverage",
+   "trial": 4,
+   "ms": 0.0027,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0053,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "no_authority",
+   "trial": 4,
+   "ms": 0.0021,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0046,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 4,
+   "ms": 1.7224,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    2,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0219,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold",
+   "trial": 4,
+   "ms": 3.0866,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    true,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0245,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold_false",
+   "trial": 4,
+   "ms": 2.5631,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    false,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.029,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "two_hop",
+   "trial": 4,
+   "ms": 6.6438,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "carol"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "carol",
+      "manager",
+      "1",
+      "registry:manager",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.031,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "sparse_update",
+   "trial": 4,
+   "ms": 2.1322,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team0-2"
+    ],
+    [
+     [
+      "team0-2",
+      "d0",
+      "2",
+      "registry:d0",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.028,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "dense_update",
+   "trial": 4,
+   "ms": 2.3162,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team71-2"
+    ],
+    [
+     [
+      "team71-2",
+      "d50000",
+      "2",
+      "registry:d50000",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0287,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "initial",
+   "trial": 4,
+   "ms": 1.9632,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "1",
+      "registry:a",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0252,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "before_boundary",
+   "trial": 4,
+   "ms": 1.9036,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "2",
+      "registry:a",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.027,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "at_boundary",
+   "trial": 4,
+   "ms": 2.2086,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0283,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "alternative",
+   "trial": 4,
+   "ms": 2.2611,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0289,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "revoked",
+   "trial": 5,
+   "ms": 2.2828,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "dana"
+    ],
+    [
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0268,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "exact_empty",
+   "trial": 5,
+   "ms": 1.9487,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [],
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0241,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "missing_coverage",
+   "trial": 5,
+   "ms": 0.0033,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.007,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "no_authority",
+   "trial": 5,
+   "ms": 0.0027,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    "withhold",
+    []
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0067,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "count",
+   "trial": 5,
+   "ms": 2.2705,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    2,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0308,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold",
+   "trial": 5,
+   "ms": 3.3126,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    true,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0267,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "threshold_false",
+   "trial": 5,
+   "ms": 2.0236,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    false,
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0224,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "two_hop",
+   "trial": 5,
+   "ms": 4.8268,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "carol"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "carol",
+      "manager",
+      "1",
+      "registry:manager",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0275,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "sparse_update",
+   "trial": 5,
+   "ms": 1.6633,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team0-2"
+    ],
+    [
+     [
+      "team0-2",
+      "d0",
+      "2",
+      "registry:d0",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.022,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "dense_update",
+   "trial": 5,
+   "ms": 2.1178,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "team71-2"
+    ],
+    [
+     [
+      "team71-2",
+      "d50000",
+      "2",
+      "registry:d50000",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0282,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "initial",
+   "trial": 5,
+   "ms": 2.4624,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "1",
+      "registry:a",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0325,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "before_boundary",
+   "trial": 5,
+   "ms": 2.0659,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "alice"
+    ],
+    [
+     [
+      "alice",
+      "a",
+      "2",
+      "registry:a",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0243,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "at_boundary",
+   "trial": 5,
+   "ms": 1.6724,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0234,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "alternative",
+   "trial": 5,
+   "ms": 1.7062,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "bob",
+      "c",
+      "1",
+      "registry:c",
+      "1"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.0227,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "warm",
+   "case": "same_start",
+   "trial": 5,
+   "ms": 1.692,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992,
+   "result": [
+    [
+     "bob",
+     "dana"
+    ],
+    [
+     [
+      "bob",
+      "b",
+      "1",
+      "registry:b",
+      "1"
+     ],
+     [
+      "dana",
+      "c",
+      "2",
+      "registry:c",
+      "2"
+     ]
+    ]
+   ],
+   "correct": true,
+   "witnesses": true
+  },
+  {
+   "stage": "verify",
+   "ms": 0.023,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "diagnostic",
+   "plan": [
+    "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+    "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+   ],
+   "settings": [
+    "wal",
+    2
+   ],
+   "stats": [
+    [
+     "ix_fact_versions_basis",
+     "110104 110104 110104 110104"
+    ],
+    [
+     "ix_fact_versions_known",
+     "110104 110104 18351 12234"
+    ],
+    [
+     "ix_fact_versions_k2",
+     "110104 110104 110104 605"
+    ],
+    [
+     "ix_fact_versions_k1",
+     "110104 110104 110104 2"
+    ],
+    [
+     "sqlite_autoindex_fact_versions_1",
+     "110104 110104 2 1"
+    ]
+   ],
+   "ms": 4.2981,
+   "cpu_ms": 0.0,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "shutdown",
+   "ms": 9.609,
+   "cpu_ms": 15.625,
+   "peak_bytes": 151252992
+  },
+  {
+   "stage": "lifecycle",
+   "ms": 29840.9305,
+   "cpu_ms": 28000.0,
+   "peak_bytes": 151252992
+  }
+ ]
+}

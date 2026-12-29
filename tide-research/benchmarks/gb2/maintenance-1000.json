@@ -1,0 +1,802 @@
+{
+  "n": 1000,
+  "sqlite": "3.53.1",
+  "schema": {
+    "sqlite_autoindex_fact_versions_1": null,
+    "ix_fact_versions_k1": "CREATE INDEX ix_fact_versions_k1 ON fact_versions (tenant, relation, k1)",
+    "ix_fact_versions_k2": "CREATE INDEX ix_fact_versions_k2 ON fact_versions (tenant, relation, k2)",
+    "ix_fact_versions_known": "CREATE INDEX ix_fact_versions_known ON fact_versions (tenant, tx_from, tx_to)",
+    "ix_fact_versions_basis": "CREATE INDEX ix_fact_versions_basis ON fact_versions (tenant, relation, time_basis)"
+  },
+  "empty": {
+    "PRAGMA optimize": [
+      2.7902,
+      {}
+    ],
+    "PRAGMA optimize=0x10002": [
+      1.1471,
+      {}
+    ],
+    "ANALYZE fact_versions": [
+      0.1136,
+      {}
+    ]
+  },
+  "records": [
+    {
+      "stage": "load",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {},
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 1 AND (tx_to IS NULL OR 1 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_known (tenant=? AND tx_from<?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1000,
+        1000,
+        1,
+        1000
+      ],
+      "vm_thousands": 15,
+      "ms": [
+        23.6263,
+        3.0531,
+        2.8635,
+        2.8757
+      ],
+      "result": [
+        [
+          "alice"
+        ],
+        [
+          [
+            "alice",
+            "a",
+            "1",
+            "registry:a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "PRAGMA optimize",
+      "sql": "PRAGMA optimize",
+      "cost_ms": 5.0481,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 1 AND (tx_to IS NULL OR 1 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1000,
+        1000,
+        1,
+        1000
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.1826,
+        2.1271,
+        2.326,
+        2.6376
+      ],
+      "result": [
+        [
+          "alice"
+        ],
+        [
+          [
+            "alice",
+            "a",
+            "1",
+            "registry:a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "PRAGMA optimize=0x10002",
+      "sql": "PRAGMA optimize=0x10002",
+      "cost_ms": 4.1317,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 1 AND (tx_to IS NULL OR 1 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1000,
+        1000,
+        1,
+        1000
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        1.9692,
+        1.9865,
+        2.1898,
+        2.1913
+      ],
+      "result": [
+        [
+          "alice"
+        ],
+        [
+          [
+            "alice",
+            "a",
+            "1",
+            "registry:a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "ANALYZE",
+      "sql": "ANALYZE",
+      "cost_ms": 7.0173,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 1 AND (tx_to IS NULL OR 1 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1000,
+        1000,
+        1,
+        1000
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.6488,
+        2.1124,
+        2.2188,
+        2.1298
+      ],
+      "result": [
+        [
+          "alice"
+        ],
+        [
+          [
+            "alice",
+            "a",
+            "1",
+            "registry:a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "initialize",
+      "sql": "ANALYZE fact_versions",
+      "cost_ms": 3.0785,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 1 AND (tx_to IS NULL OR 1 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1000,
+        1000,
+        1,
+        1000
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.5455,
+        2.3795,
+        2.558,
+        3.6865
+      ],
+      "result": [
+        [
+          "alice"
+        ],
+        [
+          [
+            "alice",
+            "a",
+            "1",
+            "registry:a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "correction",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 1 AND (tx_to IS NULL OR 1 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1002,
+        1000,
+        3,
+        1000
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        3.1633,
+        2.1752,
+        2.2819,
+        2.1963
+      ],
+      "result": [
+        [
+          "alice"
+        ],
+        [
+          [
+            "alice",
+            "a",
+            "1",
+            "registry:a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "alternative",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 1 AND (tx_to IS NULL OR 1 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1003,
+        1000,
+        4,
+        1000
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.6455,
+        1.9672,
+        2.0633,
+        2.015
+      ],
+      "result": [
+        [
+          "alice"
+        ],
+        [
+          [
+            "alice",
+            "a",
+            "1",
+            "registry:a",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "same_start",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1004,
+        1000,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.1853,
+        2.4318,
+        2.4099,
+        1.9999
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "sparse",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1005,
+        1000,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.3155,
+        2.1305,
+        2.0708,
+        2.2876
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "dense",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1105,
+        1000,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.291,
+        2.2763,
+        2.1548,
+        2.5002
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "after_dense_optimize",
+      "sql": "PRAGMA optimize=0x10002",
+      "cost_ms": 1.1967,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1105,
+        1000,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.1376,
+        2.0666,
+        2.1101,
+        2.0891
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "restart",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {
+        "ix_fact_versions_basis": "1000 1000 1000 1000",
+        "ix_fact_versions_known": "1000 1000 1000 1000",
+        "ix_fact_versions_k2": "1000 1000 1000 11",
+        "ix_fact_versions_k1": "1000 1000 1000 1",
+        "sqlite_autoindex_fact_versions_1": "1000 1000 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1105,
+        1000,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        1.8763,
+        1.7716,
+        2.3859,
+        2.1511
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "refresh",
+      "sql": "ANALYZE fact_versions",
+      "cost_ms": 4.1413,
+      "stats": {
+        "ix_fact_versions_basis": "1105 1105 1105 1105",
+        "ix_fact_versions_known": "1105 1105 185 123",
+        "ix_fact_versions_k2": "1105 1105 1105 7",
+        "ix_fact_versions_k1": "1105 1105 1105 2",
+        "sqlite_autoindex_fact_versions_1": "1105 1105 2 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        1105,
+        1000,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        1.7884,
+        1.8605,
+        1.7646,
+        1.8323
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "skew",
+      "sql": null,
+      "cost_ms": 0,
+      "stats": {
+        "ix_fact_versions_basis": "1105 1105 1105 1105",
+        "ix_fact_versions_known": "1105 1105 185 123",
+        "ix_fact_versions_k2": "1105 1105 1105 7",
+        "ix_fact_versions_k1": "1105 1105 1105 2",
+        "sqlite_autoindex_fact_versions_1": "1105 1105 2 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        2210,
+        1001,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.3051,
+        2.0736,
+        2.1741,
+        2.1055
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "skew_optimize",
+      "sql": "PRAGMA optimize=0x10002",
+      "cost_ms": 0.2579,
+      "stats": {
+        "ix_fact_versions_basis": "1105 1105 1105 1105",
+        "ix_fact_versions_known": "1105 1105 185 123",
+        "ix_fact_versions_k2": "1105 1105 1105 7",
+        "ix_fact_versions_k1": "1105 1105 1105 2",
+        "sqlite_autoindex_fact_versions_1": "1105 1105 2 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        2210,
+        1001,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.1674,
+        1.9761,
+        1.9816,
+        1.8036
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "stage": "skew_refresh",
+      "sql": "ANALYZE fact_versions",
+      "cost_ms": 4.1948,
+      "stats": {
+        "ix_fact_versions_basis": "2210 2210 2210 2210",
+        "ix_fact_versions_known": "2210 2210 316 221",
+        "ix_fact_versions_k2": "2210 2210 2210 2",
+        "ix_fact_versions_k1": "2210 2210 2210 3",
+        "sqlite_autoindex_fact_versions_1": "2210 2210 1 1"
+      },
+      "statement": "SELECT * FROM fact_versions WHERE tenant = 'gb1' AND relation IN ('ownership') AND tx_from <= 4 AND (tx_to IS NULL OR 4 < tx_to) AND (time_basis = 'observed' OR (valid_from <= 1768176000000000 AND (valid_to IS NULL OR 1768176000000000 < valid_to))) AND k1 = 'payments' ORDER BY relation, fact_id, version",
+      "plan": [
+        "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "distribution": [
+        2210,
+        1001,
+        5,
+        1004
+      ],
+      "vm_thousands": 0,
+      "ms": [
+        2.4737,
+        2.2732,
+        2.0678,
+        1.9489
+      ],
+      "result": [
+        [
+          "bob",
+          "dana"
+        ],
+        [
+          [
+            "bob",
+            "b",
+            "1",
+            "registry:b",
+            "1"
+          ],
+          [
+            "dana",
+            "c",
+            "2",
+            "registry:c",
+            "2"
+          ]
+        ]
+      ]
+    }
+  ],
+  "hot_count": 1105,
+  "hot_plan": [
+    "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+    "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+  ]
+}

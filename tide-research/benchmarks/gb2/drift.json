@@ -1,0 +1,145 @@
+[
+  {
+    "stage": "monoculture",
+    "sql": "ANALYZE fact_versions",
+    "cost_ms": 16.9427,
+    "stats": {
+      "ix_fact_versions_basis": "10000 10000 10000 10000",
+      "ix_fact_versions_known": "10000 10000 10000 10000",
+      "ix_fact_versions_k2": "10000 10000 10000 1",
+      "ix_fact_versions_k1": "10000 10000 10000 10000",
+      "sqlite_autoindex_fact_versions_1": "10000 10000 1 1"
+    },
+    "plan": [
+      "SEARCH fact_versions USING INDEX sqlite_autoindex_fact_versions_1 (tenant=?)"
+    ],
+    "vm_hundreds": 1702,
+    "result": [
+      [],
+      []
+    ],
+    "ms": [
+      33.3242,
+      12.9845,
+      13.1846,
+      12.9708,
+      14.8899,
+      14.4941
+    ]
+  },
+  {
+    "stage": "stale",
+    "sql": null,
+    "cost_ms": 0,
+    "stats": {
+      "ix_fact_versions_basis": "10000 10000 10000 10000",
+      "ix_fact_versions_known": "10000 10000 10000 10000",
+      "ix_fact_versions_k2": "10000 10000 10000 1",
+      "ix_fact_versions_k1": "10000 10000 10000 10000",
+      "sqlite_autoindex_fact_versions_1": "10000 10000 1 1"
+    },
+    "plan": [
+      "SEARCH fact_versions USING INDEX sqlite_autoindex_fact_versions_1 (tenant=?)"
+    ],
+    "vm_hundreds": 3402,
+    "result": [
+      [
+        "alice"
+      ],
+      [
+        [
+          "alice",
+          "a",
+          "1",
+          "registry:a",
+          "1"
+        ]
+      ]
+    ],
+    "ms": [
+      22.8552,
+      22.9995,
+      23.0912,
+      23.053,
+      24.4202,
+      22.8286
+    ]
+  },
+  {
+    "stage": "optimize",
+    "sql": "PRAGMA optimize=0x10002",
+    "cost_ms": 2.0612,
+    "stats": {
+      "ix_fact_versions_basis": "10000 10000 10000 10000",
+      "ix_fact_versions_known": "10000 10000 10000 10000",
+      "ix_fact_versions_k2": "10000 10000 10000 1",
+      "ix_fact_versions_k1": "10000 10000 10000 10000",
+      "sqlite_autoindex_fact_versions_1": "10000 10000 1 1"
+    },
+    "plan": [
+      "SEARCH fact_versions USING INDEX sqlite_autoindex_fact_versions_1 (tenant=?)"
+    ],
+    "vm_hundreds": 3402,
+    "result": [
+      [
+        "alice"
+      ],
+      [
+        [
+          "alice",
+          "a",
+          "1",
+          "registry:a",
+          "1"
+        ]
+      ]
+    ],
+    "ms": [
+      22.9637,
+      22.4367,
+      23.6397,
+      23.3615,
+      22.9144,
+      23.3909
+    ]
+  },
+  {
+    "stage": "targeted",
+    "sql": "ANALYZE fact_versions",
+    "cost_ms": 31.3976,
+    "stats": {
+      "ix_fact_versions_basis": "20000 20000 20000 20000",
+      "ix_fact_versions_known": "20000 20000 10000 10000",
+      "ix_fact_versions_k2": "20000 20000 20000 2",
+      "ix_fact_versions_k1": "20000 20000 20000 2",
+      "sqlite_autoindex_fact_versions_1": "20000 20000 1 1"
+    },
+    "plan": [
+      "SEARCH fact_versions USING INDEX ix_fact_versions_k1 (tenant=? AND relation=? AND k1=?)",
+      "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "vm_hundreds": 2,
+    "result": [
+      [
+        "alice"
+      ],
+      [
+        [
+          "alice",
+          "a",
+          "1",
+          "registry:a",
+          "1"
+        ]
+      ]
+    ],
+    "ms": [
+      2.7516,
+      2.5422,
+      2.263,
+      2.9007,
+      2.8425,
+      2.277
+    ]
+  }
+]
